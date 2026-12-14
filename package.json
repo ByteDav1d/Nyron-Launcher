@@ -1,0 +1,24 @@
+{
+  "name": "nyron-client",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Nyron Client – Minecraft Java launcher for Windows",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @nyron/launcher tauri dev",
+    "build": "pnpm --filter @nyron/launcher tauri build",
+    "tauri": "pnpm --filter @nyron/launcher tauri",
+    "bindings": "cargo test -p nyron-launcher --lib bindings::tests::export_bindings",
+    "lint": "pnpm --filter @nyron/launcher lint",
+    "typecheck": "pnpm --filter @nyron/launcher typecheck",
+    "test": "pnpm --filter @nyron/launcher test",
+    "format": "pnpm --filter @nyron/launcher format",
+    "format:check": "pnpm --filter @nyron/launcher format:check",
+    "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace",
+    "check:web": "pnpm lint && pnpm typecheck && pnpm test",
+    "check": "pnpm check:rust && pnpm check:web"
+  }
+}

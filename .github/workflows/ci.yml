@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "phase/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Checks & build (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      # VERIFY: action major versions current as of the next CI run.
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      # generate_context! embeds the frontend, so it must exist before compiling the Tauri crate.
+      - name: Build frontend
+        run: pnpm --filter @nyron/launcher build:web
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test (also regenerates bindings.ts)
+        run: cargo test --workspace
+
+      - name: Bindings are up to date
+        run: git diff --exit-code -- apps/launcher/src/lib/ipc/bindings.ts
+
+      - name: cargo deny
+        run: cargo deny check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Frontend tests
+        run: pnpm test
+
+      - name: npm audit
+        run: pnpm audit --audit-level high
+
+      - name: Tauri build (debug, NSIS)
+        run: pnpm tauri build --debug --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyron-client-debug-installer
+          path: target/debug/bundle/nsis/*.exe
+          if-no-files-found: error
