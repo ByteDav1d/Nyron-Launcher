@@ -1,0 +1,35 @@
+[package]
+name = "nyron-core"
+description = "Shared foundation for Nyron Client: paths, safe file I/O, settings, tasks, events, HTTP, logging."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Derive TypeScript declarations (ts-rs) for IPC-facing types.
+ts = ["dep:ts-rs"]
+
+[dependencies]
+directories.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true }
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+ts-rs = { workspace = true, optional = true }
+uuid.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
