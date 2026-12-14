@@ -39,7 +39,9 @@ export function AboutSection() {
             <InfoRow label={t("settings:about.version")} value={info.version} />
             <InfoRow
               label={t("settings:about.buildDate")}
-              value={info.build_date === null ? unknown : formatDateTime(info.build_date, i18n.language)}
+              value={
+                info.build_date === null ? unknown : formatDateTime(info.build_date, i18n.language)
+              }
             />
             <InfoRow
               label={t("settings:about.buildType")}

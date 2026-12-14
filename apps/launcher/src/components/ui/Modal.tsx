@@ -18,7 +18,16 @@ export interface ModalProps {
 }
 
 /** Centred dialog: Esc closes, focus is trapped, background is dimmed. */
-export function Modal({ open, onOpenChange, title, description, header, children, footer, size = "md" }: ModalProps) {
+export function Modal({
+  open,
+  onOpenChange,
+  title,
+  description,
+  header,
+  children,
+  footer,
+  size = "md",
+}: ModalProps) {
   const { t } = useTranslation();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -35,7 +44,9 @@ export function Modal({ open, onOpenChange, title, description, header, children
               {header}
               <Dialog.Title className="text-title text-text-1">{title}</Dialog.Title>
               {description !== undefined ? (
-                <Dialog.Description className="mt-2 text-body text-text-2">{description}</Dialog.Description>
+                <Dialog.Description className="mt-2 text-body text-text-2">
+                  {description}
+                </Dialog.Description>
               ) : (
                 <Dialog.Description className="sr-only">{title}</Dialog.Description>
               )}
@@ -49,7 +60,9 @@ export function Modal({ open, onOpenChange, title, description, header, children
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
           {footer !== undefined && (
-            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-border px-6 py-4">{footer}</div>
+            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-border px-6 py-4">
+              {footer}
+            </div>
           )}
         </Dialog.Content>
       </Dialog.Portal>

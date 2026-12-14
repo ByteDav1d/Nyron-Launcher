@@ -49,7 +49,11 @@ export function WindowControls() {
         className={cn(BUTTON, "hover:bg-bg-3")}
         onClick={() => void appWindow.toggleMaximize()}
       >
-        {maximized ? <Copy size={14} strokeWidth={1.75} /> : <Square size={14} strokeWidth={1.75} />}
+        {maximized ? (
+          <Copy size={14} strokeWidth={1.75} />
+        ) : (
+          <Square size={14} strokeWidth={1.75} />
+        )}
       </button>
       <button
         type="button"

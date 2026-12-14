@@ -7,11 +7,16 @@ export const Tabs = RadixTabs.Root;
 export const TabsContent = RadixTabs.Content;
 
 export function TabsList({ className, ...rest }: ComponentPropsWithRef<typeof RadixTabs.List>) {
-  return <RadixTabs.List className={cn("flex flex-wrap items-center gap-2", className)} {...rest} />;
+  return (
+    <RadixTabs.List className={cn("flex flex-wrap items-center gap-2", className)} {...rest} />
+  );
 }
 
 /** Uppercase framed tab; the active tab gets the accent frame and raised edge. */
-export function TabsTrigger({ className, ...rest }: ComponentPropsWithRef<typeof RadixTabs.Trigger>) {
+export function TabsTrigger({
+  className,
+  ...rest
+}: ComponentPropsWithRef<typeof RadixTabs.Trigger>) {
   return (
     <RadixTabs.Trigger
       className={cn(

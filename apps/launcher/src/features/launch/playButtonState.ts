@@ -32,7 +32,8 @@ export type PlayButtonState =
 export function derivePlayButtonState(input: PlayButtonInput): PlayButtonState {
   if (!input.signedIn) return { kind: "sign_in" };
   if (input.profile === null) return { kind: "create_profile" };
-  if (input.instance?.status === "running") return { kind: "running", startedAt: input.instance.startedAt };
+  if (input.instance?.status === "running")
+    return { kind: "running", startedAt: input.instance.startedAt };
   if (input.instance?.status === "launching") return { kind: "launching" };
   if (input.installProgress !== null) {
     const percent = Math.round(Math.min(1, Math.max(0, input.installProgress)) * 100);

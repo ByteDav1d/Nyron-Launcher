@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { formatBytes, formatDateTime, formatDuration, formatNumber, formatRelativeTime } from "./format";
+import {
+  formatBytes,
+  formatDateTime,
+  formatDuration,
+  formatNumber,
+  formatRelativeTime,
+} from "./format";
 
 describe("formatNumber", () => {
   it("uses the locale's grouping", () => {

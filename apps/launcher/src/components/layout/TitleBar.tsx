@@ -76,7 +76,12 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
 
         <Popover
           title={t("notifications.title")}
-          trigger={<IconButton label={t("titlebar.notifications")} icon={<Bell size={18} strokeWidth={1.75} />} />}
+          trigger={
+            <IconButton
+              label={t("titlebar.notifications")}
+              icon={<Bell size={18} strokeWidth={1.75} />}
+            />
+          }
         >
           <EmptyState compact title={t("notifications.empty")} />
         </Popover>
@@ -84,10 +89,17 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
         <Popover
           title={t("instances.title")}
           trigger={
-            <IconButton label={t("titlebar.instancesNone")} icon={<Gamepad2 size={18} strokeWidth={1.75} />} />
+            <IconButton
+              label={t("titlebar.instancesNone")}
+              icon={<Gamepad2 size={18} strokeWidth={1.75} />}
+            />
           }
         >
-          <EmptyState compact title={t("titlebar.instancesNone")} description={t("instances.empty")} />
+          <EmptyState
+            compact
+            title={t("titlebar.instancesNone")}
+            description={t("instances.empty")}
+          />
         </Popover>
 
         {accounts !== "hidden" && (

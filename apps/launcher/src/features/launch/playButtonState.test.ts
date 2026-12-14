@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { derivePlayButtonState, isPlayButtonActionable, type PlayButtonInput } from "./playButtonState";
+import {
+  derivePlayButtonState,
+  isPlayButtonActionable,
+  type PlayButtonInput,
+} from "./playButtonState";
 
 const profile = { name: "Test profile", version: "test-version", installed: true };
 
@@ -26,8 +30,14 @@ describe("derivePlayButtonState", () => {
   });
 
   it("shows install progress as a clamped percentage", () => {
-    expect(derivePlayButtonState({ ...base, installProgress: 0.426 })).toEqual({ kind: "preparing", percent: 43 });
-    expect(derivePlayButtonState({ ...base, installProgress: 1.7 })).toEqual({ kind: "preparing", percent: 100 });
+    expect(derivePlayButtonState({ ...base, installProgress: 0.426 })).toEqual({
+      kind: "preparing",
+      percent: 43,
+    });
+    expect(derivePlayButtonState({ ...base, installProgress: 1.7 })).toEqual({
+      kind: "preparing",
+      percent: 100,
+    });
   });
 
   it("prefers a running instance over everything else", () => {
@@ -41,7 +51,9 @@ describe("derivePlayButtonState", () => {
   });
 
   it("shows launching", () => {
-    expect(derivePlayButtonState({ ...base, instance: { status: "launching" } })).toEqual({ kind: "launching" });
+    expect(derivePlayButtonState({ ...base, instance: { status: "launching" } })).toEqual({
+      kind: "launching",
+    });
   });
 
   it("offers a retry after an error", () => {

@@ -64,12 +64,19 @@ export function SplitButton({
             style={{ width: `${String(Math.round(Math.min(1, Math.max(0, progress)) * 100))}%` }}
           />
         )}
-        <span className={cn("relative flex items-center gap-2", hero ? "text-hero uppercase tracking-wider" : "text-button")}>
+        <span
+          className={cn(
+            "relative flex items-center gap-2",
+            hero ? "text-hero uppercase tracking-wider" : "text-button",
+          )}
+        >
           {loading && <Spinner size={hero ? 20 : 16} />}
           {label}
         </span>
         {subtitle !== undefined && (
-          <span className="relative mt-0.5 max-w-full truncate text-small text-text-2">{subtitle}</span>
+          <span className="relative mt-0.5 max-w-full truncate text-small text-text-2">
+            {subtitle}
+          </span>
         )}
       </button>
       {menu !== undefined && (

@@ -13,7 +13,14 @@ export interface EmptyStateProps {
 }
 
 /** Honest "nothing here (yet)" state with an optional next action. */
-export function EmptyState({ icon, title, description, action, compact = false, className }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  compact = false,
+  className,
+}: EmptyStateProps) {
   return (
     <div
       className={cn(
@@ -33,9 +40,13 @@ export function EmptyState({ icon, title, description, action, compact = false, 
           {icon}
         </div>
       )}
-      <p className={cn("font-display text-text-1", compact ? "text-[14px]" : "text-[17px]")}>{title}</p>
+      <p className={cn("font-display text-text-1", compact ? "text-[14px]" : "text-[17px]")}>
+        {title}
+      </p>
       {description !== undefined && (
-        <p className={cn("max-w-md text-text-2", compact ? "text-small" : "text-body")}>{description}</p>
+        <p className={cn("max-w-md text-text-2", compact ? "text-small" : "text-body")}>
+          {description}
+        </p>
       )}
       {action !== undefined && <div className="mt-1">{action}</div>}
     </div>

@@ -55,17 +55,26 @@ export function GeneralSection() {
 
   return (
     <SettingsSection title={t("settings:sections.general")}>
-      <SettingRow label={t("settings:general.language.label")} description={t("settings:general.language.description")}>
+      <SettingRow
+        label={t("settings:general.language.label")}
+        description={t("settings:general.language.description")}
+      >
         <SegmentedControl<Language>
           label={t("settings:general.language.label")}
           value={settings.language}
-          options={LANGUAGES.map((value) => ({ value, label: t(`settings:general.language.${value}`) }))}
+          options={LANGUAGES.map((value) => ({
+            value,
+            label: t(`settings:general.language.${value}`),
+          }))}
           onChange={(language) => {
             patch({ language });
           }}
         />
       </SettingRow>
-      <SettingRow label={t("settings:general.close.label")} description={t("settings:general.close.description")}>
+      <SettingRow
+        label={t("settings:general.close.label")}
+        description={t("settings:general.close.description")}
+      >
         <SegmentedControl<CloseBehavior>
           label={t("settings:general.close.label")}
           value={settings.close_behavior}
@@ -82,7 +91,10 @@ export function GeneralSection() {
         <SegmentedControl<AnimationMode>
           label={t("settings:general.animations.label")}
           value={settings.animations}
-          options={ANIMATIONS.map((value) => ({ value, label: t(`settings:general.animations.${value}`) }))}
+          options={ANIMATIONS.map((value) => ({
+            value,
+            label: t(`settings:general.animations.${value}`),
+          }))}
           onChange={(animations) => {
             patch({ animations });
           }}

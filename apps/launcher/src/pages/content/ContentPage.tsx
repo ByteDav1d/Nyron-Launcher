@@ -55,7 +55,12 @@ export function ContentPage() {
       </Tabs>
       <PageToolbar>
         <Gated feature="content">
-          <SearchInput key={type} placeholder={t(`content:searchPlaceholder.${type}`)} className="w-96" claimShortcut />
+          <SearchInput
+            key={type}
+            placeholder={t(`content:searchPlaceholder.${type}`)}
+            className="w-96"
+            claimShortcut
+          />
         </Gated>
         <div className="flex-1" />
         <SegmentedControl

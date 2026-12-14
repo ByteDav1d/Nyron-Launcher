@@ -8,7 +8,11 @@ import { commands } from "@/lib/ipc/commands";
 import { queryKeys } from "@/lib/query-keys";
 
 export function useSettings() {
-  return useQuery({ queryKey: queryKeys.settings, queryFn: commands.settingsGet, staleTime: Infinity });
+  return useQuery({
+    queryKey: queryKeys.settings,
+    queryFn: commands.settingsGet,
+    staleTime: Infinity,
+  });
 }
 
 /** Saves settings optimistically; rolls back and shows a toast on failure. */

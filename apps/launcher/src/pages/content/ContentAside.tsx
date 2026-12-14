@@ -12,7 +12,11 @@ export function ContentAside() {
   const { t } = useTranslation("content");
   const enabled = isFeatureEnabled("content");
   return (
-    <Panel title={t("filters.title")} icon={<SlidersHorizontal size={16} strokeWidth={1.75} />} bodyClassName="flex flex-col gap-1">
+    <Panel
+      title={t("filters.title")}
+      icon={<SlidersHorizontal size={16} strokeWidth={1.75} />}
+      bodyClassName="flex flex-col gap-1"
+    >
       {FILTERS.map((filter) => (
         <Collapsible key={filter} title={t(`filters.${filter}`)} disabled={!enabled} />
       ))}

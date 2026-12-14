@@ -3,7 +3,12 @@ import { NavigationType, useLocation, useNavigate, useNavigationType } from "rea
 
 function currentHistoryIndex(): number {
   const state: unknown = window.history.state;
-  if (typeof state === "object" && state !== null && "idx" in state && typeof state.idx === "number") {
+  if (
+    typeof state === "object" &&
+    state !== null &&
+    "idx" in state &&
+    typeof state.idx === "number"
+  ) {
     return state.idx;
   }
   return 0;
@@ -29,7 +34,8 @@ export function useNavHistory() {
   if (position.key !== location.key) {
     const index = currentHistoryIndex();
     // A new entry (PUSH) discards everything that was "forward".
-    const maxIndex = navigationType === NavigationType.Push ? index : Math.max(position.maxIndex, index);
+    const maxIndex =
+      navigationType === NavigationType.Push ? index : Math.max(position.maxIndex, index);
     setPosition({ key: location.key, index, maxIndex });
   }
 

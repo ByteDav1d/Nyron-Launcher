@@ -11,7 +11,10 @@ import { FEATURES, type FeatureKey } from "./ipc/bindings";
 export type { FeatureKey };
 export type FeatureVisibility = "enabled" | "disabled" | "hidden";
 
-export function featureVisibility(key: FeatureKey, isDev: boolean = import.meta.env.DEV): FeatureVisibility {
+export function featureVisibility(
+  key: FeatureKey,
+  isDev: boolean = import.meta.env.DEV,
+): FeatureVisibility {
   if (FEATURES[key].enabled) return "enabled";
   return isDev ? "disabled" : "hidden";
 }

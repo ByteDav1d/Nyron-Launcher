@@ -31,12 +31,22 @@ export function LoginDialog() {
     >
       <div className="flex flex-col gap-2">
         <Gated feature="accounts">
-          <Button variant="primary" size="lg" className="w-full" icon={<Globe size={18} strokeWidth={1.75} />}>
+          <Button
+            variant="primary"
+            size="lg"
+            className="w-full"
+            icon={<Globe size={18} strokeWidth={1.75} />}
+          >
             {t("auth:browser")}
           </Button>
         </Gated>
         <Gated feature="accounts">
-          <Button variant="secondary" size="md" className="w-full" icon={<Smartphone size={16} strokeWidth={1.75} />}>
+          <Button
+            variant="secondary"
+            size="md"
+            className="w-full"
+            icon={<Smartphone size={16} strokeWidth={1.75} />}
+          >
             {t("auth:deviceCode")}
           </Button>
         </Gated>
@@ -47,7 +57,10 @@ export function LoginDialog() {
         )}
       </div>
 
-      <ol aria-label={t("auth:stepsLabel")} className="mt-6 flex items-center justify-center gap-2 text-text-3">
+      <ol
+        aria-label={t("auth:stepsLabel")}
+        className="mt-6 flex items-center justify-center gap-2 text-text-3"
+      >
         {STEPS.map((step, index) => (
           <Fragment key={step}>
             {index > 0 && <ChevronRight aria-hidden="true" size={14} strokeWidth={1.75} />}

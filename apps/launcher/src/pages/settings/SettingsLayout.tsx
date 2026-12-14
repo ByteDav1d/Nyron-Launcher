@@ -8,14 +8,18 @@ import { featurePhase, featureVisibility } from "@/lib/features";
 
 import { SETTINGS_SECTIONS } from "./sections";
 
-const ITEM = "block rounded-sm px-3 py-2 text-body transition-colors duration-(--nyr-dur-hover) ease-nyr";
+const ITEM =
+  "block rounded-sm px-3 py-2 text-body transition-colors duration-(--nyr-dur-hover) ease-nyr";
 
 /** Settings: sub-navigation on the left, the selected section on the right. */
 export function SettingsLayout() {
   const { t } = useTranslation(["settings", "common"]);
   return (
     <div className="flex min-h-0 flex-1">
-      <nav aria-label={t("settings:sectionsLabel")} className="w-52 shrink-0 border-r border-border bg-bg-1/60 p-3">
+      <nav
+        aria-label={t("settings:sectionsLabel")}
+        className="w-52 shrink-0 border-r border-border bg-bg-1/60 p-3"
+      >
         <h1 className="text-label mb-3 px-3 text-text-3">{t("settings:title")}</h1>
         <ul className="flex flex-col gap-0.5">
           {SETTINGS_SECTIONS.map(({ key, feature }) => {
@@ -25,8 +29,15 @@ export function SettingsLayout() {
             if (visibility === "disabled" && feature !== undefined) {
               return (
                 <li key={key}>
-                  <Tooltip content={t("common:feature.unavailable", { phase: featurePhase(feature) })} side="right">
-                    <span tabIndex={0} aria-disabled="true" className={cn(ITEM, "cursor-not-allowed text-text-3")}>
+                  <Tooltip
+                    content={t("common:feature.unavailable", { phase: featurePhase(feature) })}
+                    side="right"
+                  >
+                    <span
+                      tabIndex={0}
+                      aria-disabled="true"
+                      className={cn(ITEM, "cursor-not-allowed text-text-3")}
+                    >
                       {label}
                     </span>
                   </Tooltip>
@@ -38,7 +49,12 @@ export function SettingsLayout() {
                 <NavLink
                   to={ROUTES.settingsSection(key)}
                   className={({ isActive }) =>
-                    cn(ITEM, isActive ? "bg-primary-soft text-text-1" : "text-text-2 hover:bg-bg-3 hover:text-text-1")
+                    cn(
+                      ITEM,
+                      isActive
+                        ? "bg-primary-soft text-text-1"
+                        : "text-text-2 hover:bg-bg-3 hover:text-text-1",
+                    )
                   }
                 >
                   {label}

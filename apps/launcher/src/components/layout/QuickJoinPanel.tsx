@@ -15,7 +15,11 @@ export function QuickJoinPanel() {
       icon={<Server size={16} strokeWidth={1.75} />}
       actions={
         <Gated feature="servers">
-          <IconButton label={t("quickJoin.add")} icon={<Plus size={16} strokeWidth={1.75} />} className="size-7" />
+          <IconButton
+            label={t("quickJoin.add")}
+            icon={<Plus size={16} strokeWidth={1.75} />}
+            className="size-7"
+          />
         </Gated>
       }
     >

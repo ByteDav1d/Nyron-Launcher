@@ -13,7 +13,13 @@ export interface CollapsibleProps {
 }
 
 /** Filter group of the right sidebar: uppercase title + chevron. */
-export function Collapsible({ title, children, defaultOpen = false, disabled = false, className }: CollapsibleProps) {
+export function Collapsible({
+  title,
+  children,
+  defaultOpen = false,
+  disabled = false,
+  className,
+}: CollapsibleProps) {
   return (
     <RadixCollapsible.Root
       defaultOpen={defaultOpen}

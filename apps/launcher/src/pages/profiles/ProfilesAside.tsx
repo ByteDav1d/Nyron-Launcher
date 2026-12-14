@@ -14,7 +14,11 @@ export function ProfilesAside() {
       title={t("groups.title")}
       actions={
         <Gated feature="profiles">
-          <IconButton label={t("groups.add")} icon={<Plus size={16} strokeWidth={1.75} />} className="size-7" />
+          <IconButton
+            label={t("groups.add")}
+            icon={<Plus size={16} strokeWidth={1.75} />}
+            className="size-7"
+          />
         </Gated>
       }
     >

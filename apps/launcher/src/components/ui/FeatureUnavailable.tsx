@@ -5,10 +5,17 @@ import { featurePhase, type FeatureKey } from "@/lib/features";
 
 import { EmptyState } from "./EmptyState";
 
-type NamedFeature = "accounts" | "profiles" | "content" | "skins" | "capes" | "screenshots" | "servers";
+type NamedFeature =
+  "accounts" | "profiles" | "content" | "skins" | "capes" | "screenshots" | "servers";
 
 /** Page-level honest state for a feature that is not implemented yet. */
-export function FeatureUnavailable({ feature, compact = false }: { feature: NamedFeature & FeatureKey; compact?: boolean }) {
+export function FeatureUnavailable({
+  feature,
+  compact = false,
+}: {
+  feature: NamedFeature & FeatureKey;
+  compact?: boolean;
+}) {
   const { t } = useTranslation();
   return (
     <EmptyState

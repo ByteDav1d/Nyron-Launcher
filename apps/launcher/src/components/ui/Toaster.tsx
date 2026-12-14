@@ -38,11 +38,20 @@ export function Toaster() {
             }}
             className="animate-pop-in flex items-start gap-3 rounded-sm border border-border-strong bg-bg-2 p-3 shadow-2xl"
           >
-            <Icon size={18} strokeWidth={1.75} aria-hidden="true" className={cn("mt-0.5 shrink-0", TONES[item.kind])} />
+            <Icon
+              size={18}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className={cn("mt-0.5 shrink-0", TONES[item.kind])}
+            />
             <div className="min-w-0 flex-1">
-              <Toast.Title className="font-display text-[14px] text-text-1">{item.title}</Toast.Title>
+              <Toast.Title className="font-display text-[14px] text-text-1">
+                {item.title}
+              </Toast.Title>
               {item.description !== undefined && (
-                <Toast.Description className="mt-1 text-small text-text-2">{item.description}</Toast.Description>
+                <Toast.Description className="mt-1 text-small text-text-2">
+                  {item.description}
+                </Toast.Description>
               )}
               {item.action !== undefined && (
                 <Toast.Action

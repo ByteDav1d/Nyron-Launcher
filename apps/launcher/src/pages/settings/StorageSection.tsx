@@ -29,7 +29,10 @@ export function StorageSection() {
       </SettingRow>
       <div className="pb-4">
         {info ? (
-          <code className="selectable block truncate rounded-sm bg-bg-1 px-3 py-2 font-mono text-small text-text-2" title={info.data_dir}>
+          <code
+            className="selectable block truncate rounded-sm bg-bg-1 px-3 py-2 font-mono text-small text-text-2"
+            title={info.data_dir}
+          >
             {info.data_dir}
           </code>
         ) : error ? (

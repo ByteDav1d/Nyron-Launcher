@@ -16,7 +16,15 @@ export interface PanelProps {
 }
 
 /** Framed surface with an optional uppercase title row. */
-export function Panel({ title, icon, actions, children, className, bodyClassName, bare = false }: PanelProps) {
+export function Panel({
+  title,
+  icon,
+  actions,
+  children,
+  className,
+  bodyClassName,
+  bare = false,
+}: PanelProps) {
   return (
     <section
       className={cn(
@@ -28,7 +36,9 @@ export function Panel({ title, icon, actions, children, className, bodyClassName
       {(title !== undefined || actions !== undefined) && (
         <header className="flex h-10 shrink-0 items-center gap-2 px-3">
           {icon !== undefined && <span className="text-primary">{icon}</span>}
-          {title !== undefined && <h2 className="text-label flex-1 truncate text-text-2">{title}</h2>}
+          {title !== undefined && (
+            <h2 className="text-label flex-1 truncate text-text-2">{title}</h2>
+          )}
           {actions}
         </header>
       )}

@@ -32,7 +32,13 @@ export interface DropdownMenuItemProps extends ComponentPropsWithRef<typeof Menu
   destructive?: boolean;
 }
 
-export function DropdownMenuItem({ icon, destructive = false, className, children, ...rest }: DropdownMenuItemProps) {
+export function DropdownMenuItem({
+  icon,
+  destructive = false,
+  className,
+  children,
+  ...rest
+}: DropdownMenuItemProps) {
   return (
     <Menu.Item
       className={cn(

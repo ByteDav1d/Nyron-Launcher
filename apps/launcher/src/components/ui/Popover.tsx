@@ -21,7 +21,9 @@ export function Popover({ trigger, title, children, align = "end" }: PopoverProp
           aria-label={title}
           className="animate-pop-in z-(--nyr-z-dropdown) w-80 rounded-sm border border-border-strong bg-bg-2 shadow-2xl"
         >
-          <header className="text-label border-b border-border px-3 py-2.5 text-text-2">{title}</header>
+          <header className="text-label border-b border-border px-3 py-2.5 text-text-2">
+            {title}
+          </header>
           <div className="max-h-96 overflow-y-auto">{children}</div>
         </RadixPopover.Content>
       </RadixPopover.Portal>

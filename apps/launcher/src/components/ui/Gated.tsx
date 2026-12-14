@@ -22,7 +22,9 @@ export function Gated({ feature, children, fallback = null }: GatedProps) {
   const visibility = featureVisibility(feature);
   if (visibility === "enabled") return children;
   if (visibility === "hidden") return <>{fallback}</>;
-  const disabledChild = isValidElement(children) ? cloneElement(children, { disabled: true }) : children;
+  const disabledChild = isValidElement(children)
+    ? cloneElement(children, { disabled: true })
+    : children;
   return (
     <Tooltip content={t("feature.unavailable", { phase: featurePhase(feature) })}>
       {/* Disabled elements emit no pointer events; the wrapper keeps the tooltip reachable. */}

@@ -12,7 +12,10 @@ export function BackgroundGrid() {
   const running = visible && motion === "full";
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-bg-0">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-bg-0"
+    >
       {/* Soft glow above the horizon */}
       <div className="absolute inset-x-0 top-[20%] h-[30%] bg-[radial-gradient(ellipse_at_50%_100%,var(--nyr-primary-soft),transparent_70%)]" />
       <div className="absolute inset-x-0 top-[45%] bottom-0 perspective-[360px] perspective-origin-[50%_0%]">

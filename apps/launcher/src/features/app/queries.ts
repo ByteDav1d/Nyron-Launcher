@@ -9,5 +9,9 @@ export function useAppInfo() {
 
 /** The real app version (Tauri `getVersion()`), e.g. "0.1.0". */
 export function useAppVersion() {
-  return useQuery({ queryKey: queryKeys.appVersion, queryFn: commands.appVersion, staleTime: Infinity });
+  return useQuery({
+    queryKey: queryKeys.appVersion,
+    queryFn: commands.appVersion,
+    staleTime: Infinity,
+  });
 }

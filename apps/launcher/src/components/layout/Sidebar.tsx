@@ -86,7 +86,12 @@ export function Sidebar() {
       </ul>
 
       <div className="mt-auto border-t border-border">
-        <NavItem to={ROUTES.settings} label={t("nav.settings")} shortcut={t("nav.shortcut", { key: "," })} icon={Settings} />
+        <NavItem
+          to={ROUTES.settings}
+          label={t("nav.settings")}
+          shortcut={t("nav.shortcut", { key: "," })}
+          icon={Settings}
+        />
       </div>
     </nav>
   );

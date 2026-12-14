@@ -4,7 +4,11 @@ import { SplitButton } from "@/components/ui/SplitButton";
 import { useUiStore } from "@/features/ui/ui-store";
 import { featureVisibility } from "@/lib/features";
 
-import { derivePlayButtonState, isPlayButtonActionable, type PlayButtonState } from "./playButtonState";
+import {
+  derivePlayButtonState,
+  isPlayButtonActionable,
+  type PlayButtonState,
+} from "./playButtonState";
 
 function labelKey(state: PlayButtonState) {
   switch (state.kind) {
