@@ -24,6 +24,10 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] i18n Deutsch/Englisch vollständig (Test prüft gleiche Schlüssel)
 - [x] App-Icons aus dem Logo, In-App-Logo (vorläufig dieselbe Variante, siehe `assets/brand/README.md`)
 - [x] `nyron-cli paths`, `nyron-cli settings show`
+- [x] Zusatz (Nutzerwunsch „mehr Tiefe und Funktionen“): Versionsmanifest + Cache aus Phase 2
+      vorgezogen (`nyron-game`), lesende Modrinth-Suche aus Phase 4 vorgezogen (`nyron-content`),
+      Systeminfo (RAM, Laufwerk, CPU); Spielen-Seite mit Karten + Update-Verlauf, Profile mit
+      Anleitung + Versionsbrowser, Inhalte mit echter Suche + Filtern, Skins mit Vorschau + Hinweisen
 
 ### Abnahme (Stand siehe `STATUS.md`)
 - [x] `pnpm install` und `pnpm dev` starten ohne Fehler und ohne Konsolenfenster
@@ -44,7 +48,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] Abnahme: echtes Konto (nach Azure-Freigabe), Neustart behält Anmeldung, keine Tokens im Klartext
 
 ## Phase 2 – Profile und Vanilla-Spielstart
-- [ ] Versionsmanifest + Cache, Profil-CRUD inkl. Gruppen, Profil-Dialog, Profilliste, Profildetails
+- [ ] ~~Versionsmanifest + Cache~~ (in Phase 0 vorgezogen), Profil-CRUD inkl. Gruppen, Profil-Dialog, Profilliste, Profildetails
 - [ ] Installations-Pipeline, Download-Engine, Task-Zentrale, Java-Runtimes von Mojang
 - [ ] Argumentaufbau, Start, Live-Konsole, Instanzen-Popover, Spielzeit, Absturzerkennung, Reparieren
 - [ ] Abnahme: 26.4, 1.21.11, 1.20.1, 1.16.5, 1.12.2, 1.8.9 und eine Beta starten; `--dry-run`-Snapshots
@@ -54,7 +58,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] Abnahme: Fabric/Quilt für aktuelle 26.x und 1.20.1 starten; Fabric API aus `mods/` lädt
 
 ## Phase 4 – Modrinth
-- [ ] Inhalte-Seite komplett, Installation mit Abhängigkeiten, Inhaltsindex, Profil-Tab „Inhalte“
+- [ ] Inhalte-Seite komplett (Suche/Filter lesend bereits in Phase 0), Installation mit Abhängigkeiten, Inhaltsindex, Profil-Tab „Inhalte“
 - [ ] Hash-Identifikation, Update-Prüfung, `.mrpack`-Import/-Export
 - [ ] Abnahme: Sodium + Iris + Shaderpack; Modpack-Import; Updates erkannt; Rate-Limits beachtet
 

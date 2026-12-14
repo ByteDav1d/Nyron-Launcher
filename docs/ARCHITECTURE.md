@@ -20,6 +20,7 @@ Lebendes Dokument – beschreibt, was **tatsächlich** gebaut ist. Zielbild: `PR
 │ crates/nyron-core  (keine Tauri-Abhängigkeit, voll testbar)       │
 │ paths · fs · settings · task · event · http · logging · error    │
 └──────────────────────────────────────────────────────────────────┘
+crates/nyron-game, crates/nyron-content → nutzen nyron-core (HTTP, Pfade)
 crates/nyron-cli  → nutzt nyron-core direkt (Entwickler-Werkzeug)
 ```
 
@@ -29,7 +30,11 @@ crates/nyron-cli  → nutzt nyron-core direkt (Entwickler-Werkzeug)
 |---|---|
 | `nyron-core` | `paths::DataDirs` (alle Pfade zentral, Override `NYRON_DATA_DIR`), `fs` (`atomic_write`, `safe_join`, `backup_corrupt`), `settings` (Modell v1, Migration, `SettingsStore`), `task` (`TaskManager`, gedrosselter Fortschritt, Abbruch per `CancellationToken`), `event` (`EventSink`-Trait + Event-Namen), `http` (Client-Fabrik, User-Agent, Retry mit Backoff + `Retry-After`), `logging` (tägliche Rotation, 7 Dateien) |
 | `nyron-launcher` (src-tauri) | Tauri-Einstieg, `AppState`, `AppError` (stabile Codes für i18n), Commands, Feature-Flags, Tray, Bindings-Export |
+| `nyron-game` | `manifest`: Mojang-Versionsmanifest v2 laden – bedingte Anfrage mit `If-None-Match`, Cache in `cache/version_manifest_v2.json`, bei Netzfehler Rückfall auf den Cache (`stale`) |
+| `nyron-content` | `modrinth`: Suche (`/search` mit Facetten) und Kategorien (`/tag/category`); nur lesend, Installation folgt in Phase 4 |
 | `nyron-cli` | `paths`, `settings show` |
+
+Die Tauri-Schicht hält zusätzlich Speicher-Caches (`state.rs::Caches`): Manifest 10 min, Suchergebnisse 5 min (max. 64 Anfragen), Kategorien für die Laufzeit. Ohne `NYRON_CONTACT` wird kein Modrinth-Client gebaut; die Commands melden dann `NotConfigured`.
 
 Feature `ts` von `nyron-core` aktiviert die `ts-rs`-Derives (nur die Tauri-Schicht nutzt es).
 

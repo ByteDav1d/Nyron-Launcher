@@ -17,7 +17,10 @@ Oberfläche geprüft – Bezeichnungen können leicht abweichen.
 ### ☐ 2. Kontaktangabe für den HTTP-User-Agent (`NYRON_CONTACT`)
 Modrinth verlangt einen User-Agent mit Kontaktmöglichkeit. Trage eine E-Mail-Adresse oder eine
 GitHub-URL in `.env` ein: `NYRON_CONTACT=dein-name@example.org`. Ohne Wert sendet der Launcher
-`NyronClient/<version>` ohne Kontakt (ab Phase 4 relevant).
+`NyronClient/<version>` ohne Kontakt. **Jetzt nötig:** Die Inhalte-Seite und die Karte „Beliebt auf
+Modrinth“ sprechen Modrinth bereits lesend an und zeigen ohne `NYRON_CONTACT` nur den Hinweis
+„Modrinth ist nicht eingerichtet“. Der Wert wird beim Build eingelesen – nach dem Eintragen `pnpm dev`
+neu starten.
 
 ### ☐ 3. Logo-Variante A (dunkle Innenlinien)
 Geliefert wurde nur die Variante mit hellen Innenlinien. Bitte Variante A als

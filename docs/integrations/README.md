@@ -15,5 +15,7 @@ Geplante Dateien (werden mit der jeweiligen Phase angelegt):
 | `neoforge.md`, `forge.md` | 7 |
 | `curseforge.md` | 8 |
 
-Phase 0 spricht noch keinen externen Dienst an; die HTTP-Grundlage (`nyron_core::http`: User-Agent
-`NyronClient/<version> (<NYRON_CONTACT>)`, Timeouts, Retry mit Backoff und `Retry-After`) ist vorbereitet.
+Vorgezogen (nur lesend): `mojang-meta.md` (Versionsliste) und `modrinth.md` (Suche, Kategorien).
+
+Die HTTP-Grundlage (`nyron_core::http`: User-Agent
+`NyronClient/<version> (<NYRON_CONTACT>)`, Timeouts, Retry mit Backoff und `Retry-After`) wird von allen Diensten genutzt.
