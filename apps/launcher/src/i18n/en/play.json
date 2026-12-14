@@ -9,7 +9,8 @@
     "launching": "Launching …",
     "running": "Running",
     "retry": "Try again",
-    "selectProfile": "Select profile"
+    "selectProfile": "Select profile",
+    "signInShort": "Sign in"
   },
   "subtitle": {
     "downloadRequired": "{{profile}} · {{version}} · Download required",
@@ -19,5 +20,11 @@
   "recent": {
     "title": "Recently played",
     "empty": "Your recently played profiles will appear here."
+  },
+  "detail": {
+    "signIn": "Microsoft account"
+  },
+  "status": {
+    "account": "Account"
   }
 }
