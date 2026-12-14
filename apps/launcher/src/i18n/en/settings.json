@@ -1,0 +1,68 @@
+{
+  "title": "Settings",
+  "sectionsLabel": "Settings sections",
+  "sections": {
+    "general": "General",
+    "game": "Game",
+    "accounts": "Accounts",
+    "downloads": "Downloads",
+    "storage": "Storage",
+    "content": "Content",
+    "advanced": "Advanced",
+    "about": "About"
+  },
+  "general": {
+    "language": {
+      "label": "Language",
+      "description": "Interface language. “System” follows the Windows display language.",
+      "system": "System",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "close": {
+      "label": "When closing the window",
+      "description": "In the notification area Nyron Client keeps running and can be reopened from the icon next to the clock.",
+      "exit": "Quit",
+      "tray": "To notification area"
+    },
+    "animations": {
+      "label": "Animations",
+      "description": "Motion in the interface, such as the background grid and the skin animation. The Windows “Animation effects” setting is always respected.",
+      "full": "On",
+      "reduced": "Reduced",
+      "off": "Off"
+    },
+    "saveFailed": "The setting could not be saved."
+  },
+  "storage": {
+    "dataDir": {
+      "label": "Data folder",
+      "description": "Nyron Client stores settings, profiles and game files here.",
+      "open": "Open folder"
+    }
+  },
+  "advanced": {
+    "logs": {
+      "label": "Launcher logs",
+      "description": "Log files of the launcher – a new one every day, the last 7 days are kept.",
+      "open": "Open logs"
+    }
+  },
+  "about": {
+    "tagline": "Launcher for Minecraft: Java Edition",
+    "version": "Version",
+    "buildDate": "Build date",
+    "buildType": "Build type",
+    "debug": "Development",
+    "release": "Release",
+    "webview": "WebView2",
+    "identifier": "App ID",
+    "platform": "Platform",
+    "unknown": "unknown",
+    "legalTitle": "Legal notice",
+    "trademark": "“Minecraft” is a trademark of Mojang Synergies AB.",
+    "privacy": "Nyron Client does not send usage data without your explicit consent (no telemetry).",
+    "licensesTitle": "Open-source components",
+    "licensesDescription": "Among others, Nyron Client is built on these open-source projects:"
+  }
+}

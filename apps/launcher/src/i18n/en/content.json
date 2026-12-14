@@ -1,0 +1,31 @@
+{
+  "tabs": {
+    "label": "Content type",
+    "modpacks": "Modpacks",
+    "mods": "Mods",
+    "resourcepacks": "Resource packs",
+    "shaders": "Shaders",
+    "datapacks": "Data packs"
+  },
+  "searchPlaceholder": {
+    "modpacks": "Search modpacks …",
+    "mods": "Search mods …",
+    "resourcepacks": "Search resource packs …",
+    "shaders": "Search shaders …",
+    "datapacks": "Search data packs …"
+  },
+  "provider": {
+    "label": "Provider",
+    "modrinth": "Modrinth",
+    "curseforge": "CurseForge"
+  },
+  "filters": {
+    "title": "Filters",
+    "targetProfile": "Target profile",
+    "gameVersions": "Game versions",
+    "categories": "Categories",
+    "loaders": "Loaders",
+    "environment": "Environment",
+    "reset": "Reset filters"
+  }
+}

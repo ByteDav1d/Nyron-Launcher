@@ -1,0 +1,9 @@
+{
+  "Internal": "An unexpected error occurred. Try again; if that does not help, open the launcher logs under Settings → Advanced.",
+  "Io": "A file could not be read or written. Check that there is enough free disk space and that no virus scanner is locking the file.",
+  "InvalidInput": "The input is invalid.",
+  "InvalidSettings": "This value is invalid and was not saved.",
+  "NotAllowed": "This action is not allowed.",
+  "OpenFailed": "Windows could not open the folder or link.",
+  "Network": "No connection. Check your internet connection and try again."
+}

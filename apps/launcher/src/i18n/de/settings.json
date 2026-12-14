@@ -1,0 +1,68 @@
+{
+  "title": "Einstellungen",
+  "sectionsLabel": "Bereiche der Einstellungen",
+  "sections": {
+    "general": "Allgemein",
+    "game": "Spiel",
+    "accounts": "Konten",
+    "downloads": "Downloads",
+    "storage": "Speicher",
+    "content": "Inhalte",
+    "advanced": "Erweitert",
+    "about": "Über"
+  },
+  "general": {
+    "language": {
+      "label": "Sprache",
+      "description": "Sprache der Oberfläche. „System“ folgt der Windows-Anzeigesprache.",
+      "system": "System",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "close": {
+      "label": "Beim Schließen des Fensters",
+      "description": "Im Infobereich läuft Nyron Client weiter und ist über das Symbol neben der Uhr erreichbar.",
+      "exit": "Beenden",
+      "tray": "In den Infobereich"
+    },
+    "animations": {
+      "label": "Animationen",
+      "description": "Bewegung in der Oberfläche, z. B. Hintergrundgitter und Skin-Animation. Die Windows-Einstellung „Animationseffekte“ wird immer beachtet.",
+      "full": "An",
+      "reduced": "Reduziert",
+      "off": "Aus"
+    },
+    "saveFailed": "Die Einstellung konnte nicht gespeichert werden."
+  },
+  "storage": {
+    "dataDir": {
+      "label": "Datenordner",
+      "description": "Hier speichert Nyron Client Einstellungen, Profile und Spieldateien.",
+      "open": "Ordner öffnen"
+    }
+  },
+  "advanced": {
+    "logs": {
+      "label": "Launcher-Logs",
+      "description": "Protokolldateien des Launchers – täglich neu, die letzten 7 Tage werden aufbewahrt.",
+      "open": "Logs öffnen"
+    }
+  },
+  "about": {
+    "tagline": "Launcher für Minecraft: Java Edition",
+    "version": "Version",
+    "buildDate": "Build-Datum",
+    "buildType": "Build-Typ",
+    "debug": "Entwicklung",
+    "release": "Release",
+    "webview": "WebView2",
+    "identifier": "App-ID",
+    "platform": "Plattform",
+    "unknown": "unbekannt",
+    "legalTitle": "Rechtlicher Hinweis",
+    "trademark": "„Minecraft“ ist eine Marke von Mojang Synergies AB.",
+    "privacy": "Nyron Client sendet ohne deine ausdrückliche Zustimmung keine Nutzungsdaten (keine Telemetrie).",
+    "licensesTitle": "Open-Source-Komponenten",
+    "licensesDescription": "Nyron Client baut unter anderem auf diesen Open-Source-Projekten auf:"
+  }
+}

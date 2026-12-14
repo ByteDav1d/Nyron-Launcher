@@ -1,0 +1,23 @@
+{
+  "notSignedIn": "Not signed in",
+  "modelLabel": "3D view of the player model",
+  "button": {
+    "signIn": "Sign in with Microsoft",
+    "createProfile": "Create profile",
+    "play": "Play",
+    "preparing": "Preparing · {{percent}} %",
+    "launching": "Launching …",
+    "running": "Running",
+    "retry": "Try again",
+    "selectProfile": "Select profile"
+  },
+  "subtitle": {
+    "downloadRequired": "{{profile}} · {{version}} · Download required",
+    "ready": "{{profile}} · {{version}}",
+    "playtime": "Play time {{time}}"
+  },
+  "recent": {
+    "title": "Recently played",
+    "empty": "Your recently played profiles will appear here."
+  }
+}

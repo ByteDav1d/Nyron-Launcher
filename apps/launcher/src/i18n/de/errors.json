@@ -1,0 +1,9 @@
+{
+  "Internal": "Ein unerwarteter Fehler ist aufgetreten. Versuche es erneut; hilft das nicht, öffne die Launcher-Logs unter Einstellungen → Erweitert.",
+  "Io": "Eine Datei konnte nicht gelesen oder geschrieben werden. Prüfe, ob genug Speicherplatz frei ist und kein Virenscanner die Datei sperrt.",
+  "InvalidInput": "Die Eingabe ist ungültig.",
+  "InvalidSettings": "Dieser Wert ist ungültig und wurde nicht gespeichert.",
+  "NotAllowed": "Diese Aktion ist nicht erlaubt.",
+  "OpenFailed": "Windows konnte den Ordner oder Link nicht öffnen.",
+  "Network": "Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut."
+}

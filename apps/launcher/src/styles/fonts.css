@@ -1,0 +1,9 @@
+/*
+ * Fonts are bundled locally from @fontsource packages (no CDN at runtime).
+ * All three families are licensed under the SIL Open Font License 1.1 (see Settings → About).
+ */
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/pixelify-sans/500.css";
+@import "@fontsource/pixelify-sans/600.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";

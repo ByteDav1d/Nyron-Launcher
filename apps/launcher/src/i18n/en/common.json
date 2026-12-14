@@ -1,0 +1,77 @@
+{
+  "app": {
+    "name": "Nyron Client",
+    "versionShort": "v{{version}}"
+  },
+  "disclaimer": "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
+  "feature": {
+    "unavailable": "Not available yet (Phase {{phase}})",
+    "unavailableTitle": "{{feature}} is not available yet",
+    "unavailableDev": "Arrives with phase {{phase}} of the roadmap.",
+    "unavailableRelease": "This feature will follow in an upcoming update."
+  },
+  "featureNames": {
+    "accounts": "Signing in",
+    "profiles": "Profile management",
+    "content": "Content search",
+    "skins": "The skin library",
+    "capes": "Cape selection",
+    "screenshots": "The screenshot gallery",
+    "servers": "Quick join"
+  },
+  "actions": {
+    "back": "Back",
+    "forward": "Forward",
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "copyDetails": "Copy details",
+    "clearSearch": "Clear search",
+    "more": "More options"
+  },
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close"
+  },
+  "titlebar": {
+    "screenshots": "Screenshots",
+    "notifications": "Notifications",
+    "signIn": "Sign in",
+    "instancesNone": "No instances",
+    "instancesRunning_one": "{{count}} instance running",
+    "instancesRunning_other": "{{count}} instances running"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications."
+  },
+  "instances": {
+    "title": "Running instances",
+    "empty": "No game is running right now."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Go to the play page",
+    "play": "Play",
+    "profiles": "Profiles",
+    "content": "Content",
+    "skins": "Skins",
+    "capes": "Capes",
+    "settings": "Settings",
+    "shortcut": "Ctrl+{{key}}"
+  },
+  "quickJoin": {
+    "title": "Quick join",
+    "add": "Add server",
+    "empty": "No servers yet. Add your favourite server."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "detailsCopied": "Details copied",
+    "description": "This view could not be displayed. Reload it; if that does not help, open the launcher logs under Settings → Advanced.",
+    "reload": "Reload"
+  },
+  "loading": "Loading …"
+}

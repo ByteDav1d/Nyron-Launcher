@@ -1,0 +1,31 @@
+{
+  "skins": {
+    "searchPlaceholder": "Search skins …",
+    "add": "Add skin",
+    "addTileTitle": "Add new skin",
+    "addTileSubtitle": "Upload or import",
+    "empty": "Your skin library is still empty.",
+    "previewTitle": "Preview",
+    "previewEmpty": "Select a skin to see it here in 3D.",
+    "classic": "Classic",
+    "slim": "Slim",
+    "model": "Model",
+    "apply": "Apply",
+    "active": "Active"
+  },
+  "capes": {
+    "title": "Capes",
+    "signedOutTitle": "Sign in to see your capes.",
+    "signedOutDescription": "Capes belong to your Minecraft account and appear here after you sign in.",
+    "signIn": "Sign in",
+    "none": "No cape",
+    "empty": "This account does not own any capes.",
+    "previewTitle": "Preview",
+    "previewSignedOut": "After signing in you will see your cape from behind here."
+  },
+  "screenshots": {
+    "title": "Screenshots",
+    "emptyTitle": "No screenshots yet",
+    "emptyDescription": "Screenshots you take in-game (F2) appear here – collected from all profiles."
+  }
+}

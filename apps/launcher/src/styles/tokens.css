@@ -1,0 +1,74 @@
+/*
+ * Nyron design tokens (PROJECT_BRIEF 8.2–8.4). The single source of colours, fonts, radii,
+ * shadows and motion. New colours only as tokens with a reason in docs/DESIGN_SYSTEM.md.
+ */
+:root {
+  /* Surfaces – dark, slightly violet black */
+  --nyr-bg-0: #0b0812;
+  --nyr-bg-1: #100b1a;
+  --nyr-bg-2: #171023;
+  --nyr-bg-3: #20162f;
+  --nyr-sidebar: #1c1030;
+  --nyr-overlay: rgb(5 3 9 / 0.72);
+
+  /* Borders */
+  --nyr-border: #2e2045;
+  --nyr-border-strong: #463068;
+
+  /* Brand */
+  --nyr-primary: #c45ff0;
+  --nyr-primary-hover: #d17ff5;
+  --nyr-primary-active: #a23fd0;
+  --nyr-primary-soft: rgb(196 95 240 / 0.14);
+  --nyr-primary-glow: rgb(196 95 240 / 0.45);
+  --nyr-on-primary: #14091f;
+
+  /* Text */
+  --nyr-text-1: #f4eefb;
+  --nyr-text-2: #bbadcf;
+  --nyr-text-3: #8e7fa6;
+
+  /* Status */
+  --nyr-success: #4ade80;
+  --nyr-warning: #fbbf24;
+  --nyr-danger: #f26363;
+  --nyr-info: var(--nyr-primary);
+
+  /* Typography */
+  --nyr-font-display: "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
+  --nyr-font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --nyr-font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+
+  /* Shape */
+  --nyr-radius-sm: 2px;
+  --nyr-radius-md: 4px;
+
+  /* Effects */
+  --nyr-glow: 0 0 0 1px var(--nyr-primary), 0 0 18px var(--nyr-primary-glow);
+  --nyr-raise-primary: inset 0 -2px 0 var(--nyr-primary);
+  --nyr-raise-neutral: inset 0 -2px 0 var(--nyr-border-strong);
+
+  /* Motion */
+  --nyr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nyr-dur-hover: 120ms;
+  --nyr-dur-fade: 180ms;
+  --nyr-dur-panel: 240ms;
+
+  /* Layers */
+  --nyr-z-sticky: 10;
+  --nyr-z-dropdown: 50;
+  --nyr-z-modal: 100;
+  --nyr-z-toast: 200;
+  --nyr-z-tooltip: 300;
+
+  /* Layout */
+  --nyr-sidebar-width: 96px;
+  --nyr-titlebar-height: 56px;
+  --nyr-aside-width: 320px;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --nyr-aside-width: 280px;
+  }
+}

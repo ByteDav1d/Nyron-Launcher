@@ -1,0 +1,27 @@
+{
+  "searchPlaceholder": "Profile durchsuchen …",
+  "sort": {
+    "label": "Sortierung",
+    "lastPlayed": "Zuletzt gespielt",
+    "name": "Name",
+    "created": "Erstellt",
+    "version": "Minecraft-Version"
+  },
+  "create": "Erstellen",
+  "import": "Importieren",
+  "empty": {
+    "title": "Noch keine Profile",
+    "description": "Erstelle dein erstes Profil, um Minecraft zu spielen.",
+    "action": "Profil erstellen"
+  },
+  "groups": {
+    "title": "Gruppen",
+    "all": "Alle",
+    "add": "Gruppe hinzufügen"
+  },
+  "detail": {
+    "notFoundTitle": "Profil nicht gefunden",
+    "notFoundDescription": "Dieses Profil gibt es nicht (mehr).",
+    "backToList": "Zu den Profilen"
+  }
+}

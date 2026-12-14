@@ -1,0 +1,77 @@
+{
+  "app": {
+    "name": "Nyron Client",
+    "versionShort": "v{{version}}"
+  },
+  "disclaimer": "KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT VON MOJANG ODER MICROSOFT GENEHMIGT ODER MIT MOJANG ODER MICROSOFT VERBUNDEN.",
+  "feature": {
+    "unavailable": "Noch nicht verfügbar (Phase {{phase}})",
+    "unavailableTitle": "{{feature}} ist noch nicht verfügbar",
+    "unavailableDev": "Kommt mit Phase {{phase}} der Roadmap.",
+    "unavailableRelease": "Diese Funktion folgt in einem kommenden Update."
+  },
+  "featureNames": {
+    "accounts": "Die Anmeldung",
+    "profiles": "Die Profilverwaltung",
+    "content": "Die Inhaltssuche",
+    "skins": "Die Skin-Bibliothek",
+    "capes": "Die Cape-Auswahl",
+    "screenshots": "Die Screenshot-Galerie",
+    "servers": "Der Schnellbeitritt"
+  },
+  "actions": {
+    "back": "Zurück",
+    "forward": "Vor",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "copyDetails": "Details kopieren",
+    "clearSearch": "Suche leeren",
+    "more": "Weitere Optionen"
+  },
+  "window": {
+    "minimize": "Minimieren",
+    "maximize": "Maximieren",
+    "restore": "Wiederherstellen",
+    "close": "Schließen"
+  },
+  "titlebar": {
+    "screenshots": "Screenshots",
+    "notifications": "Benachrichtigungen",
+    "signIn": "Anmelden",
+    "instancesNone": "Keine Instanzen",
+    "instancesRunning_one": "{{count}} Instanz läuft",
+    "instancesRunning_other": "{{count}} Instanzen laufen"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "empty": "Keine Benachrichtigungen."
+  },
+  "instances": {
+    "title": "Laufende Instanzen",
+    "empty": "Gerade läuft kein Spiel."
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Zur Spielen-Seite",
+    "play": "Spielen",
+    "profiles": "Profile",
+    "content": "Inhalte",
+    "skins": "Skins",
+    "capes": "Capes",
+    "settings": "Einstellungen",
+    "shortcut": "Strg+{{key}}"
+  },
+  "quickJoin": {
+    "title": "Schnellbeitritt",
+    "add": "Server hinzufügen",
+    "empty": "Noch keine Server. Füge deinen Lieblingsserver hinzu."
+  },
+  "error": {
+    "title": "Etwas ist schiefgelaufen",
+    "detailsCopied": "Details kopiert",
+    "description": "Diese Ansicht konnte nicht angezeigt werden. Lade sie neu; hilft das nicht, öffne die Launcher-Logs unter Einstellungen → Erweitert.",
+    "reload": "Neu laden"
+  },
+  "loading": "Wird geladen …"
+}

@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+/* Expose tokens to Tailwind utilities (bg-bg-2, text-text-1, border-border, font-display, …). */
+@theme inline {
+  --color-bg-0: var(--nyr-bg-0);
+  --color-bg-1: var(--nyr-bg-1);
+  --color-bg-2: var(--nyr-bg-2);
+  --color-bg-3: var(--nyr-bg-3);
+  --color-sidebar: var(--nyr-sidebar);
+  --color-overlay: var(--nyr-overlay);
+  --color-border: var(--nyr-border);
+  --color-border-strong: var(--nyr-border-strong);
+  --color-primary: var(--nyr-primary);
+  --color-primary-hover: var(--nyr-primary-hover);
+  --color-primary-active: var(--nyr-primary-active);
+  --color-primary-soft: var(--nyr-primary-soft);
+  --color-primary-glow: var(--nyr-primary-glow);
+  --color-on-primary: var(--nyr-on-primary);
+  --color-text-1: var(--nyr-text-1);
+  --color-text-2: var(--nyr-text-2);
+  --color-text-3: var(--nyr-text-3);
+  --color-success: var(--nyr-success);
+  --color-warning: var(--nyr-warning);
+  --color-danger: var(--nyr-danger);
+
+  --font-display: var(--nyr-font-display);
+  --font-body: var(--nyr-font-body);
+  --font-mono: var(--nyr-font-mono);
+
+  --radius-sm: var(--nyr-radius-sm);
+  --radius-md: var(--nyr-radius-md);
+
+  --ease-nyr: var(--nyr-ease);
+}
+
+/* Typography scale (PROJECT_BRIEF 8.3) */
+@utility text-label {
+  font-family: var(--nyr-font-display);
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility text-button {
+  font-family: var(--nyr-font-display);
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility text-body {
+  font-family: var(--nyr-font-body);
+  font-size: 14px;
+  line-height: 20px;
+}
+@utility text-small {
+  font-family: var(--nyr-font-body);
+  font-size: 12px;
+  line-height: 16px;
+}
+@utility text-title {
+  font-family: var(--nyr-font-display);
+  font-size: 20px;
+  line-height: 26px;
+}
+@utility text-app {
+  font-family: var(--nyr-font-display);
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility text-hero {
+  font-family: var(--nyr-font-display);
+  font-size: 24px;
+  line-height: 30px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    background: var(--nyr-bg-0);
+    color: var(--nyr-text-1);
+    font-family: var(--nyr-font-body);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Text the user may want to copy (paths, versions, logs). */
+  .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nyr-primary);
+    outline-offset: 2px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  ::selection {
+    background: var(--nyr-primary-soft);
+    color: var(--nyr-text-1);
+  }
+
+  /* Thin, on-brand scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--nyr-border-strong);
+    border-radius: var(--nyr-radius-sm);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--nyr-primary-active);
+  }
+}
+
+/* Motion: `data-motion` on <html> is "full" | "reduced" | "off" (settings + OS preference). */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}
+
+@keyframes nyr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nyr-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nyr-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes nyr-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes nyr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-fade-in {
+  animation: nyr-fade-in var(--nyr-dur-fade) var(--nyr-ease) both;
+}
+@utility animate-pop-in {
+  animation: nyr-pop-in var(--nyr-dur-fade) var(--nyr-ease) both;
+}
+@utility animate-spin-nyr {
+  animation: nyr-spin 0.9s linear infinite;
+}
+
+/* Perspective grid of the play page (BackgroundGrid). One cell = 48px; scrolls 10 cells in 20s. */
+@keyframes nyr-grid-scroll {
+  from {
+    background-position: 50% 0;
+  }
+  to {
+    background-position: 50% 480px;
+  }
+}
+
+.nyr-grid-plane {
+  transform: rotateX(74deg);
+  background-image:
+    linear-gradient(to right, rgb(196 95 240 / 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(196 95 240 / 0.38) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: nyr-grid-scroll 20s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 40%, transparent 75%);
+}

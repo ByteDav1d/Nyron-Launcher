@@ -1,0 +1,23 @@
+{
+  "notSignedIn": "Nicht angemeldet",
+  "modelLabel": "3D-Ansicht des Spielermodells",
+  "button": {
+    "signIn": "Mit Microsoft anmelden",
+    "createProfile": "Profil erstellen",
+    "play": "Spielen",
+    "preparing": "Wird vorbereitet · {{percent}} %",
+    "launching": "Startet …",
+    "running": "Läuft",
+    "retry": "Erneut versuchen",
+    "selectProfile": "Profil auswählen"
+  },
+  "subtitle": {
+    "downloadRequired": "{{profile}} · {{version}} · Download erforderlich",
+    "ready": "{{profile}} · {{version}}",
+    "playtime": "Spielzeit {{time}}"
+  },
+  "recent": {
+    "title": "Zuletzt gespielt",
+    "empty": "Hier erscheinen deine zuletzt gespielten Profile."
+  }
+}

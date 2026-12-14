@@ -1,0 +1,31 @@
+{
+  "tabs": {
+    "label": "Inhaltsart",
+    "modpacks": "Modpacks",
+    "mods": "Mods",
+    "resourcepacks": "Ressourcenpakete",
+    "shaders": "Shader",
+    "datapacks": "Datenpakete"
+  },
+  "searchPlaceholder": {
+    "modpacks": "Modpacks durchsuchen …",
+    "mods": "Mods durchsuchen …",
+    "resourcepacks": "Ressourcenpakete durchsuchen …",
+    "shaders": "Shader durchsuchen …",
+    "datapacks": "Datenpakete durchsuchen …"
+  },
+  "provider": {
+    "label": "Anbieter",
+    "modrinth": "Modrinth",
+    "curseforge": "CurseForge"
+  },
+  "filters": {
+    "title": "Filter",
+    "targetProfile": "Zielprofil",
+    "gameVersions": "Spielversionen",
+    "categories": "Kategorien",
+    "loaders": "Loader",
+    "environment": "Umgebung",
+    "reset": "Filter zurücksetzen"
+  }
+}
