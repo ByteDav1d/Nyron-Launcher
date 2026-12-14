@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Redesign R2 – Profile</title>
+<link rel="stylesheet" href="mock.css" />
+<link rel="stylesheet" href="redesign.css" />
+<script src="texture.js"></script>
+<style>
+  .body { display: grid; grid-template-columns: 1fr 300px; height: 734px; background: radial-gradient(ellipse 70% 60% at 40% 0%, #1f1033 0%, #0a0710 70%); }
+  .main { padding: 18px 16px 0 20px; overflow: hidden; }
+  .head { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+  .head h1 { font-family: var(--px); font-weight: 700; font-size: 28px; text-shadow: 0 3px 0 rgb(0 0 0 / 0.5); }
+  .head h1 small { display: block; font-family: var(--ui); font-weight: 400; font-size: 12px; color: var(--t3); text-shadow: none; margin-top: 2px; }
+  .tools { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .search { flex: 1; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 4px; color: var(--t3); font-size: 13px; background: #0c0814; box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.6), 0 0 0 1px var(--line2), 0 0 0 3px rgb(0 0 0 / 0.4); }
+  .search kbd { margin-left: auto; font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 3px; background: var(--bg3); box-shadow: 0 0 0 1px var(--line2); color: var(--t2); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; padding: 5px; border-radius: 5px; background: #0c0814; box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.6), 0 0 0 1px var(--line); }
+  .tabs span { flex: 1; text-align: center; height: 30px; display: grid; place-items: center; border-radius: 3px; font-family: var(--px); font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--t3); }
+  .tabs span b { font-family: var(--mono); font-weight: 400; color: var(--t3); margin-left: 6px; font-size: 10px; }
+  .tabs span.on { color: #fff; background: var(--tex-purple), #8f3fc4; background-size: 48px; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.3), inset 0 -3px 0 rgb(0 0 0 / 0.32), 0 0 0 2px var(--ink); text-shadow: 0 2px 0 rgb(0 0 0 / 0.35); }
+  .tabs span.on b { color: #f3dcff; }
+  .grp { display: flex; align-items: center; gap: 8px; margin: 4px 2px 10px; font-family: var(--px); font-size: 13px; color: var(--t2); letter-spacing: 0.05em; }
+  .grp .ln { flex: 1; height: 2px; background: linear-gradient(90deg, var(--line2), transparent); }
+  .row { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; margin-bottom: 12px; }
+  .row.run { box-shadow: inset 0 1px 0 var(--hi), 0 0 0 2px #3fbf5a, 0 0 0 4px rgb(0 0 0 / 0.45), 0 0 26px rgb(74 222 128 / 0.18), 0 14px 32px rgb(0 0 0 / 0.45); }
+  .thumb { position: relative; width: 70px; height: 70px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--line2); }
+  .thumb canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  .thumb .ld { position: absolute; right: 3px; bottom: 3px; width: 20px; height: 20px; border-radius: 3px; display: grid; place-items: center; background: #0c0814; box-shadow: 0 0 0 1px var(--line2); }
+  .info b { font-family: var(--px); font-weight: 700; font-size: 19px; display: block; text-shadow: 0 2px 0 rgb(0 0 0 / 0.45); }
+  .meta { display: flex; gap: 6px; align-items: center; margin-top: 7px; flex-wrap: wrap; }
+  .meta .t { font-size: 11px; color: var(--t3); margin-left: 4px; }
+  .acts { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .runinfo { font-family: var(--mono); font-size: 11px; color: #9ff0b5; display: flex; align-items: center; gap: 6px; margin-right: 4px; }
+  .aside { padding: 12px 12px 12px 0; display: flex; flex-direction: column; gap: 12px; }
+  .gl { padding: 8px; }
+  .gi { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 4px; font-family: var(--px); font-size: 14px; color: var(--t2); }
+  .gi .n { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--t3); }
+  .gi.on { color: #fff; background: var(--bg3); box-shadow: inset 3px 0 0 var(--p), inset 0 1px 0 var(--hi), 0 0 0 1px var(--line2); }
+  .gi.on .n { color: #f0d2ff; }
+  .store { padding: 12px; }
+  .store .bar { height: 14px; border-radius: 3px; margin: 10px 0 8px; background: #0c0814; box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.6), 0 0 0 1px var(--line2); overflow: hidden; display: flex; }
+  .store .bar i { display: block; height: 100%; background: var(--tex-purple), #8f3fc4; background-size: 48px; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25); }
+  .store .bar i + i { background: var(--tex-green), #2f9e44; background-size: 48px; }
+  .store .leg { display: flex; justify-content: space-between; font-size: 11px; color: var(--t3); }
+  .store .leg b { color: var(--t1); font-family: var(--mono); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <img class="logo" src="../../../assets/brand/nyron-logo-light-lines.png" alt="" />
+    <div class="nav"><span data-icon="play" data-size="26"></span>Spielen</div>
+    <div class="nav on"><span data-icon="profiles" data-size="26"></span>Profile</div>
+    <div class="nav"><span data-icon="content" data-size="26"></span>Inhalte</div>
+    <div class="nav"><span data-icon="skins" data-size="26"></span>Skins</div>
+    <div class="nav"><span data-icon="capes" data-size="26"></span>Capes</div>
+    <div class="grow"></div>
+    <div class="sep"></div>
+    <div class="nav"><span data-icon="gear" data-size="26"></span>Optionen</div>
+  </aside>
+  <div>
+    <header class="top">
+      <div class="histgrp"><span class="btn dark sm sq">←</span><span class="btn dark sm sq disabled">→</span></div>
+      <div class="brand"><b>NYRON CLIENT</b><span class="ver">v0.1.0</span></div>
+      <div class="grow"></div>
+      <span class="btn dark sq"><span data-icon="camera" data-size="20"></span></span>
+      <span class="btn dark sq" style="position:relative"><span data-icon="bell" data-size="20"></span></span>
+      <span class="btn green"><span class="dot" style="background:#fff;box-shadow:none"></span>1 Instanz läuft</span>
+      <div class="acc"><span class="hd" data-head="30"></span><div><b>Spielername</b><small>● Microsoft</small></div><span data-icon="chevron" data-size="14" style="margin-left:6px"></span></div>
+      <span class="btn dark sq" style="position:relative"><span data-icon="users" data-size="20"></span><span class="badge">3</span></span>
+      <div class="win"><span data-icon="min" data-size="16"></span><span data-icon="max" data-size="16"></span><span data-icon="close" data-size="16"></span></div>
+    </header>
+    <div class="body">
+      <section class="main">
+        <div class="head"><h1>Profile<small>3 Profile · 1 läuft gerade</small></h1><div class="grow"></div><span class="btn dark"><span data-icon="download" data-size="16"></span>Importieren</span><span class="btn"><span data-icon="plus" data-size="16"></span>Neues Profil</span></div>
+        <div class="tools">
+          <div class="search"><span data-icon="search" data-size="16"></span>Profile durchsuchen …<kbd>Strg F</kbd></div>
+          <span class="btn dark sq"><span data-icon="sort" data-size="18"></span></span>
+          <span class="btn dark sq"><span data-icon="clock" data-size="18"></span></span>
+        </div>
+        <div class="tabs"><span class="on">Alle<b>3</b></span><span>Angepinnt<b>1</b></span><span>Modpacks<b>1</b></span><span>Server<b>0</b></span></div>
+        <div class="grp"><span data-icon="star" data-size="14" data-color="var(--p)"></span>ANGEPINNT<span class="ln"></span></div>
+        <div class="panel row run">
+          <div class="thumb"><canvas width="8" height="8" data-seed="3"></canvas><span class="ld" data-icon="cube" data-size="12" data-color="#c45ff0"></span></div>
+          <div class="info"><b>Survival</b><div class="meta"><span class="tag p">Fabric</span><span class="tag">1.21.11</span><span class="tag">42 Mods</span><span class="tag g">● Läuft</span></div></div>
+          <div class="acts"><span class="runinfo"><span class="dot"></span>00:42:13</span><span class="btn dark sm">Weitere starten</span><span class="btn red"><span style="width:12px;height:12px;background:#fff;display:block;box-shadow:0 2px 0 rgb(0 0 0 / .3)"></span>Stopp</span><span class="btn dark sq"><span data-icon="gear" data-size="18"></span></span></div>
+        </div>
+        <div class="grp" style="margin-top:6px"><span data-icon="content" data-size="14" data-color="var(--p)"></span>ALLE PROFILE<span class="ln"></span></div>
+        <div class="panel row">
+          <div class="thumb"><canvas width="8" height="8" data-seed="11"></canvas><span class="ld" data-icon="cube" data-size="12" data-color="#fbbf24"></span></div>
+          <div class="info"><b>Modpack-Abenteuer</b><div class="meta"><span class="tag" style="color:#ffcf8a">NeoForge</span><span class="tag">1.20.1</span><span class="tag">214 Mods</span><span class="tag y">Update</span><span class="t">vor 3 Tagen</span></div></div>
+          <div class="acts"><span class="btn dark"><span data-icon="cube" data-size="16"></span>Inhalte</span><span class="btn green"><span data-icon="play" data-size="16"></span>Spielen</span><span class="btn dark sq"><span data-icon="gear" data-size="18"></span></span></div>
+        </div>
+        <div class="panel row">
+          <div class="thumb"><canvas width="8" height="8" data-seed="29"></canvas><span class="ld" data-icon="cube" data-size="12" data-color="#8e7fa6"></span></div>
+          <div class="info"><b>Vanilla</b><div class="meta"><span class="tag">Vanilla</span><span class="tag">1.21.11</span><span class="t">noch nie gespielt</span></div></div>
+          <div class="acts"><span class="btn dark"><span data-icon="cube" data-size="16"></span>Inhalte</span><span class="btn green"><span data-icon="play" data-size="16"></span>Spielen</span><span class="btn dark sq"><span data-icon="gear" data-size="18"></span></span></div>
+        </div>
+      </section>
+      <aside class="aside">
+        <div class="panel corners">
+          <div class="ph"><span class="chip" data-icon="content" data-size="14"></span><b>Gruppen</b><span class="meta link">+ Gruppe</span></div>
+          <div class="gl">
+            <div class="gi on"><span data-icon="content" data-size="16"></span>Alle<span class="n">3</span></div>
+            <div class="gi"><span data-icon="star" data-size="16"></span>Angepinnt<span class="n">1</span></div>
+            <div class="gi"><span data-icon="cube" data-size="16"></span>Modpacks<span class="n">1</span></div>
+            <div class="gi"><span data-icon="server" data-size="16"></span>Server-Profile<span class="n">0</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="chip" data-icon="download" data-size="14"></span><b>Speicher</b><span class="meta">Nyron-Ordner</span></div>
+          <div class="store">
+            <div class="leg"><span>Belegt</span><b>4,2 GB</b></div>
+            <div class="bar"><i style="width:46%"></i><i style="width:18%"></i></div>
+            <div class="leg"><span>■ Profile 3,1 GB</span><span>■ Java 1,1 GB</span></div>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="ph"><span class="chip" data-icon="server" data-size="14"></span><b>Schnellbeitritt</b></div>
+          <div style="padding:12px;font-size:12px;color:var(--t3);line-height:1.5">Lieblingsserver erscheinen hier – mit echtem Ping und Spielerzahl.</div>
+          <div style="padding:0 12px"><span class="btn dark sm"><span data-icon="plus" data-size="12"></span>Server hinzufügen</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="ref">⚑ DAS IST EINE REFERENZ<small>Nyron-Redesign-Entwurf · Beispieldaten</small></div>
+<script src="icons.js"></script>
+<script>
+  document.querySelectorAll("canvas[data-seed]").forEach((c) => {
+    let x = Number(c.dataset.seed);
+    const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    const g = c.getContext("2d");
+    const pal = ["#4b2178", "#6c2f9c", "#8a43c4", "#2a1442", "#c45ff0", "#1a0d2c"];
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = pal[Math.floor(rnd() * pal.length)]; g.fillRect(i, j, 1, 1); }
+  });
+</script>
+</body>
+</html>

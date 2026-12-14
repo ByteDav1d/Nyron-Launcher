@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Redesign R1 – Spielen</title>
+<link rel="stylesheet" href="mock.css" />
+<link rel="stylesheet" href="redesign.css" />
+<script src="texture.js"></script>
+<style>
+  .body { display: grid; grid-template-columns: 1fr 336px; height: 734px; }
+  .stage { position: relative; overflow: hidden; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 52%, #2b1446 0%, #150b24 55%, #0a0710 100%); }
+  .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.65) 100%); pointer-events: none; }
+  #grid, #parts { position: absolute; inset: 0; }
+  .hero { position: absolute; left: 0; right: 0; top: 18px; bottom: 0; display: flex; flex-direction: column; align-items: center; }
+  .plate { margin-top: 18px; display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 4px; background: rgb(8 5 14 / 0.82); box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--line2), 0 8px 20px rgb(0 0 0 / 0.5); font-family: var(--px); font-weight: 600; font-size: 24px; }
+  .plate img { width: 26px; height: 26px; }
+  .plate .lv { font-size: 11px; font-weight: 400; padding: 2px 6px; border-radius: 3px; background: rgb(196 95 240 / 0.2); color: #f0d2ff; box-shadow: 0 0 0 1px rgb(196 95 240 / 0.5); }
+  .figwrap { position: relative; margin-top: 10px; }
+  .fig { position: relative; z-index: 2; filter: drop-shadow(0 22px 14px rgb(0 0 0 / 0.55)); transform: perspective(700px) rotateY(-20deg); }
+  .pedestal { position: absolute; left: 50%; bottom: -18px; width: 250px; height: 56px; transform: translateX(-50%); z-index: 1; border-radius: 50%; background: radial-gradient(ellipse, rgb(196 95 240 / 0.55) 0%, rgb(196 95 240 / 0.12) 45%, transparent 70%); }
+  .ring { position: absolute; left: 50%; bottom: -6px; width: 190px; height: 34px; transform: translateX(-50%); z-index: 1; border-radius: 50%; border: 3px solid rgb(214 140 255 / 0.65); box-shadow: 0 0 18px rgb(196 95 240 / 0.6), inset 0 0 14px rgb(196 95 240 / 0.5); }
+  .launch { position: relative; z-index: 3; margin-top: 30px; display: flex; gap: 0; }
+  .launch .main { height: 66px; width: 300px; border-radius: 5px 0 0 5px; flex-direction: column; gap: 2px; }
+  .launch .main b { font-size: 25px; letter-spacing: 0.1em; display: flex; align-items: center; gap: 10px; }
+  .launch .main small { font-family: var(--ui); font-weight: 500; font-size: 11px; letter-spacing: 0.02em; text-transform: none; color: rgb(255 255 255 / 0.85); text-shadow: none; }
+  .launch .more { height: 66px; width: 58px; border-radius: 0 5px 5px 0; margin-left: 4px; }
+  .recent { position: relative; z-index: 3; margin-top: 22px; display: flex; gap: 10px; }
+  .rc { display: flex; align-items: center; gap: 9px; padding: 7px 12px 7px 7px; border-radius: 4px; background: rgb(17 11 26 / 0.85); box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--line2), 0 0 0 3px rgb(0 0 0 / 0.4); }
+  .rc canvas { width: 30px; height: 30px; image-rendering: pixelated; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); }
+  .rc b { font-family: var(--px); font-size: 13px; display: block; }
+  .rc small { font-size: 10px; color: var(--t3); }
+  .rc.on { box-shadow: inset 0 1px 0 var(--hi), 0 0 0 2px var(--p), 0 0 14px rgb(196 95 240 / 0.35); }
+  .hint { position: absolute; left: 18px; top: 16px; z-index: 3; display: flex; gap: 8px; }
+  .aside { padding: 12px 12px 12px 0; display: flex; flex-direction: column; gap: 12px; }
+  .news .art { position: relative; height: 128px; margin: 10px 10px 0; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--line2); background: linear-gradient(180deg, #3a1c63 0%, #6b2fa0 55%, #2a1446 56%, #1a0d2c 100%); }
+  .news .sun { position: absolute; right: 36px; top: 18px; width: 46px; height: 46px; background: #ffd27a; box-shadow: 0 0 30px #ffb44a; }
+  .news .hill { position: absolute; bottom: 0; width: 60px; background: #4a2478; box-shadow: inset 0 6px 0 #3f9a45, inset 0 9px 0 #2c6e31; }
+  .news .ttl { position: absolute; left: 12px; bottom: 10px; font-family: var(--px); font-weight: 700; font-size: 17px; text-shadow: 0 2px 0 #000; line-height: 1.1; }
+  .news .tagpos { position: absolute; left: 10px; top: 10px; }
+  .news .foot { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 11px; color: var(--t3); }
+  .pg { margin-left: auto; display: flex; gap: 4px; }
+  .pg i { width: 14px; height: 4px; background: var(--line2); }
+  .pg i.on { background: var(--p); }
+  .fr { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+  .fh { position: relative; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); }
+  .fh .st { position: absolute; right: -4px; bottom: -4px; width: 10px; height: 10px; border-radius: 2px; box-shadow: 0 0 0 2px var(--ink); }
+  .fr .more { margin-left: auto; }
+  .srv { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 0 8px; border-radius: 4px; }
+  .srv + .srv { margin-top: 4px; }
+  .srv.hl { background: var(--bg3); box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--line2); }
+  .srv .ic { width: 34px; height: 34px; border-radius: 3px; display: grid; place-items: center; color: #e8d6ff; background: var(--tex-dark), #2a1e40; background-size: 48px; box-shadow: inset 0 1px 0 var(--hi), 0 0 0 2px var(--ink); }
+  .srv b { font-family: var(--px); font-size: 14px; display: block; }
+  .srv small { font-family: var(--mono); font-size: 10px; color: var(--t3); }
+  .srv .r { margin-left: auto; text-align: right; }
+  .srv .r span { font-family: var(--mono); font-size: 11px; color: var(--t2); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <img class="logo" src="../../../assets/brand/nyron-logo-light-lines.png" alt="" />
+    <div class="nav on"><span data-icon="play" data-size="26"></span>Spielen</div>
+    <div class="nav"><span data-icon="profiles" data-size="26"></span>Profile</div>
+    <div class="nav hov"><span data-icon="content" data-size="26"></span>Inhalte</div>
+    <div class="nav"><span data-icon="skins" data-size="26"></span>Skins</div>
+    <div class="nav"><span data-icon="capes" data-size="26"></span>Capes</div>
+    <div class="grow"></div>
+    <div class="sep"></div>
+    <div class="nav"><span data-icon="gear" data-size="26"></span>Optionen</div>
+  </aside>
+  <div>
+    <header class="top">
+      <div class="histgrp"><span class="btn dark sm sq">←</span><span class="btn dark sm sq disabled">→</span></div>
+      <div class="brand"><b>NYRON CLIENT</b><span class="ver">v0.1.0</span></div>
+      <div class="grow"></div>
+      <span class="btn dark sq"><span data-icon="camera" data-size="20"></span></span>
+      <span class="btn dark sq" style="position:relative"><span data-icon="bell" data-size="20"></span><span class="badge">2</span></span>
+      <span class="btn dark"><span data-icon="instances" data-size="18"></span>Keine Instanzen</span>
+      <div class="acc"><span class="hd" data-head="30"></span><div><b>Spielername</b><small>● Microsoft</small></div><span data-icon="chevron" data-size="14" style="margin-left:6px"></span></div>
+      <span class="btn dark sq" style="position:relative"><span data-icon="users" data-size="20"></span><span class="badge">3</span></span>
+      <div class="win"><span data-icon="min" data-size="16"></span><span data-icon="max" data-size="16"></span><span data-icon="close" data-size="16"></span></div>
+    </header>
+    <div class="body">
+      <section class="stage">
+        <div class="bg"></div><div id="grid"></div><div id="parts"></div><div class="vign"></div>
+        <div class="hero">
+          <div class="plate"><img src="../../../assets/brand/nyron-logo-light-lines.png" alt="" />Spielername<span class="lv">PROFIL: SURVIVAL</span></div>
+          <div class="figwrap"><div class="pedestal"></div><div class="ring"></div><div class="fig" data-figure="10"></div></div>
+          <div class="launch">
+            <span class="btn main"><b><span data-icon="play" data-size="22"></span>SPIELEN</b><small>Survival · Fabric · 1.21.11</small></span>
+            <span class="btn more"><span data-icon="chevron" data-size="18"></span></span>
+          </div>
+          <div class="recent">
+            <div class="rc on"><canvas width="8" height="8" data-seed="3"></canvas><div><b>Survival</b><small>vor 2 Std.</small></div></div>
+            <div class="rc"><canvas width="8" height="8" data-seed="11"></canvas><div><b>Modpack-Abenteuer</b><small>vor 3 Tagen</small></div></div>
+            <div class="rc"><canvas width="8" height="8" data-seed="29"></canvas><div><b>Vanilla</b><small>noch nie</small></div></div>
+          </div>
+        </div>
+      </section>
+      <aside class="aside">
+        <div class="panel corners news">
+          <div class="ph"><span class="chip" data-icon="news" data-size="14"></span><b>Neuigkeiten</b><span class="meta">Mojang · Modrinth</span></div>
+          <div class="art">
+            <div class="sun"></div>
+            <div class="hill" style="left:0;height:34px"></div><div class="hill" style="left:60px;height:52px"></div><div class="hill" style="left:120px;height:40px"></div><div class="hill" style="left:180px;height:62px"></div><div class="hill" style="left:240px;height:30px;width:80px"></div>
+            <span class="tag p tagpos">Neue Version</span>
+            <div class="ttl">Minecraft-Update<br/>ist erschienen</div>
+          </div>
+          <div class="foot"><span>vor 2 Tagen</span><span class="pg"><i class="on"></i><i></i><i></i></span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="chip" data-icon="users" data-size="14"></span><b>Freunde</b><span class="meta"><span style="color:var(--ok)">3 online</span></span></div>
+          <div class="fr">
+            <span class="fh"><span data-head="30" data-hue="#2f6c9c"></span><span class="st" style="background:var(--ok)"></span></span>
+            <span class="fh"><span data-head="30" data-hue="#9c2f5a"></span><span class="st" style="background:var(--ok)"></span></span>
+            <span class="fh"><span data-head="30" data-hue="#2f9c6a"></span><span class="st" style="background:var(--warn)"></span></span>
+            <span class="fh" style="opacity:.45"><span data-head="30" data-hue="#9c7a2f"></span><span class="st" style="background:var(--t3)"></span></span>
+            <span class="btn dark sm more">Alle</span>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="ph"><span class="chip" data-icon="server" data-size="14"></span><b>Schnellbeitritt</b><span class="meta link">+ Server</span></div>
+          <div style="padding:8px 0">
+            <div class="srv hl"><span class="ic" data-icon="server" data-size="18"></span><div><b>Mein Server</b><small>server.example</small></div><span class="btn green sm" style="margin-left:auto">Beitreten</span></div>
+            <div class="srv"><span class="ic" data-icon="server" data-size="18"></span><div><b>Freunde-Welt</b><small>welt.example</small></div><div class="r"><span>2 / 10</span><div class="bars" style="justify-content:flex-end;margin-top:3px"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:13px;background:var(--line2)"></i></div></div></div>
+            <div class="srv"><span class="ic" data-icon="server" data-size="18"></span><div><b>Testserver</b><small>test.example</small></div><div class="r"><span>offline</span><div class="bars off" style="justify-content:flex-end;margin-top:3px"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:13px"></i></div></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="ref">⚑ DAS IST EINE REFERENZ<small>Nyron-Redesign-Entwurf · Beispieldaten</small></div>
+<script src="icons.js"></script>
+<script src="grid.js"></script>
+<script>
+  roomGrid(document.getElementById("grid"), { horizon: 0.6 });
+  particles(document.getElementById("parts"), 40);
+  document.querySelectorAll("canvas[data-seed]").forEach((c) => {
+    let x = Number(c.dataset.seed);
+    const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    const g = c.getContext("2d");
+    const pal = ["#4b2178", "#6c2f9c", "#8a43c4", "#2a1442", "#c45ff0", "#1a0d2c"];
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = pal[Math.floor(rnd() * pal.length)]; g.fillRect(i, j, 1, 1); }
+  });
+</script>
+</body>
+</html>

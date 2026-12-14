@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Redesign R4 – Button-Varianten</title>
+<link rel="stylesheet" href="mock.css" />
+<link rel="stylesheet" href="redesign.css" />
+<script src="texture.js"></script>
+<script>
+  // Own "ore" stone texture: violet stone with glowing crystal clusters.
+  (function () {
+    let s = 5;
+    const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    const c = document.createElement("canvas");
+    c.width = c.height = 16;
+    const g = c.getContext("2d");
+    const stone = ["#2a2137", "#30263f", "#251d31", "#352b46", "#2d2340"];
+    for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) { g.fillStyle = stone[Math.floor(rnd() * stone.length)]; g.fillRect(x, y, 1, 1); }
+    const ore = [[2, 3], [3, 3], [3, 4], [11, 2], [12, 2], [12, 3], [7, 10], [8, 10], [8, 11], [9, 11], [13, 12], [14, 12], [1, 12]];
+    ore.forEach(([x, y], i) => { g.fillStyle = i % 3 === 0 ? "#f0c2ff" : "#b54ee6"; g.fillRect(x, y, 1, 1); });
+    const o = document.createElement("canvas");
+    o.width = o.height = 48;
+    const og = o.getContext("2d");
+    og.imageSmoothingEnabled = false;
+    og.drawImage(c, 0, 0, 48, 48);
+    document.documentElement.style.setProperty("--tex-ore", `url(${o.toDataURL()})`);
+  })();
+</script>
+<style>
+  html, body { height: auto !important; overflow: visible !important; }
+  body { box-sizing: border-box; width: 1280px !important; padding: 26px 30px 140px; background: radial-gradient(ellipse 80% 30% at 50% 0%, #1f1033, #0a0710 70%); }
+  .ref { left: 10px; }
+  h1 { font-family: var(--px); font-size: 30px; text-shadow: 0 3px 0 rgb(0 0 0 / 0.5); }
+  h1 small { display: block; font-family: var(--ui); font-size: 13px; font-weight: 400; color: var(--t3); text-shadow: none; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .hd { display: flex; align-items: baseline; gap: 10px; padding: 13px 14px 4px; }
+  .hd .n { font-family: var(--px); color: var(--p2); font-size: 16px; }
+  .hd b { font-family: var(--px); font-size: 18px; letter-spacing: 0.03em; }
+  .hd .use { margin-left: auto; font-size: 11px; color: var(--t3); }
+  .ds { padding: 0 14px 10px; font-size: 12px; color: var(--t3); line-height: 1.45; min-height: 36px; }
+  .stage { margin: 0 10px 10px; padding: 24px 6px 12px; border-radius: 4px; display: flex; justify-content: space-around; align-items: flex-start;
+    background: linear-gradient(rgb(196 95 240 / 0.05) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgb(196 95 240 / 0.05) 1px, transparent 1px) 0 0 / 16px 16px, #0b0713;
+    box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.6), 0 0 0 1px var(--line); }
+  .it { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 84px; justify-content: space-between; }
+  .it > i { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--t3); }
+  .x { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; white-space: nowrap;
+    font-family: var(--px); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+
+  /* 01 Kristall-Facette */
+  .cr-w { display: inline-block; filter: drop-shadow(0 4px 0 #05020a) drop-shadow(0 0 1px #05020a); }
+  .cr-w.h { filter: drop-shadow(0 4px 0 #05020a) drop-shadow(0 0 12px rgb(196 95 240 / 0.9)); }
+  .cr-w.p { transform: translateY(3px); filter: drop-shadow(0 1px 0 #05020a); }
+  .cr-o { --hi: #f4caff; display: inline-block; padding: 2px; background: var(--hi); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+  .cr { --a: #c262ee; --b: #9137c8; --c: #6a1f9a; padding: 0 20px; font-size: 13px; clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
+    background: linear-gradient(180deg, var(--a) 0 50%, var(--b) 50% 78%, var(--c) 78%); text-shadow: 0 2px 0 rgb(0 0 0 / 0.4); }
+  .cr::before { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgb(255 255 255 / 0.5) 0 14%, transparent 14% 58%, rgb(255 255 255 / 0.16) 58% 64%, transparent 64%); }
+  .cr > * { position: relative; }
+  .h .cr { --a: #d17cf7; --b: #a448d8; }
+  .p .cr { --a: #8f3ac4; --b: #7a2bb0; --c: #5c1a88; }
+  .g .cr-o { --hi: #c8ffd2; }
+  .g .cr { --a: #47c25e; --b: #2f9e44; --c: #1e6e2e; }
+
+  /* 02 Pixel-Treppe */
+  .st-w { display: inline-block; filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.6)); }
+  .st-w.p { transform: translateY(3px); filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.6)); }
+  .st-o { display: inline-block; padding: 4px; background: #05020a;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px); }
+  .st { --m: #9a45d0; --l: #dba2ff; --l2: #b968e8; --d: #551a80; --d2: #6e2a9e; height: 40px;
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+    background: var(--tex-purple), var(--m); background-size: 48px; text-shadow: 0 2px 0 rgb(0 0 0 / 0.45);
+    box-shadow: inset 0 4px 0 var(--l), inset 4px 0 0 var(--l2), inset 0 -6px 0 var(--d), inset -4px 0 0 var(--d2); }
+  .st::after { content: ""; position: absolute; left: 10px; top: 8px; width: 4px; height: 4px; background: #fff; opacity: 0; box-shadow: 6px 0 0 rgb(255 255 255 / 0.6), 0 6px 0 rgb(255 255 255 / 0.6); }
+  .h .st { --m: #ad58e2; }
+  .h .st::after { opacity: 1; }
+  .p .st { box-shadow: inset 0 6px 0 var(--d), inset 4px 0 0 var(--d2), inset 0 -2px 0 var(--l2); padding-top: 4px; }
+  .r .st { --m: #c2333d; --l: #ff9c95; --l2: #e85a5f; --d: #6e1018; --d2: #8e1f27; background: var(--tex-red), var(--m); background-size: 48px; }
+
+  /* 03 Fortschritts-Knopf */
+  .pb { position: relative; width: 128px; height: 44px; background: #0b0713; overflow: hidden;
+    box-shadow: 0 0 0 2px #05020a, 0 0 0 4px var(--line2), 0 5px 0 4px rgb(0 0 0 / 0.5), inset 0 2px 5px rgb(0 0 0 / 0.8); }
+  .pb .f { --fc: #a64ddd; --fl: #e0a8ff; --fd: #5c1a88; position: absolute; left: 4px; top: 4px; bottom: 4px; width: var(--w);
+    background: linear-gradient(180deg, var(--fl) 0 3px, var(--fc) 3px calc(100% - 4px), var(--fd) calc(100% - 4px));
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); }
+  .pb .f.gr { --fc: #2f9e44; --fl: #9df0ae; --fd: #1e6e2e; }
+  .pb .f.rd { --fc: #c2333d; --fl: #ff9c95; --fd: #6e1018; }
+  .pb .f.shine { background: linear-gradient(100deg, transparent 60%, rgb(255 255 255 / 0.55) 70%, transparent 80%), linear-gradient(180deg, var(--fl) 0 3px, var(--fc) 3px calc(100% - 4px), var(--fd) calc(100% - 4px)); }
+  .pb > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 7px; font-family: var(--px); font-weight: 700; font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; text-shadow: 0 2px 0 #000, 0 0 4px #000, 0 0 8px #000; }
+  .pb .pdot { width: 8px; height: 8px; background: #fff; box-shadow: 0 0 8px #9df0ae; }
+
+  /* 04 Erz-Block */
+  .ore { background: var(--tex-ore); background-size: 48px; color: #f2d6ff; text-shadow: 0 0 8px #c45ff0, 0 2px 0 #000;
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.12), inset 0 -5px 0 rgb(0 0 0 / 0.5), inset 0 0 0 2px rgb(196 95 240 / 0.25), 0 0 0 2px #05020a, 0 5px 0 2px rgb(0 0 0 / 0.6); }
+  .ore.h { color: #fff; box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.18), inset 0 -5px 0 rgb(0 0 0 / 0.5), inset 0 0 0 2px #c45ff0, inset 0 0 22px rgb(196 95 240 / 0.55), 0 0 0 2px #05020a, 0 5px 0 2px rgb(0 0 0 / 0.6), 0 0 22px rgb(196 95 240 / 0.45); }
+  .ore.p { transform: translateY(4px); box-shadow: inset 0 5px 0 rgb(0 0 0 / 0.5), inset 0 0 0 2px #c45ff0, inset 0 0 26px rgb(196 95 240 / 0.6), 0 0 0 2px #05020a, 0 1px 0 2px rgb(0 0 0 / 0.6); }
+  .ore.sq { width: 44px; padding: 0; }
+
+  /* 05 Neon-Pixelrahmen */
+  .ne { --n: #c45ff0; --nt: #f1d4ff; color: var(--nt); text-shadow: 0 0 8px var(--n); background-color: rgb(196 95 240 / 0.07);
+    background-image: repeating-linear-gradient(90deg, var(--n) 0 6px, transparent 6px 10px), repeating-linear-gradient(90deg, var(--n) 0 6px, transparent 6px 10px), repeating-linear-gradient(180deg, var(--n) 0 6px, transparent 6px 10px), repeating-linear-gradient(180deg, var(--n) 0 6px, transparent 6px 10px);
+    background-size: 100% 2px, 100% 2px, 2px 100%, 2px 100%; background-position: 0 0, 0 100%, 0 0, 100% 0; background-repeat: no-repeat; filter: drop-shadow(0 0 4px var(--n)); }
+  .ne::before, .ne::after { content: ""; position: absolute; width: 6px; height: 6px; background: #fff; box-shadow: 0 0 6px var(--n); }
+  .ne::before { left: -2px; top: -2px; }
+  .ne::after { right: -2px; bottom: -2px; }
+  .ne.h { background-color: rgb(196 95 240 / 0.2); filter: drop-shadow(0 0 8px var(--n)); }
+  .ne.p { background-color: var(--n); color: #12081d; text-shadow: none; }
+  .ne.g { --n: #4ade80; --nt: #d4ffe0; background-color: rgb(74 222 128 / 0.07); }
+
+  /* 06 Schräg-Klinge */
+  .kl { display: inline-flex; height: 44px; transform: skewX(-14deg); filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.6)); }
+  .kl > b { position: relative; display: flex; align-items: center; justify-content: center; }
+  .kl > b > span { transform: skewX(14deg); display: flex; align-items: center; gap: 8px; }
+  .kl .ic { --ic: #6a22a0; width: 42px; margin-right: 5px; background: var(--tex-purple), var(--ic); background-size: 48px; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25), inset 0 -3px 0 rgb(0 0 0 / 0.3), 0 0 0 2px #05020a; color: #f3dcff; }
+  .kl .tx { --tc: #9a45d0; padding: 0 34px 0 14px; background: var(--tex-purple), var(--tc); background-size: 48px; color: #fff; font-family: var(--px); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.3), inset 0 -4px 0 rgb(0 0 0 / 0.3), 0 0 0 2px #05020a; }
+  .kl .tx::after { content: ""; position: absolute; right: 8px; top: 8px; bottom: 10px; width: 20px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 3px, transparent 3px 7px); }
+  .kl.h .ic { --ic: #c45ff0; transform: translateX(-4px); }
+  .kl.h .tx { --tc: #ad58e2; }
+  .kl.h .tx::after { background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.8) 0 3px, transparent 3px 7px); }
+  .kl.p { transform: skewX(-14deg) translateY(3px); filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.6)); }
+  .kl.g .ic { --ic: #1e6e2e; background-image: var(--tex-green); }
+  .kl.g .tx { --tc: #2f9e44; background-image: var(--tex-green); }
+
+  /* 07 Ausrüstungs-Slot */
+  .sl { height: 50px; padding: 0 22px 0 6px; gap: 12px; background: linear-gradient(180deg, #2c1f42, #1a1126);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 2px #05020a, 0 0 0 4px #4a2c6a, 0 0 0 6px #05020a, 0 7px 0 6px rgb(0 0 0 / 0.5); }
+  .sl::before, .sl::after { content: ""; position: absolute; right: 5px; width: 4px; height: 4px; background: #b98ad8; box-shadow: 0 0 0 1px #05020a; }
+  .sl::before { top: 5px; }
+  .sl::after { bottom: 5px; }
+  .sl .slot { width: 38px; height: 38px; display: grid; place-items: center; color: var(--p2); background: #0b0713; box-shadow: inset 3px 3px 0 rgb(0 0 0 / 0.7), inset -2px -2px 0 rgb(255 255 255 / 0.08), 0 0 0 1px #6c3a96; }
+  .sl .tt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+  .sl .tt small { font-family: var(--ui); font-weight: 500; font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--t3); margin-top: 3px; }
+  .sl.h { background: linear-gradient(180deg, #3a2858, #221632); }
+  .sl.h .slot { color: #fff; box-shadow: inset 0 0 14px rgb(196 95 240 / 0.7), 0 0 0 1px var(--p); background: #2a1145; }
+  .sl.p { transform: translateY(4px); box-shadow: inset 0 3px 0 rgb(0 0 0 / 0.4), 0 0 0 2px #05020a, 0 0 0 4px var(--p), 0 0 0 6px #05020a, 0 3px 0 6px rgb(0 0 0 / 0.5); }
+  .sl.only { padding: 0 6px; }
+  .sl.only::before, .sl.only::after { display: none; }
+
+  /* 08 Tastenkappe */
+  .kc { --t1c: #c06cf0; --t2c: #9a45d0; --sd: #5c1a88; margin-bottom: 8px; border-radius: 5px; padding: 0 22px; background: linear-gradient(180deg, var(--t1c), var(--t2c)); text-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), 0 0 0 2px #05020a, 0 8px 0 0 var(--sd), 0 8px 0 2px #05020a, 0 16px 12px rgb(0 0 0 / 0.5); }
+  .kc::before { content: ""; position: absolute; inset: 5px 7px 8px; border-radius: 4px; background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0)); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.15); }
+  .kc > * { position: relative; }
+  .kc small { position: absolute; right: 6px; top: 3px; font-family: var(--mono); font-weight: 500; font-size: 9px; letter-spacing: 0; color: rgb(255 255 255 / 0.7); }
+  .kc.h { transform: translateY(2px); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), 0 0 0 2px #05020a, 0 6px 0 0 var(--sd), 0 6px 0 2px #05020a, 0 12px 10px rgb(0 0 0 / 0.5), 0 0 18px rgb(196 95 240 / 0.45); }
+  .kc.p { transform: translateY(7px); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.2), 0 0 0 2px #05020a, 0 1px 0 0 var(--sd), 0 1px 0 2px #05020a; }
+  .kc.r { --t1c: #e05058; --t2c: #b52a34; --sd: #6e1018; }
+
+  /* 09 Glitch-Holo */
+  .gl { color: #fff; background: #120a1e; background-image: repeating-linear-gradient(180deg, rgb(196 95 240 / 0.14) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 0 1px rgb(196 95 240 / 0.6), 0 0 14px rgb(196 95 240 / 0.22); text-shadow: -2px 0 #ff4fd8, 2px 0 #8b5cff; }
+  .gl::before, .gl::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid #e3a8ff; }
+  .gl::before { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
+  .gl::after { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }
+  .gl.h { transform: translateX(1px); text-shadow: -4px 0 #ff4fd8, 3px 1px #8b5cff;
+    background-image: linear-gradient(180deg, transparent 38%, rgb(255 79 216 / 0.3) 38% 50%, transparent 50% 72%, rgb(139 92 255 / 0.25) 72% 78%, transparent 78%), repeating-linear-gradient(180deg, rgb(196 95 240 / 0.2) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 0 1px #e3a8ff, 0 0 20px rgb(196 95 240 / 0.45); }
+  .gl.h::before { left: -10px; top: -10px; }
+  .gl.h::after { right: -10px; bottom: -10px; }
+  .gl.p { background-color: rgb(196 95 240 / 0.4); text-shadow: none; }
+  .gl.sm { height: 32px; font-size: 12px; padding: 0 12px; }
+
+  /* 10 Wimpel */
+  .wp-w { position: relative; display: inline-block; padding: 0 20px; height: 54px; filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.55)); }
+  .wp-w::before, .wp-w::after { content: ""; position: absolute; top: 10px; height: 42px; width: 36px; background: var(--wd, #5c1a88); box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.3); }
+  .wp-w::before { left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); }
+  .wp-w::after { right: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
+  .wp { --wm: #9a45d0; z-index: 1; padding: 0 24px; background: var(--tex-purple), var(--wm); background-size: 48px; text-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.3), inset 0 -4px 0 rgb(0 0 0 / 0.3), 0 0 0 2px #05020a; }
+  .wp-w.h .wp { --wm: #b261e6; }
+  .wp-w.h { --wd: #7a2bb0; }
+  .wp-w.p .wp { transform: translateY(4px); }
+  .wp-w.y { --wd: #8a5a08; }
+  .wp-w.y .wp { --wm: #d99a14; background-image: var(--tex-dark); color: #1a1003; text-shadow: 0 1px 0 rgb(255 255 255 / 0.3); }
+
+  /* 11 Energie-Rand */
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 210deg; }
+  @keyframes spin { to { --ang: 570deg; } }
+  .en { display: inline-block; padding: 2px; --ang: 210deg; animation: spin 3s linear infinite;
+    background: conic-gradient(from var(--ang), #c45ff0, #ff7ad9 8%, #ffd27a 14%, #c45ff0 24%, #2a1442 40%, #2a1442 85%, #c45ff0);
+    box-shadow: 0 0 0 2px #05020a, 0 5px 0 2px rgb(0 0 0 / 0.55), 0 0 16px rgb(196 95 240 / 0.35); }
+  .en .x { height: 40px; background: radial-gradient(ellipse 70% 90% at 50% 130%, rgb(196 95 240 / 0.45), transparent 70%), #140b20; }
+  .en.h { --ang: 320deg; animation-duration: 1.2s; box-shadow: 0 0 0 2px #05020a, 0 5px 0 2px rgb(0 0 0 / 0.55), 0 0 26px rgb(196 95 240 / 0.7); }
+  .en.h .x { background: radial-gradient(ellipse 80% 100% at 50% 120%, rgb(196 95 240 / 0.75), transparent 75%), #1a0e2a; }
+  .en.p { transform: translateY(3px); box-shadow: 0 0 0 2px #05020a, 0 2px 0 2px rgb(0 0 0 / 0.55); }
+  .en.p .x { background: #3a1a5c; }
+  .en.sq .x { width: 40px; padding: 0; }
+
+  /* 12 Versetzter Schatten */
+  .of-w { position: relative; display: inline-block; isolation: isolate; }
+  .of-w::before { content: ""; position: absolute; inset: 0; transform: translate(6px, 6px); z-index: -1; background: repeating-linear-gradient(45deg, var(--oc, #c45ff0) 0 2px, transparent 2px 6px); box-shadow: 0 0 0 2px var(--oc, #c45ff0); }
+  .of { background: var(--tex-purple), var(--oc, #c45ff0); background-size: 48px; color: #12081d; text-shadow: 0 1px 0 rgb(255 255 255 / 0.35); box-shadow: 0 0 0 2px #05020a, inset 0 2px 0 rgb(255 255 255 / 0.35); }
+  .of-w.h .of { transform: translate(2px, 2px); filter: brightness(1.1); }
+  .of-w.p .of { transform: translate(6px, 6px); }
+  .of-w.g { --oc: #4ade80; }
+  .of-w.g .of { background-image: var(--tex-green); }
+</style>
+</head>
+<body>
+<h1>Button-Varianten – eigene Entwürfe<small>12 Stile, jeweils: normal · Hover · gedrückt · Variante. Alles reines CSS, eigene Texturen per Code – keine fremden Grafiken.</small></h1>
+<div class="grid">
+
+  <div class="panel corners">
+    <div class="hd"><span class="n">#01</span><b>Kristall-Facette</b><span class="use">Haupt-Aktion</span></div>
+    <div class="ds">Sechseckige Spitzen wie ein geschliffener Edelstein, harte Lichtkante oben, Glanz-Splitter quer drüber. Hover = Leuchten rundum.</div>
+    <div class="stage">
+      <div class="it"><span class="cr-w"><span class="cr-o"><span class="x cr"><span data-icon="play" data-size="16"></span>Spielen</span></span></span><i>normal</i></div>
+      <div class="it"><span class="cr-w h"><span class="cr-o"><span class="x cr"><span data-icon="play" data-size="16"></span>Spielen</span></span></span><i>hover</i></div>
+      <div class="it"><span class="cr-w p"><span class="cr-o"><span class="x cr"><span data-icon="play" data-size="16"></span>Spielen</span></span></span><i>gedrückt</i></div>
+      <div class="it"><span class="cr-w g"><span class="cr-o"><span class="x cr">Beitreten</span></span></span><i>grün</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#02</span><b>Pixel-Treppe</b><span class="use">Standard-Button</span></div>
+    <div class="ds">Ecken als echte Pixel-Stufen, 4-px-Kanten hell/dunkel wie ein Block. Hover blitzt ein kleiner Pixel-Funke auf, gedrückt kippt die Kante nach innen.</div>
+    <div class="stage">
+      <div class="it"><span class="st-w"><span class="st-o"><span class="x st">Spielen</span></span></span><i>normal</i></div>
+      <div class="it"><span class="st-w h"><span class="st-o"><span class="x st">Spielen</span></span></span><i>hover</i></div>
+      <div class="it"><span class="st-w p"><span class="st-o"><span class="x st">Spielen</span></span></span><i>gedrückt</i></div>
+      <div class="it"><span class="st-w r"><span class="st-o"><span class="x st">■ Stopp</span></span></span><i>rot</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#03</span><b>Fortschritts-Knopf</b><span class="use">Spielen-Button mit Status</span></div>
+    <div class="ds">Der Knopf ist selbst der Ladebalken: Segmente füllen sich beim Installieren, grün mit Puls, solange das Spiel läuft, rot bei Fehler.</div>
+    <div class="stage">
+      <div class="it"><span class="pb"><span class="f" style="--w:calc(100% - 8px)"></span><span><span data-icon="play" data-size="14"></span>Spielen</span></span><i>bereit</i></div>
+      <div class="it"><span class="pb"><span class="f shine" style="--w:62%"></span><span>Lädt 62 %</span></span><i>installiert</i></div>
+      <div class="it"><span class="pb"><span class="f gr" style="--w:calc(100% - 8px)"></span><span><span class="pdot"></span>00:42:13</span></span><i>läuft</i></div>
+      <div class="it"><span class="pb"><span class="f rd" style="--w:calc(100% - 8px)"></span><span>Erneut</span></span><i>Fehler</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#04</span><b>Erz-Block</b><span class="use">Neben-Aktion</span></div>
+    <div class="ds">Dunkler Stein mit eingeschlossenen lila Kristall-Pixeln. Beim Hover beginnt das Erz von innen zu glühen.</div>
+    <div class="stage">
+      <div class="it"><span class="x ore"><span data-icon="cube" data-size="16"></span>Inhalte</span><i>normal</i></div>
+      <div class="it"><span class="x ore h"><span data-icon="cube" data-size="16"></span>Inhalte</span><i>hover</i></div>
+      <div class="it"><span class="x ore p"><span data-icon="cube" data-size="16"></span>Inhalte</span><i>gedrückt</i></div>
+      <div class="it"><span class="x ore sq"><span data-icon="gear" data-size="18"></span></span><i>nur Icon</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#05</span><b>Neon-Pixelrahmen</b><span class="use">Sekundär / Filter</span></div>
+    <div class="ds">Gestrichelter Leucht-Rahmen aus Pixel-Strichen mit hellen Eck-Pixeln. Gedrückt füllt er sich komplett mit Farbe.</div>
+    <div class="stage">
+      <div class="it"><span class="x ne">Einladen</span><i>normal</i></div>
+      <div class="it"><span class="x ne h">Einladen</span><i>hover</i></div>
+      <div class="it"><span class="x ne p">Einladen</span><i>gedrückt</i></div>
+      <div class="it"><span class="x ne g">● Online</span><i>grün</i></div>
+    </div>
+  </div>
+
+  <div class="panel corners">
+    <div class="hd"><span class="n">#06</span><b>Schräg-Klinge</b><span class="use">Haupt-Aktion</span></div>
+    <div class="ds">Schräg geschnitten mit abgesetztem Icon-Block und Warnstreifen am Ende. Hover: Icon rückt ab, Streifen leuchten auf.</div>
+    <div class="stage">
+      <div class="it"><span class="kl"><b class="ic"><span data-icon="play" data-size="16"></span></b><b class="tx"><span>Spielen</span></b></span><i>normal</i></div>
+      <div class="it"><span class="kl h"><b class="ic"><span data-icon="play" data-size="16"></span></b><b class="tx"><span>Spielen</span></b></span><i>hover</i></div>
+      <div class="it"><span class="kl p"><b class="ic"><span data-icon="play" data-size="16"></span></b><b class="tx"><span>Spielen</span></b></span><i>gedrückt</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#07</span><b>Ausrüstungs-Slot</b><span class="use">Profil-/Server-Aktion</span></div>
+    <div class="ds">Wie ein Inventar-Feld: Icon sitzt in einem eingelassenen Slot, doppelter Rahmen mit Nieten, zweite Zeile für Details.</div>
+    <div class="stage">
+      <div class="it"><span class="x sl"><span class="slot"><span data-icon="play" data-size="18"></span></span><span class="tt">Spielen<small>Fabric · 1.21.11</small></span></span><i>normal</i></div>
+      <div class="it"><span class="x sl h"><span class="slot"><span data-icon="play" data-size="18"></span></span><span class="tt">Spielen<small>Fabric · 1.21.11</small></span></span><i>hover</i></div>
+      <div class="it"><span class="x sl p"><span class="slot"><span data-icon="play" data-size="18"></span></span><span class="tt">Spielen<small>Fabric · 1.21.11</small></span></span><i>gedrückt</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#08</span><b>Tastenkappe</b><span class="use">Bestätigen / Dialoge</span></div>
+    <div class="ds">Wie eine echte Tastatur-Taste mit sichtbarer Seitenwand, gewölbter Oberfläche und Tasten-Hinweis in der Ecke. Drücken = Taste sinkt ganz ein.</div>
+    <div class="stage">
+      <div class="it"><span class="x kc"><small>↵</small><span>Spielen</span></span><i>normal</i></div>
+      <div class="it"><span class="x kc h"><small>↵</small><span>Spielen</span></span><i>hover</i></div>
+      <div class="it"><span class="x kc p"><small>↵</small><span>Spielen</span></span><i>gedrückt</i></div>
+      <div class="it"><span class="x kc r"><small>Esc</small><span>Abbrechen</span></span><i>rot</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#09</span><b>Glitch-Holo</b><span class="use">Spezial / Teaser</span></div>
+    <div class="ds">Hologramm mit Scanlines, Farbversatz in Pink/Violett und Klammer-Ecken. Beim Hover „springt“ das Bild kurz.</div>
+    <div class="stage">
+      <div class="it"><span class="x gl">Skins</span><i>normal</i></div>
+      <div class="it"><span class="x gl h">Skins</span><i>hover</i></div>
+      <div class="it"><span class="x gl p">Skins</span><i>gedrückt</i></div>
+      <div class="it"><span class="x gl sm">Mods</span><i>klein</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#10</span><b>Wimpel</b><span class="use">Hinweis / Neu / Update</span></div>
+    <div class="ds">Band mit eingeschnittenen Enden, die hinter dem Knopf nach unten wegklappen – für Aufrufe wie „Update“ oder „Neu“.</div>
+    <div class="stage">
+      <div class="it"><span class="wp-w"><span class="x wp">Installieren</span></span><i>normal</i></div>
+      <div class="it"><span class="wp-w h"><span class="x wp">Installieren</span></span><i>hover</i></div>
+      <div class="it"><span class="wp-w y"><span class="x wp">Update</span></span><i>gelb</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#11</span><b>Energie-Rand</b><span class="use">Haupt-Aktion (animiert)</span></div>
+    <div class="ds">Dunkler Kern, um den ein Licht-Rand im Kreis läuft (Animation). Beim Hover läuft er schneller und der Kern lädt sich von unten auf.</div>
+    <div class="stage">
+      <div class="it"><span class="en"><span class="x"><span data-icon="play" data-size="16"></span>Spielen</span></span><i>normal</i></div>
+      <div class="it"><span class="en h"><span class="x"><span data-icon="play" data-size="16"></span>Spielen</span></span><i>hover</i></div>
+      <div class="it"><span class="en p"><span class="x"><span data-icon="play" data-size="16"></span>Spielen</span></span><i>gedrückt</i></div>
+      <div class="it"><span class="en sq"><span class="x"><span data-icon="bell" data-size="18"></span></span></span><i>nur Icon</i></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><span class="n">#12</span><b>Versetzter Schatten</b><span class="use">Auffällige Aktion</span></div>
+    <div class="ds">Retro-Look: heller Knopf mit dunkler Schrift, dahinter ein schraffierter Schatten-Block. Gedrückt rutscht der Knopf genau auf den Schatten.</div>
+    <div class="stage">
+      <div class="it"><span class="of-w"><span class="x of">Anlegen</span></span><i>normal</i></div>
+      <div class="it"><span class="of-w h"><span class="x of">Anlegen</span></span><i>hover</i></div>
+      <div class="it"><span class="of-w p"><span class="x of">Anlegen</span></span><i>gedrückt</i></div>
+      <div class="it"><span class="of-w g"><span class="x of">Beitreten</span></span><i>grün</i></div>
+    </div>
+  </div>
+
+</div>
+<div class="ref">⚑ DAS IST EINE REFERENZ<small>Nyron-Redesign-Entwurf · Button-Varianten</small></div>
+<script src="icons.js"></script>
+</body>
+</html>

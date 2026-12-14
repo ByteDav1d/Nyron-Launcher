@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="referrer" content="no-referrer" />
+<title>Referenz-Galerie 3: Buttons (Dribbble)</title>
+<style>
+  body { margin: 0; background: #0d0914; color: #eee; font: 14px/1.4 "Segoe UI", sans-serif; padding: 24px 28px 60px; width: 1280px; box-sizing: border-box; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #a99bbf; font-size: 13px; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .t { background: #16101f; border: 1px solid #2d2043; border-radius: 6px; overflow: hidden; }
+  .im { position: relative; aspect-ratio: 4 / 3; background: #000; }
+  .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .no { position: absolute; left: 10px; top: 10px; background: #c45ff0; color: #12081d; font-weight: 800; font-size: 20px; padding: 2px 10px; border-radius: 3px; }
+  .lab { position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; border: 2px dashed #fbbf24; background: rgb(20 14 2 / 0.92); color: #fbbf24; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; }
+  .cap { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px 10px; }
+  .cap b { font-size: 14px; }
+  .cap span { color: #a99bbf; font-size: 12px; }
+  .cap a { margin-left: auto; color: #b98ad8; font-size: 11px; text-decoration: none; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Referenz-Galerie 3: 30 Button-Designs von Dribbble</h1>
+<div class="sub">Echte Arbeiten von Designern (Dribbble), live geladen. Nur zur Auswahl/Inspiration – nichts davon wird kopiert. 1–24: Buttons, 25–30: Buttons im Einsatz (Launcher/Menüs).</div>
+<div class="grid" id="g"></div>
+<script>
+  const U = (p) => "https://cdn.dribbble.com/userupload/" + p;
+  const S = [
+    ["Video Game UI Buttons", "Alfredo Hernandez", "24132240", U("14462354/file/still-a86efe30268f9d78cafe105f310a2418.png")],
+    ["Video Game UI Buttons", "Alfredo Hernandez", "15210244", U("30820560/file/original-b70f0e3c7c997e2c9256cab2b9191b8d.jpg")],
+    ["Neon Glow Button States", "Anastasiya Denik", "27406740", U("47837252/file/aa50050c348674a461147fd8e400428d.png")],
+    ["Metallic Neon Gaming Button", "Nikita", "26268576", U("44081503/file/still-9277686141084e3f8081900ea948a9cc.png")],
+    ["Gaming Neon Button", "GeslaPsi", "26497707", U("44820146/file/2c0d0f1ca6e0c244a77823db9d84790c.png")],
+    ["Button for gaming project", "Ilia Obraztsov", "24091459", U("14344773/file/still-5f819d361295dd04afa25c76c0c3004f.png")],
+    ["Pixel Button UI", "nikhil dussa", "26345727", U("44324352/file/still-7294af8d16bc46ca32b359dfc6dcd6fa.png")],
+    ["Glow Button Hover", "Aaron Iker", "19860772", U("3982574/file/still-d70dcfb2163545667632d8b4caa4e051.png")],
+    ["Button Hover Glow Effect", "Abu Hasan", "25154544", U("17462839/file/still-75bd8ac7fc9acbbe44390dfd928e8e61.png")],
+    ["Dark Neon Button", "z1co", "25970775", U("43142482/file/original-5405c78c01bf082e990dabf2c7a0947d.png")],
+    ["Neon Skeuomorphic Button", "Govind Rathi", "20889195", U("5284468/file/still-025fc0f458678c483861b78da5ee8ea3.png")],
+    ["Glowing Neon Button", "Ahmod Musa", "26941636", U("46246774/file/still-b65277394ea4a5afe81ee77179bfec71.gif")],
+    ["Sci-Fi Game Buttons", "Muhammad Naeem", "24619943", U("15885312/file/original-31439f6ba0b6f0124d0a1b80371549ba.jpg")],
+    ["Sci-Fi Component Library", "Kyle Chaplin", "23819997", U("13561340/file/original-8326682207b46f251305a861255afac3.png")],
+    ["Cyberpunk Glitch Button", "Ahmod Musa", "27006487", U("46464138/file/still-ae7dcf3080f5a7ac87cf71a850fffcc7.gif")],
+    ["Advanced Cyberpunk GUI", "Daniel Jef", "26783393", U("45738329/file/0388cc52383fbc697e5334e7a8f5cee3.jpg")],
+    ["Game CTA Button", "Daniel Silva", "26958826", U("46303409/file/24219def784c9a1f6afcb03440a86cee.png")],
+    ["Futuristic Continue Button", "Oleh Tsykhonia", "24511149", U("15567929/file/still-12f3c17ee61f8447b8907a8b07f798d8.png")],
+    ["Repair System Button", "Oleh Tsykhonia", "24192389", U("14636505/file/still-51abfc00ee80ebbf10cf824ab960fafd.png")],
+    ["Dark Neumorphic Buttons", "Parvin Mahyar", "27745254", U("49073724/file/9f3d9a859faa962e7521fcf981bc2de4.jpg")],
+    ["Inset Capsule Buttons", "Parvin Mahyar", "27743075", U("49065556/file/b806ad98965de31cb3b9a6806227a6c7.jpg")],
+    ["Buttons", "Orman Clark", "22309875", U("9395845/file/original-11d48eae1123b042f2bd7ef239befe7c.jpg")],
+    ["Tactile Glass Button", "uixNinja", "27816583", U("49343450/file/still-c69fd91a26de4c44164f01c33569f3e3.png")],
+    ["Venom Button", "Ramotion", "26300694", U("44183315/file/still-2269726883a9341c1636eea70096d587.png")],
+    ["Premium Button Design", "Aryna Livadari", "27165395", U("47002844/file/still-b7fce2141bdd665b19245d92dd729794.png")],
+    ["3D Glass Button", "Black Rose", "26545478", U("44972956/file/e476f41b6c9ec9a688295d0b795a8a8c.png")],
+    ["Game Menu UI Exploration", "Hilarius Bryan", "26927401", U("46199866/file/29ecc736ff30da1a388fc5c111a9daf6.jpg")],
+    ["Modern Shooter Menu UI", "Tom Černý", "24928261", U("16781552/file/original-f36bb440df135a98611ea62ef87728e7.png")],
+    ["Gaming Club Launcher UI", "Eduard Reshetnikov", "27882054", U("49594394/file/ba238bf6a5f4c27706c03b3debe81c65.png")],
+    ["Launcher UI Concept", "Lynda Mc Donald", "22097428", U("8835606/file/original-848a1db354b326ae931a3e34881ec4f4.png")],
+  ];
+  const p = new URLSearchParams(location.search);
+  const from = Number(p.get("from") ?? 1), to = Number(p.get("to") ?? S.length);
+  document.getElementById("g").innerHTML = S.map((s, i) => [s, i + 1]).filter(([, n]) => n >= from && n <= to).map(([s, n]) =>
+    `<div class="t"><div class="im"><img src="${s[3]}" referrerpolicy="no-referrer" alt=""><span class="no">${n}</span><span class="lab">⚑ DAS IST EINE REFERENZ</span></div>
+     <div class="cap"><b>${s[0]}</b><span>von ${s[1]}</span><a href="https://dribbble.com/shots/${s[2]}">dribbble.com/shots/${s[2]}</a></div></div>`).join("");
+</script>
+</body>
+</html>

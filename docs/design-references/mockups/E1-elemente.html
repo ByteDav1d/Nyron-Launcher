@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Referenz E1 – Elemente</title>
+<link rel="stylesheet" href="mock.css" />
+<link rel="stylesheet" href="variant-a.css" />
+<style>
+  body { background: radial-gradient(ellipse at 30% 0%, #1b0f2c, #0b0812 60%); padding: 22px 26px; }
+  .grid { display: grid; grid-template-columns: 360px 300px 1fr; gap: 26px; }
+  .lbl { font-family: var(--px); font-size: 13px; letter-spacing: 0.1em; color: var(--p2); text-transform: uppercase; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+  .lbl i { font-style: normal; color: var(--t3); font-family: var(--ui); font-size: 11px; letter-spacing: 0; text-transform: none; }
+  .box { border: 1px solid var(--line2); background: var(--bg1); padding: 12px; }
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .pop { margin-top: 8px; border: 1px solid var(--line2); background: var(--bg2); box-shadow: 0 14px 40px rgb(0 0 0 / 0.6); }
+  .pop header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-family: var(--px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t2); }
+  .pop header span:last-child { margin-left: auto; font-family: var(--ui); font-size: 11px; text-transform: none; letter-spacing: 0; color: var(--t3); }
+  .tabs { display: flex; gap: 4px; padding: 8px 12px 0; }
+  .tabs span { font-family: var(--px); font-size: 12px; padding: 6px 10px; color: var(--t3); border: 1px solid transparent; }
+  .tabs span.on { color: var(--t1); border-color: var(--p); background: var(--psoft); }
+  .fr { display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
+  .fr .av { position: relative; }
+  .fr .st { position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border: 2px solid var(--bg2); }
+  .fr b { font-family: var(--px); font-size: 15px; display: block; }
+  .fr small { font-size: 11px; color: var(--t3); }
+  .fr small.g { color: var(--ok); }
+  .fr .act { margin-left: auto; font-family: var(--px); font-size: 11px; letter-spacing: 0.08em; padding: 6px 9px; border: 1px solid var(--p); background: var(--psoft); }
+  .fr.off { opacity: 0.5; }
+  .add { margin: 6px 12px 12px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px dashed var(--line2); color: var(--t3); font-size: 12px; }
+  .menu .it { display: flex; align-items: center; gap: 10px; padding: 9px 12px; font-size: 13px; color: var(--t2); }
+  .menu .it.on { color: var(--t1); background: var(--psoft); box-shadow: inset 2px 0 0 var(--p); }
+  .menu .sep { height: 1px; background: var(--line); margin: 4px 0; }
+  .navs { display: flex; gap: 14px; }
+  .nv { width: 76px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-family: var(--px); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t2); background: var(--side); border: 2px solid transparent; }
+  .nv.a1 { color: var(--t1); border-color: var(--p); background: linear-gradient(180deg, rgb(196 95 240 / 0.28), rgb(196 95 240 / 0.12)); box-shadow: 0 0 18px var(--pglow), inset 0 -4px 0 var(--p); }
+  .nv.a2 { color: var(--t1); background: var(--p); color: #1a0b26; }
+  .nv.a3 { color: var(--t1); box-shadow: inset 4px 0 0 var(--p); background: linear-gradient(90deg, rgb(196 95 240 / 0.2), transparent); }
+  .cap { font-size: 11px; color: var(--t3); text-align: center; margin-top: 6px; }
+  .btns { display: flex; flex-direction: column; gap: 16px; }
+  .b1 { display: flex; width: 360px; height: 64px; border: 2px solid var(--p); background: var(--bg2); box-shadow: 0 0 22px var(--pglow), inset 0 -4px 0 var(--p); }
+  .b1 div:first-child { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .b1 b { font-family: var(--px); font-weight: 700; font-size: 24px; letter-spacing: 0.08em; }
+  .b1 small { font-size: 11px; color: var(--t2); }
+  .b1 div:last-child { width: 60px; display: grid; place-items: center; border-left: 2px solid rgb(196 95 240 / 0.6); }
+  .b2 { width: 360px; height: 64px; display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(180deg, #d17ff5, #a23fd0); color: #18091f; font-family: var(--px); font-weight: 700; font-size: 24px; letter-spacing: 0.1em; box-shadow: 0 0 26px var(--pglow), inset 0 -5px 0 rgb(0 0 0 / 0.25); }
+  .b3 { position: relative; width: 360px; height: 64px; border: 2px solid var(--p); background: var(--bg2); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .b3 .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: linear-gradient(90deg, rgb(196 95 240 / 0.35), rgb(196 95 240 / 0.15)); }
+  .b3 b, .b3 small { position: relative; }
+  .b3 b { font-family: var(--px); font-weight: 700; font-size: 20px; letter-spacing: 0.08em; }
+  .b3 small { font-size: 11px; color: var(--t2); }
+  .srv { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line2); background: var(--bg2); width: 360px; }
+  .srv .ic { width: 40px; height: 40px; display: grid; place-items: center; background: var(--bg3); color: var(--p); border: 1px solid var(--line2); }
+  .srv b { font-family: var(--px); font-size: 16px; display: block; }
+  .srv small { font-size: 11px; color: var(--t3); font-family: var(--mono); }
+  .srv .r { margin-left: auto; text-align: right; }
+  .srv .r b { font-family: var(--mono); font-size: 12px; color: var(--t2); }
+  .bars { display: flex; gap: 2px; align-items: flex-end; justify-content: flex-end; margin-top: 4px; }
+  .bars i { display: block; width: 3px; background: var(--ok); }
+  .tagv { display: flex; gap: 12px; }
+  .tg { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: rgb(8 5 14 / 0.85); font-family: var(--px); font-weight: 600; font-size: 20px; }
+  .tg img { width: 22px; }
+  .tg.b { border: 1px solid var(--p); box-shadow: 0 0 14px rgb(196 95 240 / 0.3); }
+</style>
+</head>
+<body>
+<div class="grid">
+  <section>
+    <div class="lbl">Titelleiste rechts <i>Freunde-Button öffnet die Liste</i></div>
+    <div class="box bar">
+      <div class="ibtn"><span data-icon="camera" data-size="22"></span></div>
+      <div class="ibtn"><span data-icon="bell" data-size="22"></span><span class="badge">2</span></div>
+      <div class="pill account" style="min-width:0"><span data-head="22"></span>Spielername<span class="chev" data-icon="chevron" data-size="14"></span></div>
+      <div class="ibtn box" style="border-color:var(--p);box-shadow:inset 0 -2px 0 var(--p),0 0 12px rgb(196 95 240 / .35)"><span data-icon="users" data-size="22"></span><span class="badge">3</span></div>
+    </div>
+    <div class="pop">
+      <header><span data-icon="users" data-size="16" data-color="var(--p)"></span>Freunde<span>2 von 5 online</span></header>
+      <div class="tabs"><span class="on">Freunde</span><span>Anfragen · 1</span><span>Hinzufügen</span></div>
+      <div class="fr"><span class="av"><span data-head="34" data-hue="#2f6c9c"></span><span class="st" style="background:var(--ok)"></span></span><div><b>Freund_Eins</b><small class="g">Spielt auf Mein Server</small></div><span class="act">BEITRETEN</span></div>
+      <div class="fr"><span class="av"><span data-head="34" data-hue="#9c2f5a"></span><span class="st" style="background:var(--warn)"></span></span><div><b>Freund_Zwei</b><small>Im Launcher</small></div><span class="act" style="border-color:var(--line2);background:none">EINLADEN</span></div>
+      <div class="fr off"><span class="av"><span data-head="34" data-hue="#2f9c6a"></span><span class="st" style="background:var(--t3)"></span></span><div><b>Freund_Drei</b><small>Offline · vor 3 Std.</small></div></div>
+      <div class="add"><span data-icon="plus" data-size="14"></span>Freund per Name hinzufügen …</div>
+    </div>
+  </section>
+  <section>
+    <div class="lbl">Konto-Menü</div>
+    <div class="pop menu" style="margin-top:0">
+      <header><span>Konten</span><span>Microsoft</span></header>
+      <div class="it on"><span data-head="26"></span>Spielername<span style="margin-left:auto;font-size:11px;color:var(--ok)">aktiv</span></div>
+      <div class="it"><span data-head="26" data-hue="#2f6c9c"></span>Zweitkonto</div>
+      <div class="sep"></div>
+      <div class="it"><span data-icon="plus" data-size="16"></span>Konto hinzufügen</div>
+      <div class="it"><span data-icon="skins" data-size="16"></span>Skin ändern</div>
+      <div class="it" style="color:var(--bad)"><span data-icon="close" data-size="16"></span>Abmelden</div>
+    </div>
+    <div class="lbl" style="margin-top:24px">Namensschild</div>
+    <div class="tagv">
+      <div class="tg"><img src="../../../assets/brand/nyron-logo-light-lines.png" alt="" />Spielername</div>
+    </div>
+    <div class="tagv" style="margin-top:10px"><div class="tg b"><img src="../../../assets/brand/nyron-logo-light-lines.png" alt="" />Spielername</div></div>
+  </section>
+  <section>
+    <div class="lbl">Sidebar – aktiver Punkt <i>drei Möglichkeiten</i></div>
+    <div class="navs">
+      <div><div class="nv a1"><span data-icon="play" data-size="28"></span>Spielen</div><div class="cap">1 · Rahmen + Glow</div></div>
+      <div><div class="nv a2"><span data-icon="play" data-size="28" data-color="#1a0b26"></span>Spielen</div><div class="cap">2 · gefüllt</div></div>
+      <div><div class="nv a3"><span data-icon="play" data-size="28"></span>Spielen</div><div class="cap">3 · Leiste links</div></div>
+      <div><div class="nv"><span data-icon="profiles" data-size="28"></span>Profile</div><div class="cap">inaktiv</div></div>
+    </div>
+    <div class="lbl" style="margin-top:24px">Spielen-Button <i>Split · Vollfläche · Fortschritt</i></div>
+    <div class="btns">
+      <div class="b1"><div><b>SPIELEN</b><small>Survival · Fabric · 1.21.11</small></div><div><span data-icon="chevron" data-size="20"></span></div></div>
+      <div class="b2"><span data-icon="play" data-size="22" data-color="#18091f"></span>SPIELEN</div>
+      <div class="b3"><span class="fill"></span><b>WIRD VORBEREITET · 62 %</b><small>Bibliotheken 412 / 664 · 8,2 MB/s</small></div>
+    </div>
+    <div class="lbl" style="margin-top:24px">Schnellbeitritt-Zeile</div>
+    <div class="srv"><span class="ic" data-icon="server" data-size="20"></span><div><b>Mein Server</b><small>server.example</small></div><div class="r"><b>4 / 20</b><div class="bars"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:13px"></i></div></div></div>
+  </section>
+</div>
+<div class="ref-label">⚑ REFERENZ – KEIN FINALES DESIGN <small>Beispieldaten nur zur Veranschaulichung</small></div>
+<div class="variant-tag">Elemente-Bogen · Bausteine zum Auswählen</div>
+<script src="icons.js"></script>
+</body>
+</html>

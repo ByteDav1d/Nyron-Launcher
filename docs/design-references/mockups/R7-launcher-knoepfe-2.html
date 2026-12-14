@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Redesign R7 – weitere Buttons nach echten Launchern</title>
+<link rel="stylesheet" href="mock.css" />
+<style>
+  * { font-variant-ligatures: none; }
+  html, body { height: auto !important; overflow: visible !important; }
+  body { box-sizing: border-box; width: 1280px !important; padding: 26px 30px 120px; background: #0b0910; font-family: var(--ui); }
+  h1 { font-size: 26px; font-weight: 800; margin: 0; }
+  h1 small { display: block; font-size: 13px; font-weight: 400; color: var(--t3); margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .card { background: #141019; border: 1px solid #261d33; border-radius: 8px; overflow: hidden; }
+  .hd { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px 2px; }
+  .hd .n { font-weight: 800; color: var(--p2); font-size: 18px; }
+  .hd b { font-size: 15px; }
+  .hd .src { margin-left: auto; font-size: 11px; color: #8d7fa6; padding: 2px 8px; border: 1px solid #33284a; border-radius: 999px; white-space: nowrap; }
+  .ds { padding: 2px 16px 12px; font-size: 12px; color: var(--t3); line-height: 1.45; }
+  .scene { margin: 0 12px 12px; padding: 16px; border-radius: 6px; background: #0f0c14; border: 1px solid #221a2d; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .ic { display: inline-grid; place-items: center; }
+  .mini { font-size: 11px; color: var(--t3); }
+  .t { font-weight: 700; font-size: 14px; }
+  .thumb { width: 40px; height: 40px; border-radius: 6px; flex: none; background: linear-gradient(135deg, #5b2a86, #2c1846); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+  .av { width: 32px; height: 32px; border-radius: 4px; background: #e8b48f; box-shadow: inset 0 10px 0 #5b2a86; flex: none; }
+  .grow { flex: 1; }
+
+  /* 13 Toast actions (Lunar notifications) */
+  .toast { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 6px; background: #1a1522; border: 1px solid #2a2136; }
+  .toast + .toast { margin-top: 8px; }
+  .tb { height: 26px; padding: 0 12px; border-radius: 5px; display: inline-flex; align-items: center; font-weight: 700; font-size: 12px; color: #e9dcf8; background: #2b2337; box-shadow: inset 0 0 0 1px #3c3050; }
+  .tb.p { background: #a94ee2; color: #fff; box-shadow: none; }
+
+  /* 14 Settings row (Lunar settings) */
+  .set { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #221a2d; }
+  .set:last-child { border-bottom: 0; }
+  .adv { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 5px; border-radius: 3px; background: #a94ee2; color: #fff; margin-right: 6px; vertical-align: 1px; }
+  .sel { height: 30px; min-width: 120px; padding: 0 10px; border-radius: 5px; background: #1d1726; box-shadow: inset 0 0 0 1px #34294a; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #d8cbe9; }
+  .ib { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center; background: #1d1726; box-shadow: inset 0 0 0 1px #34294a; color: #b9a9cf; }
+  .num { width: 54px; height: 30px; border-radius: 5px; background: #1d1726; box-shadow: inset 0 0 0 1px #34294a; display: grid; place-items: center; font-size: 12px; font-family: var(--mono); }
+
+  /* 15 Launch card with swap (Laby launcher) */
+  .lc { display: inline-flex; border-radius: 8px; overflow: hidden; background: #f3ecfa; color: #1a1022; box-shadow: 0 10px 30px rgb(0 0 0 / 0.5); }
+  .lc .m { display: flex; align-items: center; gap: 12px; padding: 10px 22px 10px 16px; }
+  .lc .m b { display: block; font-size: 17px; font-weight: 800; }
+  .lc .m small { font-size: 11px; color: #6c5a80; }
+  .lc .s { width: 46px; display: grid; place-items: center; border-left: 1px solid #d9cce6; color: #4b3a5e; }
+  .qj { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 4px; background: #1a1522; font-size: 11px; color: #cbb9e3; box-shadow: inset 0 0 0 1px #2a2136; }
+  .qj i { width: 12px; height: 12px; border-radius: 2px; background: #6a3a94; }
+
+  /* 16 Module tiles with ON/OFF bar (Laby mods) */
+  .cats { display: flex; flex-direction: column; gap: 4px; width: 150px; }
+  .cat { height: 26px; border-radius: 4px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; color: #b9a9cf; background: #1a1522; }
+  .cat.on { background: #2a1d3c; color: #fff; box-shadow: inset 3px 0 0 #b257ea; }
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; }
+  .mod { border-radius: 4px; overflow: hidden; background: #1a1522; box-shadow: inset 0 0 0 1px #2a2136; text-align: center; }
+  .mod .ic { margin: 10px auto 4px; color: #d8cbe9; }
+  .mod .nm { font-size: 11px; color: #d8cbe9; padding-bottom: 7px; }
+  .mod .st { height: 18px; display: grid; place-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; background: #26202f; color: #7d6f92; }
+  .mod .st.on { background: #a94ee2; color: #fff; }
+  .mod .st.opt { background: #26202f; color: #cbb9e3; }
+
+  /* 17 Countdown pair (Laby follow) */
+  .fol { padding: 12px; border-radius: 8px; background: #1e1828; box-shadow: inset 0 0 0 2px #3a2d4c; }
+  .cd { flex: 1; height: 38px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .cd.k { background: #2b2336; color: #e2d6f3; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.35), inset 0 0 0 1px #3c3050; }
+  .cd.p { background: #a94ee2; color: #fff; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.25); }
+  .bar { height: 6px; border-radius: 999px; background: #2a2136; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 72%; background: linear-gradient(90deg, #8a36c6, #c56cf2); }
+
+  /* 18 Stacked menu buttons (Modrinth in-game menu) */
+  .stack { width: 220px; padding: 10px; border-radius: 6px; background: rgb(15 10 22 / 0.85); box-shadow: inset 0 0 0 1px #3a2d4c; display: flex; flex-direction: column; gap: 6px; }
+  .mb { height: 30px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #e2d6f3; background: #231c2d; box-shadow: inset 0 0 0 1px #3c3050, inset 0 -2px 0 rgb(0 0 0 / 0.35); }
+  .mb.h { background: #34234a; box-shadow: inset 0 0 0 1px #b257ea, inset 0 -2px 0 rgb(0 0 0 / 0.35); color: #fff; }
+  .mrow { display: flex; gap: 6px; }
+  .mrow .mb { flex: 1; }
+  .scenebg { background: radial-gradient(ellipse at 30% 30%, #3b1d5c, #120c1a 70%); }
+
+  /* 19 Pixel tabs + tiles (NoRisk mod menu) */
+  .px { font-family: var(--px); letter-spacing: 0.06em; }
+  .ptabs { display: flex; gap: 18px; align-items: center; margin-bottom: 12px; }
+  .ptab { font-size: 15px; color: #a99bbf; padding: 4px 8px; }
+  .ptab.on { color: #fff; box-shadow: inset 0 0 0 1.5px #b257ea; background: rgb(196 95 240 / 0.12); }
+  .ptiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pt { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: #16121d; box-shadow: inset 0 0 0 1px #2d2340; }
+  .pt.on { background: #221838; box-shadow: inset 0 0 0 1px #7a3cae; }
+  .pt b { font-size: 13px; display: block; }
+  .pt small { font-size: 10px; color: #8d7fa6; }
+
+  /* 20 Explore + Download pair on art card (GDLauncher) */
+  .gc { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; background: linear-gradient(90deg, #1a1522 45%, #3b1d5c); }
+  .gb { height: 30px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; }
+  .gb.o { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.75); }
+  .gb.p { background: #b257ea; color: #fff; }
+  .gb.d { background: #2f9d55; color: #fff; }
+
+  /* 21 Launch + stat pills (XMCL) */
+  .stat { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: #1a1522; }
+  .stat small { display: block; font-size: 10px; color: #8d7fa6; }
+  .stat b { font-size: 12px; }
+  .xl { display: inline-flex; border-radius: 4px; overflow: hidden; }
+  .xl .m { height: 34px; padding: 0 18px; display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; background: #a94ee2; color: #fff; }
+  .xl .d { width: 26px; display: grid; place-items: center; background: #8b38c4; color: #fff; }
+  .lk { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #d17ff5; }
+  .box { flex: 1; padding: 10px; border-radius: 6px; background: #1a1522; }
+
+  /* 22 Minimal text PLAY (Helios) */
+  .hel { height: 150px; border-radius: 6px; position: relative; background: linear-gradient(180deg, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / 0.8)), linear-gradient(160deg, #3b1d5c, #1a0f29); }
+  .hel .bt { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 18px; font-size: 10px; color: #b9a9cf; letter-spacing: 0.1em; }
+  .hel .play { margin-left: auto; font-size: 22px; font-weight: 800; letter-spacing: 0.14em; color: #fff; }
+  .hel .sep { width: 1px; height: 24px; background: rgb(255 255 255 / 0.4); }
+
+  /* 23 Full-width + grid of dark buttons (Lunar settings side) */
+  .rg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rb { height: 30px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #e2d6f3; background: #221b2c; box-shadow: inset 0 0 0 1px #352a45; }
+  .fw { margin-top: 8px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 12px; color: #fff; background: linear-gradient(180deg, #b55ee9, #9440d0); }
+
+  /* 24 Friends header + search submit (Lunar friends) */
+  .fh { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 4px 0 12px; border-radius: 6px; background: #17121e; box-shadow: inset 0 0 0 1px #2a2136; color: #6f6283; font-size: 12px; }
+  .go { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #b257ea; color: #fff; }
+  .lnk { font-size: 12px; color: #b9a9cf; }
+  .lnk b { color: #fff; }
+  .addf { height: 28px; padding: 0 12px; border-radius: 5px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; color: #ecc6ff; background: rgb(196 95 240 / 0.16); box-shadow: inset 0 0 0 1px rgb(196 95 240 / 0.45); }
+  .req { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e0454f; color: #fff; font-size: 10px; font-weight: 800; display: inline-grid; place-items: center; }
+
+  .ref { position: fixed; left: 10px; bottom: 10px; padding: 6px 10px; border: 2px dashed #fbbf24; background: rgb(20 14 2 / 0.94); color: #fbbf24; font-weight: 700; font-size: 12px; }
+  .ref small { display: block; font-weight: 400; font-size: 10px; color: #e9d9a6; }
+</style>
+</head>
+<body>
+<h1>Eigene Buttons, Teil 2 (13–24) – nach Vorbild echter Minecraft-Launcher<small>Selbst gebaut, in Nyron-Lila. Die Angabe rechts („G5 #…“) verweist auf das echte Vorbild in Galerie 5.</small></h1>
+<div class="grid">
+
+  <div class="card"><div class="hd"><span class="n">13</span><b>Mini-Buttons in Benachrichtigungen</b><span class="src">wie Lunar · G5 #21</span></div>
+    <div class="ds">Kleine Karten mit einer Aktion rechts – „Beitreten“ hervorgehoben, Rest dunkel.</div>
+    <div class="scene">
+      <div class="toast"><span class="av"></span><div class="grow"><div class="t" style="font-size:12px">Freund 1 ist jetzt im Spiel</div><div class="mini">Tritt seinem Server bei</div></div><span class="tb p">Beitreten</span></div>
+      <div class="toast"><span class="av"></span><div class="grow"><div class="t" style="font-size:12px">Freund 2 hat dir geschrieben</div><div class="mini">„Bist du heute online?“</div></div><span class="tb">Antworten</span></div>
+      <div class="toast"><span class="av"></span><div class="grow"><div class="t" style="font-size:12px">Neue Freundschaftsanfrage</div><div class="mini">von Spieler 3</div></div><span class="tb">Ansehen</span></div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">14</span><b>Einstellungs-Zeilen</b><span class="src">wie Lunar · G5 #22</span></div>
+    <div class="ds">Beschriftung links, Bedienelement rechts: Auswahl-Button, Zahlenfelder, quadratischer Zurücksetzen-Knopf.</div>
+    <div class="scene" style="padding:6px 16px">
+      <div class="set"><div class="grow"><div class="t" style="font-size:13px">Nach dem Spielstart</div><div class="mini">Was der Launcher tun soll</div></div><span class="sel">Minimieren <span class="ic" data-icon="chevron" data-size="12"></span></span></div>
+      <div class="set"><div class="grow"><div class="t" style="font-size:13px">Fenstergröße</div><div class="mini">Startgröße des Spiels</div></div><span class="num">1280</span><span class="mini">×</span><span class="num">720</span></div>
+      <div class="set"><div class="grow"><div class="t" style="font-size:13px"><span class="adv">ERWEITERT</span>Spielordner</div><div class="mini">Wo die Spieldateien liegen</div></div><span class="ib">↺</span><span class="sel">Ordner ändern</span></div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">15</span><b>Heller Start-Button mit Wechsel-Knopf</b><span class="src">wie Laby · G5 #23</span></div>
+    <div class="ds">Heller Block auf dunklem Grund – Profil + Version im Button, rechts Profil wechseln. Darunter Schnellbeitritt-Chips.</div>
+    <div class="scene" style="padding:22px;text-align:center">
+      <span class="lc"><span class="m"><span class="ic" data-icon="play" data-size="20" data-color="#1a1022"></span><span style="text-align:left"><b>Spielen 1.21.11</b><small>Profil „Survival“</small></span></span><span class="s">⇄</span></span>
+      <div class="row" style="justify-content:center;gap:6px;margin-top:14px"><span class="mini" style="letter-spacing:.1em">SCHNELL BEITRETEN</span><span class="qj"><i></i>Mein Server</span><span class="qj"><i></i>Testserver</span></div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">16</span><b>Kategorie-Liste + Modul-Kacheln mit Status-Leiste</b><span class="src">wie Laby · G5 #24</span></div>
+    <div class="ds">Links gestapelte Kategorie-Buttons, rechts Kacheln mit einer AN/AUS-Leiste als Button am unteren Rand.</div>
+    <div class="scene row" style="align-items:flex-start">
+      <div class="cats"><span class="cat on">Alle</span><span class="cat">Oberfläche</span><span class="cat">Leistung</span><span class="cat">Mehrspieler</span></div>
+      <div class="mods">
+        <div class="mod"><span class="ic" data-icon="cube" data-size="18"></span><div class="nm">Shader</div><div class="st on">AN</div></div>
+        <div class="mod"><span class="ic" data-icon="users" data-size="18"></span><div class="nm">Spielerliste</div><div class="st">AUS</div></div>
+        <div class="mod"><span class="ic" data-icon="gear" data-size="18"></span><div class="nm">Zoom</div><div class="st opt">OPTIONEN ›</div></div>
+      </div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">17</span><b>Zwei Buttons mit Countdown-Leiste</b><span class="src">wie Laby · G5 #26</span></div>
+    <div class="ds">Entscheidung mit Zeitlimit: Leiste darunter läuft ab, danach greift die hervorgehobene Aktion.</div>
+    <div class="scene"><div class="fol"><div class="row" style="margin-bottom:10px"><span class="av"></span><div><div class="t">Freund 1 wechselt den Server</div><div class="mini">Deine Gruppe folgt automatisch in 7 Sekunden</div></div></div>
+      <div class="row" style="gap:8px"><span class="cd k">Bleiben</span><span class="cd p">Jetzt folgen</span></div><div class="bar"><i></i></div></div></div></div>
+
+  <div class="card"><div class="hd"><span class="n">18</span><b>Gestapelte Menü-Buttons</b><span class="src">wie Modrinth App · G5 #27</span></div>
+    <div class="ds">Gleich breite, flache Buttons untereinander mit dunkler Unterkante – Hover zeigt lila Kontur.</div>
+    <div class="scene scenebg row" style="justify-content:flex-end;padding:18px 24px">
+      <div class="stack"><span class="mb">Einzelspieler</span><span class="mb h">Mehrspieler</span><span class="mb">Mods</span><div class="mrow"><span class="mb">Optionen</span><span class="mb">Beenden</span></div></div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">19</span><b>Pixel-Tabs + eckige Kacheln</b><span class="src">wie NoRisk · G5 #28</span></div>
+    <div class="ds">Tabs in Pixel-Schrift, aktiver Tab mit Rahmen. Kacheln ohne Rundung, aktive lila gefüllt.</div>
+    <div class="scene">
+      <div class="ptabs px"><span class="ptab on">MODS</span><span class="ptab">PROFILE</span><span class="ptab">WEGPUNKTE</span></div>
+      <div class="ptiles px">
+        <div class="pt on"><span class="ic" data-icon="cube" data-size="20"></span><div class="grow"><b>KOORDINATEN</b><small>Zeigt deine Position</small></div><span style="color:#8d7fa6">···</span></div>
+        <div class="pt"><span class="ic" data-icon="search" data-size="20"></span><div class="grow"><b>ZOOM</b><small>Ansicht vergrößern</small></div><span style="color:#8d7fa6">···</span></div>
+      </div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">20</span><b>„Ansehen“ + „Installieren“ auf Bild-Karte</b><span class="src">wie GDLauncher · G5 #29</span></div>
+    <div class="ds">Weiße Kontur-Pill + volle Pill auf einem Verlauf. Nach der Installation wird die volle Pill grün.</div>
+    <div class="scene">
+      <div class="gc"><span class="thumb"></span><div class="grow"><div class="t">Modpack-Name</div><div class="mini">Kurzbeschreibung …</div></div><span class="gb o">Ansehen</span><span class="gb p"><span class="ic" data-icon="download" data-size="12"></span>Installieren</span></div>
+      <div class="gc" style="margin-top:8px"><span class="thumb"></span><div class="grow"><div class="t">Mod-Name</div><div class="mini">Kurzbeschreibung …</div></div><span class="gb o">Ansehen</span><span class="gb d">✓ Installiert</span></div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">21</span><b>Kantiger Start-Button + Info-Kacheln</b><span class="src">wie XMCL · G5 #31</span></div>
+    <div class="ds">Kleiner eckiger START-Button mit Pfeil, daneben Info-Kacheln; Bereiche darunter mit Großbuchstaben-Links als Buttons.</div>
+    <div class="scene">
+      <div class="row" style="gap:6px;margin-bottom:10px"><div class="stat"><span class="ic" data-icon="cube" data-size="14"></span><div><small>Version</small><b>1.21.11</b></div></div><div class="stat"><div><small>Loader</small><b>Fabric</b></div></div><div class="stat"><span class="ic" data-icon="clock" data-size="14"></span><div><small>Spielzeit</small><b>4 Std.</b></div></div><span class="grow"></span><span class="xl"><span class="m"><span class="ic" data-icon="play" data-size="12"></span>STARTEN</span><span class="d"><span class="ic" data-icon="chevron" data-size="11"></span></span></span></div>
+      <div class="row" style="gap:8px"><div class="box"><div class="t" style="font-size:13px">Mods</div><div class="mini" style="margin:2px 0 8px">31 aktiv</div><span class="lk">MODS VERWALTEN</span></div><div class="box"><div class="t" style="font-size:13px">Welten</div><div class="mini" style="margin:2px 0 8px">2 Welten</div><span class="lk">WELTEN VERWALTEN</span></div></div>
+    </div></div>
+
+  <div class="card"><div class="hd"><span class="n">22</span><b>Nur Text: SPIELEN über Hintergrund</b><span class="src">wie Helios · G5 #32</span></div>
+    <div class="ds">Minimal: kein Kasten, nur breit gesperrter Text mit Trennstrich und Server-Name, Status links.</div>
+    <div class="scene" style="padding:8px"><div class="hel"><div class="bt"><span>SPIELER <b style="color:#fff">3/20</b></span><span>DIENSTE <b style="color:#4ade80">●</b></span><span class="play">SPIELEN</span><span class="sep"></span><span>• Mein Server</span></div></div></div></div>
+
+  <div class="card"><div class="hd"><span class="n">23</span><b>Button-Raster + breiter Haupt-Button</b><span class="src">wie Lunar · G5 #22</span></div>
+    <div class="ds">Viele gleichwertige Links als dunkles 2er-Raster, eine wichtige Aktion als volle Breite darunter.</div>
+    <div class="scene"><div class="rg"><span class="rb">Hilfe</span><span class="rb">Häufige Fragen</span><span class="rb">Nutzungsbedingungen</span><span class="rb">Datenschutz</span><span class="rb" style="grid-column:span 2">Lizenzen von Drittanbietern</span></div><div class="fw"><span class="ic" data-icon="content" data-size="13"></span>Logs im Explorer öffnen</div></div></div>
+
+  <div class="card"><div class="hd"><span class="n">24</span><b>Suche mit rundem Senden-Button + Anfragen</b><span class="src">wie Lunar · G5 #4</span></div>
+    <div class="ds">Suchfeld mit eingebautem runden Button, darunter „Anfragen“ mit roter Zahl und ein getönter „Freund hinzufügen“.</div>
+    <div class="scene">
+      <div class="fh"><span class="ic" data-icon="search" data-size="13"></span>Spieler suchen …<span class="go">➤</span></div>
+      <div class="row" style="margin-top:12px"><span class="lnk"><b>Anfragen</b> ansehen</span><span class="req">2</span><span class="grow"></span><span class="addf"><span class="ic" data-icon="plus" data-size="12"></span>Freund hinzufügen</span></div>
+    </div></div>
+
+</div>
+<div class="ref">⚑ DAS IST EINE REFERENZ<small>Eigene Entwürfe · Beispieldaten</small></div>
+<script src="icons.js"></script>
+</body>
+</html>

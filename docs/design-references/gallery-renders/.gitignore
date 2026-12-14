@@ -1,0 +1,3 @@
+# Renders contain third-party screenshots: keep local, never commit.
+*
+!.gitignore
