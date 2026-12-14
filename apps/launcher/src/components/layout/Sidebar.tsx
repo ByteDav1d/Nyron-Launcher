@@ -32,7 +32,8 @@ function NavItem({ to, label, shortcut, icon: Icon, end = false }: NavItemProps)
         className={({ isActive }) =>
           cn(
             "group relative flex w-full flex-col items-center gap-1.5 py-3 text-text-2 transition-colors duration-(--nyr-dur-hover) ease-nyr hover:bg-bg-3/60 hover:text-text-1",
-            isActive && "bg-primary-soft text-text-1",
+            isActive &&
+              "bg-linear-to-r from-primary-soft to-transparent text-text-1 shadow-[inset_0_1px_0_var(--nyr-highlight)]",
           )
         }
       >
@@ -41,11 +42,18 @@ function NavItem({ to, label, shortcut, icon: Icon, end = false }: NavItemProps)
             <span
               aria-hidden="true"
               className={cn(
-                "absolute inset-y-2 left-0 w-0.5 bg-primary transition-opacity duration-(--nyr-dur-hover)",
+                "absolute inset-y-2 left-0 w-[3px] bg-primary shadow-[0_0_12px_var(--nyr-primary-glow)] transition-opacity duration-(--nyr-dur-hover)",
                 isActive ? "opacity-100" : "opacity-0",
               )}
             />
-            <Icon size={22} strokeWidth={1.75} className={cn(isActive && "text-primary")} />
+            <Icon
+              size={22}
+              strokeWidth={1.75}
+              className={cn(
+                "transition-transform duration-(--nyr-dur-hover) group-hover:-translate-y-px",
+                isActive && "text-primary drop-shadow-[0_0_8px_var(--nyr-primary-glow)]",
+              )}
+            />
             <span className="text-label">{label}</span>
           </>
         )}
@@ -60,7 +68,7 @@ export function Sidebar() {
   return (
     <nav
       aria-label={t("nav.label")}
-      className="flex w-(--nyr-sidebar-width) shrink-0 flex-col items-stretch border-r border-border bg-sidebar"
+      className="flex w-(--nyr-sidebar-width) shrink-0 flex-col items-stretch border-r border-border bg-linear-to-b from-sidebar to-bg-1 shadow-[inset_-1px_0_0_var(--nyr-highlight)]"
     >
       <NavLink
         to={ROUTES.play}

@@ -23,5 +23,41 @@
     "notFoundTitle": "Profile not found",
     "notFoundDescription": "This profile does not exist (anymore).",
     "backToList": "Back to profiles"
+  },
+  "guide": {
+    "title": "Getting started",
+    "step1": {
+      "title": "Pick a version",
+      "text": "Every Minecraft version from Mojang – releases, snapshots, beta and alpha."
+    },
+    "step2": {
+      "title": "Customise the profile",
+      "text": "Name, icon, memory and, if you like, a mod loader."
+    },
+    "step3": {
+      "title": "Play",
+      "text": "Nyron downloads the game files straight from Mojang and starts the game."
+    }
+  },
+  "versions": {
+    "title": "Minecraft versions",
+    "filterLabel": "Version type",
+    "release": "Releases",
+    "snapshot": "Snapshots",
+    "old": "Beta & alpha",
+    "search": "Search versions …",
+    "count": "{{count}} versions",
+    "latest": "Latest",
+    "createWith": "Create profile with {{version}}",
+    "showMore": "Show more",
+    "noMatch": "No version matches “{{query}}”."
+  },
+  "overview": {
+    "title": "Versions at Mojang",
+    "releases": "Releases",
+    "snapshots": "Snapshots",
+    "old": "Beta & alpha",
+    "oldest": "Oldest version",
+    "newest": "Newest version"
   }
 }

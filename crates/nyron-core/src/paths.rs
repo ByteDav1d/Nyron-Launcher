@@ -92,6 +92,11 @@ impl DataDirs {
         self.root.join("cache")
     }
 
+    /// `cache\version_manifest_v2.json` (Mojang version list with `ETag`).
+    pub fn version_manifest_cache_file(&self) -> PathBuf {
+        self.cache_dir().join("version_manifest_v2.json")
+    }
+
     /// `logs\` (launcher logs, rotated daily).
     pub fn logs_dir(&self) -> PathBuf {
         self.root.join("logs")

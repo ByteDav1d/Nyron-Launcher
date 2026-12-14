@@ -13,6 +13,7 @@ mod tray;
 
 use std::sync::Arc;
 
+use nyron_core::http::{HttpTimeouts, UserAgent, build_client};
 use nyron_core::logging::init_logging;
 use nyron_core::paths::DataDirs;
 use nyron_core::settings::{CloseBehavior, SettingsStore};
@@ -24,6 +25,23 @@ use crate::state::AppState;
 
 /// Label of the single main window (see `tauri.conf.json`).
 pub const MAIN_WINDOW: &str = "main";
+
+/// Builds the shared HTTP client; the flag tells whether a User-Agent contact is configured.
+fn http_client() -> (reqwest::Client, bool) {
+    let user_agent = UserAgent::new(env!("CARGO_PKG_VERSION"), Some(env!("NYRON_CONTACT")));
+    let contact_configured = user_agent.has_contact();
+    if !contact_configured {
+        tracing::warn!("NYRON_CONTACT is not set; Modrinth browsing is disabled");
+    }
+    match build_client(&user_agent, HttpTimeouts::default()) {
+        Ok(client) => (client, contact_configured),
+        Err(err) => {
+            tracing::error!("cannot create HTTP client: {err}");
+            eprintln!("Nyron Client cannot start its network client: {err}");
+            std::process::exit(1);
+        }
+    }
+}
 
 /// Starts the launcher.
 pub fn run() {
@@ -72,6 +90,7 @@ pub fn run() {
         );
     }
     let settings = loaded.store;
+    let (http, contact_configured) = http_client();
 
     let result = tauri::Builder::default()
         // Must be registered first so a second start only focuses the running window.
@@ -88,7 +107,14 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .setup(move |app| {
             let sink = Arc::new(TauriEventSink::new(app.handle().clone()));
-            app.manage(AppState::new(dirs, settings, sink, log_guard));
+            app.manage(AppState::new(
+                dirs,
+                settings,
+                sink,
+                http,
+                contact_configured,
+                log_guard,
+            ));
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -105,8 +131,12 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app::app_info,
+            commands::content::content_categories,
+            commands::content::content_search,
+            commands::game::minecraft_versions,
             commands::settings::settings_get,
             commands::settings::settings_update,
+            commands::system::system_info,
             commands::system::system_open_path,
             commands::system::system_open_url,
         ])

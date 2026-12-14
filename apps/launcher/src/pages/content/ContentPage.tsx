@@ -1,27 +1,74 @@
-import { useState } from "react";
+import { ArrowDownUp, ChevronDown, SearchX } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Page, PageToolbar } from "@/components/layout/Page";
-import { FeatureUnavailable } from "@/components/ui/FeatureUnavailable";
-import { Gated } from "@/components/ui/Gated";
+import { Button } from "@/components/ui/Button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/DropdownMenu";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { NotConfiguredNotice } from "@/components/ui/NotConfiguredNotice";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { SegmentedControl, type SegmentOption } from "@/components/ui/SegmentedControl";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
+import { useContentFilters } from "@/features/content/content-store";
+import { useContentSearch } from "@/features/content/queries";
+import type { ContentSort, ContentType } from "@/lib/ipc/bindings";
+import { toAppError } from "@/lib/ipc/commands";
 import { featurePhase, featureVisibility, isFeatureEnabled } from "@/lib/features";
+import { formatNumber } from "@/lib/format";
 
-const CONTENT_TYPES = ["modpacks", "mods", "resourcepacks", "shaders", "datapacks"] as const;
-type ContentType = (typeof CONTENT_TYPES)[number];
+import { ContentCard } from "./ContentCard";
+
+const TABS: readonly { key: string; type: ContentType }[] = [
+  { key: "modpacks", type: "modpack" },
+  { key: "mods", type: "mod" },
+  { key: "resourcepacks", type: "resourcepack" },
+  { key: "shaders", type: "shader" },
+  { key: "datapacks", type: "datapack" },
+];
+const SORTS: readonly ContentSort[] = ["relevance", "downloads", "follows", "newest", "updated"];
 type Provider = "modrinth" | "curseforge";
 
-function isContentType(value: string): value is ContentType {
-  return (CONTENT_TYPES as readonly string[]).includes(value);
+function tabKeyOf(type: ContentType): string {
+  return TABS.find((tab) => tab.type === type)?.key ?? "mods";
 }
 
-/** Content browser (phase 4). Tabs and layout exist; search is gated until then. */
+function ResultSkeleton() {
+  return (
+    <li className="flex gap-4 rounded-sm border border-border bg-bg-2 p-3">
+      <Skeleton className="size-16 shrink-0" />
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className="h-5 w-48" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-2/3" />
+      </div>
+      <Skeleton className="h-16 w-44" />
+    </li>
+  );
+}
+
+/** Content browser: real Modrinth search (read-only); installing follows in Phase 4. */
 export function ContentPage() {
-  const { t } = useTranslation(["content", "common"]);
-  const [type, setType] = useState<ContentType>("mods");
-  const [provider, setProvider] = useState<Provider>("modrinth");
+  const { t, i18n } = useTranslation(["content", "common"]);
+  const filters = useContentFilters();
+  const search = useContentSearch({
+    query: filters.query,
+    content_type: filters.contentType,
+    sort: filters.sort,
+    game_version: filters.gameVersion,
+    loader: filters.loader,
+    categories: filters.categories,
+  });
+  const tabKey = tabKeyOf(filters.contentType);
+  const notConfigured = search.isError && toAppError(search.error).code === "NotConfigured";
+  const hits = search.data?.pages.flatMap((page) => page.hits) ?? [];
+  const total = search.data?.pages[0]?.total_hits ?? 0;
 
   const providerOptions: SegmentOption<Provider>[] = [
     { value: "modrinth", label: t("content:provider.modrinth") },
@@ -40,40 +87,103 @@ export function ContentPage() {
   return (
     <Page>
       <Tabs
-        value={type}
+        value={tabKey}
         onValueChange={(value) => {
-          if (isContentType(value)) setType(value);
+          const tab = TABS.find((entry) => entry.key === value);
+          if (tab !== undefined) filters.setContentType(tab.type);
         }}
       >
         <TabsList aria-label={t("content:tabs.label")}>
-          {CONTENT_TYPES.map((key) => (
-            <TabsTrigger key={key} value={key}>
-              {t(`content:tabs.${key}`)}
+          {TABS.map((tab) => (
+            <TabsTrigger key={tab.key} value={tab.key}>
+              {t(`content:tabs.${tab.key}` as "content:tabs.mods")}
             </TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
       <PageToolbar>
-        <Gated feature="content">
-          <SearchInput
-            key={type}
-            placeholder={t(`content:searchPlaceholder.${type}`)}
-            className="w-96"
-            claimShortcut
-          />
-        </Gated>
+        <SearchInput
+          key={filters.contentType}
+          placeholder={t(`content:searchPlaceholder.${tabKey}` as "content:searchPlaceholder.mods")}
+          defaultValue={filters.query}
+          onSearch={filters.setQuery}
+          className="w-96"
+          claimShortcut
+        />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="secondary" icon={<ArrowDownUp size={15} strokeWidth={1.75} />}>
+              {t(`content:sort.${filters.sort}`)}
+              <ChevronDown size={14} strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" aria-label={t("content:sort.label")}>
+            {SORTS.map((sort) => (
+              <DropdownMenuItem
+                key={sort}
+                onSelect={() => {
+                  filters.setSort(sort);
+                }}
+                className={sort === filters.sort ? "text-primary" : undefined}
+              >
+                {t(`content:sort.${sort}`)}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
         <div className="flex-1" />
         <SegmentedControl
           label={t("content:provider.label")}
-          value={provider}
+          value="modrinth"
           options={providerOptions}
-          onChange={setProvider}
-          disabled={!isFeatureEnabled("content")}
+          onChange={() => undefined}
         />
       </PageToolbar>
-      <div className="flex flex-1 items-center justify-center">
-        <FeatureUnavailable feature="content" />
-      </div>
+
+      {search.isSuccess && (
+        <div className="flex items-baseline gap-2 text-small">
+          <span className="font-display text-[15px] text-text-1">
+            {t("content:results.count", { value: formatNumber(total, i18n.language) })}
+          </span>
+          <span className="text-text-3">{t("content:results.source")}</span>
+        </div>
+      )}
+
+      {notConfigured && <NotConfiguredNotice service="Modrinth" variable="NYRON_CONTACT" />}
+      {search.isError && !notConfigured && (
+        <QueryErrorState error={search.error} onRetry={() => void search.refetch()} />
+      )}
+      {search.isPending && (
+        <ul className="flex flex-col gap-2">
+          {Array.from({ length: 5 }, (_, i) => (
+            <ResultSkeleton key={i} />
+          ))}
+        </ul>
+      )}
+      {search.isSuccess && hits.length === 0 && (
+        <EmptyState
+          icon={<SearchX size={22} strokeWidth={1.75} />}
+          title={t("content:results.empty")}
+          description={t("content:results.emptyHint")}
+        />
+      )}
+      {hits.length > 0 && (
+        <ul className="flex flex-col gap-2">
+          {hits.map((hit) => (
+            <ContentCard key={hit.id} hit={hit} />
+          ))}
+        </ul>
+      )}
+      {search.hasNextPage && (
+        <Button
+          variant="secondary"
+          className="self-center"
+          loading={search.isFetchingNextPage}
+          onClick={() => void search.fetchNextPage()}
+        >
+          {t("content:results.loadMore")}
+        </Button>
+      )}
     </Page>
   );
 }

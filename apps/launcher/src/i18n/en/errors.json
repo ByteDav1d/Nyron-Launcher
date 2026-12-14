@@ -5,5 +5,6 @@
   "InvalidSettings": "This value is invalid and was not saved.",
   "NotAllowed": "This action is not allowed.",
   "OpenFailed": "Windows could not open the folder or link.",
-  "Network": "No connection. Check your internet connection and try again."
+  "Network": "No connection. Check your internet connection and try again.",
+  "NotConfigured": "This feature is not set up in this build."
 }

@@ -27,7 +27,10 @@
     "retry": "Erneut versuchen",
     "copyDetails": "Details kopieren",
     "clearSearch": "Suche leeren",
-    "more": "Weitere Optionen"
+    "more": "Weitere Optionen",
+    "showAll": "Alle anzeigen",
+    "openExternal": "Im Browser öffnen",
+    "refresh": "Aktualisieren"
   },
   "window": {
     "minimize": "Minimieren",
@@ -73,5 +76,10 @@
     "description": "Diese Ansicht konnte nicht angezeigt werden. Lade sie neu; hilft das nicht, öffne die Launcher-Logs unter Einstellungen → Erweitert.",
     "reload": "Neu laden"
   },
-  "loading": "Wird geladen …"
+  "loading": "Wird geladen …",
+  "notConfigured": {
+    "title": "{{service}} ist nicht eingerichtet",
+    "dev": "Trage {{variable}} in die .env-Datei ein und starte den Launcher neu.",
+    "release": "{{service}} ist in diesem Build nicht verfügbar."
+  }
 }

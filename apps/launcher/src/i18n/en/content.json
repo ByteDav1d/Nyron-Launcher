@@ -26,6 +26,43 @@
     "categories": "Categories",
     "loaders": "Loaders",
     "environment": "Environment",
-    "reset": "Reset filters"
+    "reset": "Reset filters",
+    "allVersions": "All versions",
+    "anyLoader": "Any",
+    "active": "{{count}} active",
+    "headers": {
+      "categories": "Categories",
+      "features": "Features",
+      "resolutions": "Resolution",
+      "performance impact": "Performance impact"
+    }
+  },
+  "sort": {
+    "label": "Sort",
+    "relevance": "Relevance",
+    "downloads": "Downloads",
+    "follows": "Followers",
+    "newest": "Newest",
+    "updated": "Updated"
+  },
+  "results": {
+    "count": "{{value}} results",
+    "source": "on Modrinth",
+    "by": "by {{author}}",
+    "downloads": "{{value}} downloads",
+    "follows": "{{value}} followers",
+    "updated": "updated {{when}}",
+    "upTo": "up to {{version}}",
+    "install": "Install",
+    "open": "View on Modrinth",
+    "loadMore": "Load more",
+    "empty": "No results",
+    "emptyHint": "Change the search term or the filters."
+  },
+  "loaders": {
+    "fabric": "Fabric",
+    "quilt": "Quilt",
+    "neoforge": "NeoForge",
+    "forge": "Forge"
   }
 }

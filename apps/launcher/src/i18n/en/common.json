@@ -27,7 +27,10 @@
     "retry": "Try again",
     "copyDetails": "Copy details",
     "clearSearch": "Clear search",
-    "more": "More options"
+    "more": "More options",
+    "showAll": "Show all",
+    "openExternal": "Open in browser",
+    "refresh": "Refresh"
   },
   "window": {
     "minimize": "Minimize",
@@ -73,5 +76,10 @@
     "description": "This view could not be displayed. Reload it; if that does not help, open the launcher logs under Settings → Advanced.",
     "reload": "Reload"
   },
-  "loading": "Loading …"
+  "loading": "Loading …",
+  "notConfigured": {
+    "title": "{{service}} is not set up",
+    "dev": "Add {{variable}} to the .env file and restart the launcher.",
+    "release": "{{service}} is not available in this build."
+  }
 }

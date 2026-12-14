@@ -11,7 +11,12 @@ use nyron_core::task::{Progress, TaskInfo, TaskKind, TaskState};
 use ts_rs::{Config, TS};
 
 use crate::commands::app::AppInfo;
-use crate::commands::system::OpenTarget;
+use crate::commands::content::{
+    ContentCategory, ContentHit, ContentSearchRequest, ContentSearchResult, ContentSort,
+    ContentType,
+};
+use crate::commands::game::{MinecraftVersion, MinecraftVersionKind, MinecraftVersions};
+use crate::commands::system::{OpenTarget, SystemInfo};
 use crate::error::{AppError, ErrorCode};
 use crate::features::FEATURES;
 
@@ -45,6 +50,20 @@ pub fn render() -> String {
     out.push_str("\n// ---- App / system ----\n");
     out.push_str(&decl::<AppInfo>(&cfg));
     out.push_str(&decl::<OpenTarget>(&cfg));
+    out.push_str(&decl::<SystemInfo>(&cfg));
+
+    out.push_str("\n// ---- Minecraft versions ----\n");
+    out.push_str(&decl::<MinecraftVersionKind>(&cfg));
+    out.push_str(&decl::<MinecraftVersion>(&cfg));
+    out.push_str(&decl::<MinecraftVersions>(&cfg));
+
+    out.push_str("\n// ---- Content (Modrinth) ----\n");
+    out.push_str(&decl::<ContentType>(&cfg));
+    out.push_str(&decl::<ContentSort>(&cfg));
+    out.push_str(&decl::<ContentSearchRequest>(&cfg));
+    out.push_str(&decl::<ContentHit>(&cfg));
+    out.push_str(&decl::<ContentSearchResult>(&cfg));
+    out.push_str(&decl::<ContentCategory>(&cfg));
 
     out.push_str("\n// ---- Errors ----\n");
     out.push_str(&decl::<ErrorCode>(&cfg));

@@ -14,9 +14,13 @@ const FORWARDED: &[&str] = &["NYRON_CONTACT", "NYRON_MSA_CLIENT_ID"];
 /// `capabilities/default.json` must grant explicitly.
 const COMMANDS: &[&str] = &[
     "app_info",
+    "content_categories",
+    "content_search",
+    "minecraft_versions",
     "settings_get",
     "settings_update",
     "system_open_path",
+    "system_info",
     "system_open_url",
 ];
 

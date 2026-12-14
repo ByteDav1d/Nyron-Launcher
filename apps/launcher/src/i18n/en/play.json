@@ -25,6 +25,48 @@
     "signIn": "Microsoft account"
   },
   "status": {
-    "account": "Account"
+    "account": "Account",
+    "minecraft": "Minecraft"
+  },
+  "hero": {
+    "newRelease": "New: Minecraft {{version}}",
+    "released": "released {{when}}"
+  },
+  "cards": {
+    "minecraft": {
+      "title": "Minecraft",
+      "latestRelease": "Latest version",
+      "latestSnapshot": "Latest snapshot",
+      "allVersions": "All versions",
+      "stale": "Offline – as of {{when}}",
+      "count": "{{count}} versions at Mojang"
+    },
+    "modrinth": {
+      "title": "Popular on Modrinth",
+      "subtitle": "Most downloaded modpacks",
+      "discover": "Discover content",
+      "downloads": "{{value}} downloads",
+      "empty": "No results right now."
+    },
+    "system": {
+      "title": "Your system",
+      "memory": "Memory",
+      "disk": "Drive {{drive}}",
+      "of": "{{used}} of {{total}}",
+      "cpu": "{{cores}} cores · {{threads}} threads",
+      "threads": "{{threads}} threads",
+      "recommendation": "Recommended for Minecraft: {{gib}} GB",
+      "hint": "Rule of thumb: a quarter of your memory, 2–8 GB."
+    }
+  },
+  "history": {
+    "title": "Minecraft updates",
+    "release": "Release",
+    "snapshot": "Snapshot",
+    "old_beta": "Beta",
+    "old_alpha": "Alpha",
+    "unknown": "Other",
+    "updated": "As of {{when}}",
+    "refresh": "Refresh version list"
   }
 }

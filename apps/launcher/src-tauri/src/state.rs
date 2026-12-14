@@ -1,12 +1,24 @@
 //! Application state shared by all commands.
 
+use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
+use nyron_content::modrinth::{Category, ModrinthClient, SearchQuery, SearchResponse};
 use nyron_core::event::EventSink;
 use nyron_core::logging::LogGuard;
 use nyron_core::paths::DataDirs;
 use nyron_core::settings::SettingsStore;
 use nyron_core::task::TaskManager;
+use nyron_game::manifest::LoadedManifest;
+use tokio::sync::Mutex;
+
+/// How long the version manifest is reused before asking Mojang again.
+pub const MANIFEST_TTL: Duration = Duration::from_mins(10);
+/// How long a Modrinth search page is reused (rate limit, `PROJECT_BRIEF` 3.7).
+pub const SEARCH_TTL: Duration = Duration::from_mins(5);
+/// Upper bound of cached search pages.
+const SEARCH_CACHE_CAPACITY: usize = 64;
 
 /// Services and configuration available to every command via `tauri::State<AppState>`.
 #[derive(Debug)]
@@ -20,7 +32,43 @@ pub struct AppState {
         reason = "consumed by installation commands from Phase 2 on"
     )]
     pub tasks: TaskManager,
+    /// Shared HTTP client (User-Agent, timeouts).
+    pub http: reqwest::Client,
+    /// Modrinth client; `None` without a configured contact (`NYRON_CONTACT`).
+    pub modrinth: Option<ModrinthClient>,
+    pub caches: Caches,
     _log_guard: Option<LogGuard>,
+}
+
+/// In-memory caches of remote data.
+#[derive(Debug, Default)]
+pub struct Caches {
+    pub manifest: Mutex<Option<(Instant, Arc<LoadedManifest>)>>,
+    pub search: Mutex<HashMap<SearchQuery, (Instant, Arc<SearchResponse>)>>,
+    pub categories: Mutex<Option<Arc<Vec<Category>>>>,
+}
+
+impl Caches {
+    /// Returns a fresh cached search page.
+    pub async fn search_get(&self, query: &SearchQuery) -> Option<Arc<SearchResponse>> {
+        let cache = self.search.lock().await;
+        cache
+            .get(query)
+            .filter(|(at, _)| at.elapsed() < SEARCH_TTL)
+            .map(|(_, page)| Arc::clone(page))
+    }
+
+    /// Stores a search page, dropping expired entries (or everything) when full.
+    pub async fn search_put(&self, query: SearchQuery, page: Arc<SearchResponse>) {
+        let mut cache = self.search.lock().await;
+        if cache.len() >= SEARCH_CACHE_CAPACITY {
+            cache.retain(|_, (at, _)| at.elapsed() < SEARCH_TTL);
+            if cache.len() >= SEARCH_CACHE_CAPACITY {
+                cache.clear();
+            }
+        }
+        cache.insert(query, (Instant::now(), page));
+    }
 }
 
 impl AppState {
@@ -28,14 +76,20 @@ impl AppState {
         dirs: DataDirs,
         settings: SettingsStore,
         events: Arc<dyn EventSink>,
+        http: reqwest::Client,
+        contact_configured: bool,
         log_guard: Option<LogGuard>,
     ) -> Self {
         let tasks = TaskManager::new(Arc::clone(&events));
+        let modrinth = contact_configured.then(|| ModrinthClient::new(http.clone()));
         Self {
             dirs,
             settings,
             events,
             tasks,
+            http,
+            modrinth,
+            caches: Caches::default(),
             _log_guard: log_guard,
         }
     }

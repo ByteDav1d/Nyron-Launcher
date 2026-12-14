@@ -13,8 +13,12 @@
     "core:window:allow-start-dragging",
     "core:window:allow-close",
     "allow-app-info",
+    "allow-content-categories",
+    "allow-content-search",
+    "allow-minecraft-versions",
     "allow-settings-get",
     "allow-settings-update",
+    "allow-system-info",
     "allow-system-open-path",
     "allow-system-open-url"
   ]

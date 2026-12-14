@@ -5,7 +5,18 @@
 import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
 
-import type { AppError, AppInfo, ErrorCode, OpenTarget, Settings } from "./bindings";
+import type {
+  AppError,
+  AppInfo,
+  ContentCategory,
+  ContentSearchRequest,
+  ContentSearchResult,
+  ErrorCode,
+  MinecraftVersions,
+  OpenTarget,
+  Settings,
+  SystemInfo,
+} from "./bindings";
 
 const ERROR_CODES: readonly ErrorCode[] = [
   "Internal",
@@ -15,6 +26,7 @@ const ERROR_CODES: readonly ErrorCode[] = [
   "NotAllowed",
   "OpenFailed",
   "Network",
+  "NotConfigured",
 ];
 
 function isErrorCode(value: unknown): value is ErrorCode {
@@ -55,4 +67,10 @@ export const commands = {
   settingsUpdate: (settings: Settings) => call<Settings>("settings_update", { settings }),
   openPath: (target: OpenTarget) => call<null>("system_open_path", { target }),
   openUrl: (url: string) => call<null>("system_open_url", { url }),
+  systemInfo: () => call<SystemInfo>("system_info"),
+  minecraftVersions: (refresh = false) =>
+    call<MinecraftVersions>("minecraft_versions", { refresh }),
+  contentSearch: (request: ContentSearchRequest) =>
+    call<ContentSearchResult>("content_search", { request }),
+  contentCategories: () => call<ContentCategory[]>("content_categories"),
 };

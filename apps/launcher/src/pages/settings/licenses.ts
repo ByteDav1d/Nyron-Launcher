@@ -6,6 +6,7 @@ export const OSS_COMPONENTS: readonly { name: string; license: string }[] = [
   { name: "Tauri", license: "MIT / Apache-2.0" },
   { name: "Tokio", license: "MIT" },
   { name: "reqwest", license: "MIT / Apache-2.0" },
+  { name: "sysinfo", license: "MIT" },
   { name: "serde", license: "MIT / Apache-2.0" },
   { name: "tracing", license: "MIT" },
   { name: "React", license: "MIT" },

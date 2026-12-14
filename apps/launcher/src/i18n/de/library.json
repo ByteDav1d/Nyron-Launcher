@@ -11,7 +11,24 @@
     "slim": "Slim",
     "model": "Modell",
     "apply": "Anwenden",
-    "active": "Aktiv"
+    "active": "Aktiv",
+    "libraryTitle": "Deine Bibliothek",
+    "guide": {
+      "title": "Gut zu wissen",
+      "format": {
+        "title": "Format",
+        "text": "PNG mit 64 × 64 Pixeln (ältere Skins 64 × 32)."
+      },
+      "model": {
+        "title": "Classic oder Slim",
+        "text": "Classic hat 4 Pixel breite Arme, Slim 3 Pixel. Das Modell wählst du beim Hochladen."
+      },
+      "where": {
+        "title": "Wo er gilt",
+        "text": "Ein angewendeter Skin gilt für dein Minecraft-Konto – auf jedem Server und in jedem Launcher."
+      }
+    },
+    "previewSignedOut": "Neutrales Modell – nach der Anmeldung siehst du hier deinen Skin."
   },
   "capes": {
     "title": "Capes",

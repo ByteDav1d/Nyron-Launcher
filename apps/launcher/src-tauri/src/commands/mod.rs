@@ -7,5 +7,7 @@
 #![allow(clippy::needless_pass_by_value)]
 
 pub mod app;
+pub mod content;
+pub mod game;
 pub mod settings;
 pub mod system;

@@ -29,9 +29,67 @@ build_date: string | null, debug_build: boolean, identifier: string, os: string,
  */
 user_agent_contact_configured: boolean, };
 export type OpenTarget = "data_dir" | "logs_dir";
+export type SystemInfo = { os_name: string | null, os_version: string | null, cpu_name: string | null, cpu_threads: number, cpu_cores: number | null, 
+/**
+ * Bytes.
+ */
+memory_total: number, 
+/**
+ * Bytes.
+ */
+memory_available: number, 
+/**
+ * Drive that holds the data folder, e.g. `C:\`.
+ */
+data_drive: string | null, 
+/**
+ * Bytes.
+ */
+data_drive_total: number | null, 
+/**
+ * Bytes.
+ */
+data_drive_available: number | null, };
+
+// ---- Minecraft versions ----
+export type MinecraftVersionKind = "release" | "snapshot" | "old_beta" | "old_alpha" | "unknown";
+export type MinecraftVersion = { id: string, kind: MinecraftVersionKind, 
+/**
+ * RFC 3339 release timestamp.
+ */
+release_time: string, };
+export type MinecraftVersions = { latest_release: string, latest_snapshot: string, versions: Array<MinecraftVersion>, 
+/**
+ * Unix seconds of the last successful contact with Mojang.
+ */
+fetched_at: number, 
+/**
+ * `true` when Mojang was unreachable and a cached list is shown.
+ */
+stale: boolean, };
+
+// ---- Content (Modrinth) ----
+export type ContentType = "mod" | "modpack" | "resourcepack" | "shader" | "datapack";
+export type ContentSort = "relevance" | "downloads" | "follows" | "newest" | "updated";
+export type ContentSearchRequest = { query: string, content_type: ContentType, sort: ContentSort, offset: number, limit: number, game_version: string | null, loader: string | null, categories: Array<string>, };
+export type ContentHit = { id: string, slug: string, content_type: string, title: string, author: string, description: string, categories: Array<string>, 
+/**
+ * Newest supported Minecraft version, if any.
+ */
+newest_game_version: string | null, downloads: number, follows: number, icon_url: string | null, 
+/**
+ * RFC 3339 timestamp of the last update.
+ */
+updated: string, client_side: string | null, server_side: string | null, 
+/**
+ * Project page on modrinth.com.
+ */
+page_url: string, };
+export type ContentSearchResult = { hits: Array<ContentHit>, offset: number, limit: number, total_hits: number, };
+export type ContentCategory = { name: string, content_type: string, header: string, };
 
 // ---- Errors ----
-export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network";
+export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured";
 export type AppError = { code: ErrorCode, message: string, details: string | null, retryable: boolean, };
 
 // ---- Event names (nyron_core::event::names) ----

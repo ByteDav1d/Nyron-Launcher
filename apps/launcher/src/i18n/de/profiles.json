@@ -23,5 +23,41 @@
     "notFoundTitle": "Profil nicht gefunden",
     "notFoundDescription": "Dieses Profil gibt es nicht (mehr).",
     "backToList": "Zu den Profilen"
+  },
+  "guide": {
+    "title": "So legst du los",
+    "step1": {
+      "title": "Version wählen",
+      "text": "Jede Minecraft-Version von Mojang – Releases, Snapshots, Beta und Alpha."
+    },
+    "step2": {
+      "title": "Profil anpassen",
+      "text": "Name, Symbol, Arbeitsspeicher und auf Wunsch ein Mod-Loader."
+    },
+    "step3": {
+      "title": "Spielen",
+      "text": "Nyron lädt die Spieldateien direkt von Mojang und startet das Spiel."
+    }
+  },
+  "versions": {
+    "title": "Minecraft-Versionen",
+    "filterLabel": "Versionsart",
+    "release": "Releases",
+    "snapshot": "Snapshots",
+    "old": "Beta & Alpha",
+    "search": "Version suchen …",
+    "count": "{{count}} Versionen",
+    "latest": "Neueste",
+    "createWith": "Profil mit {{version}} erstellen",
+    "showMore": "Weitere anzeigen",
+    "noMatch": "Keine Version passt zu „{{query}}“."
+  },
+  "overview": {
+    "title": "Versionen bei Mojang",
+    "releases": "Releases",
+    "snapshots": "Snapshots",
+    "old": "Beta & Alpha",
+    "oldest": "Älteste Version",
+    "newest": "Neueste Version"
   }
 }

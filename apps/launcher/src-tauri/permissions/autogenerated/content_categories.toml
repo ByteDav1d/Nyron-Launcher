@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-content-categories"
+description = "Enables the content_categories command without any pre-configured scope."
+commands.allow = ["content_categories"]
+
+[[permission]]
+identifier = "deny-content-categories"
+description = "Denies the content_categories command without any pre-configured scope."
+commands.deny = ["content_categories"]

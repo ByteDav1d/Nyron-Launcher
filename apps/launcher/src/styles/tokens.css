@@ -43,6 +43,11 @@
   --nyr-radius-sm: 2px;
   --nyr-radius-md: 4px;
 
+  /* Depth */
+  --nyr-highlight: rgb(255 255 255 / 0.05);
+  --nyr-shadow-panel: 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --nyr-hero-fade: rgb(11 8 18 / 0.92);
+
   /* Effects */
   --nyr-glow: 0 0 0 1px var(--nyr-primary), 0 0 18px var(--nyr-primary-glow);
   --nyr-raise-primary: inset 0 -2px 0 var(--nyr-primary);

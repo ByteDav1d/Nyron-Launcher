@@ -24,6 +24,8 @@ pub enum ErrorCode {
     OpenFailed,
     /// A network request failed.
     Network,
+    /// A required build-time configuration value is missing (e.g. `NYRON_CONTACT`).
+    NotConfigured,
 }
 
 /// Serializable error returned by every command.
@@ -82,6 +84,24 @@ impl From<CoreError> for AppError {
             error.retryable()
         } else {
             error
+        }
+    }
+}
+
+impl From<nyron_game::GameError> for AppError {
+    fn from(err: nyron_game::GameError) -> Self {
+        match err {
+            nyron_game::GameError::Core(core) => core.into(),
+            other => Self::new(ErrorCode::Network, other.to_string()).retryable(),
+        }
+    }
+}
+
+impl From<nyron_content::ContentError> for AppError {
+    fn from(err: nyron_content::ContentError) -> Self {
+        match err {
+            nyron_content::ContentError::Core(core) => core.into(),
+            other => Self::new(ErrorCode::Network, other.to_string()).retryable(),
         }
     }
 }
