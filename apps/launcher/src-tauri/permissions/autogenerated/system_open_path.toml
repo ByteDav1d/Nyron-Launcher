@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-open-path"
+description = "Enables the system_open_path command without any pre-configured scope."
+commands.allow = ["system_open_path"]
+
+[[permission]]
+identifier = "deny-system-open-path"
+description = "Denies the system_open_path command without any pre-configured scope."
+commands.deny = ["system_open_path"]

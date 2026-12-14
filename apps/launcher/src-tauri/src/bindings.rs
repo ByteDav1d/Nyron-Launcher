@@ -1,0 +1,92 @@
+//! Generates `apps/launcher/src/lib/ipc/bindings.ts` from the Rust types (ts-rs).
+//!
+//! Regenerate with `pnpm bindings` (runs the `export_bindings` test). CI regenerates the file
+//! and fails if it differs from the committed version. See ADR 0003.
+
+use std::fmt::Write as _;
+
+use nyron_core::event::names;
+use nyron_core::settings::{AnimationMode, CloseBehavior, Language, Settings};
+use nyron_core::task::{Progress, TaskInfo, TaskKind, TaskState};
+use ts_rs::{Config, TS};
+
+use crate::commands::app::AppInfo;
+use crate::commands::system::OpenTarget;
+use crate::error::{AppError, ErrorCode};
+use crate::features::FEATURES;
+
+const HEADER: &str = "\
+// GENERATED FILE - DO NOT EDIT BY HAND.
+// Source: apps/launcher/src-tauri/src/bindings.rs (ts-rs). Regenerate with `pnpm bindings`.
+/* eslint-disable */
+";
+
+fn decl<T: TS>(cfg: &Config) -> String {
+    format!("export {}\n", T::decl(cfg))
+}
+
+/// Renders the complete bindings file.
+pub fn render() -> String {
+    let cfg = Config::new().with_large_int("number");
+    let mut out = String::from(HEADER);
+
+    out.push_str("\n// ---- Settings ----\n");
+    out.push_str(&decl::<Language>(&cfg));
+    out.push_str(&decl::<CloseBehavior>(&cfg));
+    out.push_str(&decl::<AnimationMode>(&cfg));
+    out.push_str(&decl::<Settings>(&cfg));
+
+    out.push_str("\n// ---- Tasks ----\n");
+    out.push_str(&decl::<TaskKind>(&cfg));
+    out.push_str(&decl::<TaskState>(&cfg));
+    out.push_str(&decl::<Progress>(&cfg));
+    out.push_str(&decl::<TaskInfo>(&cfg));
+
+    out.push_str("\n// ---- App / system ----\n");
+    out.push_str(&decl::<AppInfo>(&cfg));
+    out.push_str(&decl::<OpenTarget>(&cfg));
+
+    out.push_str("\n// ---- Errors ----\n");
+    out.push_str(&decl::<ErrorCode>(&cfg));
+    out.push_str(&decl::<AppError>(&cfg));
+
+    out.push_str("\n// ---- Event names (nyron_core::event::names) ----\n");
+    out.push_str("export const EVENTS = {\n");
+    for (key, name) in names::ALL {
+        let _ = writeln!(out, "  {key}: \"{name}\",");
+    }
+    out.push_str("} as const;\n");
+    out.push_str("export type EventName = (typeof EVENTS)[keyof typeof EVENTS];\n");
+
+    out.push_str("\n// ---- Feature flags (src-tauri/src/features.rs) ----\n");
+    out.push_str("export const FEATURES = {\n");
+    for feature in FEATURES {
+        let _ = writeln!(
+            out,
+            "  {}: {{ enabled: {}, phase: {} }},",
+            feature.key, feature.enabled, feature.phase
+        );
+    }
+    out.push_str("} as const;\n");
+    out.push_str("export type FeatureKey = keyof typeof FEATURES;\n");
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    /// Writes the bindings file (only when its content changed, to avoid needless reloads).
+    #[test]
+    fn export_bindings() {
+        let target = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../src/lib/ipc/bindings.ts");
+        let rendered = super::render();
+        let current = std::fs::read_to_string(&target).unwrap_or_default();
+        if current.replace("\r\n", "\n") != rendered {
+            std::fs::create_dir_all(target.parent().unwrap()).unwrap();
+            std::fs::write(&target, &rendered).unwrap();
+        }
+        assert!(rendered.contains("export type Settings"));
+        assert!(rendered.contains("settings://changed"));
+    }
+}

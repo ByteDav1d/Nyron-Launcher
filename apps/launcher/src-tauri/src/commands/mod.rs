@@ -1,0 +1,11 @@
+//! IPC commands. Every command: validate input → call core → map result/error.
+//!
+//! New commands must also be listed in `build.rs` (`COMMANDS`) and granted in
+//! `capabilities/default.json`, and get a typed wrapper in `src/lib/ipc/commands.ts`.
+
+// Tauri injects `AppHandle`, `State` and deserialised arguments by value; borrowing is impossible.
+#![allow(clippy::needless_pass_by_value)]
+
+pub mod app;
+pub mod settings;
+pub mod system;

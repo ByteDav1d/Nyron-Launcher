@@ -1,0 +1,15 @@
+NYRON CLIENT
+
+KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT VON MOJANG ODER MICROSOFT GENEHMIGT ODER MIT MOJANG ODER MICROSOFT VERBUNDEN.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+---
+
+Deutsch:
+Nyron Client ist ein Launcher für Minecraft: Java Edition. Zum Spielen wird ein Microsoft-Konto benötigt, das Minecraft: Java Edition besitzt. Spieldateien werden ausschließlich von den offiziellen Servern von Mojang geladen. Nyron Client sendet ohne deine ausdrückliche Zustimmung keine Nutzungsdaten (keine Telemetrie).
+
+English:
+Nyron Client is a launcher for Minecraft: Java Edition. Playing requires a Microsoft account that owns Minecraft: Java Edition. Game files are downloaded exclusively from Mojang's official servers. Nyron Client does not send usage data without your explicit consent (no telemetry).
+
+"Minecraft" is a trademark of Mojang Synergies AB.

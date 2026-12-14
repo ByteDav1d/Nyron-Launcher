@@ -1,0 +1,118 @@
+//! Tauri application layer of Nyron Client.
+//!
+//! Only this crate knows Tauri. Commands are thin adapters: validate input, call a core crate,
+//! map the result. All business logic lives in `crates/`.
+
+pub mod bindings;
+mod commands;
+pub mod error;
+mod events;
+pub mod features;
+mod state;
+mod tray;
+
+use std::sync::Arc;
+
+use nyron_core::logging::init_logging;
+use nyron_core::paths::DataDirs;
+use nyron_core::settings::{CloseBehavior, SettingsStore};
+use tauri::{Manager, WindowEvent};
+use tauri_plugin_window_state::StateFlags;
+
+use crate::events::TauriEventSink;
+use crate::state::AppState;
+
+/// Label of the single main window (see `tauri.conf.json`).
+pub const MAIN_WINDOW: &str = "main";
+
+/// Starts the launcher.
+pub fn run() {
+    let dirs = match DataDirs::resolve() {
+        Ok(dirs) => dirs,
+        Err(err) => {
+            eprintln!("Nyron Client cannot start: {err}");
+            std::process::exit(1);
+        }
+    };
+    if let Err(err) = dirs.ensure_base_dirs() {
+        eprintln!("Nyron Client cannot create its data folder: {err}");
+        std::process::exit(1);
+    }
+    let log_guard = match init_logging(&dirs.logs_dir(), cfg!(debug_assertions)) {
+        Ok(guard) => Some(guard),
+        Err(err) => {
+            eprintln!("file logging disabled: {err}");
+            None
+        }
+    };
+    tracing::info!(
+        "starting Nyron Client {} (data: {})",
+        env!("CARGO_PKG_VERSION"),
+        dirs.root().display()
+    );
+    match dirs.clean_tmp() {
+        Ok(0) => {}
+        Ok(count) => tracing::debug!("removed {count} leftover temporary entries"),
+        Err(err) => tracing::warn!("could not clean tmp folder: {err}"),
+    }
+
+    let loaded = match SettingsStore::load(dirs.settings_file()) {
+        Ok(loaded) => loaded,
+        Err(err) => {
+            tracing::error!("cannot load settings: {err}");
+            eprintln!("Nyron Client cannot load its settings: {err}");
+            std::process::exit(1);
+        }
+    };
+    if let Some(backup) = &loaded.recovered_from {
+        // VERIFY: surface this as a notification once the notification centre exists (Phase 6).
+        tracing::warn!(
+            "settings were damaged and reset; original kept at {}",
+            backup.display()
+        );
+    }
+    let settings = loaded.store;
+
+    let result = tauri::Builder::default()
+        // Must be registered first so a second start only focuses the running window.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            tray::show_main_window(app);
+        }))
+        .plugin(
+            tauri_plugin_window_state::Builder::default()
+                .with_state_flags(
+                    StateFlags::all() & !StateFlags::DECORATIONS & !StateFlags::VISIBLE,
+                )
+                .build(),
+        )
+        .plugin(tauri_plugin_opener::init())
+        .setup(move |app| {
+            let sink = Arc::new(TauriEventSink::new(app.handle().clone()));
+            app.manage(AppState::new(dirs, settings, sink, log_guard));
+            Ok(())
+        })
+        .on_window_event(|window, event| {
+            if window.label() != MAIN_WINDOW {
+                return;
+            }
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                let state = window.state::<AppState>();
+                if state.settings.get().close_behavior == CloseBehavior::MinimizeToTray {
+                    api.prevent_close();
+                    tray::hide_to_tray(window.app_handle());
+                }
+            }
+        })
+        .invoke_handler(tauri::generate_handler![
+            commands::app::app_info,
+            commands::settings::settings_get,
+            commands::settings::settings_update,
+            commands::system::system_open_path,
+            commands::system::system_open_url,
+        ])
+        .run(tauri::generate_context!());
+
+    if let Err(err) = result {
+        tracing::error!("launcher terminated with an error: {err}");
+    }
+}
