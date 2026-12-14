@@ -2,6 +2,7 @@ import { FolderOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/Button";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAppInfo } from "@/features/app/queries";
 
@@ -10,7 +11,7 @@ import { useOpenTarget } from "./useOpenTarget";
 
 export function StorageSection() {
   const { t } = useTranslation("settings");
-  const { data: info } = useAppInfo();
+  const { data: info, error, refetch } = useAppInfo();
   const open = useOpenTarget();
   return (
     <SettingsSection title={t("sections.storage")}>
@@ -31,6 +32,8 @@ export function StorageSection() {
           <code className="selectable block truncate rounded-sm bg-bg-1 px-3 py-2 font-mono text-small text-text-2" title={info.data_dir}>
             {info.data_dir}
           </code>
+        ) : error ? (
+          <QueryErrorState error={error} onRetry={() => void refetch()} />
         ) : (
           <Skeleton className="h-8" />
         )}

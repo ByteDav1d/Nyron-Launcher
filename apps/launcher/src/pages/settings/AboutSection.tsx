@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import logo from "@/assets/brand/nyron-logo.png";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAppInfo } from "@/features/app/queries";
 import { formatDateTime } from "@/lib/format";
@@ -19,7 +20,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 
 export function AboutSection() {
   const { t, i18n } = useTranslation(["settings", "common"]);
-  const { data: info } = useAppInfo();
+  const { data: info, error, refetch } = useAppInfo();
   const unknown = t("settings:about.unknown");
 
   return (
@@ -48,6 +49,8 @@ export function AboutSection() {
             <InfoRow label={t("settings:about.identifier")} value={info.identifier} />
             <InfoRow label={t("settings:about.platform")} value={`${info.os} ${info.arch}`} />
           </dl>
+        ) : error ? (
+          <QueryErrorState error={error} onRetry={() => void refetch()} />
         ) : (
           <Skeleton className="h-40" />
         )}

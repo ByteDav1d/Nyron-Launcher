@@ -16,7 +16,7 @@ export function PlayPage() {
           <img src={logo} alt="" className="size-5" draggable={false} />
           <span className="font-display text-[15px] text-text-1">{t("notSignedIn")}</span>
         </div>
-        <SkinViewer3D skinUrl={null} width={260} height={400} label={t("modelLabel")} className="-mt-2" />
+        <SkinViewer3D skinUrl={null} width={260} height={400} label={t("modelLabel")} className="-mt-2 drop-shadow-[0_0_28px_var(--nyr-primary-soft)]" />
         <div className="mt-2">
           <PlayButton />
         </div>

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { usePatchSettings, useSettings } from "@/features/settings/queries";
 import type { AnimationMode, CloseBehavior, Language } from "@/lib/ipc/bindings";
@@ -13,8 +14,16 @@ const ANIMATIONS: readonly AnimationMode[] = ["full", "reduced", "off"];
 
 export function GeneralSection() {
   const { t } = useTranslation(["settings", "common"]);
-  const { data: settings } = useSettings();
+  const { data: settings, error, refetch } = useSettings();
   const { patch } = usePatchSettings();
+
+  if (error) {
+    return (
+      <SettingsSection title={t("settings:sections.general")}>
+        <QueryErrorState error={error} onRetry={() => void refetch()} />
+      </SettingsSection>
+    );
+  }
 
   if (!settings) {
     return (

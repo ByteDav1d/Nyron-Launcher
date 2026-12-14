@@ -1,0 +1,76 @@
+# Roadmap
+
+Quelle: `PROJECT_BRIEF.md` Abschnitt 14. Eine Phase ist erst abgeschlossen, wenn alle Kriterien
+erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
+
+## Phase 0 – Fundament  ·  Status: umgesetzt, wartet auf Freigabe
+
+### Aufgaben
+- [x] Monorepo (Abschnitt 6), Workspace-Konfiguration, Lints, `cargo-deny`, CI-Workflow
+- [x] Pflichtdokumente (13.1), `PROJECT_BRIEF.md` = Prompt unverändert
+- [x] Design-Tokens, lokale Schriften, Grundkomponenten (Button, SplitButton, IconButton, SearchInput,
+      Tabs, SegmentedControl, Panel, Collapsible, Badge, EmptyState, Skeleton, Modal, Toast, Tooltip,
+      DropdownMenu, Popover, ProgressBar, Gated)
+- [x] App-Rahmen: rahmenloses Fenster, Titelleiste (Zurück/Vor, Name + echte Version, Screenshots,
+      Benachrichtigungen, Instanzen, Anmelden, Fensterknöpfe), Sidebar mit Kürzeln, rechte Leiste
+- [x] Alle Seiten mit ehrlichen Leerzuständen; Spielen-Seite mit Gitter, Silhouette, Namensschild,
+      Login-Button + Dialog („Noch nicht verfügbar (Phase 1)“, nur Dev-Build)
+- [x] `nyron-core`: paths, fs (atomic_write, safe_join + Tests), settings (Modell, Laden/Speichern,
+      Migration), task, event, http, Logging mit Rotation
+- [x] Tauri-Schicht: AppState, AppError, Bindings (ts-rs), Commands `app_info`, `settings_get`,
+      `settings_update`, `system_open_path`, `system_open_url`
+- [x] Einstellungen „Allgemein“ (Sprache, Schließen, Animationen) und „Über“; zusätzlich „Speicher“
+      (Datenordner öffnen) und „Erweitert“ (Logs öffnen)
+- [x] i18n Deutsch/Englisch vollständig (Test prüft gleiche Schlüssel)
+- [x] App-Icons aus dem Logo, In-App-Logo (vorläufig dieselbe Variante, siehe `assets/brand/README.md`)
+- [x] `nyron-cli paths`, `nyron-cli settings show`
+
+### Abnahme (Stand siehe `STATUS.md`)
+- [x] `pnpm install` und `pnpm dev` starten ohne Fehler und ohne Konsolenfenster
+- [x] Erststart ausgeloggt; Volltextsuche nach Begriffen aus 3.3 außerhalb `docs/` ohne Treffer
+- [ ] Navigation, Zurück/Vor, Kürzel, Fensterknöpfe, Größenänderung – **manuell durch den Nutzer bestätigen**
+- [x] Layout bei 1100 × 700 geprüft · [ ] 150 % Skalierung – **manuell bestätigen**
+- [ ] Sprache umschalten wirkt sofort und bleibt nach Neustart – **manuell bestätigen** (Backend-Persistenz per Test abgedeckt)
+- [ ] Gitter pausiert bei minimiertem Fenster / reduzierter Bewegung – **manuell bestätigen** (Logik umgesetzt)
+- [x] `pnpm tauri build` erzeugt NSIS-Installer mit Nyron-Icon, Installation pro Benutzer
+- [x] Alle Gates grün, CI-Workflow vorhanden (erster CI-Lauf erst mit Remote möglich)
+- [x] `STATUS.md`, `ROADMAP.md`, ADR 0001 geschrieben
+
+## Phase 1 – Konten
+- [ ] Microsoft-Anmeldung (Auth-Code + PKCE, Device-Code-Fallback), Kette bis Profil, Besitzprüfung
+- [ ] DPAPI-Speicherung, Refresh mit Rotation, Mehrfachkonten, Kontomenü, Konto entfernen
+- [ ] Alle Fehlerfälle aus 10.1.4 mit Meldungen; `wiremock`-Tests aller Fehlerpfade
+- [ ] Spielen-Seite eingeloggt: echter Name, 3D-Skin + Cape, Kopf in der Titelleiste
+- [ ] Abnahme: echtes Konto (nach Azure-Freigabe), Neustart behält Anmeldung, keine Tokens im Klartext
+
+## Phase 2 – Profile und Vanilla-Spielstart
+- [ ] Versionsmanifest + Cache, Profil-CRUD inkl. Gruppen, Profil-Dialog, Profilliste, Profildetails
+- [ ] Installations-Pipeline, Download-Engine, Task-Zentrale, Java-Runtimes von Mojang
+- [ ] Argumentaufbau, Start, Live-Konsole, Instanzen-Popover, Spielzeit, Absturzerkennung, Reparieren
+- [ ] Abnahme: 26.4, 1.21.11, 1.20.1, 1.16.5, 1.12.2, 1.8.9 und eine Beta starten; `--dry-run`-Snapshots
+
+## Phase 3 – Fabric und Quilt
+- [ ] Loader-Auswahl, Installation über Meta-APIs, `inheritsFrom`-Merge
+- [ ] Abnahme: Fabric/Quilt für aktuelle 26.x und 1.20.1 starten; Fabric API aus `mods/` lädt
+
+## Phase 4 – Modrinth
+- [ ] Inhalte-Seite komplett, Installation mit Abhängigkeiten, Inhaltsindex, Profil-Tab „Inhalte“
+- [ ] Hash-Identifikation, Update-Prüfung, `.mrpack`-Import/-Export
+- [ ] Abnahme: Sodium + Iris + Shaderpack; Modpack-Import; Updates erkannt; Rate-Limits beachtet
+
+## Phase 5 – Skins und Capes
+- [ ] Skin-Bibliothek, Hochladen/Anwenden/Zurücksetzen, Classic/Slim, Import, Capes-Auswahl
+
+## Phase 6 – Schnellbeitritt, Screenshots, Benachrichtigungen
+- [ ] Serverliste mit Ping/SRV/Favicon/MOTD, Quick Play, Screenshot-Galerie, Benachrichtigungszentrale
+- [ ] Hinweis bei wiederhergestellten (beschädigten) Einstellungen als Benachrichtigung
+
+## Phase 7 – NeoForge und Forge
+- [ ] Installer-Prozessoren, Versionen, Tests
+
+## Phase 8 – CurseForge
+- [ ] Anbieter-Umschalter, Suche, Installation, Fingerprints, gesperrte Downloads, Modpack-Import
+
+## Phase 9 – Release 1.0
+- [ ] Signierter Auto-Updater, Installer-Feinschliff, Code-Signing, Datenordner verschieben,
+      Java-Erkennung, Diagnose-Export, generierte vollständige Lizenzliste, Performance- und A11y-Audit
