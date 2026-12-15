@@ -36,6 +36,10 @@ pub enum ErrorCode {
     SignInDeclined,
     /// The sign-in code expired before it was used.
     SignInExpired,
+    /// The browser sign-in did not come back within five minutes.
+    SignInTimedOut,
+    /// The browser sign-in could not be started (no local port); the code sign-in still works.
+    BrowserSignInFailed,
     /// Microsoft, Xbox or Minecraft refused the sign-in for another reason (`details`).
     SignInFailed,
     /// The stored sign-in is no longer valid; the user has to sign in again.
@@ -174,6 +178,10 @@ impl From<nyron_auth::AuthError> for AppError {
             AuthError::Cancelled => Self::new(ErrorCode::Cancelled, message),
             AuthError::Declined => Self::new(ErrorCode::SignInDeclined, message),
             AuthError::CodeExpired => Self::new(ErrorCode::SignInExpired, message),
+            AuthError::TimedOut => Self::new(ErrorCode::SignInTimedOut, message),
+            AuthError::BrowserFlow(reason) => {
+                Self::new(ErrorCode::BrowserSignInFailed, message).with_details(reason)
+            }
             AuthError::ReauthRequired => Self::new(ErrorCode::ReauthRequired, message),
             AuthError::NotApproved => Self::new(ErrorCode::NotApproved, message),
             AuthError::NotOwned => Self::new(ErrorCode::NotOwned, message),
@@ -241,6 +249,11 @@ mod tests {
             (
                 AuthError::Microsoft("x".to_owned()),
                 ErrorCode::SignInFailed,
+            ),
+            (AuthError::TimedOut, ErrorCode::SignInTimedOut),
+            (
+                AuthError::BrowserFlow("no port".to_owned()),
+                ErrorCode::BrowserSignInFailed,
             ),
         ];
         for (err, code) in cases {

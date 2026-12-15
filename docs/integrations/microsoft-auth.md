@@ -1,20 +1,54 @@
 # Microsoft-Anmeldung und Minecraft-Dienste
 
-Code: `crates/nyron-auth` (`oauth.rs`, `services.rs`, `flow.rs`, `store.rs`).
+Code: `crates/nyron-auth` (`oauth.rs`, `loopback.rs`, `services.rs`, `flow.rs`, `store.rs`), Rückkehrseite
+`apps/launcher/src-tauri/src/sign_in_page.rs`.
 Geprüft am **15.12.2026** gegen
-[Microsoft Learn – Device Code Flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)
+[Microsoft Learn – Auth Code Flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow),
+[Redirect-URI-Regeln](https://learn.microsoft.com/en-us/entra/identity-platform/reply-url),
+[Device Code Flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)
 und [minecraft.wiki – Microsoft authentication](https://minecraft.wiki/w/Microsoft_authentication).
-Live geprüft: Gerätecode-Anfrage mit der echten Client-ID (Antwort 200, `expires_in` 900, `interval` 5).
+Live geprüft: Gerätecode-Anfrage mit der echten Client-ID (Antwort 200, `expires_in` 900, `interval` 5);
+Anmeldeseite mit `redirect_uri=http://localhost:<Port>` → am 15.12.2026 noch „redirect_uri is not valid“,
+weil die Umleitungs-URI in Azure fehlt (siehe unten).
 
 ## Voraussetzung
 - Eigene Azure-App, öffentlicher Client, **kein** Geheimnis, „Öffentliche Clientflows zulassen“ = Ja,
   Kontotyp „Nur persönliche Microsoft-Konten“. Client-ID aus `NYRON_MSA_CLIENT_ID` (Build-Zeit, `.env`).
 - Ohne Mojang-Freigabe (`https://aka.ms/mce-reviewappid`) antwortet `login_with_xbox` mit **403**
   → `AuthError::NotApproved` → Dialog „noch nicht freigeschaltet“. Alles davor funktioniert schon.
-- Für den späteren Browser-Ablauf (Auth-Code + PKCE) muss in Azure zusätzlich die Plattform „Mobile und
-  Desktop“ mit `http://localhost` als Umleitungs-URI eingetragen werden. Für den Gerätecode nicht nötig.
+- Für die Browser-Anmeldung (Auth-Code + PKCE) muss in Azure unter **Authentifizierung → Plattform
+  hinzufügen → Mobile und Desktopanwendungen** die benutzerdefinierte Umleitungs-URI `http://localhost`
+  eingetragen sein (genau so: `http`, ohne Port, ohne Pfad, ohne Schrägstrich am Ende). Für den
+  Gerätecode nicht nötig. Fehlt sie, zeigt Microsoft im Browser „redirect_uri is not valid“; der Dialog
+  bietet dann „Stattdessen Code verwenden“ an.
 
-## Ablauf
+## Browser-Anmeldung (primär) – Umleitungs-URI
+Ergebnis der Prüfung, die PROJECT_BRIEF 10.1.2 verlangt:
+- Bei `localhost`-Umleitungen ignoriert Entra den **Port**: Eine Registrierung `http://localhost` deckt
+  jeden zufälligen Port ab. Der **Pfad** muss dagegen exakt passen. Darum lautet die `redirect_uri`
+  `http://localhost:<Port>` ohne Pfad (nicht `/callback` wie im Brief skizziert).
+- `http://127.0.0.1` lässt sich im Portal nicht eintragen (nur über das Manifest), und ob dort der Port
+  ignoriert wird, ist nicht dokumentiert. `[::1]` wird nicht unterstützt. Also: `localhost`.
+- Browser lösen `localhost` zu `127.0.0.1` **oder** `::1` auf. Der Empfänger lauscht deshalb auf
+  `127.0.0.1:<Port>` und – wenn der PC IPv6 hat – auf `[::1]:<Port>` mit demselben Port. Beides ist
+  Loopback: keine Firewall-Abfrage, von außen nicht erreichbar.
+
+| Schritt | Anfrage | Ergebnis |
+|---|---|---|
+| B1 | Browser öffnet `GET …/consumers/oauth2/v2.0/authorize` mit `client_id`, `response_type=code`, `redirect_uri`, `response_mode=query`, `scope`, `state` (16 Zufallsbytes), `code_challenge` (S256 eines 32-Byte-Verifiers), `code_challenge_method=S256`, `prompt=select_account` | Umleitung auf `http://localhost:<Port>/?code=…&state=…` bzw. `?error=…&state=…` |
+| B2 | `POST …/token` (Form: `grant_type=authorization_code`, `client_id`, `code`, `redirect_uri`, `code_verifier`, `scope`) – ohne `Origin`-Header, ohne Geheimnis | wie 1b |
+| danach | Schritte 2–6 wie beim Gerätecode | |
+
+Regeln des Empfängers (`loopback.rs`): nur `GET /`; Anfragen ohne passenden `state` (alter Tab,
+fremde Seite) bekommen die Fehlerseite und werden sonst ignoriert; doppelte Parameter sind ungültig;
+Kopf höchstens 16 KiB, 10 s pro Verbindung; Zeitlimit 5 Minuten (`BROWSER_TIMEOUT`); Abbrechen jederzeit.
+Die Antwortseite wird **vor** der Weitergabe des Codes geschrieben und trägt
+`Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'`,
+`Cache-Control: no-store`, `Referrer-Policy: no-referrer`. Sie hat kein Skript und lädt nichts nach
+(Logo als `data:`-URI), Texte kommen übersetzt aus dem Dialog und werden escaped. Nach dem Code holt
+der Launcher sein Fenster in den Vordergrund.
+
+## Ablauf Gerätecode (Ausweichweg) und Kette
 | Schritt | Anfrage | Ergebnis |
 |---|---|---|
 | 1a | `POST https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode` (Form: `client_id`, `scope=XboxLive.signin offline_access`) | `device_code`, `user_code`, `verification_uri`, `expires_in`, `interval`, `message` |
@@ -31,8 +65,11 @@ Live geprüft: Gerätecode-Anfrage mit der echten Client-ID (Antwort 200, `expir
 |---|---|---|
 | `authorization_pending` | – (weiter abfragen) | – |
 | `slow_down` (RFC 8628, bei Microsoft nicht dokumentiert) | – (Intervall + 5 s) | – |
-| `authorization_declined` / `access_denied` | `Declined` | `SignInDeclined` |
+| `authorization_declined` / `access_denied` (auch als Browser-Umleitung) | `Declined` | `SignInDeclined` |
 | `expired_token` / Code-Ablauf | `CodeExpired` | `SignInExpired` |
+| Browser: 5 Minuten keine Umleitung | `TimedOut` | `SignInTimedOut` |
+| Browser: kein lokaler Port / keine Zufallszahlen | `BrowserFlow(…)` | `BrowserSignInFailed` (+ „Code verwenden“) |
+| Browser: andere `error=…` oder `invalid_grant` beim Einlösen | `Microsoft(code)` | `SignInFailed` (Code in `details`) |
 | Refresh `invalid_grant` / `interaction_required` / `consent_required` | `ReauthRequired` | `ReauthRequired` |
 | XErr 2148916227 / …233 / …235 / …236+237 / …238 | `Xbox(…)` | `XboxBanned` / `XboxNoProfile` / `XboxCountryUnavailable` / `XboxAgeVerification` / `XboxChildAccount` |
 | XErr 2148916262 | einmal automatisch neu, dann `Xbox(ExpiredToken)` | `SignInFailed` (wiederholbar) |
@@ -42,7 +79,8 @@ Live geprüft: Gerätecode-Anfrage mit der echten Client-ID (Antwort 200, `expir
 | 429 | `RateLimited { retry_after }` (nach Retry mit `Retry-After`) | `RateLimited` (Wartezeit in `details`) |
 | Netzwerk | `Core(Http)` | `Network` (wiederholbar) |
 
-Alle Pfade sind mit `wiremock` getestet (`crates/nyron-auth/tests/chain.rs`).
+Alle Pfade sind mit `wiremock` getestet (`crates/nyron-auth/tests/chain.rs`); der Empfänger zusätzlich
+mit echten Sockets (`loopback.rs`), PKCE gegen den Testvektor aus RFC 7636 Anhang B.
 
 ## Stolperfallen
 - Die Gerätecode-Antwort enthält kein `verification_uri_complete`; Link immer aus der Antwort nehmen.

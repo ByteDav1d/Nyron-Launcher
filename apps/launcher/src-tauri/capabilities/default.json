@@ -48,6 +48,7 @@
     "allow-loader-versions",
     "allow-accounts-list",
     "allow-account-login-start",
+    "allow-account-browser-login-start",
     "allow-account-login-finish",
     "allow-account-login-cancel",
     "allow-account-set-active",

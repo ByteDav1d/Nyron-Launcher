@@ -28,6 +28,14 @@ describe("loginErrorView", () => {
     expect(loginErrorView(error("RateLimited", "soon")).waitSeconds).toBeNull();
   });
 
+  it("explains browser sign-in problems and allows another attempt", () => {
+    for (const code of ["SignInTimedOut", "BrowserSignInFailed"] as const) {
+      const view = loginErrorView(error(code));
+      expect(view.messageCode).toBe(code);
+      expect(view.canRetry).toBe(true);
+    }
+  });
+
   it("falls back to a generic message", () => {
     expect(loginErrorView(error("Io")).messageCode).toBeNull();
   });

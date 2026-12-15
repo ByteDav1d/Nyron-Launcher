@@ -1,18 +1,24 @@
 //! Microsoft OAuth 2.0 for public clients (`PROJECT_BRIEF` 10.1.2, step 1).
 //!
-//! Device code flow (RFC 8628) and refresh-token grant against the `consumers` tenant,
-//! verified on 15.12.2026 against
+//! Authorization code flow with PKCE (RFC 7636) in the system browser, device code flow
+//! (RFC 8628) as the fallback, and the refresh-token grant, all against the `consumers` tenant.
+//! Verified on 15.12.2026 against
+//! <https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow> and
 //! <https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code>.
 
 use std::time::Duration;
 
+use base64::Engine as _;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use nyron_core::http::RetryPolicy;
 use reqwest::{Response, StatusCode};
 use serde::Deserialize;
+use sha2::{Digest as _, Sha256};
 use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 
 use crate::AuthError;
+use crate::loopback::{CallbackPages, LoopbackReceiver};
 use crate::secret::SecretString;
 
 /// Scopes Nyron asks for: Xbox sign-in plus a refresh token.
@@ -24,6 +30,12 @@ const DEFAULT_INTERVAL: Duration = Duration::from_secs(5);
 const MIN_INTERVAL: Duration = Duration::from_secs(1);
 /// Added to the interval when Microsoft answers `slow_down` (RFC 8628, 3.5).
 const SLOW_DOWN_STEP: Duration = Duration::from_secs(5);
+/// How long the browser sign-in waits for Microsoft's redirect (`PROJECT_BRIEF` 10.1.2).
+pub const BROWSER_TIMEOUT: Duration = Duration::from_mins(5);
+/// Random bytes of the PKCE code verifier: 32 bytes give the 43 characters RFC 7636 asks for.
+const VERIFIER_BYTES: usize = 32;
+/// Random bytes of the `state` parameter.
+const STATE_BYTES: usize = 16;
 
 /// Base URLs of every service of the sign-in chain. Tests point them at a mock server.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -74,6 +86,29 @@ pub struct DeviceCode {
     /// Time between two polls.
     pub interval: Duration,
     secret: SecretString,
+}
+
+/// A browser sign-in waiting for Microsoft's redirect. Only `authorize_url` leaves Rust; the
+/// PKCE verifier and the local receiver stay here.
+#[derive(Debug)]
+pub struct BrowserLogin {
+    /// Microsoft's sign-in page with every parameter; open it in the system browser.
+    pub authorize_url: String,
+    receiver: LoopbackReceiver,
+    redirect_uri: String,
+    state: String,
+    verifier: SecretString,
+    pages: CallbackPages,
+    timeout: Duration,
+}
+
+impl BrowserLogin {
+    /// Replaces [`BROWSER_TIMEOUT`] (tests).
+    #[must_use]
+    pub fn with_timeout(mut self, timeout: Duration) -> Self {
+        self.timeout = timeout;
+        self
+    }
 }
 
 /// Microsoft tokens after a successful sign-in or refresh.
@@ -155,6 +190,80 @@ impl AuthClient {
     pub fn with_retry(mut self, retry: RetryPolicy) -> Self {
         self.retry = retry;
         self
+    }
+
+    /// Starts the browser sign-in: opens the local receiver and builds Microsoft's sign-in URL
+    /// (PKCE `S256`, random `state`, account picker). `pages` are what the browser shows after
+    /// the redirect.
+    pub async fn start_browser_login(
+        &self,
+        pages: CallbackPages,
+    ) -> Result<BrowserLogin, AuthError> {
+        let receiver = LoopbackReceiver::bind().await?;
+        let redirect_uri = receiver.redirect_uri();
+        let verifier = SecretString::new(random_urlsafe(VERIFIER_BYTES)?);
+        let state = random_urlsafe(STATE_BYTES)?;
+        let challenge = pkce_challenge(verifier.expose());
+        let authorize_url = reqwest::Url::parse_with_params(
+            &format!("{}/authorize", self.endpoints.microsoft),
+            [
+                ("client_id", self.client_id.as_str()),
+                ("response_type", "code"),
+                ("redirect_uri", redirect_uri.as_str()),
+                ("response_mode", "query"),
+                ("scope", SCOPE),
+                ("state", state.as_str()),
+                ("code_challenge", challenge.as_str()),
+                ("code_challenge_method", "S256"),
+                // Lets the user pick which Microsoft account to add.
+                ("prompt", "select_account"),
+            ],
+        )
+        .map_err(|err| AuthError::BrowserFlow(format!("invalid sign-in URL: {err}")))?;
+        Ok(BrowserLogin {
+            authorize_url: authorize_url.into(),
+            receiver,
+            redirect_uri,
+            state,
+            verifier,
+            pages,
+            timeout: BROWSER_TIMEOUT,
+        })
+    }
+
+    /// Waits for the redirect of [`AuthClient::start_browser_login`] and redeems its code.
+    pub async fn finish_browser_login(
+        &self,
+        login: BrowserLogin,
+        cancel: &CancellationToken,
+    ) -> Result<MsTokens, AuthError> {
+        let BrowserLogin {
+            receiver,
+            redirect_uri,
+            state,
+            verifier,
+            pages,
+            timeout,
+            ..
+        } = login;
+        let code = SecretString::new(receiver.wait(&state, &pages, timeout, cancel).await?);
+        let form = [
+            ("grant_type", "authorization_code"),
+            ("client_id", self.client_id.as_str()),
+            ("code", code.expose()),
+            ("redirect_uri", redirect_uri.as_str()),
+            ("code_verifier", verifier.expose()),
+            ("scope", SCOPE),
+        ];
+        let result = tokio::select! {
+            () = cancel.cancelled() => return Err(AuthError::Cancelled),
+            result = self.token_request(&form) => result,
+        };
+        match result {
+            Ok(tokens) => Ok(tokens),
+            Err(TokenFailure::OAuth(error)) => Err(AuthError::Microsoft(error)),
+            Err(TokenFailure::Other(err)) => Err(err),
+        }
     }
 
     /// Starts the device code flow.
@@ -301,6 +410,19 @@ async fn oauth_error(response: Response) -> Result<String, AuthError> {
     }
 }
 
+/// `bytes` random bytes from the OS, base64url without padding.
+fn random_urlsafe(bytes: usize) -> Result<String, AuthError> {
+    let mut buffer = vec![0_u8; bytes];
+    getrandom::fill(&mut buffer)
+        .map_err(|err| AuthError::BrowserFlow(format!("no randomness available: {err}")))?;
+    Ok(URL_SAFE_NO_PAD.encode(buffer))
+}
+
+/// PKCE `S256` challenge: `BASE64URL(SHA256(verifier))` (RFC 7636, 4.2).
+fn pkce_challenge(verifier: &str) -> String {
+    URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()))
+}
+
 /// `Retry-After` in seconds, when present.
 pub(crate) fn retry_after_secs(response: &Response) -> Option<u64> {
     response
@@ -311,4 +433,31 @@ pub(crate) fn retry_after_secs(response: &Response) -> Option<u64> {
         .trim()
         .parse()
         .ok()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pkce_challenge_matches_rfc_7636() {
+        // RFC 7636, Appendix B.
+        assert_eq!(
+            pkce_challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"),
+            "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        );
+    }
+
+    #[test]
+    fn random_values_are_url_safe_and_unique() {
+        let verifier = random_urlsafe(VERIFIER_BYTES).unwrap();
+        assert_eq!(verifier.len(), 43);
+        assert!(
+            verifier
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        );
+        assert_ne!(verifier, random_urlsafe(VERIFIER_BYTES).unwrap());
+        assert_eq!(random_urlsafe(STATE_BYTES).unwrap().len(), 22);
+    }
 }

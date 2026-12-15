@@ -13,13 +13,17 @@ default = []
 ts = ["dep:ts-rs"]
 
 [dependencies]
+base64.workspace = true
+getrandom.workspace = true
 nyron-core.workspace = true
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2.workspace = true
 thiserror.workspace = true
 time.workspace = true
-tokio.workspace = true
+# `net`: the loopback receiver of the browser sign-in.
+tokio = { workspace = true, features = ["net"] }
 tokio-util.workspace = true
 tracing.workspace = true
 ts-rs = { workspace = true, optional = true }

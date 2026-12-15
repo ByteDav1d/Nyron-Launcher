@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-account-browser-login-start"
+description = "Enables the account_browser_login_start command without any pre-configured scope."
+commands.allow = ["account_browser_login_start"]
+
+[[permission]]
+identifier = "deny-account-browser-login-start"
+description = "Denies the account_browser_login_start command without any pre-configured scope."
+commands.deny = ["account_browser_login_start"]

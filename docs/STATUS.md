@@ -1,12 +1,14 @@
 # Status
 
-**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Gerätecode-Anmeldung, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; echte Anmeldung wartet auf die Freigabe der Azure-App durch Mojang.
+**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Anmeldung im Browser (PKCE) und per Gerätecode, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; echte Anmeldung wartet auf die Umleitungs-URI in Azure (USER_ACTIONS 4.5) und die Freigabe durch Mojang.
 
 ## Was funktioniert
 - Microsoft-Anmeldung per Gerätecode bis zum Xbox-/XSTS-Schritt; der Minecraft-Schritt antwortet bis zur
   Mojang-Freigabe mit 403 und der Dialog sagt das. Konten werden verschlüsselt (DPAPI) gespeichert.
+- Anmeldung im Browser (Auth-Code + PKCE) gebaut und getestet; sie kommt ebenfalls bis zum
+  Minecraft-Schritt, sobald `http://localhost` in Azure eingetragen ist (USER_ACTIONS 4.5).
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
-- Spielen-Seite mit Gitter, neutraler Silhouette, Login-Dialog („Noch nicht verfügbar (Phase 1)“, nur Dev).
+- Spielen-Seite mit Gitter, neutraler Silhouette (ausgeloggt) bzw. echtem Skin; Login-Dialog (Browser oder Code).
 - Einstellungen Allgemein/Speicher/Erweitert/Über, DE/EN, Persistenz in `settings.json`.
 - Rust-Kern mit Tests, CLI, Gates grün (Rust + Web), Layout bei 1100 × 700 geprüft.
 - Echte Daten statt leerer Flächen: Mojang-Versionsliste (Spielen-Karte, Update-Verlauf,
@@ -255,3 +257,29 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Offen: Browser-Anmeldung (PKCE), Token-Erneuerung vor dem Spielstart (Phase 2), Benachrichtigung bei
   „Anmeldung erforderlich“ (Phase 6). `apps/launcher/src-tauri/src/commands/play.rs` ist eingecheckt,
   aber nicht eingebunden und nutzt `ErrorCode::NotSignedIn`, den es nicht gibt.
+
+### 15.12.2026 – Session 7 (Phase 1: Anmeldung im Browser)
+- Gemacht: Auth-Code + PKCE im Systembrowser als primärer Weg, Gerätecode bleibt Ausweichweg.
+  `nyron-auth`: `loopback.rs` (Empfänger nur auf Loopback – `127.0.0.1` und, falls vorhanden, `[::1]`
+  mit demselben zufälligen Port; nur `GET /`, `state`-Prüfung, fremde/alte Anfragen ignoriert, 16 KiB,
+  10 s je Verbindung, 5 Minuten Gesamtzeit, Abbruch; Antwortseite mit CSP, ohne Skript), in `oauth.rs`
+  `start_browser_login`/`finish_browser_login` (S256-Challenge, 16-Byte-`state`, `prompt=select_account`,
+  Einlösen ohne Geheimnis). Neue Fehler `TimedOut`, `BrowserFlow` → `SignInTimedOut`,
+  `BrowserSignInFailed`. Neue Abhängigkeiten `sha2`, `base64`, `getrandom` (MIT/Apache, `cargo deny` grün).
+- Redirect-URI geprüft (Brief 10.1.2): `http://localhost` ohne Pfad, Port wird von Entra ignoriert;
+  `/callback` würde nicht passen, `127.0.0.1` nur per Manifest. Live-Probe mit der echten Client-ID:
+  Microsoft meldet noch „redirect_uri is not valid“ → Eintrag in Azure fehlt (USER_ACTIONS 4.5).
+- Tauri: Command `account_browser_login_start` (öffnet den Browser selbst, meldet, ob das klappte),
+  `account_login_finish` für beide Wege, holt das Fenster nach der Rückkehr nach vorn. Gestaltete
+  Rückkehrseite (`sign_in_page.rs`: Logo inline, Pixel-Haken/-Kreuz, Akzentfarbe aus den Einstellungen,
+  Texte übersetzt aus dem Dialog, escaped). Flag `browser_sign_in` an.
+- Oberfläche: „Im Browser anmelden“ primär, „Code auf anderem Gerät verwenden“ sekundär; Wartezustand
+  mit Spinner, „Anmeldeseite erneut öffnen“, „Link kopieren“, Hinweis + „Stattdessen Code verwenden“,
+  „Abbrechen“; Fehler im Browser-Weg bieten den Code-Weg an.
+- Geprüft: alle Gates grün (u. a. 24 Unit-Tests in `nyron-auth` mit echten Sockets und dem
+  RFC-7636-Testvektor, 19 `wiremock`-Tests inkl. drei für den Browser-Weg: ganze Kette, Verifier passt
+  zur Challenge, Ablehnung, `invalid_grant`, Zeitlimit, Abbruch), Vitest 54, `cargo deny`, Verbotene-
+  Begriffe-Suche ohne neue Treffer. Dialog im Browser-Pane mit simulierten Antworten (Warten, Browser
+  nicht geöffnet, Port-Fehler, Zeitlimit, Wechsel zum Code) und beide Rückkehrseiten angesehen.
+- Nicht geprüft: echte Anmeldung im Browser (braucht Umleitungs-URI in Azure und Mojang-Freigabe),
+  Verhalten im echten Tauri-Fenster.

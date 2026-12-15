@@ -1,8 +1,9 @@
 /*
- * Microsoft sign-in dialog (PROJECT_BRIEF 9.11, 10.1): device code with copy button, link from
- * Microsoft's answer and countdown, the visible steps Microsoft → Xbox → Minecraft → Profile,
- * and every error with an explanation and a fitting action. The browser flow (auth code +
- * PKCE) is still behind the `browser_sign_in` flag.
+ * Microsoft sign-in dialog (PROJECT_BRIEF 9.11, 10.1). Primary: sign in in the system browser
+ * (auth code + PKCE; the dialog waits with a spinner and can reopen the page). Fallback: a code
+ * for another device, with copy button, the link from Microsoft's answer and a countdown. The
+ * steps Microsoft → Xbox → Minecraft → Profile stay visible, and every error comes with an
+ * explanation and a fitting action.
  */
 import { isTauri } from "@tauri-apps/api/core";
 import { Fragment, useEffect, useRef, useState } from "react";
@@ -18,7 +19,13 @@ import { toast } from "@/components/ui/toast-store";
 import { useAppInfo } from "@/features/app/queries";
 import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
-import type { AppError, DeviceCodeInfo, LoginStep } from "@/lib/ipc/bindings";
+import type {
+  AppError,
+  BrowserLoginInfo,
+  DeviceCodeInfo,
+  LoginStep,
+  SignInPageTexts,
+} from "@/lib/ipc/bindings";
 import { commands, toAppError } from "@/lib/ipc/commands";
 import { EVENTS, subscribe } from "@/lib/ipc/events";
 
@@ -26,11 +33,14 @@ import { formatCountdown, loginErrorView } from "./login-errors";
 
 const STEPS: readonly LoginStep[] = ["microsoft", "xbox", "minecraft", "profile"];
 
+type Method = "browser" | "code";
+
 type Phase =
   | { kind: "idle" }
-  | { kind: "starting" }
-  | { kind: "waiting"; code: DeviceCodeInfo; step: LoginStep }
-  | { kind: "error"; error: AppError; step: LoginStep | null };
+  | { kind: "starting"; method: Method }
+  | { kind: "browser"; info: BrowserLoginInfo; step: LoginStep }
+  | { kind: "code"; code: DeviceCodeInfo; step: LoginStep }
+  | { kind: "error"; error: AppError; step: LoginStep | null; method: Method };
 
 /** Current time, ticking once per second while `active`. */
 function useNow(active: boolean) {
@@ -90,6 +100,136 @@ function StepList({ current, failed }: { current: LoginStep | null; failed: bool
   );
 }
 
+/** Copies `text` and shows "copied" for two seconds. */
+function CopyButton({
+  text,
+  label,
+  copiedLabel,
+  className,
+}: {
+  text: string;
+  label: string;
+  copiedLabel: string;
+  className?: string;
+}) {
+  const { t } = useTranslation("auth");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => {
+      setCopied(false);
+    }, 2000);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [copied]);
+
+  return (
+    <Button
+      tone="neutral"
+      size="md"
+      className={className}
+      aria-label={label}
+      onClick={() => {
+        void navigator.clipboard.writeText(text).then(
+          () => {
+            setCopied(true);
+          },
+          () => {
+            toast.error(t("copyFailed"));
+          },
+        );
+      }}
+      icon={
+        <Icon
+          icon={copied ? "solar:check-circle-bold" : "solar:copy-bold"}
+          width={18}
+          height={18}
+        />
+      }
+    >
+      {copied ? copiedLabel : label}
+    </Button>
+  );
+}
+
+/** Shown once Microsoft is done and Xbox, Minecraft and the profile are being checked. */
+function Finishing() {
+  const { t } = useTranslation("auth");
+  return (
+    <div role="status" className="flex flex-col items-center gap-3 py-4 text-center">
+      <Spinner size={28} />
+      <p className="font-minecraft text-sm text-white/80">{t("finishing")}</p>
+    </div>
+  );
+}
+
+function BrowserPanel({
+  info,
+  step,
+  onUseCode,
+  onCancel,
+}: {
+  info: BrowserLoginInfo;
+  step: LoginStep;
+  /** Switches to the code sign-in (e.g. Microsoft shows an error in the browser). */
+  onUseCode: () => void;
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation("auth");
+  if (step !== "microsoft") return <Finishing />;
+
+  return (
+    <div className="flex flex-col items-center gap-4 text-center">
+      <div role="status" className="flex flex-col items-center gap-3 py-2">
+        <Spinner size={28} />
+        <p className="font-minecraft text-sm text-white/80">{t("browserWait.waiting")}</p>
+      </div>
+      <p
+        className={cn("text-sm leading-6", info.browser_opened ? "text-white/70" : "text-warning")}
+      >
+        {info.browser_opened ? t("browserWait.instructions") : t("browserWait.notOpened")}
+      </p>
+      <div className="flex w-full flex-col gap-2">
+        <Button
+          size="md"
+          className="w-full"
+          tone={info.browser_opened ? "neutral" : "accent"}
+          icon={<Icon icon="solar:global-bold" width={18} height={18} />}
+          onClick={() => {
+            void commands.openUrl(info.authorize_url).catch(() => {
+              toast.error(t("openFailed"));
+            });
+          }}
+        >
+          {t("browserWait.reopen")}
+        </Button>
+        <CopyButton
+          text={info.authorize_url}
+          label={t("browserWait.copy")}
+          copiedLabel={t("browserWait.copied")}
+          className="w-full"
+        />
+      </div>
+      <p className="text-xs leading-5 text-white/55">{t("browserWait.trouble")}</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button
+          variant="ghost"
+          tone="neutral"
+          icon={<Icon icon="solar:smartphone-bold" width={16} height={16} />}
+          onClick={onUseCode}
+        >
+          {t("browserWait.useCode")}
+        </Button>
+        <Button variant="ghost" tone="neutral" onClick={onCancel}>
+          {t("cancel")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function CodePanel({
   code,
   step,
@@ -102,39 +242,8 @@ function CodePanel({
   onCancel: () => void;
 }) {
   const { t } = useTranslation("auth");
-  const [copied, setCopied] = useState(false);
   const remaining = Date.parse(code.expires_at) - now;
-  const waitingForUser = step === "microsoft";
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => {
-      setCopied(false);
-    }, 2000);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [copied]);
-
-  const copy = () => {
-    void navigator.clipboard.writeText(code.user_code).then(
-      () => {
-        setCopied(true);
-      },
-      () => {
-        toast.error(t("copyFailed"));
-      },
-    );
-  };
-
-  if (!waitingForUser) {
-    return (
-      <div role="status" className="flex flex-col items-center gap-3 py-4 text-center">
-        <Spinner size={28} />
-        <p className="font-minecraft text-sm text-white/80">{t("finishing")}</p>
-      </div>
-    );
-  }
+  if (step !== "microsoft") return <Finishing />;
 
   return (
     <div className="flex flex-col items-center gap-4 text-center">
@@ -146,21 +255,7 @@ function CodePanel({
         >
           {code.user_code}
         </output>
-        <Button
-          tone="neutral"
-          size="md"
-          aria-label={t("code.copy")}
-          onClick={copy}
-          icon={
-            <Icon
-              icon={copied ? "solar:check-circle-bold" : "solar:copy-bold"}
-              width={18}
-              height={18}
-            />
-          }
-        >
-          {copied ? t("code.copied") : t("code.copy")}
-        </Button>
+        <CopyButton text={code.user_code} label={t("code.copy")} copiedLabel={t("code.copied")} />
       </div>
       <Button
         size="md"
@@ -185,11 +280,21 @@ function CodePanel({
   );
 }
 
-function ErrorPanel({ error, onRetry }: { error: AppError; onRetry: () => void }) {
+function ErrorPanel({
+  error,
+  onRetry,
+  onUseCode,
+}: {
+  error: AppError;
+  onRetry: () => void;
+  /** Offered when the browser sign-in failed before Microsoft was done. */
+  onUseCode: (() => void) | null;
+}) {
   const { t } = useTranslation(["auth", "errors"]);
   const view = loginErrorView(error);
   const message =
     view.messageCode === null ? t(`errors:${error.code}`) : t(`auth:errors.${view.messageCode}`);
+  const codeFirst = error.code === "BrowserSignInFailed";
   return (
     <div role="alert" className="flex flex-col items-center gap-4 text-center">
       <Icon icon="solar:danger-triangle-bold" className="text-warning" width={32} height={32} />
@@ -197,7 +302,7 @@ function ErrorPanel({ error, onRetry }: { error: AppError; onRetry: () => void }
       {view.waitSeconds !== null && (
         <p className="text-xs text-white/60">{t("auth:wait", { seconds: view.waitSeconds })}</p>
       )}
-      {error.code === "SignInFailed" && error.details !== null && (
+      {(error.code === "SignInFailed" || codeFirst) && error.details !== null && (
         <p className="font-mono text-[11px] text-white/45">{error.details}</p>
       )}
       <div className="flex w-full flex-col gap-2">
@@ -214,9 +319,19 @@ function ErrorPanel({ error, onRetry }: { error: AppError; onRetry: () => void }
             {t(`auth:links.${view.link.label}`)}
           </Button>
         )}
+        {onUseCode !== null && codeFirst && (
+          <Button
+            size="md"
+            className="w-full"
+            icon={<Icon icon="solar:smartphone-bold" width={16} height={16} />}
+            onClick={onUseCode}
+          >
+            {t("auth:browserWait.useCode")}
+          </Button>
+        )}
         {view.canRetry && (
           <Button
-            tone={view.link === null ? "accent" : "neutral"}
+            tone={view.link === null && !codeFirst ? "accent" : "neutral"}
             size="md"
             className="w-full"
             icon={<Icon icon="solar:restart-bold" width={16} height={16} />}
@@ -225,13 +340,24 @@ function ErrorPanel({ error, onRetry }: { error: AppError; onRetry: () => void }
             {t("auth:retry")}
           </Button>
         )}
+        {onUseCode !== null && !codeFirst && (
+          <Button
+            variant="ghost"
+            tone="neutral"
+            className="w-full"
+            icon={<Icon icon="solar:smartphone-bold" width={16} height={16} />}
+            onClick={onUseCode}
+          >
+            {t("auth:browserWait.useCode")}
+          </Button>
+        )}
       </div>
     </div>
   );
 }
 
 export function LoginDialog() {
-  const { t } = useTranslation(["auth", "common"]);
+  const { t, i18n } = useTranslation(["auth", "common"]);
   const open = useUiStore((state) => state.loginOpen);
   const setOpen = useUiStore((state) => state.setLoginOpen);
   const reauthName = useUiStore((state) => state.loginReauthName);
@@ -239,14 +365,16 @@ export function LoginDialog() {
   const configured = appInfo?.sign_in_configured !== false;
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const attempt = useRef(0);
-  const now = useNow(phase.kind === "waiting");
+  const now = useNow(phase.kind === "code");
 
   useEffect(() => {
     if (!open || !isTauri()) return;
     let unlisten: (() => void) | undefined;
     let disposed = false;
     void subscribe(EVENTS.ACCOUNTS_LOGIN_STEP, (step) => {
-      setPhase((current) => (current.kind === "waiting" ? { ...current, step } : current));
+      setPhase((current) =>
+        current.kind === "browser" || current.kind === "code" ? { ...current, step } : current,
+      );
     }).then((fn) => {
       if (disposed) fn();
       else unlisten = fn;
@@ -257,14 +385,29 @@ export function LoginDialog() {
     };
   }, [open]);
 
-  const start = async () => {
+  /** Texts of the page the browser shows after the redirect, in the UI language. */
+  const pageTexts = (): SignInPageTexts => ({
+    lang: i18n.language,
+    success_title: t("auth:page.successTitle"),
+    success_message: t("auth:page.successMessage"),
+    failure_title: t("auth:page.failureTitle"),
+    failure_message: t("auth:page.failureMessage"),
+  });
+
+  const start = async (method: Method) => {
     attempt.current += 1;
     const mine = attempt.current;
-    setPhase({ kind: "starting" });
+    setPhase({ kind: "starting", method });
     try {
-      const code = await commands.accountLoginStart();
-      if (mine !== attempt.current) return;
-      setPhase({ kind: "waiting", code, step: "microsoft" });
+      if (method === "browser") {
+        const info = await commands.accountBrowserLoginStart(pageTexts());
+        if (mine !== attempt.current) return;
+        setPhase({ kind: "browser", info, step: "microsoft" });
+      } else {
+        const code = await commands.accountLoginStart();
+        if (mine !== attempt.current) return;
+        setPhase({ kind: "code", code, step: "microsoft" });
+      }
       const account = await commands.accountLoginFinish();
       if (mine !== attempt.current) return;
       toast.success(t("auth:success", { name: account.name }));
@@ -279,7 +422,11 @@ export function LoginDialog() {
           : {
               kind: "error",
               error,
-              step: previous.kind === "waiting" ? previous.step : "microsoft",
+              step:
+                previous.kind === "browser" || previous.kind === "code"
+                  ? previous.step
+                  : "microsoft",
+              method,
             },
       );
     }
@@ -291,14 +438,16 @@ export function LoginDialog() {
     void commands.accountLoginCancel().catch(() => undefined);
   };
 
+  const running = phase.kind === "starting" || phase.kind === "browser" || phase.kind === "code";
+
   const onOpenChange = (next: boolean) => {
-    if (!next && (phase.kind === "starting" || phase.kind === "waiting")) cancel();
+    if (!next && running) cancel();
     if (!next) setPhase({ kind: "idle" });
     setOpen(next);
   };
 
   const currentStep =
-    phase.kind === "waiting" || phase.kind === "error"
+    phase.kind === "browser" || phase.kind === "code" || phase.kind === "error"
       ? phase.step
       : phase.kind === "starting"
         ? "microsoft"
@@ -320,24 +469,26 @@ export function LoginDialog() {
     >
       {phase.kind === "idle" && (
         <div className="flex flex-col gap-2">
-          <Button
-            size="md"
-            className="w-full"
-            disabled={!configured}
-            icon={<Icon icon="solar:smartphone-bold" width={18} height={18} />}
-            onClick={() => void start()}
-          >
-            {t("auth:deviceCode")}
-          </Button>
           <Gated feature="browser_sign_in">
             <Button
-              tone="neutral"
+              size="md"
               className="w-full"
-              icon={<Icon icon="solar:global-bold" width={16} height={16} />}
+              disabled={!configured}
+              icon={<Icon icon="solar:global-bold" width={18} height={18} />}
+              onClick={() => void start("browser")}
             >
               {t("auth:browser")}
             </Button>
           </Gated>
+          <Button
+            tone="neutral"
+            className="w-full"
+            disabled={!configured}
+            icon={<Icon icon="solar:smartphone-bold" width={16} height={16} />}
+            onClick={() => void start("code")}
+          >
+            {t("auth:deviceCode")}
+          </Button>
           {!configured && (
             <p role="status" className="mt-1 text-center text-xs leading-5 text-warning">
               {t("auth:errors.NotConfigured")}
@@ -349,15 +500,38 @@ export function LoginDialog() {
       {phase.kind === "starting" && (
         <div role="status" className="flex flex-col items-center gap-3 py-4">
           <Spinner size={28} />
-          <p className="font-minecraft text-sm text-white/80">{t("auth:starting")}</p>
+          <p className="font-minecraft text-sm text-white/80">
+            {phase.method === "browser" ? t("auth:browserStarting") : t("auth:starting")}
+          </p>
         </div>
       )}
 
-      {phase.kind === "waiting" && (
+      {phase.kind === "browser" && (
+        <BrowserPanel
+          info={phase.info}
+          step={phase.step}
+          onUseCode={() => void start("code")}
+          onCancel={cancel}
+        />
+      )}
+
+      {phase.kind === "code" && (
         <CodePanel code={phase.code} step={phase.step} now={now} onCancel={cancel} />
       )}
 
-      {phase.kind === "error" && <ErrorPanel error={phase.error} onRetry={() => void start()} />}
+      {phase.kind === "error" && (
+        <ErrorPanel
+          error={phase.error}
+          onRetry={() => void start(phase.method)}
+          onUseCode={
+            phase.method === "browser" &&
+            phase.step === "microsoft" &&
+            phase.error.code !== "NotConfigured"
+              ? () => void start("code")
+              : null
+          }
+        />
+      )}
 
       <StepList current={currentStep} failed={phase.kind === "error"} />
     </Modal>

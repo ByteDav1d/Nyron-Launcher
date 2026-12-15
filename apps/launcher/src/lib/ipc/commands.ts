@@ -8,6 +8,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type {
   Account,
   AccountsSnapshot,
+  BrowserLoginInfo,
   DeviceCodeInfo,
   AppError,
   AppInfo,
@@ -31,6 +32,7 @@ import type {
   MinecraftVersions,
   OpenTarget,
   Settings,
+  SignInPageTexts,
   SystemInfo,
 } from "./bindings";
 
@@ -48,6 +50,8 @@ const ERROR_CODES: readonly ErrorCode[] = [
   "NotApproved",
   "SignInDeclined",
   "SignInExpired",
+  "SignInTimedOut",
+  "BrowserSignInFailed",
   "SignInFailed",
   "ReauthRequired",
   "NotOwned",
@@ -150,8 +154,12 @@ export const commands = {
     call<string>("profile_log_read", { id, kind, fileName }),
 
   accountsList: () => call<AccountsSnapshot>("accounts_list"),
+  /** Opens Microsoft's sign-in page in the system browser (primary sign-in). */
+  accountBrowserLoginStart: (texts: SignInPageTexts) =>
+    call<BrowserLoginInfo>("account_browser_login_start", { texts }),
+  /** Requests a code for the sign-in on another device (fallback). */
   accountLoginStart: () => call<DeviceCodeInfo>("account_login_start"),
-  /** Resolves once the user signed in at Microsoft and the whole chain succeeded. */
+  /** Resolves once the user signed in at Microsoft (browser or code) and the whole chain succeeded. */
   accountLoginFinish: () => call<Account>("account_login_finish"),
   accountLoginCancel: () => call<null>("account_login_cancel"),
   accountSetActive: (uuid: string) => call<AccountsSnapshot>("account_set_active", { uuid }),

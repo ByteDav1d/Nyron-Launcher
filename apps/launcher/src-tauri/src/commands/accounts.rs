@@ -1,4 +1,4 @@
-//! Microsoft accounts: device code sign-in, switching, signing out, skin textures
+//! Microsoft accounts: browser and device code sign-in, switching, signing out, skin textures
 //! (`PROJECT_BRIEF` 10.1). Tokens never cross this boundary.
 
 use std::path::PathBuf;
@@ -9,14 +9,26 @@ use nyron_core::fs::atomic_write;
 use serde::Serialize;
 use tauri::ipc::Response;
 use tauri::{AppHandle, Manager, State};
+use tauri_plugin_opener::OpenerExt;
 use time::format_description::well_known::Rfc3339;
 use tokio_util::sync::CancellationToken;
 use ts_rs::TS;
 
 use crate::error::{AppError, ErrorCode};
-use crate::state::AppState;
+use crate::sign_in_page::{self, SignInPageTexts};
+use crate::state::{AppState, PendingLogin};
+use crate::tray::show_main_window;
 
-/// What the login dialog shows while the user signs in on another device or in the browser.
+/// What the login dialog shows while the user signs in in the system browser.
+#[derive(Debug, Clone, Serialize, TS)]
+pub struct BrowserLoginInfo {
+    /// Microsoft's sign-in page, for "open again" and copying.
+    pub authorize_url: String,
+    /// Whether the system browser could be opened.
+    pub browser_opened: bool,
+}
+
+/// What the login dialog shows while the user enters the code on another device.
 #[derive(Debug, Clone, Serialize, TS)]
 pub struct DeviceCodeInfo {
     /// The code to enter, e.g. `ABCD-1234`.
@@ -41,6 +53,21 @@ fn lock_login(state: &AppState) -> std::sync::MutexGuard<'_, crate::state::Login
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
+/// Cancels a sign-in that is still running, so only one can wait at a time.
+fn reset_login(state: &AppState) {
+    let mut slot = lock_login(state);
+    if let Some(previous) = slot.cancel.take() {
+        previous.cancel();
+    }
+    slot.pending = None;
+}
+
+fn begin_login(state: &AppState, pending: PendingLogin) {
+    let mut slot = lock_login(state);
+    slot.pending = Some(pending);
+    slot.cancel = Some(CancellationToken::new());
+}
+
 fn changed(state: &AppState, snapshot: &AccountsSnapshot) {
     emit(state.events.as_ref(), names::ACCOUNTS_CHANGED, snapshot);
 }
@@ -50,17 +77,42 @@ pub fn accounts_list(state: State<'_, AppState>) -> AccountsSnapshot {
     state.accounts.snapshot()
 }
 
-/// Step 1 of a sign-in: asks Microsoft for a device code. A sign-in still running is cancelled.
+/// Step 1 of the browser sign-in (primary): opens a local port for Microsoft's redirect and
+/// the sign-in page in the system browser. `texts` are the translated texts of the page the
+/// browser shows afterwards. A sign-in still running is cancelled.
+#[tauri::command]
+pub async fn account_browser_login_start(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    texts: SignInPageTexts,
+) -> Result<BrowserLoginInfo, AppError> {
+    let client = auth(&state)?;
+    reset_login(&state);
+    let accent = state.settings.get().appearance.accent_color;
+    let login = client
+        .start_browser_login(sign_in_page::render(&texts, &accent))
+        .await?;
+    let authorize_url = login.authorize_url.clone();
+    let browser_opened = match app.opener().open_url(&authorize_url, None::<&str>) {
+        Ok(()) => true,
+        Err(err) => {
+            tracing::warn!("could not open the browser for the sign-in: {err}");
+            false
+        }
+    };
+    begin_login(&state, PendingLogin::Browser(login));
+    Ok(BrowserLoginInfo {
+        authorize_url,
+        browser_opened,
+    })
+}
+
+/// Step 1 of the device code sign-in (fallback): asks Microsoft for a code. A sign-in still
+/// running is cancelled.
 #[tauri::command]
 pub async fn account_login_start(state: State<'_, AppState>) -> Result<DeviceCodeInfo, AppError> {
     let client = auth(&state)?;
-    {
-        let mut slot = lock_login(&state);
-        if let Some(previous) = slot.cancel.take() {
-            previous.cancel();
-        }
-        slot.pending = None;
-    }
+    reset_login(&state);
     let code = client.request_device_code().await?;
     let info = DeviceCodeInfo {
         user_code: code.user_code.clone(),
@@ -70,21 +122,23 @@ pub async fn account_login_start(state: State<'_, AppState>) -> Result<DeviceCod
             .format(&Rfc3339)
             .map_err(|err| AppError::new(ErrorCode::Internal, err.to_string()))?,
     };
-    let mut slot = lock_login(&state);
-    slot.pending = Some(code);
-    slot.cancel = Some(CancellationToken::new());
+    begin_login(&state, PendingLogin::DeviceCode(code));
     Ok(info)
 }
 
-/// Step 2: waits until the user has entered the code, then runs Xbox → Minecraft → profile and
-/// stores the account as the active one. Progress arrives as `accounts://login-step`.
+/// Step 2 of both sign-ins: waits for the browser redirect or the entered code, then runs
+/// Xbox → Minecraft → profile and stores the account as the active one. Progress arrives as
+/// `accounts://login-step`.
 #[tauri::command]
-pub async fn account_login_finish(state: State<'_, AppState>) -> Result<Account, AppError> {
+pub async fn account_login_finish(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<Account, AppError> {
     let client = auth(&state)?;
-    let (code, cancel) = {
+    let (pending, cancel) = {
         let mut slot = lock_login(&state);
         match (slot.pending.take(), slot.cancel.clone()) {
-            (Some(code), Some(cancel)) => (code, cancel),
+            (Some(pending), Some(cancel)) => (pending, cancel),
             _ => {
                 return Err(AppError::new(
                     ErrorCode::InvalidInput,
@@ -96,7 +150,15 @@ pub async fn account_login_finish(state: State<'_, AppState>) -> Result<Account,
     let step = |step: LoginStep| emit(state.events.as_ref(), names::ACCOUNTS_LOGIN_STEP, &step);
 
     step(LoginStep::Microsoft);
-    let tokens = client.poll_device_code(&code, &cancel).await?;
+    let tokens = match pending {
+        PendingLogin::DeviceCode(code) => client.poll_device_code(&code, &cancel).await?,
+        PendingLogin::Browser(login) => {
+            let tokens = client.finish_browser_login(login, &cancel).await?;
+            // Back from the browser: the rest of the sign-in shows in the launcher.
+            show_main_window(&app);
+            tokens
+        }
+    };
     let signed_in = tokio::select! {
         () = cancel.cancelled() => return Err(AuthError::Cancelled.into()),
         result = client.complete_sign_in(tokens, &step) => result?,

@@ -8,6 +8,7 @@ mod commands;
 pub mod error;
 mod events;
 pub mod features;
+mod sign_in_page;
 mod state;
 mod tray;
 
@@ -153,6 +154,7 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            commands::accounts::account_browser_login_start,
             commands::accounts::account_login_cancel,
             commands::accounts::account_login_finish,
             commands::accounts::account_login_start,

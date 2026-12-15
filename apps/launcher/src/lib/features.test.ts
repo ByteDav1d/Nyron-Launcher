@@ -27,6 +27,6 @@ describe("feature flags", () => {
     const enabled = Object.entries(FEATURES)
       .filter(([, flag]) => flag.enabled)
       .map(([key]) => key as FeatureKey);
-    expect(enabled.sort()).toEqual(["accounts", "profiles", "tray"]);
+    expect(enabled.sort()).toEqual(["accounts", "browser_sign_in", "profiles", "tray"]);
   });
 });

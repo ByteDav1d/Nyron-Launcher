@@ -127,6 +127,20 @@ verification_uri: string,
  * RFC 3339 time at which the code expires.
  */
 expires_at: string, };
+export type BrowserLoginInfo = { 
+/**
+ * Microsoft's sign-in page, for "open again" and copying.
+ */
+authorize_url: string, 
+/**
+ * Whether the system browser could be opened.
+ */
+browser_opened: boolean, };
+export type SignInPageTexts = { 
+/**
+ * Language of the texts, e.g. `de`.
+ */
+lang: string, success_title: string, success_message: string, failure_title: string, failure_message: string, };
 
 // ---- App / system ----
 export type AppInfo = { name: string, version: string, 
@@ -315,7 +329,7 @@ export type ContentSearchResult = { hits: Array<ContentHit>, offset: number, lim
 export type ContentCategory = { name: string, content_type: string, header: string, };
 
 // ---- Errors ----
-export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited";
+export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInTimedOut" | "BrowserSignInFailed" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited";
 export type AppError = { code: ErrorCode, message: string, details: string | null, retryable: boolean, };
 
 // ---- Event names (nyron_core::event::names) ----
@@ -335,7 +349,7 @@ export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 // ---- Feature flags (src-tauri/src/features.rs) ----
 export const FEATURES = {
   accounts: { enabled: true, phase: 1 },
-  browser_sign_in: { enabled: false, phase: 1 },
+  browser_sign_in: { enabled: true, phase: 1 },
   profiles: { enabled: true, phase: 2 },
   launch: { enabled: false, phase: 2 },
   instances: { enabled: false, phase: 2 },

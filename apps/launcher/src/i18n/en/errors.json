@@ -12,6 +12,8 @@
   "NotApproved": "Signing in is not enabled for this Nyron version yet.",
   "SignInDeclined": "The sign-in was declined at Microsoft.",
   "SignInExpired": "The sign-in code has expired.",
+  "SignInTimedOut": "The browser sign-in took too long.",
+  "BrowserSignInFailed": "The browser sign-in could not be started.",
   "SignInFailed": "The sign-in failed.",
   "ReauthRequired": "The sign-in has expired. Please sign in again.",
   "NotOwned": "This account does not own Minecraft: Java Edition.",

@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use nyron_auth::{AccountStore, AuthClient, DeviceCode, DpapiStore};
+use nyron_auth::{AccountStore, AuthClient, BrowserLogin, DeviceCode, DpapiStore};
 use nyron_content::modrinth::{Category, ModrinthClient, SearchQuery, SearchResponse};
 use nyron_core::event::EventSink;
 use nyron_core::logging::LogGuard;
@@ -47,17 +47,26 @@ pub struct AppState {
     pub accounts: AccountStore,
     /// Microsoft sign-in; `None` without a client id (`NYRON_MSA_CLIENT_ID`).
     pub auth: Option<AuthClient>,
-    /// The device code sign-in in progress, if any.
+    /// The sign-in in progress, if any.
     pub login: std::sync::Mutex<LoginSlot>,
     _log_guard: Option<LogGuard>,
 }
 
-/// A started device code sign-in: the code waits in `pending` until `account_login_finish`
-/// takes it; `cancel` stops it at any point.
+/// A started sign-in: it waits in `pending` until `account_login_finish` takes it; `cancel`
+/// stops it at any point.
 #[derive(Debug, Default)]
 pub struct LoginSlot {
-    pub pending: Option<DeviceCode>,
+    pub pending: Option<PendingLogin>,
     pub cancel: Option<CancellationToken>,
+}
+
+/// The two ways to sign in (`PROJECT_BRIEF` 10.1.2).
+#[derive(Debug)]
+pub enum PendingLogin {
+    /// Code entered on another device (fallback).
+    DeviceCode(DeviceCode),
+    /// Auth code + PKCE in the system browser (primary).
+    Browser(BrowserLogin),
 }
 
 /// Cached loader version lists.

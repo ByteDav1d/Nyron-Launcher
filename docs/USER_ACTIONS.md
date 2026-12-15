@@ -31,7 +31,8 @@ App-Icon. Optional: eine vereinfachte Kleinformat-Variante ohne Glow für 16–3
 
 ### ☐ 4. Microsoft-Anmeldung einrichten – Schritt für Schritt
 **Stand 15.12.2026:** 4.1–4.4 erledigt (Azure-Konto, App „Nyron Client“, Client-ID in `.env`,
-Antrag bei Mojang gestellt). Offen: Freigabe durch Mojang.
+Antrag bei Mojang gestellt). Offen: **4.5 Umleitungs-URI eintragen** (2 Minuten, für „Im Browser
+anmelden“) und die Freigabe durch Mojang.
 
 Damit „Mit Microsoft anmelden“ funktioniert, braucht Nyron eine **eigene App bei Microsoft** und eine
 **Freigabe durch Mojang**. Ohne beides scheitert jede Anmeldung, egal wie gut der Code ist.
@@ -73,7 +74,7 @@ Wichtig zu den Kosten:
 4. **Name:** `Nyron Client`. Der Name darf **nicht** „Mojang“, „Minecraft“, „Microsoft“, „Live“,
    „Xbox“, „Discord“ oder „Hypixel“ enthalten – sonst lehnt Mojang ab.
 5. **Unterstützte Kontotypen:** im Dropdown **„Nur persönliche Konten“**.
-6. **Umleitungs-URI:** leer lassen. Dann **„Registrieren“**.
+6. **Umleitungs-URI:** leer lassen (wird in 4.5 nachgetragen). Dann **„Registrieren“**.
 7. Links unter *Verwalten*: **Authentifizierung → Erweiterte Einstellungen → „Öffentliche Clientflows
    zulassen“ = Ja → Speichern.** (Nötig für die Anmeldung per Gerätecode.)
 8. Sonst nichts ändern: **kein** Clientgeheimnis anlegen, **keine** API-Berechtigungen hinzufügen.
@@ -123,13 +124,30 @@ verify game ownership.
 Dann **„Absenden“**. Einmal reicht – mehrfaches Senden beschleunigt nichts, Mojang prüft wöchentlich.
 Ob die Freigabe da ist, siehst du daran, dass die Anmeldung im Launcher bis zum Ende durchläuft.
 
-#### 4.5 Wenn etwas nicht klappt
+#### 4.5 Umleitungs-URI für „Im Browser anmelden“
+Ohne diesen Eintrag zeigt Microsoft bei „Im Browser anmelden“ den Fehler „The provided value for the
+input parameter 'redirect_uri' is not valid“ (am 15.12.2026 so geprüft). Die Anmeldung mit Code geht
+auch ohne.
+1. https://entra.microsoft.com → **Entra ID → App-Registrierungen → Nyron Client**.
+2. Links unter *Verwalten*: **Authentifizierung**.
+3. **„+ Plattform hinzufügen“** (oder „+ Umleitungs-URI hinzufügen“) → **„Mobile und
+   Desktopanwendungen“**.
+4. Bei **„Benutzerdefinierte Umleitungs-URIs“** genau `http://localhost` eintragen – `http` (nicht
+   `https`), **ohne** Port, **ohne** Pfad, **ohne** `/` am Ende. Die drei vorgeschlagenen URIs
+   (`…nativeclient`, `msal…://auth`) **nicht** ankreuzen.
+5. **„Konfigurieren“** bzw. **„Speichern“**. „Öffentliche Clientflows zulassen“ bleibt auf **Ja**.
+
+Warum so: Microsoft ignoriert bei `localhost` den Port, Nyron nimmt bei jeder Anmeldung einen freien,
+zufälligen Port. Einzelheiten: `docs/integrations/microsoft-auth.md`.
+
+#### 4.6 Wenn etwas nicht klappt
 | Meldung / Problem | Ursache und Lösung |
 |---|---|
 | „The ability to create applications outside of a directory has been deprecated“ | Falsches Verzeichnis oder 4.1 fehlt: per Zahnrad ins Standardverzeichnis wechseln |
 | Karte wird abgelehnt | Prepaid- und virtuelle Karten gehen nicht; echte Kredit- oder Debitkarte nehmen |
 | Kein „Standardverzeichnis“ unter dem Zahnrad | Ein paar Minuten nach 4.1 warten, Seite neu laden |
 | Anmeldung endet mit 403 „Invalid app registration“ | Mojang hat noch nicht freigegeben – warten, nicht erneut absenden |
+| Browser zeigt „redirect_uri is not valid“ | 4.5 fehlt oder die URI ist nicht exakt `http://localhost` (z. B. mit `/` am Ende oder als „Web“-Plattform) |
 
 ## Phase 8 – CurseForge
 

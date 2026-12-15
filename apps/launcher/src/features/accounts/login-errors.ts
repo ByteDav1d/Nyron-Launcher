@@ -10,6 +10,8 @@ const OWN_MESSAGES = [
   "NotApproved",
   "SignInDeclined",
   "SignInExpired",
+  "SignInTimedOut",
+  "BrowserSignInFailed",
   "SignInFailed",
   "ReauthRequired",
   "NotOwned",

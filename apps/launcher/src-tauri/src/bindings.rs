@@ -13,7 +13,7 @@ use nyron_core::settings::{
 use nyron_core::task::{Progress, TaskInfo, TaskKind, TaskState};
 use ts_rs::{Config, TS};
 
-use crate::commands::accounts::DeviceCodeInfo;
+use crate::commands::accounts::{BrowserLoginInfo, DeviceCodeInfo};
 use crate::commands::app::AppInfo;
 use crate::commands::content::{
     ContentCategory, ContentHit, ContentSearchRequest, ContentSearchResult, ContentSort,
@@ -24,6 +24,7 @@ use crate::commands::profiles::{ProfileEntry, ProfileFolder, ProfilesChanged};
 use crate::commands::system::{OpenTarget, SystemInfo};
 use crate::error::{AppError, ErrorCode};
 use crate::features::FEATURES;
+use crate::sign_in_page::SignInPageTexts;
 use nyron_auth::{
     Account, AccountStatus, AccountsSnapshot, CapeInfo, LoginStep, SkinInfo, SkinVariant,
 };
@@ -74,6 +75,8 @@ pub fn render() -> String {
     out.push_str(&decl::<AccountsSnapshot>(&cfg));
     out.push_str(&decl::<LoginStep>(&cfg));
     out.push_str(&decl::<DeviceCodeInfo>(&cfg));
+    out.push_str(&decl::<BrowserLoginInfo>(&cfg));
+    out.push_str(&decl::<SignInPageTexts>(&cfg));
 
     out.push_str("\n// ---- App / system ----\n");
     out.push_str(&decl::<AppInfo>(&cfg));

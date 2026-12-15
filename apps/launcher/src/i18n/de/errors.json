@@ -12,6 +12,8 @@
   "NotApproved": "Die Anmeldung ist für diese Nyron-Version noch nicht freigeschaltet.",
   "SignInDeclined": "Die Anmeldung wurde bei Microsoft abgelehnt.",
   "SignInExpired": "Der Anmeldecode ist abgelaufen.",
+  "SignInTimedOut": "Die Anmeldung im Browser hat zu lange gedauert.",
+  "BrowserSignInFailed": "Die Anmeldung im Browser konnte nicht gestartet werden.",
   "SignInFailed": "Die Anmeldung ist fehlgeschlagen.",
   "ReauthRequired": "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.",
   "NotOwned": "Mit diesem Konto ist Minecraft: Java Edition nicht gekauft.",

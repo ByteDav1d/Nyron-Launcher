@@ -4,15 +4,22 @@
 // Test helpers outside `#[test]` functions may fail loudly as well.
 #![allow(clippy::unwrap_used)]
 
+use std::collections::HashMap;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use base64::Engine as _;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use nyron_auth::{
-    AccountSecrets, AuthClient, AuthError, Endpoints, LoginStep, SecretString, XboxError,
+    AccountSecrets, AuthClient, AuthError, BrowserLogin, CallbackPages, Endpoints, LoginStep,
+    SecretString, XboxError,
 };
 use nyron_core::http::RetryPolicy;
 use serde_json::{Value, json};
+use sha2::{Digest as _, Sha256};
 use time::OffsetDateTime;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpStream;
 use tokio_util::sync::CancellationToken;
 use wiremock::matchers::{body_string_contains, header, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -562,4 +569,164 @@ async fn network_errors_are_transient() {
 fn missing_client_id_is_reported() {
     let err = AuthClient::new(reqwest::Client::new(), "  ").unwrap_err();
     assert!(matches!(err, AuthError::NotConfigured));
+}
+
+// ---- Browser sign-in (auth code + PKCE) ----
+
+fn pages() -> CallbackPages {
+    CallbackPages {
+        success: "<p>signed in</p>".to_owned(),
+        failure: "<p>failed</p>".to_owned(),
+    }
+}
+
+/// The query parameters of Microsoft's sign-in URL.
+fn authorize_params(login: &BrowserLogin) -> HashMap<String, String> {
+    let url = reqwest::Url::parse(&login.authorize_url).unwrap();
+    assert_eq!(url.path(), "/consumers/oauth2/v2.0/authorize");
+    url.query_pairs().into_owned().collect()
+}
+
+/// Plays the browser: follows Microsoft's redirect to the local receiver and returns the page.
+async fn redirect(redirect_uri: &str, query: &str) -> String {
+    let port: u16 = redirect_uri
+        .strip_prefix("http://localhost:")
+        .unwrap()
+        .parse()
+        .unwrap();
+    let mut stream = TcpStream::connect(("127.0.0.1", port)).await.unwrap();
+    let request = format!("GET /?{query} HTTP/1.1\r\nHost: localhost:{port}\r\n\r\n");
+    stream.write_all(request.as_bytes()).await.unwrap();
+    let mut response = String::new();
+    stream.read_to_string(&mut response).await.unwrap();
+    response
+}
+
+fn form_value(body: &str, key: &str) -> Option<String> {
+    reqwest::Url::parse(&format!("http://x/?{body}"))
+        .unwrap()
+        .query_pairs()
+        .find(|(name, _)| name == key)
+        .map(|(_, value)| value.into_owned())
+}
+
+#[tokio::test]
+async fn browser_sign_in_runs_the_whole_chain() {
+    let server = MockServer::start().await;
+    mount_token_success(&server, "refresh-browser").await;
+    mount_chain(&server).await;
+    let client = client(&server);
+
+    let login = client.start_browser_login(pages()).await.unwrap();
+    let params = authorize_params(&login);
+    assert_eq!(params["client_id"], "test-client-id");
+    assert_eq!(params["response_type"], "code");
+    assert_eq!(params["response_mode"], "query");
+    assert_eq!(params["scope"], "XboxLive.signin offline_access");
+    assert_eq!(params["code_challenge_method"], "S256");
+    assert_eq!(params["prompt"], "select_account");
+    let redirect_uri = params["redirect_uri"].clone();
+    assert!(
+        redirect_uri.starts_with("http://localhost:"),
+        "{redirect_uri}"
+    );
+    // Checked below: the verifier never shows up in debug output.
+    let debug = format!("{login:?}");
+
+    let query = format!("code=auth-code-1&state={}", params["state"]);
+    let cancel = CancellationToken::new();
+    let (tokens, page) = tokio::join!(
+        client.finish_browser_login(login, &cancel),
+        redirect(&redirect_uri, &query),
+    );
+    assert!(page.starts_with("HTTP/1.1 200 OK"), "{page}");
+    assert!(page.ends_with("<p>signed in</p>"), "{page}");
+
+    // The code is redeemed with the verifier that belongs to the challenge.
+    let requests = server.received_requests().await.unwrap();
+    let redeem = requests
+        .iter()
+        .find(|request| request.url.path() == TOKEN_PATH)
+        .unwrap();
+    let body = String::from_utf8(redeem.body.clone()).unwrap();
+    assert_eq!(
+        form_value(&body, "grant_type").unwrap(),
+        "authorization_code"
+    );
+    assert_eq!(form_value(&body, "code").unwrap(), "auth-code-1");
+    assert_eq!(form_value(&body, "redirect_uri").unwrap(), redirect_uri);
+    assert_eq!(form_value(&body, "client_id").unwrap(), "test-client-id");
+    let verifier = form_value(&body, "code_verifier").unwrap();
+    assert_eq!(verifier.len(), 43);
+    assert_eq!(
+        URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes())),
+        params["code_challenge"]
+    );
+    assert!(!debug.contains(&verifier), "verifier leaked");
+    assert!(redeem.headers.get("origin").is_none());
+
+    let signed_in = client
+        .complete_sign_in(tokens.unwrap(), &|_| {})
+        .await
+        .unwrap();
+    assert_eq!(signed_in.account.uuid, PROFILE_ID);
+    assert_eq!(signed_in.secrets.refresh_token.expose(), "refresh-browser");
+}
+
+#[tokio::test]
+async fn browser_sign_in_reports_declines_and_bad_codes() {
+    let server = MockServer::start().await;
+    let client = client(&server);
+    let login = client.start_browser_login(pages()).await.unwrap();
+    let params = authorize_params(&login);
+    let query = format!("error=access_denied&state={}", params["state"]);
+    let cancel = CancellationToken::new();
+    let (result, page) = tokio::join!(
+        client.finish_browser_login(login, &cancel),
+        redirect(&params["redirect_uri"], &query),
+    );
+    assert!(matches!(result, Err(AuthError::Declined)), "{result:?}");
+    assert!(page.ends_with("<p>failed</p>"), "{page}");
+
+    // An expired or replayed code is refused at redemption.
+    mount_oauth_error(&server, "invalid_grant", 1).await;
+    let login = client.start_browser_login(pages()).await.unwrap();
+    let params = authorize_params(&login);
+    let query = format!("code=used&state={}", params["state"]);
+    let cancel = CancellationToken::new();
+    let (result, _) = tokio::join!(
+        client.finish_browser_login(login, &cancel),
+        redirect(&params["redirect_uri"], &query),
+    );
+    assert!(
+        matches!(result, Err(AuthError::Microsoft(ref code)) if code == "invalid_grant"),
+        "{result:?}"
+    );
+}
+
+#[tokio::test]
+async fn browser_sign_in_times_out_and_can_be_cancelled() {
+    let server = MockServer::start().await;
+    let client = client(&server);
+    let login = client
+        .start_browser_login(pages())
+        .await
+        .unwrap()
+        .with_timeout(Duration::from_millis(50));
+    let err = client
+        .finish_browser_login(login, &CancellationToken::new())
+        .await
+        .unwrap_err();
+    assert!(matches!(err, AuthError::TimedOut), "{err:?}");
+
+    let login = client.start_browser_login(pages()).await.unwrap();
+    let cancel = CancellationToken::new();
+    cancel.cancel();
+    let err = client
+        .finish_browser_login(login, &cancel)
+        .await
+        .unwrap_err();
+    assert!(matches!(err, AuthError::Cancelled), "{err:?}");
+    // Nothing reached Microsoft.
+    assert_eq!(server.received_requests().await.unwrap().len(), 0);
 }

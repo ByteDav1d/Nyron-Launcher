@@ -67,6 +67,12 @@ pub enum AuthError {
     /// The device code expired before it was used.
     #[error("the device code expired")]
     CodeExpired,
+    /// The browser sign-in did not come back within its time limit.
+    #[error("the browser sign-in timed out")]
+    TimedOut,
+    /// The browser sign-in could not be started (no local port, no randomness).
+    #[error("browser sign-in failed: {0}")]
+    BrowserFlow(String),
     /// Microsoft answered with an OAuth error we cannot recover from.
     #[error("Microsoft rejected the request: {0}")]
     Microsoft(String),
