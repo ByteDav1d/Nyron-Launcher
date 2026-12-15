@@ -26,6 +26,8 @@ pub enum ErrorCode {
     Network,
     /// A required build-time configuration value is missing (e.g. `NYRON_CONTACT`).
     NotConfigured,
+    /// The requested item (profile, group, file) does not exist (anymore).
+    NotFound,
 }
 
 /// Serializable error returned by every command.
@@ -101,6 +103,34 @@ impl From<nyron_content::ContentError> for AppError {
     fn from(err: nyron_content::ContentError) -> Self {
         match err {
             nyron_content::ContentError::Core(core) => core.into(),
+            other => Self::new(ErrorCode::Network, other.to_string()).retryable(),
+        }
+    }
+}
+
+impl From<nyron_profiles::ProfileError> for AppError {
+    fn from(err: nyron_profiles::ProfileError) -> Self {
+        use nyron_profiles::ProfileError;
+        match err {
+            ProfileError::Core(core) => core.into(),
+            ProfileError::NotFound => Self::new(ErrorCode::NotFound, "not found"),
+            ProfileError::Invalid(reason) => {
+                Self::new(ErrorCode::InvalidInput, "invalid input").with_details(reason)
+            }
+            ProfileError::UnsafePath(path) => {
+                Self::new(ErrorCode::InvalidInput, "unsafe path").with_details(path.to_string())
+            }
+            ProfileError::Trash(reason) => {
+                Self::new(ErrorCode::Io, "could not move to the recycle bin").with_details(reason)
+            }
+        }
+    }
+}
+
+impl From<nyron_loaders::LoaderError> for AppError {
+    fn from(err: nyron_loaders::LoaderError) -> Self {
+        match err {
+            nyron_loaders::LoaderError::Core(core) => core.into(),
             other => Self::new(ErrorCode::Network, other.to_string()).retryable(),
         }
     }

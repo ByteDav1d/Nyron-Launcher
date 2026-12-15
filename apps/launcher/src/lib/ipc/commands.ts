@@ -10,8 +10,21 @@ import type {
   AppInfo,
   ContentCategory,
   ContentSearchRequest,
+  ContentFile,
+  ContentKind,
   ContentSearchResult,
   ErrorCode,
+  Group,
+  LoaderKind,
+  LoaderVersion,
+  LogFile,
+  LogKind,
+  NewProfile,
+  ProfileEntry,
+  ProfileFolder,
+  ProfilePatch,
+  Screenshot,
+  World,
   MinecraftVersions,
   OpenTarget,
   Settings,
@@ -27,6 +40,7 @@ const ERROR_CODES: readonly ErrorCode[] = [
   "OpenFailed",
   "Network",
   "NotConfigured",
+  "NotFound",
 ];
 
 function isErrorCode(value: unknown): value is ErrorCode {
@@ -73,4 +87,45 @@ export const commands = {
   contentSearch: (request: ContentSearchRequest) =>
     call<ContentSearchResult>("content_search", { request }),
   contentCategories: () => call<ContentCategory[]>("content_categories"),
+  loaderVersions: (loader: LoaderKind, minecraftVersion: string) =>
+    call<LoaderVersion[]>("loader_versions", { loader, minecraftVersion }),
+
+  profilesList: () => call<ProfileEntry[]>("profiles_list"),
+  profileGet: (id: string) => call<ProfileEntry>("profile_get", { id }),
+  profileCreate: (profile: NewProfile, groupName: string | null) =>
+    call<ProfileEntry>("profile_create", { profile, groupName }),
+  profileUpdate: (id: string, patch: ProfilePatch) =>
+    call<ProfileEntry>("profile_update", { id, patch }),
+  profileDuplicate: (id: string, name: string) =>
+    call<ProfileEntry>("profile_duplicate", { id, name }),
+  profileDelete: (id: string) => call<null>("profile_delete", { id }),
+  profileSetIcon: (id: string, path: string | null) =>
+    call<ProfileEntry>("profile_set_icon", { id, path }),
+  profileOpenFolder: (id: string, folder: ProfileFolder) =>
+    call<null>("profile_open_folder", { id, folder }),
+  profileGroups: () => call<Group[]>("profile_groups"),
+  profileGroupCreate: (name: string) => call<Group>("profile_group_create", { name }),
+  profileGroupRename: (id: string, name: string) =>
+    call<Group>("profile_group_rename", { id, name }),
+  profileGroupDelete: (id: string) => call<null>("profile_group_delete", { id }),
+  profileContent: (id: string, kind: ContentKind) =>
+    call<ContentFile[]>("profile_content", { id, kind }),
+  profileContentToggle: (
+    id: string,
+    kind: ContentKind,
+    world: string | null,
+    fileName: string,
+    enabled: boolean,
+  ) => call<string>("profile_content_toggle", { id, kind, world, fileName, enabled }),
+  profileContentRemove: (id: string, kind: ContentKind, world: string | null, fileName: string) =>
+    call<null>("profile_content_remove", { id, kind, world, fileName }),
+  profileContentAddFiles: (id: string, kind: ContentKind, world: string | null, paths: string[]) =>
+    call<string[]>("profile_content_add_files", { id, kind, world, paths }),
+  profileWorlds: (id: string) => call<World[]>("profile_worlds", { id }),
+  profileScreenshots: (id: string) => call<Screenshot[]>("profile_screenshots", { id }),
+  profileScreenshotOpen: (id: string, fileName: string) =>
+    call<null>("profile_screenshot_open", { id, fileName }),
+  profileLogs: (id: string) => call<LogFile[]>("profile_logs", { id }),
+  profileLogRead: (id: string, kind: LogKind, fileName: string) =>
+    call<string>("profile_log_read", { id, kind, fileName }),
 };

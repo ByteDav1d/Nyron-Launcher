@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-group-create"
+description = "Enables the profile_group_create command without any pre-configured scope."
+commands.allow = ["profile_group_create"]
+
+[[permission]]
+identifier = "deny-profile-group-create"
+description = "Denies the profile_group_create command without any pre-configured scope."
+commands.deny = ["profile_group_create"]

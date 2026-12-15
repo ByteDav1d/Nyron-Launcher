@@ -1,38 +1,244 @@
 {
   "searchPlaceholder": "Search profiles …",
   "sort": {
-    "label": "Sort order",
+    "label": "Sort",
     "lastPlayed": "Last played",
     "name": "Name",
     "created": "Created",
     "version": "Minecraft version"
   },
-  "create": "Create",
+  "createShort": "Create",
+  "create": {
+    "title": "Create profile",
+    "versionTitle": "Version and loader",
+    "detailsTitle": "Set up profile",
+    "custom": {
+      "title": "Custom profile",
+      "text": "Choose the Minecraft version and mod loader yourself."
+    },
+    "bringAlong": "Or bring something along",
+    "fromModpack": {
+      "title": "From modpack",
+      "text": "Install a modpack from Modrinth."
+    },
+    "fromFile": {
+      "title": "From file",
+      "text": "Import an .mrpack or zip file."
+    },
+    "fromLauncher": {
+      "title": "From another launcher",
+      "text": "Take over instances from another launcher."
+    },
+    "minecraftVersion": "Minecraft version",
+    "loader": "Mod loader",
+    "loaderVersion": "Loader version",
+    "loadingVersions": "Loading versions …",
+    "loaderUnsupported": "Not for {{version}}",
+    "loaderUnavailable": "Not reachable right now",
+    "stable": "stable",
+    "beta": "beta",
+    "recommended": "Recommended",
+    "name": "Name",
+    "nameRequired": "Give the profile a name.",
+    "group": "Group",
+    "groupPlaceholder": "No group",
+    "sharedFolder": "Shared folder",
+    "sharedFolderText": "All profiles of the group use the same game folder – mods, worlds, options, resource packs and screenshots.",
+    "sharedNeedsGroup": "Only possible inside a group.",
+    "changeableLater": "Can be changed later.",
+    "memory": "Memory",
+    "memoryRecommended": "Recommended: {{value}}",
+    "next": "Next",
+    "submit": "Create profile",
+    "success": "Profile created",
+    "failed": "Could not create the profile"
+  },
   "import": "Import",
   "empty": {
     "title": "No profiles yet",
-    "description": "Create your first profile to play Minecraft.",
+    "description": "A profile is a separate Minecraft installation with its own version, mod loader, mods and worlds. Create your first one to get started.",
     "action": "Create profile"
+  },
+  "list": {
+    "noMatchTitle": "Nothing found",
+    "noMatchText": "No profile matches the search or group."
+  },
+  "meta": {
+    "neverPlayed": "Never played"
+  },
+  "row": {
+    "play": "Play",
+    "content": "Content",
+    "settings": "Settings"
   },
   "groups": {
     "title": "Groups",
     "all": "All",
-    "add": "Add group"
+    "add": "Add group",
+    "name": "Group name",
+    "rename": "Rename",
+    "delete": "Delete group",
+    "createFailed": "Could not create group",
+    "renameFailed": "Could not rename group",
+    "deleteFailed": "Could not delete group",
+    "deleteSharedHint": "Profiles of this group use the shared folder – turn that off there first."
+  },
+  "switcher": {
+    "label": "Choose profile",
+    "create": "New profile",
+    "createHint": "Pick version and loader",
+    "all": "All profiles"
+  },
+  "actions": {
+    "openFolder": "Open folder",
+    "openFolderFailed": "Could not open the folder",
+    "duplicate": "Duplicate",
+    "duplicated": "Profile duplicated",
+    "duplicateFailed": "Duplicating failed",
+    "copyName": "{{name}} (copy)",
+    "export": "Export",
+    "delete": "Delete",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteText": "The profile and its game folder (mods, worlds, screenshots) go to the recycle bin. You can restore them from there.",
+    "deleteSharedText": "The profile goes to the recycle bin. The group's shared folder stays because other profiles may use it.",
+    "deleted": "Profile deleted",
+    "deleteFailed": "Deleting failed"
   },
   "detail": {
     "notFoundTitle": "Profile not found",
     "notFoundDescription": "This profile does not exist (anymore).",
-    "backToList": "Back to profiles"
+    "backToList": "To the profiles",
+    "shared": "Shared folder",
+    "contentGroup": "Content",
+    "worldGroup": "World",
+    "tabs": {
+      "mods": "Mods",
+      "resource_packs": "Resource packs",
+      "shader_packs": "Shaders",
+      "data_packs": "Data packs",
+      "worlds": "Worlds",
+      "screenshots": "Screenshots",
+      "logs": "Logs",
+      "settings": "Settings"
+    }
+  },
+  "content": {
+    "kinds": {
+      "mod": "Mods",
+      "resource_pack": "Resource packs",
+      "shader_pack": "Shader packs",
+      "data_pack": "Data packs"
+    },
+    "search": {
+      "mod": "Search mods …",
+      "resource_pack": "Search resource packs …",
+      "shader_pack": "Search shaders …",
+      "data_pack": "Search data packs …"
+    },
+    "add": {
+      "mod": "Add mods",
+      "resource_pack": "Add packs",
+      "shader_pack": "Add shaders",
+      "data_pack": "Add data pack"
+    },
+    "addTitle": {
+      "mod": "Choose mods (.jar)",
+      "resource_pack": "Choose resource packs (.zip)",
+      "shader_pack": "Choose shader packs (.zip)",
+      "data_pack": "Choose data packs (.zip)"
+    },
+    "empty": {
+      "mod": "No mods installed",
+      "resource_pack": "No resource packs",
+      "shader_pack": "No shaders",
+      "data_pack": "No data packs"
+    },
+    "emptyText": {
+      "mod": "Add .jar files or drop them into the mods folder.",
+      "resource_pack": "Add .zip files or drop them into the “resourcepacks” folder.",
+      "shader_pack": "Shaders need a shader mod (e.g. for Fabric). Add .zip files.",
+      "data_pack": "Data packs belong to a world. Pick the world when adding."
+    },
+    "dataPackNoWorld": "Data packs belong to a world – start the profile and create a world first.",
+    "chooseWorld": "Into which world?",
+    "count": "{{enabled}} of {{total}} active",
+    "inWorld": "World {{world}}",
+    "folder": "Folder",
+    "enable": "Enable",
+    "disable": "Disable",
+    "remove": "Move to recycle bin",
+    "openFolder": "Open folder",
+    "added_one": "{{count}} file added",
+    "added_other": "{{count}} files added",
+    "addFailed": "Adding failed",
+    "removed": "Moved to the recycle bin",
+    "removeFailed": "Removing failed",
+    "toggleFailed": "Switching failed"
+  },
+  "worlds": {
+    "count_one": "{{count}} world",
+    "count_other": "{{count}} worlds",
+    "openFolder": "Open worlds folder",
+    "empty": "No worlds yet",
+    "emptyText": "Worlds you create in this profile show up here.",
+    "datapacks_one": "{{count}} data pack",
+    "datapacks_other": "{{count}} data packs"
+  },
+  "screenshots": {
+    "count_one": "{{count}} screenshot",
+    "count_other": "{{count}} screenshots",
+    "openFolder": "Open folder",
+    "openExternal": "Open in image viewer",
+    "empty": "No screenshots yet",
+    "emptyText": "Press F2 in game – the pictures show up here."
+  },
+  "logs": {
+    "empty": "No logs yet",
+    "emptyText": "After the first start you will find game logs and crash reports here.",
+    "openFolder": "Log folder",
+    "loading": "Loading …"
+  },
+  "settings": {
+    "general": "General",
+    "game": "Game",
+    "java": "Java",
+    "danger": "Danger zone",
+    "iconChange": "Change image",
+    "iconReset": "Default image",
+    "iconPick": "Choose profile image (PNG, max. 1 MB)",
+    "iconFailed": "Could not set the image",
+    "noGroup": "No group",
+    "sharedText": "This profile uses the group's game folder. Mods and worlds apply to every profile that shares it.",
+    "changeVersion": "Change version",
+    "apply": "Apply",
+    "versionWarning": "Mods usually fit only one Minecraft version and loader. After switching, installed mods may prevent the game from starting – check them in the “Mods” tab.",
+    "resolution": "Window size",
+    "resolutionDefault": "Default",
+    "resolutionCustom": "Custom",
+    "width": "Width",
+    "height": "Height",
+    "fullscreen": "Fullscreen",
+    "javaAuto": "Automatic",
+    "javaCustom": "Custom",
+    "javaAutoText": "Nyron picks the right Java version for this Minecraft version.",
+    "javaPick": "Choose javaw.exe",
+    "jvmArgs": "JVM arguments",
+    "jvmArgsHint": "Only change these if you know what you are doing. Memory is set below.",
+    "deleteText": "Move the profile and its game folder to the recycle bin.",
+    "unsaved": "Unsaved changes",
+    "discard": "Discard",
+    "save": "Save",
+    "saved": "Saved",
+    "saveFailed": "Saving failed"
   },
   "guide": {
-    "title": "Getting started",
     "step1": {
       "title": "Pick a version",
-      "text": "Every Minecraft version from Mojang – releases, snapshots, beta and alpha."
+      "text": "Every Minecraft version from Mojang – with Vanilla, Fabric, Quilt, Forge or NeoForge."
     },
     "step2": {
-      "title": "Customise the profile",
-      "text": "Name, icon, memory and, if you like, a mod loader."
+      "title": "Adjust the profile",
+      "text": "Name, group, memory; add mods and packs with a click."
     },
     "step3": {
       "title": "Play",
@@ -40,24 +246,11 @@
     }
   },
   "versions": {
-    "title": "Minecraft versions",
     "filterLabel": "Version type",
     "release": "Releases",
     "snapshot": "Snapshots",
-    "old": "Beta & alpha",
-    "search": "Search versions …",
-    "count": "{{count}} versions",
-    "latest": "Latest",
-    "createWith": "Create profile with {{version}}",
-    "showMore": "Show more",
+    "old": "Beta & Alpha",
+    "search": "Search version …",
     "noMatch": "No version matches “{{query}}”."
-  },
-  "overview": {
-    "title": "Versions at Mojang",
-    "releases": "Releases",
-    "snapshots": "Snapshots",
-    "old": "Beta & alpha",
-    "oldest": "Oldest version",
-    "newest": "Newest version"
   }
 }

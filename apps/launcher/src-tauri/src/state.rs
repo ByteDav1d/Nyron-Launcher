@@ -11,6 +11,8 @@ use nyron_core::paths::DataDirs;
 use nyron_core::settings::SettingsStore;
 use nyron_core::task::TaskManager;
 use nyron_game::manifest::LoadedManifest;
+use nyron_loaders::LoaderVersion;
+use nyron_loaders::meta::{LoaderFamily, LoaderMeta};
 use tokio::sync::Mutex;
 
 /// How long the version manifest is reused before asking Mojang again.
@@ -37,8 +39,13 @@ pub struct AppState {
     /// Modrinth client; `None` without a configured contact (`NYRON_CONTACT`).
     pub modrinth: Option<ModrinthClient>,
     pub caches: Caches,
+    pub profiles: nyron_profiles::ProfileStore,
+    pub loader_meta: LoaderMeta,
     _log_guard: Option<LogGuard>,
 }
+
+/// Cached loader version lists.
+pub type LoaderCache = HashMap<(LoaderFamily, String), (Instant, Arc<Vec<LoaderVersion>>)>;
 
 /// In-memory caches of remote data.
 #[derive(Debug, Default)]
@@ -46,6 +53,8 @@ pub struct Caches {
     pub manifest: Mutex<Option<(Instant, Arc<LoadedManifest>)>>,
     pub search: Mutex<HashMap<SearchQuery, (Instant, Arc<SearchResponse>)>>,
     pub categories: Mutex<Option<Arc<Vec<Category>>>>,
+    /// Loader version lists per (loader, Minecraft version).
+    pub loaders: Mutex<LoaderCache>,
 }
 
 impl Caches {
@@ -82,6 +91,8 @@ impl AppState {
     ) -> Self {
         let tasks = TaskManager::new(Arc::clone(&events));
         let modrinth = contact_configured.then(|| ModrinthClient::new(http.clone()));
+        let profiles = nyron_profiles::ProfileStore::new(dirs.clone());
+        let loader_meta = LoaderMeta::new(http.clone());
         Self {
             dirs,
             settings,
@@ -90,6 +101,8 @@ impl AppState {
             http,
             modrinth,
             caches: Caches::default(),
+            profiles,
+            loader_meta,
             _log_guard: log_guard,
         }
     }

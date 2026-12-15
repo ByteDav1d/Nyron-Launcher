@@ -14,7 +14,7 @@ mod tray;
 use std::sync::Arc;
 
 use nyron_core::http::{HttpTimeouts, UserAgent, build_client};
-use nyron_core::logging::init_logging;
+use nyron_core::logging::{LogGuard, init_logging};
 use nyron_core::paths::DataDirs;
 use nyron_core::settings::{CloseBehavior, SettingsStore};
 use tauri::{Manager, WindowEvent};
@@ -43,8 +43,8 @@ fn http_client() -> (reqwest::Client, bool) {
     }
 }
 
-/// Starts the launcher.
-pub fn run() {
+/// Resolves the data folder, starts logging and loads the settings. Exits on fatal errors.
+fn prepare() -> (DataDirs, Option<LogGuard>, SettingsStore) {
     let dirs = match DataDirs::resolve() {
         Ok(dirs) => dirs,
         Err(err) => {
@@ -90,6 +90,12 @@ pub fn run() {
         );
     }
     let settings = loaded.store;
+    (dirs, log_guard, settings)
+}
+
+/// Starts the launcher.
+pub fn run() {
+    let (dirs, log_guard, settings) = prepare();
     let (http, contact_configured) = http_client();
 
     let result = tauri::Builder::default()
@@ -105,7 +111,16 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(move |app| {
+            // Images of profiles (screenshots, world and profile icons) are shown through the
+            // asset protocol; the scope is limited to the profiles folder.
+            if let Err(err) = app
+                .asset_protocol_scope()
+                .allow_directory(dirs.profiles_dir(), true)
+            {
+                tracing::warn!("cannot allow profile images: {err}");
+            }
             let sink = Arc::new(TauriEventSink::new(app.handle().clone()));
             app.manage(AppState::new(
                 dirs,
@@ -134,6 +149,28 @@ pub fn run() {
             commands::content::content_categories,
             commands::content::content_search,
             commands::game::minecraft_versions,
+            commands::loaders::loader_versions,
+            commands::profiles::profile_content,
+            commands::profiles::profile_content_add_files,
+            commands::profiles::profile_content_remove,
+            commands::profiles::profile_content_toggle,
+            commands::profiles::profile_create,
+            commands::profiles::profile_delete,
+            commands::profiles::profile_duplicate,
+            commands::profiles::profile_get,
+            commands::profiles::profile_group_create,
+            commands::profiles::profile_group_delete,
+            commands::profiles::profile_group_rename,
+            commands::profiles::profile_groups,
+            commands::profiles::profile_log_read,
+            commands::profiles::profile_logs,
+            commands::profiles::profile_open_folder,
+            commands::profiles::profile_screenshots,
+            commands::profiles::profile_screenshot_open,
+            commands::profiles::profile_set_icon,
+            commands::profiles::profile_update,
+            commands::profiles::profile_worlds,
+            commands::profiles::profiles_list,
             commands::settings::settings_get,
             commands::settings::settings_update,
             commands::system::system_info,

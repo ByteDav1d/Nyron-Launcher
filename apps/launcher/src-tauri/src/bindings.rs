@@ -16,9 +16,16 @@ use crate::commands::content::{
     ContentType,
 };
 use crate::commands::game::{MinecraftVersion, MinecraftVersionKind, MinecraftVersions};
+use crate::commands::profiles::{ProfileEntry, ProfileFolder, ProfilesChanged};
 use crate::commands::system::{OpenTarget, SystemInfo};
 use crate::error::{AppError, ErrorCode};
 use crate::features::FEATURES;
+use nyron_loaders::LoaderVersion;
+use nyron_profiles::content::{ContentFile, ContentKind, LogFile, LogKind, Screenshot, World};
+use nyron_profiles::groups::Group;
+use nyron_profiles::model::{
+    JavaSetting, Loader, LoaderKind, NewProfile, Profile, ProfilePatch, Resolution,
+};
 
 const HEADER: &str = "\
 // GENERATED FILE - DO NOT EDIT BY HAND.
@@ -56,6 +63,26 @@ pub fn render() -> String {
     out.push_str(&decl::<MinecraftVersionKind>(&cfg));
     out.push_str(&decl::<MinecraftVersion>(&cfg));
     out.push_str(&decl::<MinecraftVersions>(&cfg));
+
+    out.push_str("\n// ---- Profiles ----\n");
+    out.push_str(&decl::<LoaderKind>(&cfg));
+    out.push_str(&decl::<Loader>(&cfg));
+    out.push_str(&decl::<JavaSetting>(&cfg));
+    out.push_str(&decl::<Resolution>(&cfg));
+    out.push_str(&decl::<Profile>(&cfg));
+    out.push_str(&decl::<ProfileEntry>(&cfg));
+    out.push_str(&decl::<NewProfile>(&cfg));
+    out.push_str(&decl::<ProfilePatch>(&cfg));
+    out.push_str(&decl::<Group>(&cfg));
+    out.push_str(&decl::<ProfilesChanged>(&cfg));
+    out.push_str(&decl::<ProfileFolder>(&cfg));
+    out.push_str(&decl::<ContentKind>(&cfg));
+    out.push_str(&decl::<ContentFile>(&cfg));
+    out.push_str(&decl::<World>(&cfg));
+    out.push_str(&decl::<Screenshot>(&cfg));
+    out.push_str(&decl::<LogKind>(&cfg));
+    out.push_str(&decl::<LogFile>(&cfg));
+    out.push_str(&decl::<LoaderVersion>(&cfg));
 
     out.push_str("\n// ---- Content (Modrinth) ----\n");
     out.push_str(&decl::<ContentType>(&cfg));

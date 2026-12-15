@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-content-remove"
+description = "Enables the profile_content_remove command without any pre-configured scope."
+commands.allow = ["profile_content_remove"]
+
+[[permission]]
+identifier = "deny-profile-content-remove"
+description = "Denies the profile_content_remove command without any pre-configured scope."
+commands.deny = ["profile_content_remove"]

@@ -3,6 +3,8 @@ import { Outlet } from "react-router";
 import { useRouteHandle } from "@/app/route-handle";
 import { LoginDialog } from "@/features/accounts/LoginDialog";
 import { useGlobalShortcuts } from "@/features/navigation/useGlobalShortcuts";
+import { CreateProfileDialog } from "@/features/profiles/CreateProfileDialog";
+import { useProfileEvents } from "@/features/profiles/queries";
 import { useNavHistory } from "@/features/navigation/useNavHistory";
 import { useSettingsEffects } from "@/features/settings/useSettingsEffects";
 
@@ -15,6 +17,7 @@ export function AppShell() {
   const history = useNavHistory();
   const handle = useRouteHandle();
   useSettingsEffects();
+  useProfileEvents();
   useGlobalShortcuts(history.goBack, history.goForward);
 
   return (
@@ -35,6 +38,7 @@ export function AppShell() {
         </div>
       </div>
       <LoginDialog />
+      <CreateProfileDialog />
     </div>
   );
 }

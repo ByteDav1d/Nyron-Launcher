@@ -24,6 +24,11 @@
   --color-success: var(--nyr-success);
   --color-warning: var(--nyr-warning);
   --color-danger: var(--nyr-danger);
+  --color-loader-vanilla: var(--nyr-loader-vanilla);
+  --color-loader-fabric: var(--nyr-loader-fabric);
+  --color-loader-quilt: var(--nyr-loader-quilt);
+  --color-loader-neoforge: var(--nyr-loader-neoforge);
+  --color-loader-forge: var(--nyr-loader-forge);
 
   --font-display: var(--nyr-font-display);
   --font-body: var(--nyr-font-body);

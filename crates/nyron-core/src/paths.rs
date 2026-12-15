@@ -67,6 +67,29 @@ impl DataDirs {
         self.root.join("profiles")
     }
 
+    /// `profiles\groups.json` (user-defined profile groups).
+    pub fn profile_groups_file(&self) -> PathBuf {
+        self.profiles_dir().join("groups.json")
+    }
+
+    /// `profiles\<id>\` – holds `profile.json`, the optional `icon.png` and the game folder.
+    pub fn profile_dir(&self, id: uuid::Uuid) -> PathBuf {
+        self.profiles_dir().join(id.as_hyphenated().to_string())
+    }
+
+    /// `profiles\<id>\minecraft\` (the `--gameDir` of a profile with its own folder).
+    pub fn profile_game_dir(&self, id: uuid::Uuid) -> PathBuf {
+        self.profile_dir(id).join("minecraft")
+    }
+
+    /// `profiles\shared\<group-id>\minecraft\` (game folder shared inside a group).
+    pub fn shared_game_dir(&self, group_id: uuid::Uuid) -> PathBuf {
+        self.profiles_dir()
+            .join("shared")
+            .join(group_id.as_hyphenated().to_string())
+            .join("minecraft")
+    }
+
     /// `meta\` (shared game files of all profiles).
     pub fn meta_dir(&self) -> PathBuf {
         self.root.join("meta")

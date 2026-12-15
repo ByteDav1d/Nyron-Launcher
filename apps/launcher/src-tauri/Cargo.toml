@@ -23,12 +23,15 @@ tauri-build.workspace = true
 nyron-content.workspace = true
 nyron-core = { workspace = true, features = ["ts"] }
 nyron-game.workspace = true
+nyron-loaders = { workspace = true, features = ["ts"] }
+nyron-profiles = { workspace = true, features = ["ts"] }
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sys-locale.workspace = true
 sysinfo.workspace = true
 tauri.workspace = true
+tauri-plugin-dialog.workspace = true
 tauri-plugin-opener.workspace = true
 tauri-plugin-single-instance.workspace = true
 tauri-plugin-window-state.workspace = true
@@ -36,6 +39,7 @@ time.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
+uuid.workspace = true
 
 [dev-dependencies]
 pretty_assertions.workspace = true

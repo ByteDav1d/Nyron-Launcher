@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-worlds"
+description = "Enables the profile_worlds command without any pre-configured scope."
+commands.allow = ["profile_worlds"]
+
+[[permission]]
+identifier = "deny-profile-worlds"
+description = "Denies the profile_worlds command without any pre-configured scope."
+commands.deny = ["profile_worlds"]

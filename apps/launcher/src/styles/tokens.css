@@ -34,6 +34,13 @@
   --nyr-danger: #f26363;
   --nyr-info: var(--nyr-primary);
 
+  /* Loader accents (tiles and badges only, never large surfaces) */
+  --nyr-loader-vanilla: #6fc27a;
+  --nyr-loader-fabric: #d8c49c;
+  --nyr-loader-quilt: #b77cf2;
+  --nyr-loader-neoforge: #e58a45;
+  --nyr-loader-forge: #a3a7b3;
+
   /* Typography */
   --nyr-font-display: "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
   --nyr-font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;

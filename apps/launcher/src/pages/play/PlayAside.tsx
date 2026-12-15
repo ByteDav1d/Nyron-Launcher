@@ -1,13 +1,13 @@
-import { History, RefreshCw, Rss } from "lucide-react";
+import { RefreshCw, Rss } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
 import { Panel } from "@/components/ui/Panel";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useMinecraftVersions, useRefreshMinecraftVersions } from "@/features/game/queries";
+import { RecentProfilesPanel } from "@/features/profiles/RecentProfilesPanel";
 import { formatDate, formatRelativeTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -105,13 +105,10 @@ function VersionHistoryPanel() {
 }
 
 export function PlayAside() {
-  const { t } = useTranslation("play");
   return (
     <>
+      <RecentProfilesPanel />
       <VersionHistoryPanel />
-      <Panel title={t("recent.title")} icon={<History size={14} strokeWidth={1.75} />}>
-        <EmptyState compact title={t("recent.empty")} />
-      </Panel>
     </>
   );
 }

@@ -68,6 +68,118 @@ fetched_at: number,
  */
 stale: boolean, };
 
+// ---- Profiles ----
+export type LoaderKind = "vanilla" | "fabric" | "quilt" | "neoforge" | "forge";
+export type Loader = { kind: LoaderKind, version: string | null, };
+export type JavaSetting = { "mode": "auto" } | { "mode": "custom", path: string, };
+export type Resolution = { width: number, height: number, fullscreen: boolean, };
+export type Profile = { schema_version: number, id: string, name: string, 
+/**
+ * Opaque Minecraft version id from the manifest (never parsed as a number).
+ */
+minecraft_version: string, loader: Loader, group_id: string | null, 
+/**
+ * Share the game folder with the other profiles of the same group.
+ */
+shared_game_dir: boolean, 
+/**
+ * `true` when the user picked an own image (`icon.png` next to `profile.json`).
+ */
+custom_icon: boolean, 
+/**
+ * Maximum heap in MiB; `None` uses the recommendation.
+ */
+memory_mb: number | null, java: JavaSetting, 
+/**
+ * Extra JVM arguments as typed by the user.
+ */
+jvm_args: string, resolution: Resolution | null, created_at: string, last_played_at: string | null, 
+/**
+ * Total play time in seconds.
+ */
+play_time_secs: number, };
+export type ProfileEntry = { 
+/**
+ * Custom image, if any (shown via the asset protocol).
+ */
+icon_path: string | null, game_dir: string, schema_version: number, id: string, name: string, 
+/**
+ * Opaque Minecraft version id from the manifest (never parsed as a number).
+ */
+minecraft_version: string, loader: Loader, group_id: string | null, 
+/**
+ * Share the game folder with the other profiles of the same group.
+ */
+shared_game_dir: boolean, 
+/**
+ * `true` when the user picked an own image (`icon.png` next to `profile.json`).
+ */
+custom_icon: boolean, 
+/**
+ * Maximum heap in MiB; `None` uses the recommendation.
+ */
+memory_mb: number | null, java: JavaSetting, 
+/**
+ * Extra JVM arguments as typed by the user.
+ */
+jvm_args: string, resolution: Resolution | null, created_at: string, last_played_at: string | null, 
+/**
+ * Total play time in seconds.
+ */
+play_time_secs: number, };
+export type NewProfile = { name: string, minecraft_version: string, loader: Loader, group_id: string | null, shared_game_dir: boolean, memory_mb: number | null, };
+export type ProfilePatch = { name?: string, minecraft_version?: string, loader?: Loader, 
+/**
+ * `Some(None)` removes the group.
+ */
+group_id?: string | null, shared_game_dir?: boolean, 
+/**
+ * `Some(None)` returns to the recommendation.
+ */
+memory_mb?: number | null, java?: JavaSetting, jvm_args?: string, 
+/**
+ * `Some(None)` returns to the default window size.
+ */
+resolution?: Resolution | null, };
+export type Group = { id: string, name: string, };
+export type ProfilesChanged = { profile_id: string | null, };
+export type ProfileFolder = "game" | "mods" | "resource_packs" | "shader_packs" | "saves" | "screenshots" | "logs";
+export type ContentKind = "mod" | "resource_pack" | "shader_pack" | "data_pack";
+export type ContentFile = { kind: ContentKind, 
+/**
+ * File name on disk (with `.disabled` if disabled).
+ */
+file_name: string, 
+/**
+ * Name from the mod metadata, otherwise the file name without extension.
+ */
+name: string, version: string | null, description: string | null, enabled: boolean, is_dir: boolean, size: number, modified: string | null, 
+/**
+ * World folder for data packs.
+ */
+world: string | null, };
+export type World = { folder: string, last_played: string | null, size: number, icon: string | null, datapack_count: number, };
+export type Screenshot = { file_name: string, path: string, taken_at: string | null, size: number, };
+export type LogKind = "log" | "crash_report";
+export type LogFile = { kind: LogKind, file_name: string, modified: string | null, size: number, };
+export type LoaderVersion = { 
+/**
+ * Exact version as the loader's metadata names it (e.g. `0.20.1`, `26.4-67.0.5`).
+ */
+id: string, 
+/**
+ * Short form for display (e.g. `67.0.5` for Forge).
+ */
+display: string, 
+/**
+ * `false` for betas/alphas.
+ */
+stable: boolean, 
+/**
+ * The loader's own recommendation for this Minecraft version.
+ */
+recommended: boolean, };
+
 // ---- Content (Modrinth) ----
 export type ContentType = "mod" | "modpack" | "resourcepack" | "shader" | "datapack";
 export type ContentSort = "relevance" | "downloads" | "follows" | "newest" | "updated";
@@ -89,7 +201,7 @@ export type ContentSearchResult = { hits: Array<ContentHit>, offset: number, lim
 export type ContentCategory = { name: string, content_type: string, header: string, };
 
 // ---- Errors ----
-export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured";
+export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound";
 export type AppError = { code: ErrorCode, message: string, details: string | null, retryable: boolean, };
 
 // ---- Event names (nyron_core::event::names) ----
@@ -108,7 +220,7 @@ export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 // ---- Feature flags (src-tauri/src/features.rs) ----
 export const FEATURES = {
   accounts: { enabled: false, phase: 1 },
-  profiles: { enabled: false, phase: 2 },
+  profiles: { enabled: true, phase: 2 },
   launch: { enabled: false, phase: 2 },
   instances: { enabled: false, phase: 2 },
   launch_behavior: { enabled: false, phase: 2 },

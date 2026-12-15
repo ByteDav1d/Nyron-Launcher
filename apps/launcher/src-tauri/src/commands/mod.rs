@@ -9,5 +9,7 @@
 pub mod app;
 pub mod content;
 pub mod game;
+pub mod loaders;
+pub mod profiles;
 pub mod settings;
 pub mod system;

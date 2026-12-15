@@ -6,5 +6,6 @@
   "NotAllowed": "This action is not allowed.",
   "OpenFailed": "Windows could not open the folder or link.",
   "Network": "No connection. Check your internet connection and try again.",
-  "NotConfigured": "This feature is not set up in this build."
+  "NotConfigured": "This feature is not set up in this build.",
+  "NotFound": "This no longer exists. It may have just been deleted or moved."
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-content-toggle"
+description = "Enables the profile_content_toggle command without any pre-configured scope."
+commands.allow = ["profile_content_toggle"]
+
+[[permission]]
+identifier = "deny-profile-content-toggle"
+description = "Denies the profile_content_toggle command without any pre-configured scope."
+commands.deny = ["profile_content_toggle"]

@@ -23,10 +23,10 @@ describe("feature flags", () => {
     expect(featurePhase("skins")).toBe(5);
   });
 
-  it("enables only phase-0 features so far", () => {
+  it("enables only delivered features", () => {
     const enabled = Object.entries(FEATURES)
       .filter(([, flag]) => flag.enabled)
       .map(([key]) => key as FeatureKey);
-    expect(enabled).toEqual(["tray"]);
+    expect(enabled.sort()).toEqual(["profiles", "tray"]);
   });
 });

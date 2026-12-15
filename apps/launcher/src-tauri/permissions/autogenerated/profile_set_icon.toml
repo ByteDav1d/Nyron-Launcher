@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-set-icon"
+description = "Enables the profile_set_icon command without any pre-configured scope."
+commands.allow = ["profile_set_icon"]
+
+[[permission]]
+identifier = "deny-profile-set-icon"
+description = "Denies the profile_set_icon command without any pre-configured scope."
+commands.deny = ["profile_set_icon"]

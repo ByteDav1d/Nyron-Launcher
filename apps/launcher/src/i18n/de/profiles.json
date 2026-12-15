@@ -7,32 +7,238 @@
     "created": "Erstellt",
     "version": "Minecraft-Version"
   },
-  "create": "Erstellen",
+  "createShort": "Erstellen",
+  "create": {
+    "title": "Profil erstellen",
+    "versionTitle": "Version und Loader",
+    "detailsTitle": "Profil einrichten",
+    "custom": {
+      "title": "Eigenes Profil",
+      "text": "Minecraft-Version und Mod-Loader selbst wählen."
+    },
+    "bringAlong": "Oder mitbringen",
+    "fromModpack": {
+      "title": "Aus Modpack",
+      "text": "Ein Modpack von Modrinth installieren."
+    },
+    "fromFile": {
+      "title": "Aus Datei",
+      "text": "Eine .mrpack- oder Zip-Datei importieren."
+    },
+    "fromLauncher": {
+      "title": "Aus anderem Launcher",
+      "text": "Instanzen aus einem anderen Launcher übernehmen."
+    },
+    "minecraftVersion": "Minecraft-Version",
+    "loader": "Mod-Loader",
+    "loaderVersion": "Loader-Version",
+    "loadingVersions": "Versionen werden geladen …",
+    "loaderUnsupported": "Nicht für {{version}}",
+    "loaderUnavailable": "Gerade nicht erreichbar",
+    "stable": "stabil",
+    "beta": "Beta",
+    "recommended": "Empfohlen",
+    "name": "Name",
+    "nameRequired": "Gib dem Profil einen Namen.",
+    "group": "Gruppe",
+    "groupPlaceholder": "Keine Gruppe",
+    "sharedFolder": "Gemeinsamer Ordner",
+    "sharedFolderText": "Alle Profile der Gruppe nutzen denselben Spielordner – Mods, Welten, Optionen, Ressourcenpakete und Screenshots.",
+    "sharedNeedsGroup": "Nur innerhalb einer Gruppe möglich.",
+    "changeableLater": "Kann später geändert werden.",
+    "memory": "Arbeitsspeicher",
+    "memoryRecommended": "Empfohlen: {{value}}",
+    "next": "Weiter",
+    "submit": "Profil erstellen",
+    "success": "Profil erstellt",
+    "failed": "Profil konnte nicht erstellt werden"
+  },
   "import": "Importieren",
   "empty": {
     "title": "Noch keine Profile",
-    "description": "Erstelle dein erstes Profil, um Minecraft zu spielen.",
+    "description": "Ein Profil ist eine eigene Minecraft-Installation mit Version, Mod-Loader, Mods und Welten. Erstelle dein erstes, um loszulegen.",
     "action": "Profil erstellen"
+  },
+  "list": {
+    "noMatchTitle": "Nichts gefunden",
+    "noMatchText": "Kein Profil passt zu Suche oder Gruppe."
+  },
+  "meta": {
+    "neverPlayed": "Noch nie gespielt"
+  },
+  "row": {
+    "play": "Spielen",
+    "content": "Inhalte",
+    "settings": "Einstellungen"
   },
   "groups": {
     "title": "Gruppen",
     "all": "Alle",
-    "add": "Gruppe hinzufügen"
+    "add": "Gruppe hinzufügen",
+    "name": "Gruppenname",
+    "rename": "Umbenennen",
+    "delete": "Gruppe löschen",
+    "createFailed": "Gruppe konnte nicht erstellt werden",
+    "renameFailed": "Gruppe konnte nicht umbenannt werden",
+    "deleteFailed": "Gruppe konnte nicht gelöscht werden",
+    "deleteSharedHint": "Profile dieser Gruppe nutzen den gemeinsamen Ordner – schalte das dort zuerst aus."
+  },
+  "switcher": {
+    "label": "Profil wählen",
+    "create": "Neues Profil",
+    "createHint": "Version und Loader wählen",
+    "all": "Alle Profile"
+  },
+  "actions": {
+    "openFolder": "Ordner öffnen",
+    "openFolderFailed": "Ordner konnte nicht geöffnet werden",
+    "duplicate": "Duplizieren",
+    "duplicated": "Profil dupliziert",
+    "duplicateFailed": "Duplizieren fehlgeschlagen",
+    "copyName": "{{name}} (Kopie)",
+    "export": "Exportieren",
+    "delete": "Löschen",
+    "deleteTitle": "„{{name}}“ löschen?",
+    "deleteText": "Das Profil und sein Spielordner (Mods, Welten, Screenshots) wandern in den Papierkorb. Von dort kannst du sie wiederherstellen.",
+    "deleteSharedText": "Das Profil wird in den Papierkorb verschoben. Der gemeinsame Ordner der Gruppe bleibt erhalten, weil andere Profile ihn nutzen können.",
+    "deleted": "Profil gelöscht",
+    "deleteFailed": "Löschen fehlgeschlagen"
   },
   "detail": {
     "notFoundTitle": "Profil nicht gefunden",
     "notFoundDescription": "Dieses Profil gibt es nicht (mehr).",
-    "backToList": "Zu den Profilen"
+    "backToList": "Zu den Profilen",
+    "shared": "Gemeinsamer Ordner",
+    "contentGroup": "Inhalte",
+    "worldGroup": "Welt",
+    "tabs": {
+      "mods": "Mods",
+      "resource_packs": "Ressourcenpakete",
+      "shader_packs": "Shader",
+      "data_packs": "Datenpakete",
+      "worlds": "Welten",
+      "screenshots": "Screenshots",
+      "logs": "Logs",
+      "settings": "Einstellungen"
+    }
+  },
+  "content": {
+    "kinds": {
+      "mod": "Mods",
+      "resource_pack": "Ressourcenpakete",
+      "shader_pack": "Shaderpakete",
+      "data_pack": "Datenpakete"
+    },
+    "search": {
+      "mod": "Mods durchsuchen …",
+      "resource_pack": "Ressourcenpakete durchsuchen …",
+      "shader_pack": "Shader durchsuchen …",
+      "data_pack": "Datenpakete durchsuchen …"
+    },
+    "add": {
+      "mod": "Mods hinzufügen",
+      "resource_pack": "Pakete hinzufügen",
+      "shader_pack": "Shader hinzufügen",
+      "data_pack": "Datenpaket hinzufügen"
+    },
+    "addTitle": {
+      "mod": "Mods auswählen (.jar)",
+      "resource_pack": "Ressourcenpakete auswählen (.zip)",
+      "shader_pack": "Shaderpakete auswählen (.zip)",
+      "data_pack": "Datenpakete auswählen (.zip)"
+    },
+    "empty": {
+      "mod": "Keine Mods installiert",
+      "resource_pack": "Keine Ressourcenpakete",
+      "shader_pack": "Keine Shader",
+      "data_pack": "Keine Datenpakete"
+    },
+    "emptyText": {
+      "mod": "Füge .jar-Dateien hinzu oder lege sie in den Mods-Ordner.",
+      "resource_pack": "Füge .zip-Dateien hinzu oder lege sie in den Ordner „resourcepacks“.",
+      "shader_pack": "Shader brauchen einen Shader-Mod (z. B. für Fabric). Füge .zip-Dateien hinzu.",
+      "data_pack": "Datenpakete gehören zu einer Welt. Wähle beim Hinzufügen die Welt aus."
+    },
+    "dataPackNoWorld": "Datenpakete gehören zu einer Welt – starte das Profil und erstelle zuerst eine Welt.",
+    "chooseWorld": "In welche Welt?",
+    "count": "{{enabled}} von {{total}} aktiv",
+    "inWorld": "Welt {{world}}",
+    "folder": "Ordner",
+    "enable": "Aktivieren",
+    "disable": "Deaktivieren",
+    "remove": "In den Papierkorb",
+    "openFolder": "Ordner öffnen",
+    "added_one": "{{count}} Datei hinzugefügt",
+    "added_other": "{{count}} Dateien hinzugefügt",
+    "addFailed": "Hinzufügen fehlgeschlagen",
+    "removed": "In den Papierkorb verschoben",
+    "removeFailed": "Entfernen fehlgeschlagen",
+    "toggleFailed": "Umschalten fehlgeschlagen"
+  },
+  "worlds": {
+    "count_one": "{{count}} Welt",
+    "count_other": "{{count}} Welten",
+    "openFolder": "Weltenordner öffnen",
+    "empty": "Noch keine Welten",
+    "emptyText": "Welten, die du in diesem Profil erstellst, erscheinen hier.",
+    "datapacks_one": "{{count}} Datenpaket",
+    "datapacks_other": "{{count}} Datenpakete"
+  },
+  "screenshots": {
+    "count_one": "{{count}} Screenshot",
+    "count_other": "{{count}} Screenshots",
+    "openFolder": "Ordner öffnen",
+    "openExternal": "Im Bildbetrachter öffnen",
+    "empty": "Noch keine Screenshots",
+    "emptyText": "Drücke im Spiel F2 – die Bilder erscheinen dann hier."
+  },
+  "logs": {
+    "empty": "Noch keine Logs",
+    "emptyText": "Nach dem ersten Start findest du hier die Spiel-Logs und Absturzberichte.",
+    "openFolder": "Log-Ordner",
+    "loading": "Wird geladen …"
+  },
+  "settings": {
+    "general": "Allgemein",
+    "game": "Spiel",
+    "java": "Java",
+    "danger": "Gefahrenzone",
+    "iconChange": "Bild ändern",
+    "iconReset": "Standardbild",
+    "iconPick": "Profilbild wählen (PNG, max. 1 MB)",
+    "iconFailed": "Bild konnte nicht gesetzt werden",
+    "noGroup": "Keine Gruppe",
+    "sharedText": "Dieses Profil nutzt den Spielordner der Gruppe. Mods und Welten gelten für alle Profile, die ihn teilen.",
+    "changeVersion": "Version ändern",
+    "apply": "Übernehmen",
+    "versionWarning": "Mods passen meist nur zu einer Minecraft-Version und einem Loader. Nach dem Wechsel können installierte Mods den Start verhindern – prüfe sie im Tab „Mods“.",
+    "resolution": "Fenstergröße",
+    "resolutionDefault": "Standard",
+    "resolutionCustom": "Eigene",
+    "width": "Breite",
+    "height": "Höhe",
+    "fullscreen": "Vollbild",
+    "javaAuto": "Automatisch",
+    "javaCustom": "Eigene",
+    "javaAutoText": "Nyron wählt die passende Java-Version für diese Minecraft-Version.",
+    "javaPick": "javaw.exe auswählen",
+    "jvmArgs": "JVM-Argumente",
+    "jvmArgsHint": "Nur ändern, wenn du weißt, was du tust. Arbeitsspeicher stellst du unten ein.",
+    "deleteText": "Profil samt Spielordner in den Papierkorb verschieben.",
+    "unsaved": "Ungespeicherte Änderungen",
+    "discard": "Verwerfen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "saveFailed": "Speichern fehlgeschlagen"
   },
   "guide": {
-    "title": "So legst du los",
     "step1": {
       "title": "Version wählen",
-      "text": "Jede Minecraft-Version von Mojang – Releases, Snapshots, Beta und Alpha."
+      "text": "Jede Minecraft-Version von Mojang – mit Vanilla, Fabric, Quilt, Forge oder NeoForge."
     },
     "step2": {
       "title": "Profil anpassen",
-      "text": "Name, Symbol, Arbeitsspeicher und auf Wunsch ein Mod-Loader."
+      "text": "Name, Gruppe, Arbeitsspeicher; Mods und Pakete per Klick hinzufügen."
     },
     "step3": {
       "title": "Spielen",
@@ -40,24 +246,11 @@
     }
   },
   "versions": {
-    "title": "Minecraft-Versionen",
     "filterLabel": "Versionsart",
     "release": "Releases",
     "snapshot": "Snapshots",
     "old": "Beta & Alpha",
     "search": "Version suchen …",
-    "count": "{{count}} Versionen",
-    "latest": "Neueste",
-    "createWith": "Profil mit {{version}} erstellen",
-    "showMore": "Weitere anzeigen",
     "noMatch": "Keine Version passt zu „{{query}}“."
-  },
-  "overview": {
-    "title": "Versionen bei Mojang",
-    "releases": "Releases",
-    "snapshots": "Snapshots",
-    "old": "Beta & Alpha",
-    "oldest": "Älteste Version",
-    "newest": "Neueste Version"
   }
 }

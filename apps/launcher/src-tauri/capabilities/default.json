@@ -2,7 +2,9 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Minimal permissions for the main window. File system and shell access stay in Rust commands.",
-  "windows": ["main"],
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:app:allow-version",
     "core:event:default",
@@ -20,6 +22,29 @@
     "allow-settings-update",
     "allow-system-info",
     "allow-system-open-path",
-    "allow-system-open-url"
+    "allow-system-open-url",
+    "allow-profile-content",
+    "allow-profile-content-add-files",
+    "allow-profile-content-remove",
+    "allow-profile-content-toggle",
+    "allow-profile-create",
+    "allow-profile-delete",
+    "allow-profile-duplicate",
+    "allow-profile-get",
+    "allow-profile-group-create",
+    "allow-profile-group-delete",
+    "allow-profile-group-rename",
+    "allow-profile-groups",
+    "allow-profile-log-read",
+    "allow-profile-logs",
+    "allow-profile-open-folder",
+    "allow-profile-screenshots",
+    "allow-profile-screenshot-open",
+    "allow-profile-set-icon",
+    "allow-profile-update",
+    "allow-profile-worlds",
+    "allow-profiles-list",
+    "dialog:allow-open",
+    "allow-loader-versions"
   ]
 }

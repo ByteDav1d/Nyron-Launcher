@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-screenshots"
+description = "Enables the profile_screenshots command without any pre-configured scope."
+commands.allow = ["profile_screenshots"]
+
+[[permission]]
+identifier = "deny-profile-screenshots"
+description = "Denies the profile_screenshots command without any pre-configured scope."
+commands.deny = ["profile_screenshots"]

@@ -7,6 +7,7 @@ import { SkinViewer3D } from "@/components/minecraft/SkinViewer3D";
 import { useAppVersion } from "@/features/app/queries";
 import { findVersion, useMinecraftVersions } from "@/features/game/queries";
 import { PlayButton } from "@/features/launch/PlayButton";
+import { ProfileSwitcher } from "@/features/profiles/ProfileSwitcher";
 import { formatRelativeTime } from "@/lib/format";
 
 import { MinecraftCard, ModrinthCard, SystemCard } from "./PlayCards";
@@ -16,7 +17,7 @@ const NEW_RELEASE_DAYS = 30;
 
 function StatusItem({ label, value, dot }: { label: string; value: string; dot: string }) {
   return (
-    <div className="flex items-center gap-2 text-small tracking-wider uppercase">
+    <div className="flex items-center gap-2 text-small tracking-wider whitespace-nowrap uppercase">
       <span className="text-text-3">{label}</span>
       <span className="text-text-1">{value}</span>
       <span aria-hidden="true" className={`size-1.5 rounded-full ${dot}`} />
@@ -98,7 +99,8 @@ export function PlayPage() {
               />
             )}
           </div>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-end gap-4">
+            <ProfileSwitcher />
             <PlayButton />
           </div>
         </div>

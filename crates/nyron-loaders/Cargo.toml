@@ -1,0 +1,27 @@
+[package]
+name = "nyron-loaders"
+description = "Mod loader metadata and installation for Nyron Client (Fabric, Quilt, NeoForge, Forge)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+ts = ["dep:ts-rs"]
+
+[dependencies]
+nyron-core.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+
+[lints]
+workspace = true

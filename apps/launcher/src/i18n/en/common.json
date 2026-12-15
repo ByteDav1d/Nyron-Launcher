@@ -30,7 +30,8 @@
     "more": "More options",
     "showAll": "Show all",
     "openExternal": "Open in browser",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "save": "Save"
   },
   "window": {
     "minimize": "Minimize",

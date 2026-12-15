@@ -34,7 +34,7 @@
         "default-src": "'self'",
         "script-src": "'self'",
         "style-src": "'self' 'unsafe-inline'",
-        "img-src": "'self' data: blob: https://cdn.modrinth.com https://media.forgecdn.net https://textures.minecraft.net",
+        "img-src": "'self' data: blob: https://cdn.modrinth.com https://media.forgecdn.net https://textures.minecraft.net asset: http://asset.localhost",
         "font-src": "'self' data:",
         "connect-src": "ipc: http://ipc.localhost",
         "worker-src": "'self' blob:",
@@ -47,17 +47,23 @@
         "default-src": "'self'",
         "script-src": "'self' 'unsafe-inline' http://localhost:1420",
         "style-src": "'self' 'unsafe-inline' http://localhost:1420",
-        "img-src": "'self' data: blob: http://localhost:1420 https://cdn.modrinth.com https://media.forgecdn.net https://textures.minecraft.net",
+        "img-src": "'self' data: blob: http://localhost:1420 https://cdn.modrinth.com https://media.forgecdn.net https://textures.minecraft.net asset: http://asset.localhost",
         "font-src": "'self' data: http://localhost:1420",
         "connect-src": "ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420",
         "worker-src": "'self' blob:",
         "object-src": "'none'"
+      },
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
       }
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "publisher": "Nyron Client",
     "copyright": "© 2026 Nyron Client",
     "category": "Game",
@@ -80,7 +86,10 @@
       "nsis": {
         "installMode": "currentUser",
         "installerIcon": "icons/icon.ico",
-        "languages": ["German", "English"],
+        "languages": [
+          "German",
+          "English"
+        ],
         "displayLanguageSelector": false
       }
     }

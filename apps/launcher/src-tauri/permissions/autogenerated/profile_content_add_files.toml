@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-content-add-files"
+description = "Enables the profile_content_add_files command without any pre-configured scope."
+commands.allow = ["profile_content_add_files"]
+
+[[permission]]
+identifier = "deny-profile-content-add-files"
+description = "Denies the profile_content_add_files command without any pre-configured scope."
+commands.deny = ["profile_content_add_files"]

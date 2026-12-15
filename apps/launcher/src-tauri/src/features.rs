@@ -26,7 +26,7 @@ const fn feature(key: &'static str, enabled: bool, phase: u8) -> Feature {
 /// All flags. Flip `enabled` when the phase that delivers a feature is accepted.
 pub const FEATURES: &[Feature] = &[
     feature("accounts", false, 1),
-    feature("profiles", false, 2),
+    feature("profiles", true, 2),
     feature("launch", false, 2),
     feature("instances", false, 2),
     feature("launch_behavior", false, 2),
@@ -71,6 +71,7 @@ mod tests {
             );
         }
         assert!(is_enabled("tray"));
+        assert!(is_enabled("profiles"));
         assert!(!is_enabled("accounts"));
         assert!(!is_enabled("does_not_exist"));
     }

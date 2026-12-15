@@ -1,0 +1,32 @@
+[package]
+name = "nyron-profiles"
+description = "Profiles for Nyron Client: model, on-disk store, groups and the content of a profile's game folder."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Derive TypeScript declarations (ts-rs) for IPC-facing types.
+ts = ["dep:ts-rs"]
+
+[dependencies]
+nyron-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+trash.workspace = true
+ts-rs = { workspace = true, optional = true }
+uuid.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

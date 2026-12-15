@@ -1,6 +1,14 @@
 [workspace]
 resolver = "3"
-members = ["crates/nyron-core", "crates/nyron-game", "crates/nyron-content", "crates/nyron-cli", "apps/launcher/src-tauri"]
+members = [
+    "crates/nyron-core",
+    "crates/nyron-game",
+    "crates/nyron-content",
+    "crates/nyron-profiles",
+    "crates/nyron-loaders",
+    "crates/nyron-cli",
+    "apps/launcher/src-tauri",
+]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,6 +22,8 @@ publish = false
 nyron-core = { path = "crates/nyron-core" }
 nyron-game = { path = "crates/nyron-game" }
 nyron-content = { path = "crates/nyron-content" }
+nyron-profiles = { path = "crates/nyron-profiles" }
+nyron-loaders = { path = "crates/nyron-loaders" }
 
 # async
 tokio = { version = "1", features = ["rt-multi-thread", "fs", "sync", "time", "macros"] }
@@ -41,12 +51,15 @@ uuid = { version = "1", features = ["v4", "serde"] }
 ts-rs = { version = "12", features = ["serde-compat", "no-serde-warnings"] }
 
 # tauri
-tauri = { version = "2", features = ["tray-icon"] }
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
 tauri-build = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-window-state = "2"
 sys-locale = "0.3"
+trash = "5"
+zip = { version = "9", default-features = false, features = ["deflate"] }
 sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
 
 # tests

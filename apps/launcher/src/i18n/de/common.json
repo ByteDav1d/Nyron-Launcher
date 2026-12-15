@@ -30,7 +30,8 @@
     "more": "Weitere Optionen",
     "showAll": "Alle anzeigen",
     "openExternal": "Im Browser öffnen",
-    "refresh": "Aktualisieren"
+    "refresh": "Aktualisieren",
+    "save": "Speichern"
   },
   "window": {
     "minimize": "Minimieren",
