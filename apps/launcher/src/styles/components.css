@@ -1,0 +1,434 @@
+/*
+ * Component skins of the UI kit (design kit 10). One mechanism for every control:
+ *
+ *   tone    – which colour family: accent (default) | neutral | warning | danger | success.
+ *             Sets --t (main), --t-light, --t-dark and --t-text.
+ *   variant – which shape: default (thin frame, 2 px bottom edge), flat (fill stays on hover),
+ *             3d (2 px frame, 4 px bottom edge, hard drop shadow), ghost (no frame).
+ *
+ * Fills, frames and shadows are color-mix() of --t, so every control follows the runtime accent.
+ * Components set the attributes (`data-tone`, `data-variant`, `data-size`); see components/ui.
+ */
+
+/* ---- Tones ---- */
+.nyr-tone,
+.nyr-btn,
+.nyr-card,
+.nyr-field,
+.nyr-badge {
+  --t: var(--nyr-primary);
+  --t-light: var(--nyr-primary-light);
+  --t-dark: var(--nyr-primary-dark);
+  --t-text: var(--nyr-text-1);
+}
+[data-tone="neutral"] {
+  --t: var(--nyr-gray);
+  --t-light: var(--nyr-gray-light);
+  --t-dark: var(--nyr-gray-dark);
+  --t-text: var(--nyr-gray-text);
+}
+[data-tone="warning"] {
+  --t: var(--nyr-warning);
+  --t-light: color-mix(in srgb, var(--nyr-warning) 75%, white);
+  --t-dark: color-mix(in srgb, var(--nyr-warning) 75%, black);
+  --t-text: var(--nyr-warning-text);
+}
+[data-tone="danger"] {
+  --t: var(--nyr-danger);
+  --t-light: color-mix(in srgb, var(--nyr-danger) 75%, white);
+  --t-dark: var(--nyr-danger-dark);
+  --t-text: var(--nyr-danger-text);
+}
+[data-tone="success"] {
+  --t: var(--nyr-success);
+  --t-light: color-mix(in srgb, var(--nyr-success) 75%, white);
+  --t-dark: color-mix(in srgb, var(--nyr-success) 65%, black);
+  --t-text: var(--nyr-success-text);
+}
+
+/* ---- Button / IconButton ---- */
+.nyr-btn {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--t-dark);
+  border-radius: var(--nyr-radius);
+  background-color: color-mix(in srgb, var(--t) 19%, transparent);
+  color: var(--t-text);
+  font-family: var(--nyr-font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: var(--nyr-text-shadow-sm);
+  -webkit-backdrop-filter: blur(var(--nyr-blur-sm));
+  backdrop-filter: blur(var(--nyr-blur-sm));
+  cursor: pointer;
+  transition:
+    background-color var(--nyr-dur-press) var(--nyr-ease),
+    border-color var(--nyr-dur-press) var(--nyr-ease),
+    box-shadow var(--nyr-dur-press) var(--nyr-ease-out),
+    transform var(--nyr-dur-hover) var(--nyr-ease),
+    filter var(--nyr-dur-press) var(--nyr-ease);
+}
+.nyr-btn:focus-visible {
+  outline: 2px solid var(--t-light);
+  outline-offset: 2px;
+}
+.nyr-btn:enabled:hover,
+.nyr-btn[data-state="open"],
+.nyr-btn[data-active="true"] {
+  border-color: var(--t-light);
+  background-color: color-mix(in srgb, var(--t) 31%, transparent);
+  filter: brightness(1.1);
+}
+.nyr-btn:enabled:active {
+  transform: translateY(1px);
+}
+.nyr-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* Busy (loading, progress) is not "unavailable": keep full strength, show the wait cursor. */
+.nyr-btn[aria-busy="true"]:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+/* Content grows a little on hover (icon and label). */
+.nyr-btn-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  transition: transform var(--nyr-dur-press) var(--nyr-ease);
+}
+.nyr-btn:enabled:hover > .nyr-btn-content {
+  transform: scale(1.05);
+}
+
+.nyr-btn[data-variant="flat"]:enabled:hover {
+  border-color: color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom-color: var(--t-light);
+  background-color: color-mix(in srgb, var(--t) 19%, transparent);
+}
+
+.nyr-btn[data-variant="3d"] {
+  border-width: 2px;
+  border-bottom-width: 4px;
+  border-color: color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom-color: var(--t-dark);
+  box-shadow:
+    var(--nyr-shadow-3d),
+    inset 0 1px 0 color-mix(in srgb, var(--t-light) 25%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--t) 12%, transparent);
+}
+.nyr-btn[data-variant="3d"]:enabled:hover {
+  border-color: var(--t-light);
+  box-shadow:
+    var(--nyr-shadow-3d-hover),
+    inset 0 1px 0 color-mix(in srgb, var(--t-light) 25%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--t) 12%, transparent);
+}
+.nyr-btn[data-variant="3d"]:enabled:active {
+  box-shadow:
+    var(--nyr-shadow-3d-press),
+    inset 0 1px 0 color-mix(in srgb, var(--t-light) 25%, transparent);
+}
+
+.nyr-btn[data-variant="ghost"] {
+  border-color: transparent;
+  background-color: transparent;
+  color: rgb(255 255 255 / 0.75);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nyr-btn[data-variant="ghost"]:enabled:hover,
+.nyr-btn[data-variant="ghost"][data-state="open"] {
+  border-color: transparent;
+  background-color: rgb(255 255 255 / 0.1);
+  color: var(--nyr-text-1);
+}
+.nyr-btn[data-variant="ghost"][data-active="true"] {
+  border-color: color-mix(in srgb, var(--t) 50%, transparent);
+  background-color: color-mix(in srgb, var(--t) 25%, transparent);
+  color: var(--nyr-text-1);
+}
+
+/* Sizes (design kit: 36 / 42 / 50 / 58 / 66 px). */
+.nyr-btn[data-size="xs"] {
+  height: 36px;
+  padding-inline: 1.25rem;
+  font-size: 12px;
+}
+.nyr-btn[data-size="sm"] {
+  height: 42px;
+  padding-inline: 1.5rem;
+  font-size: 13px;
+}
+.nyr-btn[data-size="md"] {
+  height: 50px;
+  padding-inline: 2rem;
+  font-size: 14px;
+}
+.nyr-btn[data-size="lg"] {
+  height: 58px;
+  padding-inline: 2.5rem;
+  font-size: 16px;
+}
+.nyr-btn[data-size="xl"] {
+  height: 66px;
+  padding-inline: 3rem;
+  font-size: 18px;
+}
+/* Square icon buttons: width = height, no padding. */
+.nyr-btn[data-square="true"] {
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
+
+/* Split buttons: the parts touch, inner corners square, a hairline between them. */
+.nyr-split {
+  display: inline-flex;
+  align-items: stretch;
+}
+.nyr-split > .nyr-btn {
+  height: auto;
+}
+.nyr-split > .nyr-btn:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.nyr-split > .nyr-btn:not(:first-child) {
+  margin-left: 2px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.12);
+}
+
+/* ---- Card ---- */
+.nyr-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--t);
+  border-radius: calc(var(--nyr-radius) * 1.2);
+  background-color: color-mix(in srgb, var(--t) 19%, transparent);
+  -webkit-backdrop-filter: blur(var(--nyr-blur-sm));
+  backdrop-filter: blur(var(--nyr-blur-sm));
+  transition:
+    border-color var(--nyr-dur-press) var(--nyr-ease),
+    filter var(--nyr-dur-press) var(--nyr-ease),
+    transform var(--nyr-dur-hover) var(--nyr-ease);
+}
+.nyr-card[data-variant="flat"] {
+  background-color: color-mix(in srgb, var(--t) 12%, transparent);
+}
+.nyr-card[data-variant="3d"] {
+  border-width: 2px;
+  border-bottom-width: 4px;
+  border-bottom-color: var(--t-dark);
+  box-shadow:
+    var(--nyr-shadow-3d-lg),
+    inset 0 1px 0 color-mix(in srgb, var(--t-light) 25%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--t) 12%, transparent);
+}
+/* Top highlight line of raised cards. */
+.nyr-card[data-variant="3d"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background-color: color-mix(in srgb, var(--t-light) 50%, transparent);
+  pointer-events: none;
+}
+.nyr-card[data-interactive="true"] {
+  cursor: pointer;
+}
+.nyr-card[data-interactive="true"]:hover {
+  border-bottom-color: var(--t-light);
+  filter: brightness(1.1);
+}
+.nyr-card[data-interactive="true"]:active {
+  transform: translateY(1px);
+}
+.nyr-card[data-interactive="true"]:focus-visible {
+  outline: 2px solid var(--t-light);
+  outline-offset: 2px;
+}
+
+/* ---- Fields (search, text input) ---- */
+.nyr-field {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--t-dark);
+  border-radius: var(--nyr-radius);
+  background-color: color-mix(in srgb, var(--t) 19%, transparent);
+  color: var(--nyr-text-1);
+  -webkit-backdrop-filter: blur(var(--nyr-blur-sm));
+  backdrop-filter: blur(var(--nyr-blur-sm));
+  transition:
+    background-color var(--nyr-dur-press) var(--nyr-ease),
+    border-color var(--nyr-dur-press) var(--nyr-ease);
+}
+.nyr-field:hover,
+.nyr-field:focus-within {
+  border-color: color-mix(in srgb, var(--t) 70%, transparent);
+  border-bottom-color: var(--t-light);
+  background-color: color-mix(in srgb, var(--t) 31%, transparent);
+}
+.nyr-field:focus-within {
+  border-color: var(--t-light);
+}
+.nyr-field[aria-invalid="true"],
+.nyr-field:has([aria-invalid="true"]) {
+  --t: var(--nyr-danger);
+  --t-light: color-mix(in srgb, var(--nyr-danger) 75%, white);
+  --t-dark: var(--nyr-danger-dark);
+}
+.nyr-field[data-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.nyr-field input,
+.nyr-field textarea {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  color: var(--nyr-text-1);
+  outline: none;
+}
+.nyr-field input::placeholder,
+.nyr-field textarea::placeholder {
+  color: rgb(255 255 255 / 0.5);
+}
+.nyr-field[data-size="xs"] {
+  height: 36px;
+  padding-inline: 0.75rem;
+}
+.nyr-field[data-size="sm"] {
+  height: 42px;
+  padding-inline: 0.875rem;
+}
+.nyr-field[data-size="md"] {
+  height: 50px;
+  padding-inline: 1rem;
+}
+.nyr-field[data-size="lg"] {
+  height: 58px;
+  padding-inline: 1.25rem;
+}
+
+/* ---- Badge / tag ---- */
+.nyr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--nyr-radius);
+  background-color: color-mix(in srgb, var(--t) 15%, transparent);
+  color: var(--t-light);
+  font-family: var(--nyr-font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nyr-badge[data-tone="neutral"] {
+  color: var(--nyr-gray-text);
+}
+.nyr-badge[data-variant="outline"] {
+  border: 1px solid color-mix(in srgb, var(--t) 50%, transparent);
+  background-color: color-mix(in srgb, var(--t) 19%, transparent);
+}
+.nyr-badge[data-size="sm"] {
+  min-height: 20px;
+  padding: 0 0.375rem;
+  font-size: 10px;
+}
+.nyr-badge[data-size="md"] {
+  min-height: 24px;
+  padding: 0 0.5rem;
+  font-size: 11px;
+}
+.nyr-badge[data-size="lg"] {
+  min-height: 28px;
+  padding: 0 0.75rem;
+  font-size: 13px;
+}
+
+/* ---- Glass surfaces for menus, popovers, tooltips ---- */
+.nyr-glass {
+  border: 1px solid color-mix(in srgb, var(--nyr-primary) 50%, transparent);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--nyr-primary);
+  border-radius: calc(var(--nyr-radius) * 1.2);
+  background-color: color-mix(in srgb, var(--nyr-primary) 12%, var(--nyr-glass-tint));
+  -webkit-backdrop-filter: blur(var(--nyr-blur));
+  backdrop-filter: blur(var(--nyr-blur));
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+}
+html.no-backdrop-blur .nyr-glass {
+  background-color: var(--nyr-glass-solid);
+}
+
+/* ---- Toast ---- */
+.nyr-toast {
+  --t: var(--nyr-primary);
+  --t-light: var(--nyr-primary-light);
+  border: 1px solid color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom: 2px solid var(--t);
+  border-radius: calc(var(--nyr-radius) * 1.2);
+  background-color: color-mix(in srgb, var(--t) 20%, var(--nyr-glass-tint));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+}
+.nyr-toast[data-tone="success"] {
+  --t: var(--nyr-success);
+  --t-light: color-mix(in srgb, var(--nyr-success) 75%, white);
+}
+.nyr-toast[data-tone="danger"] {
+  --t: var(--nyr-danger);
+  --t-light: color-mix(in srgb, var(--nyr-danger) 75%, white);
+}
+.nyr-toast[data-state="open"] {
+  animation: nyr-toast-in 400ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+.nyr-toast[data-state="closed"] {
+  animation: nyr-toast-out 250ms ease-in forwards;
+}
+.nyr-toast[data-swipe="move"] {
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+.nyr-toast[data-swipe="cancel"] {
+  transform: translateX(0);
+  transition: transform var(--nyr-dur-press) var(--nyr-ease);
+}
+.nyr-toast[data-swipe="end"] {
+  animation: nyr-toast-out 200ms ease-out forwards;
+}
+html.no-backdrop-blur .nyr-toast {
+  background-color: color-mix(in srgb, var(--t) 20%, var(--nyr-glass-solid));
+}
+
+/* ---- Tabs: ghost buttons, the active one framed ---- */
+.nyr-tab[data-state="active"] {
+  border-color: color-mix(in srgb, var(--t) 50%, transparent);
+  border-bottom-color: var(--t-dark);
+  background-color: color-mix(in srgb, var(--t) 25%, transparent);
+  color: var(--nyr-text-1);
+}
+.nyr-tab[data-state="active"]:enabled:hover {
+  border-color: var(--t-light);
+  background-color: color-mix(in srgb, var(--t) 31%, transparent);
+}

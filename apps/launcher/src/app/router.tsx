@@ -97,6 +97,18 @@ export const router = createHashRouter([
           { path: "*", element: <Navigate to="general" replace /> },
         ],
       },
+      // The UI kit gallery is a development tool: release builds drop the route and its chunk.
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: "dev/kit",
+              handle: handle({ hideRail: true }),
+              lazy: async () => ({
+                Component: (await import("@/pages/dev/KitGalleryPage")).KitGalleryPage,
+              }),
+            },
+          ]
+        : []),
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   },

@@ -167,7 +167,6 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
         </Button>
         {kind !== "data_pack" ? (
           <Button
-            variant="primary"
             icon={<Plus size={15} strokeWidth={1.75} />}
             loading={mutations.add.isPending}
             onClick={() => void addFiles(null)}
@@ -178,7 +177,6 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                variant="primary"
                 icon={<Plus size={15} strokeWidth={1.75} />}
                 loading={mutations.add.isPending}
                 disabled={!canAdd}

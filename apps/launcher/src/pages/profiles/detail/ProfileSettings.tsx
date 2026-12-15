@@ -162,7 +162,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
           />
           <div className="flex gap-2">
             <Button
-              size="sm"
+              size="xs"
               icon={<Image size={14} strokeWidth={1.75} />}
               loading={iconBusy}
               onClick={() => void pickIcon()}
@@ -171,7 +171,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
             </Button>
             {profile.custom_icon && (
               <Button
-                size="sm"
+                size="xs"
                 variant="ghost"
                 icon={<ImageOff size={14} strokeWidth={1.75} />}
                 onClick={() => {
@@ -363,7 +363,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         <div className="flex items-center justify-between gap-3">
           <p className="text-small text-text-2">{t("profiles:settings.deleteText")}</p>
           <Button
-            variant="danger"
+            tone="danger"
             icon={<Trash2 size={15} strokeWidth={1.75} />}
             onClick={() => {
               setDeleteOpen(true);
@@ -387,7 +387,6 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
               {t("profiles:settings.discard")}
             </Button>
             <Button
-              variant="primary"
               icon={<Save size={15} strokeWidth={1.75} />}
               loading={update.isPending}
               disabled={form.name.trim() === ""}

@@ -20,8 +20,8 @@ export interface PanelProps {
 }
 
 /**
- * Framed surface: gradient body, top highlight, brand accent in the corner and a separated
- * title band with an icon tile.
+ * Framed surface (a flat `nyr-card`) with a separated title band and an icon tile. Inside the
+ * rail (`PanelModeContext` "section") it renders as a plain section with a label header.
  */
 export function Panel({
   title,
@@ -58,43 +58,33 @@ export function Panel({
   }
   return (
     <section
-      className={cn(
-        "relative flex min-h-0 flex-col",
-        !bare &&
-          "overflow-hidden rounded-sm border border-border bg-linear-to-b from-bg-2 to-bg-1 shadow-[inset_0_1px_0_var(--nyr-highlight),var(--nyr-shadow-panel)]",
-        className,
-      )}
+      data-variant={bare ? undefined : "flat"}
+      className={cn("relative flex min-h-0 flex-col", !bare && "nyr-card", className)}
     >
-      {!bare && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-px w-14 bg-primary"
-        />
-      )}
       {hasHeader && (
         <header
           className={cn(
             "flex h-10 shrink-0 items-center gap-2 px-3",
-            !bare && "border-b border-border/70 bg-bg-3/30",
+            !bare && "border-b border-primary/25 bg-primary/10",
           )}
         >
           {icon !== undefined && (
             <span
               aria-hidden="true"
-              className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary-soft text-primary"
+              className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary/25 text-white"
             >
               {icon}
             </span>
           )}
           {title !== undefined && (
-            <h2 className="text-label flex-1 truncate text-text-1">{title}</h2>
+            <h2 className="text-label flex-1 truncate text-white text-shadow-hard-sm">{title}</h2>
           )}
           {actions}
         </header>
       )}
       <div className={cn("min-h-0 flex-1 p-3", bodyClassName)}>{children}</div>
       {footer !== undefined && (
-        <footer className="flex shrink-0 items-center border-t border-border/70 px-3 py-2">
+        <footer className="flex shrink-0 items-center border-t border-hairline px-3 py-2">
           {footer}
         </footer>
       )}

@@ -24,9 +24,10 @@ export function Collapsible({
     <RadixCollapsible.Root
       defaultOpen={defaultOpen}
       disabled={disabled}
-      className={cn("rounded-sm border border-border bg-bg-1", className)}
+      className={cn("nyr-card", className)}
+      data-variant="flat"
     >
-      <RadixCollapsible.Trigger className="group text-label flex h-11 w-full items-center justify-between px-3 text-text-1 transition-colors duration-(--nyr-dur-hover) ease-nyr enabled:hover:bg-bg-3 disabled:cursor-not-allowed disabled:text-text-3">
+      <RadixCollapsible.Trigger className="group text-label flex h-11 w-full items-center justify-between px-3 text-white transition-colors duration-(--nyr-dur-hover) ease-nyr enabled:hover:bg-primary/15 disabled:cursor-not-allowed disabled:text-white/40">
         {title}
         <ChevronDown
           size={16}

@@ -3,40 +3,33 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 import { Spinner } from "./Spinner";
-
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
-export type ButtonSize = "sm" | "md" | "lg";
+import { type ControlSize, type Tone, type Variant, toneAttr } from "./tone";
 
 export interface ButtonProps extends ComponentPropsWithRef<"button"> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  /** Icon shown left of the label (18 px lucide icon). */
+  /** Shape: `default` thin frame, `flat`, `3d` raised with hard shadow, `ghost` frameless. */
+  variant?: Variant;
+  /** Colour family; `accent` follows the user's accent colour. */
+  tone?: Tone;
+  size?: ControlSize;
+  /** Icon shown next to the label. */
   icon?: ReactNode;
+  iconPosition?: "left" | "right";
   loading?: boolean;
 }
 
-const VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    "bg-bg-2 border-primary text-text-1 shadow-[inset_0_-2px_0_var(--nyr-primary)] enabled:hover:bg-bg-3 enabled:hover:shadow-[var(--nyr-glow),inset_0_-2px_0_var(--nyr-primary)] enabled:active:bg-primary-soft",
-  secondary:
-    "bg-bg-2 border-border-strong text-text-1 shadow-[inset_0_-2px_0_var(--nyr-border-strong)] enabled:hover:bg-bg-3 enabled:hover:border-text-3 enabled:active:bg-bg-1",
-  ghost:
-    "bg-transparent border-transparent text-text-2 enabled:hover:bg-bg-3 enabled:hover:text-text-1 enabled:active:bg-bg-2",
-  danger:
-    "bg-bg-2 border-danger text-danger shadow-[inset_0_-2px_0_var(--nyr-danger)] enabled:hover:bg-bg-3 enabled:active:bg-bg-1",
-};
+const SPINNER: Record<ControlSize, number> = { xs: 14, sm: 16, md: 18, lg: 20, xl: 22 };
 
-const SIZES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 gap-1.5",
-  md: "h-9 px-4 gap-2",
-  lg: "h-11 px-5 gap-2",
-};
-
-/** Standard button: dark surface, coloured border, raised bottom edge, uppercase pixel label. */
+/**
+ * Button of the design kit (DESIGN-SPEC 10): accent glass with a darker bottom edge, the
+ * content grows on hover, presses down 1 px. Disabled at 50 %. Labels are upper-case pixel
+ * type from CSS, i18n texts stay normal.
+ */
 export function Button({
-  variant = "secondary",
-  size = "md",
+  variant = "default",
+  tone = "accent",
+  size = "sm",
   icon,
+  iconPosition = "left",
   loading = false,
   disabled,
   className,
@@ -44,21 +37,25 @@ export function Button({
   type = "button",
   ...rest
 }: ButtonProps) {
+  const lead = loading ? <Spinner size={SPINNER[size]} className="text-current" /> : icon;
   return (
     <button
       type={type}
       disabled={disabled === true || loading}
       aria-busy={loading || undefined}
-      className={cn(
-        "text-button inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-sm border transition-[background-color,border-color,box-shadow,color] duration-(--nyr-dur-hover) ease-nyr disabled:cursor-not-allowed disabled:opacity-45",
-        VARIANTS[variant],
-        SIZES[size],
-        className,
-      )}
+      data-variant={variant}
+      data-tone={toneAttr(tone)}
+      data-size={size}
+      className={cn("nyr-btn", className)}
       {...rest}
     >
-      {loading ? <Spinner size={16} /> : icon}
-      {children}
+      <span className="nyr-btn-content">
+        {iconPosition === "left" && lead}
+        {children !== undefined && (
+          <span className="flex min-w-0 items-center gap-1.5">{children}</span>
+        )}
+        {iconPosition === "right" && lead}
+      </span>
     </button>
   );
 }

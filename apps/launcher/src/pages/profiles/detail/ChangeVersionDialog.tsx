@@ -63,7 +63,6 @@ export function ChangeVersionDialog({
             {t("common:actions.cancel")}
           </Button>
           <Button
-            variant="primary"
             loading={update.isPending}
             disabled={!changed || !versionStepDone(draft) || draft.minecraftVersion === null}
             onClick={() => {

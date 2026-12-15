@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
+import { CircleAlert, CircleCheck, CircleX, Info } from "lucide-react";
 import { Toast } from "radix-ui";
 import { useTranslation } from "react-i18next";
 
@@ -12,13 +12,17 @@ const ICONS: Record<ToastKind, typeof Info> = {
   error: CircleAlert,
 };
 
-const TONES: Record<ToastKind, string> = {
-  success: "text-success",
-  info: "text-primary",
-  error: "text-danger",
+/** Tone per kind: accent for info, green/red for the outcome toasts. */
+const TONE: Record<ToastKind, string | undefined> = {
+  success: "success",
+  info: undefined,
+  error: "danger",
 };
 
-/** Bottom-right toast stack. Mount once inside the providers. */
+/**
+ * Glass toasts top right under the header (DESIGN-SPEC 10): tone frame with a 2 px bottom edge,
+ * min. 300 px, slide in from the right edge and out again. Mount once inside the providers.
+ */
 export function Toaster() {
   const { t } = useTranslation();
   const toasts = useToastStore((state) => state.toasts);
@@ -36,43 +40,48 @@ export function Toaster() {
             onOpenChange={(open) => {
               if (!open) dismiss(item.id);
             }}
-            className="animate-pop-in flex items-start gap-3 rounded-sm border border-border-strong bg-bg-2 p-3 shadow-2xl"
+            data-tone={TONE[item.kind]}
+            className="nyr-toast flex min-w-[300px] items-start gap-3 p-3 text-white"
           >
             <Icon
-              size={18}
-              strokeWidth={1.75}
+              size={20}
+              strokeWidth={2}
               aria-hidden="true"
-              className={cn("mt-0.5 shrink-0", TONES[item.kind])}
+              className="mt-0.5 shrink-0 text-(--t-light)"
             />
             <div className="min-w-0 flex-1">
-              <Toast.Title className="font-display text-[14px] text-text-1">
+              <Toast.Title className="font-display text-[14px] leading-5 tracking-wide text-shadow-hard-sm">
                 {item.title}
               </Toast.Title>
               {item.description !== undefined && (
-                <Toast.Description className="mt-1 text-small text-text-2">
+                <Toast.Description className="mt-1 text-small text-white/75">
                   {item.description}
                 </Toast.Description>
               )}
               {item.action !== undefined && (
-                <Toast.Action
-                  altText={item.action.label}
-                  onClick={item.action.onClick}
-                  className="text-label mt-2 rounded-sm border border-border-strong px-2 py-1 text-text-1 hover:bg-bg-3"
-                >
-                  {item.action.label}
+                <Toast.Action altText={item.action.label} asChild>
+                  <button
+                    type="button"
+                    onClick={item.action.onClick}
+                    className="nyr-btn mt-2 h-7 px-2.5 text-[11px]"
+                  >
+                    <span className="nyr-btn-content">{item.action.label}</span>
+                  </button>
                 </Toast.Action>
               )}
             </div>
             <Toast.Close
               aria-label={t("actions.close")}
-              className="flex size-6 shrink-0 items-center justify-center rounded-sm text-text-3 hover:bg-bg-3 hover:text-text-1"
+              className={cn(
+                "grid size-6 shrink-0 place-items-center rounded-sm text-white/60 transition-colors duration-(--nyr-dur-hover) hover:text-white",
+              )}
             >
-              <X size={14} strokeWidth={1.75} />
+              <CircleX size={16} strokeWidth={2} />
             </Toast.Close>
           </Toast.Root>
         );
       })}
-      <Toast.Viewport className="fixed right-4 bottom-4 z-(--nyr-z-toast) flex w-[360px] max-w-[calc(100vw-32px)] flex-col gap-2 outline-none" />
+      <Toast.Viewport className="fixed top-24 right-6 z-(--nyr-z-toast) flex w-[360px] max-w-[calc(100vw-48px)] flex-col gap-2 outline-none" />
     </Toast.Provider>
   );
 }

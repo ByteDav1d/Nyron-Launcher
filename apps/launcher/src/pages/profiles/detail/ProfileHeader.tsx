@@ -70,7 +70,7 @@ export function ProfileHeader({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <Gated feature="launch">
-          <Button variant="primary" size="lg" icon={<Play size={16} strokeWidth={2} />}>
+          <Button size="md" icon={<Play size={16} strokeWidth={2} />}>
             {t("profiles:row.play")}
           </Button>
         </Gated>

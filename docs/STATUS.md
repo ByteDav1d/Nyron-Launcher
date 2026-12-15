@@ -86,3 +86,27 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
   Logo führt zu „Über“ statt Credits-Dialog; Einstellungen noch Seite statt Dialog (Schritt 10);
   keine Freunde-/Social-Knöpfe, kein rotes Zählbadge ohne echte Benachrichtigungen.
 - Offen: Freigabe Schritt 2 → Schritt 3 (UI-Kit + Galerie).
+
+### 15.12.2026 – Session 4, Schritt 3 (UI-Kit)
+- Freigabe Schritt 2 durch den Nutzer.
+- Gemacht:
+  - Gemeinsamer Skin `styles/components.css` mit Ton × Variante × Größe (ADR 0007), Grau- und
+    Status-Text-Tokens.
+  - Neu gebaut: Button (default/flat/3d/ghost; 36–66 px; Hover-Zoom des Inhalts; 1 px Druck),
+    IconButton, SplitButton (zwei 3D-Teile, Fortschritt), Card (neu), Modal (Glas, Kopfband, 5 Breiten,
+    `raised`), Toasts (oben rechts, Tonrahmen, Einflug von rechts), Tooltip, SearchInput, TextField,
+    Select, Switch (3 Größen), Tabs, SegmentedControl, Checkbox, Badge + TagBadge (neu), EmptyState,
+    Skeleton.
+  - Glas-Oberflächen für Menü und Popover; Panel und Collapsible nutzen den Karten-Skin.
+  - Alle Aufrufe auf die neuen Varianten und Größen umgestellt.
+  - Dev-Galerie unter Einstellungen → Erweitert → „Komponenten-Galerie“ (nur Dev-Build).
+- Geprüft im Dev-Fenster bei **1280 × 800** und **1100 × 700**: Galerie (alle Varianten, Modal,
+  Toast), Spielen, Profile, Inhalte, Anmelde-Dialog. Dabei behoben: Pfeil im Sortier-Button brach um;
+  ladende Buttons waren auf 50 % gedimmt. Alle Gates grün (44 Vitest-Tests). Der Release-Build
+  enthält keinen Galerie-Chunk.
+- Bewusste Abweichungen von der Referenz:
+  - keine blaue `info`-Variante;
+  - Ton und Variante sind getrennte Props;
+  - Slider noch im alten Stil (kommt mit dem Einstellungs-Dialog, Schritt 10);
+  - Icons weiter lucide.
+- Offen: Freigabe Schritt 3 → Schritt 4 (Hintergrund).

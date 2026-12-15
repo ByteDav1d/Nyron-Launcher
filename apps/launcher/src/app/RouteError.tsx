@@ -15,7 +15,6 @@ export function RouteError() {
         description={t("error.description")}
         action={
           <Button
-            variant="primary"
             onClick={() => {
               window.location.reload();
             }}

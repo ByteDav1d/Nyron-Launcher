@@ -119,7 +119,7 @@ export function ProfileDetailPage() {
           title={t("detail.notFoundTitle")}
           description={t("detail.notFoundDescription")}
           action={
-            <Button variant="secondary" onClick={() => void navigate(ROUTES.profiles)}>
+            <Button tone="neutral" onClick={() => void navigate(ROUTES.profiles)}>
               {t("detail.backToList")}
             </Button>
           }

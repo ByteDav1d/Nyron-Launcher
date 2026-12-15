@@ -17,7 +17,7 @@ export function StorageSection() {
     <SettingsSection title={t("sections.storage")}>
       <SettingRow label={t("storage.dataDir.label")} description={t("storage.dataDir.description")}>
         <Button
-          variant="secondary"
+          tone="neutral"
           icon={<FolderOpen size={16} strokeWidth={1.75} />}
           loading={open.isPending}
           onClick={() => {

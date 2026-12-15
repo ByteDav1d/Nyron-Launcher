@@ -17,7 +17,7 @@ export function QueryErrorState({ error, onRetry }: { error: unknown; onRetry: (
       title={t("common:error.title")}
       description={t(`errors:${appError.code}`)}
       action={
-        <Button variant="secondary" size="sm" onClick={onRetry}>
+        <Button tone="neutral" size="xs" onClick={onRetry}>
           {t("common:actions.retry")}
         </Button>
       }

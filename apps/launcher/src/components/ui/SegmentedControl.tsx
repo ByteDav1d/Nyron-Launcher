@@ -42,7 +42,10 @@ export function SegmentedControl<T extends string>({
         const match = options.find((option) => option.value === next);
         if (match) onChange(match.value);
       }}
-      className={cn("inline-flex rounded-sm border border-border bg-bg-0/70 p-0.5", className)}
+      className={cn(
+        "inline-flex gap-1 rounded-md border border-hairline bg-black/40 p-1",
+        className,
+      )}
     >
       {options.map((option) => {
         const item = (
@@ -50,7 +53,7 @@ export function SegmentedControl<T extends string>({
             key={option.value}
             value={option.value}
             disabled={option.disabled}
-            className="text-button flex h-8 items-center gap-2 rounded-sm px-3 text-text-2 transition-[background-color,color,box-shadow] duration-(--nyr-dur-hover) ease-nyr enabled:hover:text-text-1 disabled:cursor-not-allowed disabled:opacity-45 data-[state=on]:bg-primary-soft data-[state=on]:text-text-1 data-[state=on]:shadow-[inset_0_0_0_1px_var(--nyr-primary)]"
+            className="text-button flex h-8 items-center gap-2 rounded-sm px-3 text-white/45 transition-[background-color,color,box-shadow] duration-(--nyr-dur-hover) ease-nyr enabled:hover:bg-white/5 enabled:hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-45 data-[state=on]:bg-primary/30 data-[state=on]:text-white data-[state=on]:shadow-[inset_0_-2px_0_var(--nyr-primary)] data-[state=on]:text-shadow-hard-sm"
           >
             {option.icon}
             {option.label}

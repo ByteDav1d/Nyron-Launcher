@@ -87,6 +87,11 @@
       "label": "Launcher-Logs",
       "description": "Protokolldateien des Launchers – täglich neu, die letzten 7 Tage werden aufbewahrt.",
       "open": "Logs öffnen"
+    },
+    "devKit": {
+      "label": "Komponenten-Galerie",
+      "description": "Alle Bausteine der Oberfläche in allen Varianten. Nur in Entwickler-Builds.",
+      "open": "Galerie öffnen"
     }
   },
   "about": {

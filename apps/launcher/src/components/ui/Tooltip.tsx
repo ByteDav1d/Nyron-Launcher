@@ -12,7 +12,7 @@ export interface TooltipProps {
   side?: "top" | "right" | "bottom" | "left";
 }
 
-/** Wraps a single focusable/hoverable child. */
+/** Accent glass label (DESIGN-SPEC 10) around a single focusable/hoverable child. */
 export function Tooltip({ content, children, side = "bottom" }: TooltipProps) {
   return (
     <RadixTooltip.Root>
@@ -22,7 +22,7 @@ export function Tooltip({ content, children, side = "bottom" }: TooltipProps) {
           side={side}
           sideOffset={6}
           collisionPadding={8}
-          className="animate-fade-in z-(--nyr-z-tooltip) max-w-72 rounded-sm border border-border-strong bg-bg-0 px-2.5 py-1.5 text-small text-text-1 shadow-lg"
+          className="glass-panel animate-fade-in z-(--nyr-z-tooltip) max-w-72 rounded-md border-2 border-primary/40 bg-primary/12 px-3 py-2 text-small text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.7)] text-shadow-hard-sm"
         >
           {content}
         </RadixTooltip.Content>

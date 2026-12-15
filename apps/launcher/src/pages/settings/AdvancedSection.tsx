@@ -1,6 +1,8 @@
-import { ScrollText } from "lucide-react";
+import { LayoutGrid, ScrollText } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
+import { ROUTES } from "@/app/routes";
 import { Button } from "@/components/ui/Button";
 
 import { SettingRow, SettingsSection } from "./SettingRow";
@@ -9,11 +11,12 @@ import { useOpenTarget } from "./useOpenTarget";
 export function AdvancedSection() {
   const { t } = useTranslation("settings");
   const open = useOpenTarget();
+  const navigate = useNavigate();
   return (
     <SettingsSection title={t("sections.advanced")}>
       <SettingRow label={t("advanced.logs.label")} description={t("advanced.logs.description")}>
         <Button
-          variant="secondary"
+          tone="neutral"
           icon={<ScrollText size={16} strokeWidth={1.75} />}
           loading={open.isPending}
           onClick={() => {
@@ -23,6 +26,20 @@ export function AdvancedSection() {
           {t("advanced.logs.open")}
         </Button>
       </SettingRow>
+      {import.meta.env.DEV && (
+        <SettingRow
+          label={t("advanced.devKit.label")}
+          description={t("advanced.devKit.description")}
+        >
+          <Button
+            tone="neutral"
+            icon={<LayoutGrid size={16} strokeWidth={1.75} />}
+            onClick={() => void navigate(ROUTES.devKit)}
+          >
+            {t("advanced.devKit.open")}
+          </Button>
+        </SettingRow>
+      )}
     </SettingsSection>
   );
 }

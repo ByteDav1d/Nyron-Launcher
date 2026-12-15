@@ -38,18 +38,29 @@ Keine Minecraft-Schrift (Regel 3.6).
 `text-app` 18/22 · `text-hero` 24/30.
 
 ## Komponenten (`components/ui/`)
+Ein Mechanismus für alle Bedienelemente (`styles/components.css`, Layer `components`, Utilities gewinnen):
+**Ton** (`accent` = Nutzerakzent, `neutral` grau, `success`, `warning`, `danger`) setzt `--t`, `--t-light`,
+`--t-dark`, `--t-text`; **Variante** (`default` dünner Rahmen + 2-px-Unterkante, `flat`, `3d` 2-px-Rahmen +
+4-px-Unterkante + harter Schatten, `ghost` rahmenlos); **Größe** `xs 36 · sm 42 · md 50 · lg 58 · xl 66` px.
+Füllung 19 % (Hover 31 %), Rahmen 50 %, Unterkante dunkel (Hover hell), Inhalt Hover `scale(1.05)`,
+Druck `translateY(1px)`, deaktiviert 50 % (beschäftigt/`aria-busy` bleibt 100 %). Galerie: Einstellungen →
+Erweitert → „Komponenten-Galerie“ (Route `/dev/kit`, nur Dev-Build; im Release fehlt Route und Chunk).
+
 | Komponente | Hinweise |
 |---|---|
-| `Button` | `primary`/`secondary`/`ghost`/`danger`, `sm`/`md`/`lg`, Icon, `loading` |
-| `SplitButton` | Hauptaktion + Pfeil-Menü (Pfeil nur mit Menüeinträgen), `hero` = 380 × 64 |
-| `IconButton` | 36 px, Pflicht-`label`, Badge nur bei echten Zahlen |
-| `SearchInput` | Lupe, Leeren, 300 ms Entprellung, `Strg+F` (optional), `Esc` leert |
-| `Tabs`, `SegmentedControl` | Radix; Segment-Optionen mit Tooltip für Gating |
-| `Panel`, `Collapsible`, `Badge`, `ProgressBar`, `Skeleton`, `EmptyState` | |
-| `Modal` | Radix Dialog, 560 px / 800 px, Esc, Fokusfalle |
-| `Toast` / `Toaster` | unten rechts, max. 3, Erfolg/Info/Fehler (`toast.*`) |
-| `Tooltip` | 400 ms Verzögerung |
-| `DropdownMenu`, `Popover` | Radix |
+| `Button` | `variant` × `tone` × `size` (Standard `default`/`accent`/`sm`), Icon links/rechts, `loading` |
+| `IconButton` | quadratisch, Standard `ghost`/`xs`, Pflicht-`label`, `active`, Badge nur bei echten Zahlen |
+| `SplitButton` | zwei 3D-Teile, innen eckig + Haarlinie; `md` 42 · `lg` 50 · `hero` 80 px; Fortschritt als Füllung |
+| `Card` | `default`/`flat`/`3d` (+ 2-px-Lichtkante oben), `interactive` = Hover hell, Druck 1 px |
+| `Modal` | Glas-Panel, Kopfband (Icon, Pixeltitel, Untertitel, Aktionen, Schließen), `sm`…`xl`/`full`, `raised` |
+| `Toast` / `Toaster` | oben rechts unter dem Header, Glas mit Tonrahmen, Einflug von rechts (0,4 s), max. 3 |
+| `Tooltip` | Akzentglas, 400 ms Verzögerung; Nav-Tooltips siehe Shell |
+| `SearchInput`, `TextField`, `Select` | Feldskin `nyr-field` (Akzentglas, Unterkante, Fehler rot), `xs`/`sm`/`md` |
+| `Switch` | Akzentspur 30 %/50 % + 3-px-Unterkante, weißer Knopf mit Akzentring, `sm`/`md`/`lg` |
+| `Tabs`, `SegmentedControl` | Tabs = Ghost-Buttons, aktiv gerahmt; Segment = dunkle Schiene, Auswahl Akzent + Unterkante |
+| `Badge`, `TagBadge` | Pixel-Versalien, `soft`/`outline`, `sm`/`md`/`lg`; Tag mit ×-Knopf und `active` |
+| `EmptyState`, `Skeleton` | großes weißes Icon + Pixeltitel; Skeleton = Akzentblock mit langsamem Puls |
+| `Panel`, `Collapsible`, `Checkbox`, `DropdownMenu`, `Popover` | auf Karten-/Glasskin umgestellt |
 | `Gated` | Feature-Flag-Hülle (Dev deaktiviert + Tooltip, Release ausgeblendet) |
 | `FeatureUnavailable`, `QueryErrorState` | ehrliche Seiten- bzw. Fehlerzustände |
 

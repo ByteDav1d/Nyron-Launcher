@@ -79,7 +79,7 @@ export function ContentCard({ hit }: { hit: ContentHit }) {
         </dl>
         <div className="flex items-center gap-1.5">
           <Gated feature="content">
-            <Button variant="primary" size="sm" className="flex-1">
+            <Button size="xs" className="flex-1">
               {t("results.install")}
             </Button>
           </Gated>

@@ -41,7 +41,7 @@ export function ConfirmDialog({
           >
             {t("actions.cancel")}
           </Button>
-          <Button variant={destructive ? "danger" : "primary"} loading={busy} onClick={onConfirm}>
+          <Button tone={destructive ? "danger" : "accent"} loading={busy} onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </>

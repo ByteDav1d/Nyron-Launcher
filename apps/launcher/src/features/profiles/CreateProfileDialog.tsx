@@ -93,7 +93,6 @@ export function CreateProfileDialog() {
         </Button>
         {step === "version" ? (
           <Button
-            variant="primary"
             disabled={!versionStepDone(draft)}
             onClick={() => {
               setStep("details");
@@ -104,7 +103,6 @@ export function CreateProfileDialog() {
           </Button>
         ) : (
           <Button
-            variant="primary"
             icon={<Check size={16} strokeWidth={2} />}
             loading={create.isPending}
             disabled={toNewProfile(draft) === null}

@@ -35,9 +35,7 @@ function SkinsPageContent() {
         </Gated>
         <div className="flex-1" />
         <Gated feature="skins">
-          <Button variant="primary" icon={<Plus size={16} strokeWidth={1.75} />}>
-            {t("skins.add")}
-          </Button>
+          <Button icon={<Plus size={16} strokeWidth={1.75} />}>{t("skins.add")}</Button>
         </Gated>
       </PageToolbar>
       <Panel

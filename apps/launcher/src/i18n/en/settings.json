@@ -87,6 +87,11 @@
       "label": "Launcher logs",
       "description": "Log files of the launcher – a new one every day, the last 7 days are kept.",
       "open": "Open logs"
+    },
+    "devKit": {
+      "label": "Component gallery",
+      "description": "Every interface building block in all variants. Development builds only.",
+      "open": "Open gallery"
     }
   },
   "about": {

@@ -19,9 +19,9 @@ export function Popover({ trigger, title, children, align = "end" }: PopoverProp
           sideOffset={8}
           collisionPadding={12}
           aria-label={title}
-          className="animate-pop-in z-(--nyr-z-dropdown) w-80 rounded-sm border border-border-strong bg-bg-2 shadow-2xl"
+          className="nyr-glass animate-pop-in z-(--nyr-z-dropdown) w-80 overflow-hidden"
         >
-          <header className="text-label border-b border-border px-3 py-2.5 text-text-2">
+          <header className="text-label border-b border-primary/25 bg-primary/10 px-3 py-2.5 text-white/80">
             {title}
           </header>
           <div className="max-h-96 overflow-y-auto">{children}</div>

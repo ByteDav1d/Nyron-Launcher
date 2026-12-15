@@ -34,7 +34,7 @@ export function Select({
       <RadixSelect.Trigger
         aria-label={label}
         className={cn(
-          "flex h-11 w-full items-center justify-between gap-2 rounded-sm border border-border-strong bg-bg-0 px-4 text-left text-body text-text-1 transition-colors duration-(--nyr-dur-hover) ease-nyr enabled:hover:border-primary/70 data-[state=open]:border-primary disabled:cursor-not-allowed disabled:opacity-50",
+          "nyr-field h-[42px] w-full justify-between px-3.5 text-left text-body data-[state=open]:border-primary-light disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
       >
@@ -47,14 +47,14 @@ export function Select({
         <RadixSelect.Content
           position="popper"
           sideOffset={4}
-          className="z-(--nyr-z-tooltip) max-h-72 w-(--radix-select-trigger-width) overflow-hidden rounded-sm border border-border-strong bg-bg-2 shadow-2xl"
+          className="nyr-glass z-(--nyr-z-tooltip) max-h-72 w-(--radix-select-trigger-width) overflow-hidden"
         >
           <RadixSelect.Viewport className="p-1">
             {options.map((option) => (
               <RadixSelect.Item
                 key={option.value}
                 value={option.value}
-                className="relative flex cursor-pointer items-center gap-2 rounded-sm py-2 pr-3 pl-8 text-body text-text-1 outline-none data-highlighted:bg-bg-3"
+                className="relative flex cursor-pointer items-center gap-2 rounded-sm py-2 pr-3 pl-8 text-body text-text-1 outline-none data-highlighted:bg-primary/25"
               >
                 <RadixSelect.ItemIndicator className="absolute left-2">
                   <Check size={14} strokeWidth={2} className="text-primary" />

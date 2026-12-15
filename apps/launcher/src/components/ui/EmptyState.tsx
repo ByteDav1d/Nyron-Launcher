@@ -12,7 +12,10 @@ export interface EmptyStateProps {
   className?: string;
 }
 
-/** Honest "nothing here (yet)" state with an optional next action. */
+/**
+ * Honest "nothing here (yet)" state with an optional next action (DESIGN-SPEC 10): large
+ * white icon, pixel title, muted description, all centred.
+ */
 export function EmptyState({
   icon,
   title,
@@ -24,8 +27,8 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center text-center",
-        compact ? "gap-2 px-3 py-5" : "gap-3 px-6 py-14",
+        "animate-fade-in flex flex-col items-center justify-center text-center",
+        compact ? "gap-1.5 px-3 py-5" : "gap-2 px-6 py-14",
         className,
       )}
     >
@@ -33,22 +36,27 @@ export function EmptyState({
         <div
           aria-hidden="true"
           className={cn(
-            "flex items-center justify-center rounded-sm border border-border bg-bg-2 text-primary",
-            compact ? "size-10" : "size-14",
+            "flex items-center justify-center text-white drop-shadow-[0_2px_0_rgb(0_0_0/0.4)] [&>svg]:size-full",
+            compact ? "mb-1 size-8" : "mb-3 size-14",
           )}
         >
           {icon}
         </div>
       )}
-      <p className={cn("font-display text-text-1", compact ? "text-[14px]" : "text-[17px]")}>
+      <p
+        className={cn(
+          "font-display tracking-wide text-white text-shadow-hard-sm",
+          compact ? "text-[15px]" : "text-2xl",
+        )}
+      >
         {title}
       </p>
       {description !== undefined && (
-        <p className={cn("max-w-md text-text-2", compact ? "text-small" : "text-body")}>
+        <p className={cn("max-w-md text-white/70", compact ? "text-small" : "text-body")}>
           {description}
         </p>
       )}
-      {action !== undefined && <div className="mt-1">{action}</div>}
+      {action !== undefined && <div className={compact ? "mt-2" : "mt-4"}>{action}</div>}
     </div>
   );
 }

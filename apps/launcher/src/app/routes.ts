@@ -9,6 +9,8 @@ export const ROUTES = {
   screenshots: "/screenshots",
   settings: "/settings",
   settingsSection: (section: string) => `/settings/${section}`,
+  /** UI kit gallery – the route only exists in development builds. */
+  devKit: "/dev/kit",
 } as const;
 
 export type MainNavKey = "play" | "profiles" | "content" | "skins" | "capes";

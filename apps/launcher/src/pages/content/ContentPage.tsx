@@ -114,7 +114,7 @@ function ContentPageContent() {
         />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="secondary" icon={<ArrowDownUp size={15} strokeWidth={1.75} />}>
+            <Button tone="neutral" icon={<ArrowDownUp size={15} strokeWidth={1.75} />}>
               {t(`content:sort.${filters.sort}`)}
               <ChevronDown size={14} strokeWidth={1.75} aria-hidden="true" />
             </Button>
@@ -178,7 +178,7 @@ function ContentPageContent() {
       )}
       {search.hasNextPage && (
         <Button
-          variant="secondary"
+          tone="neutral"
           className="self-center"
           loading={search.isFetchingNextPage}
           onClick={() => void search.fetchNextPage()}

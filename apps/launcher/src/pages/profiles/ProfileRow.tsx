@@ -57,12 +57,12 @@ export function ProfileRow({ profile }: { profile: ProfileEntry }) {
       </button>
       <div className="flex shrink-0 items-center gap-2">
         <Gated feature="launch">
-          <Button variant="primary" size="sm" icon={<Play size={14} strokeWidth={2} />}>
+          <Button size="xs" icon={<Play size={14} strokeWidth={2} />}>
             {t("row.play")}
           </Button>
         </Gated>
         <Button
-          size="sm"
+          size="xs"
           icon={<Package size={14} strokeWidth={1.75} />}
           onClick={() => {
             open("mods");

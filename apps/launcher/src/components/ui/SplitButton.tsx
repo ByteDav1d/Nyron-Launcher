@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 import { Spinner } from "./Spinner";
+import { type Tone, toneAttr } from "./tone";
 
 export interface SplitButtonProps {
   label: string;
@@ -18,11 +19,19 @@ export interface SplitButtonProps {
   menu?: ReactNode;
   menuLabel?: string;
   menuDisabled?: boolean;
-  size?: "md" | "hero";
+  /** `md`: 42 px (lists), `lg`: 50 px, `hero`: 80 px launch control (design kit 7). */
+  size?: "md" | "lg" | "hero";
+  tone?: Tone;
   className?: string;
 }
 
-/** Main action plus an arrow part opening a menu (play button, install button). */
+const HEIGHT = { md: "h-[42px]", lg: "h-[50px]", hero: "h-20" } as const;
+const ARROW = { md: "w-[42px]", lg: "w-[50px]", hero: "w-16" } as const;
+
+/**
+ * Main action plus an arrow part opening a menu (launch, install). Both parts are raised 3D
+ * buttons that touch: inner corners square, a light hairline between them (design kit 7).
+ */
 export function SplitButton({
   label,
   subtitle,
@@ -34,68 +43,73 @@ export function SplitButton({
   menuLabel,
   menuDisabled = false,
   size = "md",
+  tone = "accent",
   className,
 }: SplitButtonProps) {
   const hero = size === "hero";
   const hasProgress = progress !== undefined;
   return (
-    <div
-      className={cn(
-        "flex items-stretch rounded-sm border border-primary bg-bg-2/90 shadow-[var(--nyr-glow),inset_0_-2px_0_var(--nyr-primary)] backdrop-blur-sm",
-        hero ? "h-16 w-[380px]" : "h-9",
-        (disabled || loading) && "shadow-[inset_0_-2px_0_var(--nyr-primary)]",
-        className,
-      )}
-    >
+    <div className={cn("nyr-split", HEIGHT[size], hero && "w-80", className)}>
       <button
         type="button"
         onClick={onClick}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
-        className={cn(
-          "relative flex min-w-0 flex-1 flex-col items-center justify-center overflow-hidden px-4 text-text-1 transition-colors duration-(--nyr-dur-hover) ease-nyr enabled:hover:bg-bg-3 enabled:active:bg-primary-soft disabled:cursor-not-allowed",
-          disabled && !loading && "opacity-60",
-        )}
+        data-variant="3d"
+        data-tone={toneAttr(tone)}
+        className="nyr-btn min-w-0 flex-1 flex-col px-4"
       >
         {hasProgress && (
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 bg-primary-soft transition-[width] duration-(--nyr-dur-panel) ease-nyr"
+            className="absolute inset-y-0 left-0 bg-white/12 transition-[width] duration-(--nyr-dur-panel) ease-nyr"
             style={{ width: `${String(Math.round(Math.min(1, Math.max(0, progress)) * 100))}%` }}
           />
         )}
-        <span
-          className={cn(
-            "relative flex items-center gap-2",
-            hero ? "text-hero uppercase tracking-wider" : "text-button",
-          )}
-        >
-          {loading && <Spinner size={hero ? 20 : 16} />}
-          {label}
-        </span>
-        {subtitle !== undefined && (
-          <span className="relative mt-0.5 max-w-full truncate text-small text-text-2">
-            {subtitle}
+        <span className="nyr-btn-content flex-col gap-0.5">
+          <span
+            className={cn(
+              "flex items-center gap-2",
+              hero
+                ? "text-3xl leading-8 tracking-wider"
+                : size === "lg"
+                  ? "text-[15px]"
+                  : "text-[13px]",
+            )}
+          >
+            {loading && <Spinner size={hero ? 22 : 16} className="text-current" />}
+            {label}
           </span>
-        )}
+          {subtitle !== undefined && (
+            <span
+              className={cn(
+                "max-w-full truncate font-mono tracking-normal normal-case text-white/70",
+                hero ? "text-[12px]" : "text-[10px]",
+              )}
+            >
+              {subtitle}
+            </span>
+          )}
+        </span>
       </button>
       {menu !== undefined && (
         <Menu.Root>
           <Menu.Trigger
             disabled={menuDisabled}
             aria-label={menuLabel}
-            className={cn(
-              "flex items-center justify-center border-l border-primary/60 text-text-2 transition-colors duration-(--nyr-dur-hover) ease-nyr enabled:hover:bg-bg-3 enabled:hover:text-text-1 disabled:cursor-not-allowed disabled:opacity-45 data-[state=open]:bg-primary-soft data-[state=open]:text-text-1",
-              hero ? "w-16" : "w-9",
-            )}
+            data-variant="3d"
+            data-tone={toneAttr(tone)}
+            className={cn("nyr-btn px-0", ARROW[size])}
           >
-            <ChevronDown size={hero ? 22 : 16} strokeWidth={1.75} />
+            <span className="nyr-btn-content">
+              <ChevronDown size={hero ? 24 : 16} strokeWidth={2.5} />
+            </span>
           </Menu.Trigger>
           <Menu.Portal>
             <Menu.Content
               align="end"
-              sideOffset={6}
-              className="animate-pop-in z-(--nyr-z-dropdown) min-w-56 rounded-sm border border-border-strong bg-bg-2 p-1 shadow-xl"
+              sideOffset={8}
+              className="nyr-glass animate-pop-in z-(--nyr-z-dropdown) min-w-56 p-1"
             >
               {menu}
             </Menu.Content>

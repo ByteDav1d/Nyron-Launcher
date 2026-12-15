@@ -76,7 +76,7 @@ function FirstProfileGuide({ onCreate }: { onCreate: () => void }) {
       icon={<Rocket size={14} strokeWidth={1.75} />}
       className="shrink-0"
       actions={
-        <Button variant="primary" size="sm" onClick={onCreate}>
+        <Button size="xs" onClick={onCreate}>
           {t("empty.action")}
         </Button>
       }
@@ -161,11 +161,11 @@ function ProfilesPageContent() {
         </DropdownMenu>
         <div className="flex-1" />
         <Gated feature="profile_import">
-          <Button variant="secondary" icon={<Import size={16} strokeWidth={1.75} />}>
+          <Button tone="neutral" icon={<Import size={16} strokeWidth={1.75} />}>
             {t("import")}
           </Button>
         </Gated>
-        <Button variant="primary" icon={<Plus size={16} strokeWidth={1.75} />} onClick={openCreate}>
+        <Button icon={<Plus size={16} strokeWidth={1.75} />} onClick={openCreate}>
           {t("createShort")}
         </Button>
       </PageToolbar>

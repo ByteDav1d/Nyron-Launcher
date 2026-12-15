@@ -1,31 +1,68 @@
-import { useId, type ComponentPropsWithRef } from "react";
+import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
-export interface TextFieldProps extends Omit<ComponentPropsWithRef<"input">, "id"> {
+export interface TextFieldProps extends Omit<ComponentPropsWithRef<"input">, "id" | "size"> {
   label: string;
+  /** Hide the visible label (it stays the accessible name). */
+  hideLabel?: boolean;
   hint?: string;
   error?: string;
+  /** Icon at the start of the field. */
+  icon?: ReactNode;
+  size?: "xs" | "sm" | "md";
 }
 
-/** Labelled text input. */
-export function TextField({ label, hint, error, className, ...rest }: TextFieldProps) {
+/** Labelled input in the accent field skin (DESIGN-SPEC 10); red frame and message on error. */
+export function TextField({
+  label,
+  hideLabel = false,
+  hint,
+  error,
+  icon,
+  size = "sm",
+  className,
+  disabled,
+  ...rest
+}: TextFieldProps) {
   const id = useId();
+  const messageId = `${id}-msg`;
+  const hasMessage = error !== undefined || hint !== undefined;
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-body text-text-2">
+      <label htmlFor={id} className={cn("text-body text-white/70", hideLabel && "sr-only")}>
         {label}
       </label>
-      <input
-        id={id}
+      <div
+        className="nyr-field"
+        data-size={size}
+        data-disabled={disabled === true || undefined}
         aria-invalid={error !== undefined || undefined}
-        className="h-11 w-full rounded-sm border border-border-strong bg-bg-0 px-3 text-body text-text-1 transition-colors duration-(--nyr-dur-hover) ease-nyr placeholder:text-text-3 hover:border-text-3 focus:border-primary focus:outline-none aria-invalid:border-danger disabled:opacity-50"
-        {...rest}
-      />
+      >
+        {icon !== undefined && (
+          <span aria-hidden="true" className="flex shrink-0 text-white/60">
+            {icon}
+          </span>
+        )}
+        <input
+          id={id}
+          disabled={disabled}
+          aria-invalid={error !== undefined || undefined}
+          aria-describedby={hasMessage ? messageId : undefined}
+          className="selectable text-body"
+          {...rest}
+        />
+      </div>
       {error !== undefined ? (
-        <span className="text-small text-danger">{error}</span>
+        <span id={messageId} className="text-small text-danger">
+          {error}
+        </span>
       ) : (
-        hint !== undefined && <span className="text-small text-text-3">{hint}</span>
+        hint !== undefined && (
+          <span id={messageId} className="text-small text-white/50">
+            {hint}
+          </span>
+        )
       )}
     </div>
   );

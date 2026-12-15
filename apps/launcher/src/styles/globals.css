@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./fonts.css";
 @import "./tokens.css";
+/* Component skins in the components layer, so utilities on an element still win. */
+@import "./components.css" layer(components);
 
 /* Expose tokens to Tailwind utilities (bg-bg-2, text-text-1, border-border, font-display, …).
    Opacity modifiers (`bg-primary/30`) mix with the runtime accent, so they follow it too. */

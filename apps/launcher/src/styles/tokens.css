@@ -48,6 +48,7 @@
   --nyr-overlay: rgb(0 0 0 / 0.7);
   /* Opaque stand-in for glass when blur is off (`html.no-backdrop-blur`). */
   --nyr-glass-solid: color-mix(in srgb, var(--nyr-primary) 14%, #0c0b10);
+  --nyr-glass-tint: rgb(8 6 12 / 0.82);
 
   /* ---- Borders ---- */
   --nyr-border: color-mix(in srgb, var(--nyr-primary) 22%, #100e16);
@@ -66,6 +67,14 @@
   --nyr-warning: #fbbf24;
   --nyr-danger: #f26363;
   --nyr-danger-dark: #c93c3c;
+  /* Neutral grey family for secondary controls (reference `secondary`). */
+  --nyr-gray: #6b7280;
+  --nyr-gray-light: #9ca3af;
+  --nyr-gray-dark: #4b5563;
+  --nyr-gray-text: #f3f4f6;
+  --nyr-warning-text: #fff7e0;
+  --nyr-danger-text: #ffe4e4;
+  --nyr-success-text: #dcfce7;
   --nyr-info: var(--nyr-primary);
 
   /* Loader accents (tiles and badges only, never large surfaces) */

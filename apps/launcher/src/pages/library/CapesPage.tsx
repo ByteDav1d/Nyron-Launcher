@@ -23,7 +23,6 @@ function CapesPageContent() {
         action={
           featureVisibility("accounts") === "hidden" ? undefined : (
             <Button
-              variant="primary"
               icon={<UserRound size={16} strokeWidth={1.75} />}
               onClick={() => {
                 setLoginOpen(true);

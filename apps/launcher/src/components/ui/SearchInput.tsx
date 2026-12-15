@@ -14,9 +14,10 @@ export interface SearchInputProps {
   claimShortcut?: boolean;
   className?: string;
   debounceMs?: number;
+  size?: "xs" | "sm" | "md";
 }
 
-/** Search field with magnifier, clear button, debounce and Ctrl+F focus. */
+/** Search field in the accent field skin: magnifier, clear button, debounce and Ctrl+F focus. */
 export function SearchInput({
   placeholder,
   onSearch,
@@ -25,6 +26,7 @@ export function SearchInput({
   claimShortcut = false,
   className,
   debounceMs = 300,
+  size = "sm",
 }: SearchInputProps) {
   const { t } = useTranslation();
   const [value, setValue] = useState(defaultValue);
@@ -60,13 +62,11 @@ export function SearchInput({
 
   return (
     <div
-      className={cn(
-        "flex h-11 min-w-0 items-center gap-2 rounded-sm border border-border bg-bg-0/70 px-3 transition-colors duration-(--nyr-dur-hover) ease-nyr focus-within:border-primary",
-        disabled && "opacity-45",
-        className,
-      )}
+      className={cn("nyr-field", className)}
+      data-size={size}
+      data-disabled={disabled || undefined}
     >
-      <Search size={18} strokeWidth={1.75} className="shrink-0 text-text-3" aria-hidden="true" />
+      <Search size={18} strokeWidth={2.25} className="shrink-0 text-white" aria-hidden="true" />
       <input
         ref={inputRef}
         type="search"
@@ -84,7 +84,7 @@ export function SearchInput({
             onSearchRef.current?.("");
           }
         }}
-        className="selectable h-full min-w-0 flex-1 bg-transparent font-display text-[15px] text-text-1 outline-none placeholder:text-text-3 disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
+        className="selectable font-display text-[15px] tracking-wide disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
       />
       {value !== "" && !disabled && (
         <button
@@ -95,9 +95,9 @@ export function SearchInput({
             onSearchRef.current?.("");
             inputRef.current?.focus();
           }}
-          className="flex size-6 items-center justify-center rounded-sm text-text-3 hover:bg-bg-3 hover:text-text-1"
+          className="flex size-6 shrink-0 items-center justify-center rounded-sm text-white/70 transition-colors duration-(--nyr-dur-hover) hover:text-white"
         >
-          <X size={16} strokeWidth={1.75} />
+          <X size={16} strokeWidth={2.25} />
         </button>
       )}
     </div>

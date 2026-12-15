@@ -88,7 +88,7 @@ export function LogsView({ profileId }: { profileId: string }) {
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex justify-end">
           <Button
-            size="sm"
+            size="xs"
             icon={<FolderOpen size={14} strokeWidth={1.75} />}
             onClick={() => {
               commands.profileOpenFolder(profileId, "logs").catch((error: unknown) => {

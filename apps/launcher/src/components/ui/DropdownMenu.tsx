@@ -15,10 +15,7 @@ export function DropdownMenuContent({
     <Menu.Portal>
       <Menu.Content
         sideOffset={6}
-        className={cn(
-          "animate-pop-in z-(--nyr-z-dropdown) min-w-48 rounded-sm border border-border-strong bg-bg-2 p-1 shadow-xl",
-          className,
-        )}
+        className={cn("nyr-glass animate-pop-in z-(--nyr-z-dropdown) min-w-48 p-1", className)}
         {...rest}
       >
         {children}
@@ -42,8 +39,8 @@ export function DropdownMenuItem({
   return (
     <Menu.Item
       className={cn(
-        "flex h-8 cursor-default items-center gap-2 rounded-sm px-2 text-body outline-none select-none data-disabled:opacity-45 data-highlighted:bg-bg-3",
-        destructive ? "text-danger" : "text-text-1",
+        "flex h-9 cursor-default items-center gap-2.5 rounded-sm px-2.5 text-body outline-none select-none data-disabled:opacity-45 data-highlighted:bg-primary/25",
+        destructive ? "text-danger data-highlighted:bg-danger/20" : "text-white",
         className,
       )}
       {...rest}
@@ -55,9 +52,9 @@ export function DropdownMenuItem({
 }
 
 export function DropdownMenuSeparator() {
-  return <Menu.Separator className="my-1 h-px bg-border" />;
+  return <Menu.Separator className="my-1 h-px bg-hairline" />;
 }
 
 export function DropdownMenuLabel({ children }: { children: ReactNode }) {
-  return <Menu.Label className="text-label px-2 py-1.5 text-text-3">{children}</Menu.Label>;
+  return <Menu.Label className="text-label px-2.5 py-1.5 text-white/50">{children}</Menu.Label>;
 }

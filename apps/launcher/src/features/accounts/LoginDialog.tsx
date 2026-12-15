@@ -26,24 +26,19 @@ export function LoginDialog() {
       onOpenChange={setOpen}
       title={t("auth:title")}
       description={t("auth:description")}
-      header={<img src={logo} alt="" className="size-16" draggable={false} />}
+      header={<img src={logo} alt="" className="size-9" draggable={false} />}
+      size="sm"
       footer={<p className="text-[10px] leading-4 text-text-3">{t("common:disclaimer")}</p>}
     >
       <div className="flex flex-col gap-2">
         <Gated feature="accounts">
-          <Button
-            variant="primary"
-            size="lg"
-            className="w-full"
-            icon={<Globe size={18} strokeWidth={1.75} />}
-          >
+          <Button size="md" className="w-full" icon={<Globe size={18} strokeWidth={1.75} />}>
             {t("auth:browser")}
           </Button>
         </Gated>
         <Gated feature="accounts">
           <Button
-            variant="secondary"
-            size="md"
+            tone="neutral"
             className="w-full"
             icon={<Smartphone size={16} strokeWidth={1.75} />}
           >
