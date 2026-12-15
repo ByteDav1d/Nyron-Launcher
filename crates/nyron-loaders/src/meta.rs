@@ -57,6 +57,31 @@ impl LoaderMeta {
         Ok(Some(text))
     }
 
+    /// Launcher profile (version JSON with `inheritsFrom`) of a Fabric or Quilt loader version.
+    /// NeoForge and Forge need their installer and are not supported yet (Phase 7).
+    pub async fn profile_json(
+        &self,
+        family: LoaderFamily,
+        minecraft: &str,
+        loader: &str,
+    ) -> Result<String, LoaderError> {
+        if !is_safe_segment(minecraft) || !is_safe_segment(loader) {
+            return Err(LoaderError::Parse("invalid version id".into()));
+        }
+        let url = match family {
+            LoaderFamily::Fabric => {
+                format!("{FABRIC_META}/versions/loader/{minecraft}/{loader}/profile/json")
+            }
+            LoaderFamily::Quilt => {
+                format!("{QUILT_META}/versions/loader/{minecraft}/{loader}/profile/json")
+            }
+            LoaderFamily::NeoForge | LoaderFamily::Forge => {
+                return Err(LoaderError::Unsupported(family));
+            }
+        };
+        self.get_text(&url).await?.ok_or(LoaderError::Status(404))
+    }
+
     /// Versions of `family` for the Minecraft version `minecraft`, newest first. An empty list
     /// means the loader does not support this Minecraft version.
     pub async fn versions(
@@ -64,11 +89,7 @@ impl LoaderMeta {
         family: LoaderFamily,
         minecraft: &str,
     ) -> Result<Vec<LoaderVersion>, LoaderError> {
-        let encoded: String = minecraft
-            .chars()
-            .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_' | '+'))
-            .collect();
-        if encoded != minecraft || minecraft.is_empty() {
+        if !is_safe_segment(minecraft) {
             return Ok(Vec::new());
         }
         match family {
@@ -97,6 +118,14 @@ impl LoaderMeta {
             }
         }
     }
+}
+
+/// Version ids end up in URL paths; only plain characters are allowed.
+fn is_safe_segment(value: &str) -> bool {
+    !value.is_empty()
+        && value
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_' | '+'))
 }
 
 fn parse<T: for<'de> Deserialize<'de>>(text: &str) -> Result<T, LoaderError> {

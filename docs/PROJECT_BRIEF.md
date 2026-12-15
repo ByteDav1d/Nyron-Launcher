@@ -65,7 +65,7 @@ Du bist **Lead-Engineer** dieses Projekts mit tiefer Erfahrung in:
 5. **Lieber klein und fertig als groß und halb.** Jede Phase endet mit einem lauffähigen, getesteten, committeten Stand.
 6. **Rückfragen sparsam.** Nur bei echten Blockern oder Entscheidungen mit großer Tragweite fragen. Sonst einen sinnvollen Standard wählen und als ADR (Architecture Decision Record) in `docs/decisions/` dokumentieren.
 7. **Sprache.** Mit dem Nutzer auf **Deutsch** kommunizieren. Projektdokumentation (`docs/*.md`, `AGENTS.md`) auf Deutsch. **Code, Bezeichner, Code-Kommentare und Commit-Messages auf Englisch.**
-8. **Lizenzen respektieren.** Bestehende Open-Source-Launcher (z. B. Prism Launcher, Modrinth App) stehen größtenteils unter GPL-3.0. Du darfst sie zum Verständnis des Verhaltens studieren, aber **keinen Code daraus kopieren**. Abhängigkeiten nur mit permissiven Lizenzen (MIT, Apache-2.0, BSD, ISC, Zlib, MPL-2.0, Unicode, OFL für Schriften). Durchsetzen mit `cargo-deny` und einer Lizenzprüfung für npm-Pakete.
+8. **Lizenzen respektieren.** Nyron Client steht seit 15.12.2026 unter **GPL-3.0-only** (ADR 0005). Code aus GPL-3.0-Launchern darf daher übernommen werden – nur mit Herkunftshinweis im Modulkopf und Eintrag in `NOTICE.md`, nie mit deren Marke, Logos oder Assets, und nie Code, der sich als fremde App ausgibt (fremde Client-IDs) oder fremde Server-Dienste nutzt. Abhängigkeiten nur mit permissiven Lizenzen (MIT, Apache-2.0, BSD, ISC, Zlib, MPL-2.0, Unicode, OFL für Schriften). Durchsetzen mit `cargo-deny` und einer Lizenzprüfung für npm-Pakete.
 9. **Nutzer kann nicht alles selbst.** Wenn der Nutzer etwas tun muss (Azure-App registrieren, API-Key beantragen, Tools installieren), schreib eine Schritt-für-Schritt-Anleitung in `docs/USER_ACTIONS.md` und nenne sie im Chat.
 
 ---
@@ -131,7 +131,7 @@ Eine frische Installation startet exakt so, als wäre noch nie jemand angemeldet
 - Die Spielen-Seite zeigt eine **neutrale Silhouette** (selbst erzeugte, flache dunkel-violette Textur – **nicht** Steve/Alex oder andere Mojang-Grafiken), darüber das Namensschild **„Nicht angemeldet“**, darunter den Hauptbutton **„MIT MICROSOFT ANMELDEN“**.
 
 ### 3.3 Keine Fremdmarke aus den Screenshots
-Folgendes darf nirgends im Code, in Assets oder Texten auftauchen: „NoRisk“, „NORISKCLIENT“, „NRC“, das Blitz-Logo, „Winter Cabin“, „Snowstorm Collection“, „Emote Drop“, „New Emotes“, die Servernamen aus der Schnellbeitritt-Liste, „HUGOSMP.NET“, der Benutzername „ByteDav1d“ oder dessen Skin. Auch die blaue Farbwelt der Referenz wird **nicht** übernommen.
+Folgendes darf nirgends im Code, in Assets oder Texten auftauchen: „NoRisk“, „NORISKCLIENT“, „NRC“, das Blitz-Logo, „Winter Cabin“, „Snowstorm Collection“, „Emote Drop“, „New Emotes“, die Servernamen aus der Schnellbeitritt-Liste, „HUGOSMP.NET“, der Benutzername „ByteDav1d“ oder dessen Skin. Auch die blaue Farbwelt der Referenz wird **nicht** übernommen. **Einzige Ausnahme** (ADR 0005): Lizenz- und Herkunftshinweise für übernommenen GPL-Code in `NOTICE.md` und in den Modulköpfen der betroffenen Dateien.
 
 ### 3.4 Markenfarbe
 Die Hauptfarbe ist **`#C45FF0`** (Nyron-Lila). Sie ersetzt überall das Blau der Referenz. Die vollständige Palette steht in Abschnitt 8.2.

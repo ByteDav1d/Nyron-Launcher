@@ -70,7 +70,9 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] Hinweis bei wiederhergestellten (beschädigten) Einstellungen als Benachrichtigung
 
 ## Phase 7 – NeoForge und Forge
-- [ ] Installer-Prozessoren, Versionen, Tests
+- [x] Installer-Prozessoren, Versionen, Tests (vorgezogen 15.12.2026, Code teilweise aus GPL-Launcher
+      übernommen, ADR 0005; Backend + CLI, echte Installationen geprüft)
+- [ ] Fortschrittsanzeige der Stufe „Prozessoren“ im Frontend, Start mit echtem Konto (Phase 1)
 
 ## Phase 8 – CurseForge
 - [ ] Anbieter-Umschalter, Suche, Installation, Fingerprints, gesperrte Downloads, Modpack-Import

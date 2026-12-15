@@ -41,3 +41,17 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
   Inhalte, Skins, Über), Panel-/Sidebar-Optik mit mehr Tiefe. Alle Gates und `cargo deny` grün,
   im echten Fenster per Screenshot geprüft.
 - Offen: `NYRON_CONTACT` setzen und Modrinth-Suche live prüfen; Freigabe Phase 0.
+
+### 15.12.2026 – Session 3 (Forge/NeoForge aus fremdem Launcher)
+- Entscheidung des Nutzers: fremden GPL-Launcher integrieren, eigene Regeln 1.8/3.3 aufgehoben →
+  Nyron ist jetzt **GPL-3.0-only** (`LICENSE`, `NOTICE.md`, ADR 0005).
+- Gemacht: Forge + NeoForge (Phase 7 vorgezogen) in `nyron-loaders::forge` – Installer-Download,
+  Entpacken (`maven/`, `data/`, Legacy-Universal-JAR), Versions-JSON mit `inheritsFrom`
+  (`forge-<v>`/`neoforge-<v>`), Prozessoren mit Ausgabe-Prüfung; eingehängt in
+  `nyron-game::install` (Stufe `processors`), Tauri `play.rs`, CLI `--loader forge|neoforge:<v>`.
+- Geprüft (echte Downloads, eigener Datenordner): NeoForge 21.1.268 (1.21.1), Forge 1.20.1-47.4.28,
+  1.16.5-36.2.34, 1.12.2-14.23.5.2859, 1.7.10-10.13.4.1614 – Installation inkl. Prozessoren ok,
+  `launch --dry-run` liefert korrekte Hauptklasse/`ignoreList`. Alle Gates + `cargo deny` grün.
+- Nicht übernommen: Login (fremde Client-IDs), Dienste/Marke des Originalanbieters.
+- Offen: echter Spielstart braucht Konto (Phase 1); Frontend-Text für Stufe „Prozessoren“;
+  weitere Übernahmen (Modpack-/CurseForge-/Launcher-Import, Absturzanalyse) nach Bedarf.

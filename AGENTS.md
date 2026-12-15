@@ -24,7 +24,8 @@ Nutzer. Die vollständige Spezifikation steht in `docs/PROJECT_BRIEF.md` – bei
 7. **Faire API-Nutzung** (3.7): Modrinth-User-Agent mit Kontakt, Rate-Limits beachten, keine
    CurseForge-Sperren umgehen, kein Scraping.
 8. **Qualitäts-Gates vor jedem Commit** (3.8): siehe unten. Kein `unwrap`/`expect` außerhalb von
-   Tests, kein `any`, kein auskommentierter Code. Nur permissive Lizenzen, kein Code aus GPL-Launchern.
+   Tests, kein `any`, kein auskommentierter Code. Abhängigkeiten nur permissiv. Nyron ist GPL-3.0-only (ADR 0005): GPL-Code
+   darf übernommen werden – mit Herkunftshinweis + `NOTICE.md`, ohne fremde Marke, Client-IDs, Dienste.
 
 ## Befehle
 ```powershell
@@ -40,7 +41,8 @@ cargo run -p nyron-cli -- settings show    # Einstellungen anzeigen
 Gates einzeln: `cargo fmt --all --check` · `cargo clippy --workspace --all-targets -- -D warnings` ·
 `cargo test --workspace` · `pnpm lint` · `pnpm typecheck` · `pnpm test`.
 
-Verbotene-Begriffe-Suche (Begriffe aus Regel 3.3 einsetzen): `git grep -n -i -E "<begriff1>|<begriff2>|…" -- . ':!docs'`
+Verbotene-Begriffe-Suche (Begriffe aus Regel 3.3 einsetzen; Treffer in `NOTICE.md` und in Herkunftshinweisen
+übernommener Module sind erlaubt): `git grep -n -i -E "<begriff1>|<begriff2>|…" -- . ':!docs' ':!NOTICE.md'`
 
 ## Ordner
 | Pfad | Inhalt |

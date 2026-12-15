@@ -8,6 +8,7 @@
 //! - Forge: `files.minecraftforge.net/net/minecraftforge/forge/maven-metadata.json` +
 //!   `promotions_slim.json`
 
+pub mod forge;
 pub mod meta;
 pub mod version_order;
 
@@ -24,6 +25,21 @@ pub enum LoaderError {
 
     #[error("invalid response: {0}")]
     Parse(String),
+
+    /// The installer jar is unusable.
+    #[error("loader installer: {0}")]
+    Installer(String),
+
+    /// A Forge/`NeoForge` processor step failed.
+    #[error("processor {jar} failed: {message}")]
+    Processor { jar: String, message: String },
+
+    #[error("cancelled")]
+    Cancelled,
+
+    /// Installing this loader is not implemented yet.
+    #[error("{0:?} profiles cannot be installed yet")]
+    Unsupported(meta::LoaderFamily),
 }
 
 /// One installable loader version.

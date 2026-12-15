@@ -1,5 +1,5 @@
 # cargo-deny configuration: licenses, advisories, bans, sources.
-# Only permissive licenses are allowed (PROJECT_BRIEF 1.1.8).
+# Dependencies: only permissive licenses (PROJECT_BRIEF 1.1.8). Nyron itself is GPL-3.0-only.
 
 [graph]
 targets = [{ triple = "x86_64-pc-windows-msvc" }]
@@ -33,7 +33,8 @@ allow = [
   "CDLA-Permissive-2.0",
   "OpenSSL",
 ]
-# Our own crates are not published and carry no OSS license.
+# Our own crates are not published (GPL-3.0-only, see LICENSE and ADR 0005); dependencies must
+# still be permissive.
 [licenses.private]
 ignore = true
 

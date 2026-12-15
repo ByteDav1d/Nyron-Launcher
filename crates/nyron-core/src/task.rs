@@ -1,6 +1,6 @@
 //! Long-running, cancellable tasks with throttled progress events (`PROJECT_BRIEF` 5.3).
 //!
-//! Phase 0 provides the infrastructure only; concrete task kinds are used from Phase 2 on.
+//! Installations (Phase 2) are the first concrete tasks.
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -181,7 +181,11 @@ impl TaskManager {
             id,
             shared: Arc::clone(&self.shared),
             token,
-            last_progress_emit: Mutex::new(None),
+            reporter: ProgressReporter {
+                id,
+                shared: Arc::clone(&self.shared),
+                last_emit: Arc::new(Mutex::new(None)),
+            },
             finished: false,
         }
     }
@@ -213,8 +217,44 @@ pub struct TaskHandle {
     id: TaskId,
     shared: Arc<Shared>,
     token: CancellationToken,
-    last_progress_emit: Mutex<Option<Instant>>,
+    reporter: ProgressReporter,
     finished: bool,
+}
+
+/// Cloneable progress sink of one task, for callbacks that must own what they use.
+#[derive(Debug, Clone)]
+pub struct ProgressReporter {
+    id: TaskId,
+    shared: Arc<Shared>,
+    last_emit: Arc<Mutex<Option<Instant>>>,
+}
+
+impl ProgressReporter {
+    /// Updates the progress. Events are throttled; the state is always kept current.
+    pub fn set_progress(&self, progress: Progress) {
+        let now = Instant::now();
+        let should_emit = {
+            let mut last = self
+                .last_emit
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner);
+            let due =
+                last.is_none_or(|previous| now.duration_since(previous) >= self.shared.throttle);
+            if due {
+                *last = Some(now);
+            }
+            due
+        };
+        if should_emit {
+            self.shared.update(self.id, |info| info.progress = progress);
+        } else {
+            self.shared.with_tasks(|tasks| {
+                if let Some(entry) = tasks.get_mut(&self.id) {
+                    entry.info.progress = progress;
+                }
+            });
+        }
+    }
 }
 
 impl TaskHandle {
@@ -241,28 +281,12 @@ impl TaskHandle {
 
     /// Updates the progress. Events are throttled; the state is always kept current.
     pub fn set_progress(&self, progress: Progress) {
-        let now = Instant::now();
-        let should_emit = {
-            let mut last = self
-                .last_progress_emit
-                .lock()
-                .unwrap_or_else(PoisonError::into_inner);
-            let due =
-                last.is_none_or(|previous| now.duration_since(previous) >= self.shared.throttle);
-            if due {
-                *last = Some(now);
-            }
-            due
-        };
-        if should_emit {
-            self.shared.update(self.id, |info| info.progress = progress);
-        } else {
-            self.shared.with_tasks(|tasks| {
-                if let Some(entry) = tasks.get_mut(&self.id) {
-                    entry.info.progress = progress;
-                }
-            });
-        }
+        self.reporter.set_progress(progress);
+    }
+
+    /// A cloneable progress sink for callbacks.
+    pub fn reporter(&self) -> ProgressReporter {
+        self.reporter.clone()
     }
 
     /// Finishes the task successfully.

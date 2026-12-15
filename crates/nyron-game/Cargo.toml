@@ -1,25 +1,36 @@
 [package]
 name = "nyron-game"
-description = "Minecraft game metadata for Nyron Client: version manifest with cache (later: install, launch)."
+description = "Minecraft for Nyron Client: version manifest, install pipeline, launch and instances."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
+[features]
+default = []
+# Derive TypeScript declarations (ts-rs) for IPC-facing types.
+ts = ["dep:ts-rs"]
+
 [dependencies]
 nyron-core.workspace = true
+nyron-java.workspace = true
+nyron-loaders.workspace = true
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 time.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
 tracing.workspace = true
+ts-rs = { workspace = true, optional = true }
+uuid.workspace = true
+zip.workspace = true
 
 [dev-dependencies]
 pretty_assertions.workspace = true
 tempfile.workspace = true
-tokio.workspace = true
 
 [lints]
 workspace = true

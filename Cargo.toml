@@ -6,6 +6,7 @@ members = [
     "crates/nyron-content",
     "crates/nyron-profiles",
     "crates/nyron-loaders",
+    "crates/nyron-java",
     "crates/nyron-cli",
     "apps/launcher/src-tauri",
 ]
@@ -14,7 +15,7 @@ members = [
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.92"
-license = "LicenseRef-Proprietary"
+license = "GPL-3.0-only"
 publish = false
 
 [workspace.dependencies]
@@ -24,9 +25,10 @@ nyron-game = { path = "crates/nyron-game" }
 nyron-content = { path = "crates/nyron-content" }
 nyron-profiles = { path = "crates/nyron-profiles" }
 nyron-loaders = { path = "crates/nyron-loaders" }
+nyron-java = { path = "crates/nyron-java" }
 
 # async
-tokio = { version = "1", features = ["rt-multi-thread", "fs", "sync", "time", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "fs", "sync", "time", "macros", "process", "io-util"] }
 tokio-util = { version = "0.7", features = ["rt"] }
 
 # http
@@ -46,6 +48,7 @@ tracing-appender = "0.2"
 directories = "6"
 time = { version = "0.3", features = ["serde", "serde-well-known", "formatting", "macros"] }
 uuid = { version = "1", features = ["v4", "serde"] }
+sha1 = "0.10"
 
 # IPC type export
 ts-rs = { version = "12", features = ["serde-compat", "no-serde-warnings"] }

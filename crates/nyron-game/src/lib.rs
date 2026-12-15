@@ -1,9 +1,18 @@
-//! `nyron-game` – Minecraft game metadata.
+//! `nyron-game` – Minecraft itself: version manifest, install pipeline, command line and
+//! running instances.
 //!
-//! Phase 0 ships the version manifest ([`manifest`]) so the launcher can show real Minecraft
-//! versions; installation and launching join in Phase 2.
+//! - [`manifest`]: Mojang's version list with `ETag` cache and offline fallback.
+//! - [`version`]: version JSON model, rule evaluation, `inheritsFrom` merging, Maven paths.
+//! - [`install`]: install/repair pipeline (version JSON, client, libraries, natives, assets,
+//!   log config, Java runtime, install marker).
+//! - [`launch`]: JVM/game arguments, placeholders, argfile, token masking.
+//! - [`process`]: running instances, log4j parsing, log events, play time.
 
+pub mod install;
+pub mod launch;
 pub mod manifest;
+pub mod process;
+pub mod version;
 
 /// Errors of this crate.
 #[derive(Debug, thiserror::Error)]

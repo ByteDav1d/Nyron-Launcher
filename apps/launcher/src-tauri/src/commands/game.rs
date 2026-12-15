@@ -83,21 +83,31 @@ pub async fn minecraft_versions(
     state: State<'_, AppState>,
     refresh: bool,
 ) -> Result<MinecraftVersions, AppError> {
+    let loaded = cached_manifest(&state, refresh).await?;
+    Ok(MinecraftVersions::from(loaded.as_ref()))
+}
+
+/// The version manifest, cached in memory for [`MANIFEST_TTL`] unless `refresh` is set.
+pub async fn cached_manifest(
+    state: &AppState,
+    refresh: bool,
+) -> Result<Arc<LoadedManifest>, AppError> {
     let mut cache = state.caches.manifest.lock().await;
     if !refresh
         && let Some((at, loaded)) = cache.as_ref()
         && at.elapsed() < MANIFEST_TTL
         && !loaded.stale
     {
-        return Ok(MinecraftVersions::from(loaded.as_ref()));
+        return Ok(Arc::clone(loaded));
     }
-    let loaded = load_manifest(
-        &state.http,
-        &RetryPolicy::default(),
-        &state.dirs.version_manifest_cache_file(),
-    )
-    .await?;
-    let result = MinecraftVersions::from(&loaded);
-    *cache = Some((Instant::now(), Arc::new(loaded)));
-    Ok(result)
+    let loaded = Arc::new(
+        load_manifest(
+            &state.http,
+            &RetryPolicy::default(),
+            &state.dirs.version_manifest_cache_file(),
+        )
+        .await?,
+    );
+    *cache = Some((Instant::now(), Arc::clone(&loaded)));
+    Ok(loaded)
 }

@@ -9,8 +9,10 @@
 //! - [`task`]: long-running, cancellable tasks with throttled progress events.
 //! - [`event`]: the [`event::EventSink`] trait (implemented by the Tauri layer) and event names.
 //! - [`http`]: the HTTP client factory (User-Agent, timeouts) and retry policy.
+//! - [`download`]: parallel, hash-verified downloads with retries and cancellation.
 //! - [`logging`]: rotating file logs.
 
+pub mod download;
 pub mod error;
 pub mod event;
 pub mod fs;
