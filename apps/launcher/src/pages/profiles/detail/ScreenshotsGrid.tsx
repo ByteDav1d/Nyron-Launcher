@@ -27,7 +27,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-small text-text-3">
+        <span className="font-minecraft text-xs text-white/45">
           {shots.data !== undefined &&
             t("profiles:screenshots.count", { count: shots.data.length })}
         </span>
@@ -64,7 +64,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
                 onClick={() => {
                   setPreview(shot);
                 }}
-                className="group block w-full overflow-hidden rounded-sm border border-border bg-bg-0 text-left hover:border-primary"
+                className="group block w-full overflow-hidden rounded-sm border border-white/10 bg-black/40 text-left hover:border-primary"
               >
                 <img
                   src={convertFileSrc(shot.path)}
@@ -72,7 +72,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
                   loading="lazy"
                   className="aspect-video w-full object-cover transition-transform duration-(--nyr-dur-panel) group-hover:scale-[1.03]"
                 />
-                <span className="block truncate px-2 py-1 text-[11px] text-text-3">
+                <span className="block truncate px-2 py-1 text-[11px] text-white/45">
                   {shot.taken_at === null
                     ? shot.file_name
                     : formatDateTime(shot.taken_at, i18n.language)}

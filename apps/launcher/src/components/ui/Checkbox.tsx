@@ -41,7 +41,7 @@ export function Checkbox({
       <label htmlFor={id} className="min-w-0 cursor-pointer select-none">
         <span className="text-label block text-white">{label}</span>
         {description !== undefined && (
-          <span className="mt-1 block text-small text-white/60">{description}</span>
+          <span className="mt-1 block font-minecraft text-xs text-white/60">{description}</span>
         )}
       </label>
     </div>

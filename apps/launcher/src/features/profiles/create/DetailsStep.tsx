@@ -80,7 +80,7 @@ export function DetailsStep({
         description={
           <>
             {t("create.sharedFolderText")}
-            <span className="block text-text-3">
+            <span className="block text-white/45">
               {hasGroup ? t("create.changeableLater") : t("create.sharedNeedsGroup")}
             </span>
           </>
@@ -89,14 +89,14 @@ export function DetailsStep({
 
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between">
-          <h3 className="text-label text-text-2">{t("create.memory")}</h3>
-          <span className="text-small text-text-3">
+          <h3 className="text-label text-white/70">{t("create.memory")}</h3>
+          <span className="font-minecraft text-xs text-white/45">
             {t("create.memoryRecommended", { value: mb(bounds.recommended) })}
           </span>
         </div>
-        <p className="font-display text-[18px] text-text-1">
+        <p className="font-display text-[18px] text-white">
           {mb(memory)}{" "}
-          <span className="text-body text-text-3">
+          <span className="font-minecraft text-sm text-white/45">
             ({formatNumber(Math.round((memory / 1024) * 10) / 10, i18n.language)} GB)
           </span>
         </p>
@@ -111,7 +111,7 @@ export function DetailsStep({
             onChange({ memoryMb: value === bounds.recommended ? null : value });
           }}
         />
-        <div className="flex justify-between text-small text-text-3">
+        <div className="flex justify-between font-minecraft text-xs text-white/45">
           <span>{mb(bounds.min)}</span>
           <span className="flex items-center gap-1">
             <Icon

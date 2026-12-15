@@ -54,7 +54,8 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Schriften mit Referenz-Geometrie (Silkscreen/Monocraft), Solar-Icons als Offline-Bundle
 - [x] UI-Kit im Referenz-Look (Buttons, Karten, Modal, Tooltip, Dropdown, Tabs, Akkordeon, Toasts, Suche)
 - [x] Seiten Spielen, Profile, Mods, Skins, Capes
-- [ ] Einstellungen als Modal · Willkommens-Bildschirm · Profil-Details/-Dialog · Prüfung im Tauri-Fenster
+- [x] Einstellungen als Dialog (Suche, Abschnitts-Navigation) · Willkommens-Bildschirm · Profil-Details · Profil-Assistent
+- [ ] Prüfung im echten Tauri-Fenster und bei 1100 × 700 · Freigabe durch den Nutzer
 
 ## Phase 1 – Konten
 - [ ] Microsoft-Anmeldung (Auth-Code + PKCE, Device-Code-Fallback), Kette bis Profil, Besitzprüfung

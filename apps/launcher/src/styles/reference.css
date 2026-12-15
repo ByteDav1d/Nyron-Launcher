@@ -182,6 +182,7 @@
 .rounded-xl,
 .rounded-2xl,
 .rounded-3xl,
+.rounded-full,
 [class*="rounded-["] {
   border-radius: var(--border-radius) !important;
 }

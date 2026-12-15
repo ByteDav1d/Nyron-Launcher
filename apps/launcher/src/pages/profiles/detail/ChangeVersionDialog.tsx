@@ -92,7 +92,7 @@ export function ChangeVersionDialog({
         </>
       }
     >
-      <p className="mb-4 flex items-start gap-2 rounded-sm border border-warning/50 bg-warning/10 p-3 text-small text-warning">
+      <p className="mb-4 flex items-start gap-2 rounded-sm border border-warning/50 bg-warning/10 p-3 font-minecraft text-xs text-warning">
         <Icon icon="solar:danger-triangle-bold" width={16} height={16} className="mt-px shrink-0" />
         {t("profiles:settings.versionWarning")}
       </p>

@@ -28,7 +28,7 @@ export function LoginDialog() {
       description={t("auth:description")}
       header={<img src={logo} alt="" className="size-9" draggable={false} />}
       size="sm"
-      footer={<p className="text-[10px] leading-4 text-text-3">{t("common:disclaimer")}</p>}
+      footer={<p className="text-[10px] leading-4 text-white/45">{t("common:disclaimer")}</p>}
     >
       <div className="flex flex-col gap-2">
         <Gated feature="accounts">
@@ -50,7 +50,7 @@ export function LoginDialog() {
           </Button>
         </Gated>
         {!isFeatureEnabled("accounts") && (
-          <p role="status" className="mt-1 text-center text-small text-warning">
+          <p role="status" className="mt-1 text-center font-minecraft text-xs text-warning">
             {t("common:feature.unavailable", { phase: featurePhase("accounts") })}
           </p>
         )}
@@ -58,7 +58,7 @@ export function LoginDialog() {
 
       <ol
         aria-label={t("auth:stepsLabel")}
-        className="mt-6 flex items-center justify-center gap-2 text-text-3"
+        className="mt-6 flex items-center justify-center gap-2 text-white/45"
       >
         {STEPS.map((step, index) => (
           <Fragment key={step}>

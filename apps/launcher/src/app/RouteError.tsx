@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 export function RouteError() {
   const { t } = useTranslation();
   return (
-    <div className="flex h-full items-center justify-center bg-bg-0">
+    <div className="flex h-full items-center justify-center bg-black/40">
       <EmptyState
         icon={<Icon icon="solar:danger-triangle-bold" width={24} height={24} />}
         title={t("error.title")}

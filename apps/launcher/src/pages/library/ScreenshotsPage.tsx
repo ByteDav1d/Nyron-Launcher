@@ -9,7 +9,7 @@ export function ScreenshotsPage() {
   const { t } = useTranslation("library");
   return (
     <Page>
-      <h1 className="text-title text-text-1">{t("screenshots.title")}</h1>
+      <h1 className="text-title text-white">{t("screenshots.title")}</h1>
       <EmptyState
         className="flex-1"
         icon={<Icon icon="solar:camera-bold" width={24} height={24} />}

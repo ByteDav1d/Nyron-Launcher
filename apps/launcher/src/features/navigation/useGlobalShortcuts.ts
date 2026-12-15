@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 
-import { MAIN_NAV, ROUTES } from "@/app/routes";
+import { MAIN_NAV } from "@/app/routes";
+import { useSettingsModal } from "@/features/settings/settings-modal-store";
 
 /** Mouse buttons "back" (3) and "forward" (4) as reported by MouseEvent.button. */
 const MOUSE_BACK = 3;
@@ -12,13 +13,14 @@ const MOUSE_FORWARD = 4;
  */
 export function useGlobalShortcuts(goBack: () => void, goForward: () => void) {
   const navigate = useNavigate();
+  const openSettings = useSettingsModal((state) => state.openSettings);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey && !event.altKey && !event.shiftKey) {
         if (event.key === ",") {
           event.preventDefault();
-          void navigate(ROUTES.settings);
+          openSettings();
           return;
         }
         const digit = Number.parseInt(event.key, 10);
@@ -59,5 +61,5 @@ export function useGlobalShortcuts(goBack: () => void, goForward: () => void) {
       window.removeEventListener("mousedown", swallow);
       window.removeEventListener("mouseup", onMouseUp);
     };
-  }, [navigate, goBack, goForward]);
+  }, [navigate, openSettings, goBack, goForward]);
 }

@@ -30,7 +30,10 @@ export function TextField({
   const hasMessage = error !== undefined || hint !== undefined;
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <label htmlFor={id} className={cn("text-body text-white/70", hideLabel && "sr-only")}>
+      <label
+        htmlFor={id}
+        className={cn("font-minecraft text-sm text-white/70", hideLabel && "sr-only")}
+      >
         {label}
       </label>
       <div
@@ -49,17 +52,17 @@ export function TextField({
           disabled={disabled}
           aria-invalid={error !== undefined || undefined}
           aria-describedby={hasMessage ? messageId : undefined}
-          className="selectable text-body"
+          className="selectable font-minecraft text-sm"
           {...rest}
         />
       </div>
       {error !== undefined ? (
-        <span id={messageId} className="text-small text-danger">
+        <span id={messageId} className="font-minecraft text-xs text-danger">
           {error}
         </span>
       ) : (
         hint !== undefined && (
-          <span id={messageId} className="text-small text-white/50">
+          <span id={messageId} className="font-minecraft text-xs text-white/50">
             {hint}
           </span>
         )

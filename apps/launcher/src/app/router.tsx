@@ -56,47 +56,6 @@ export const router = createHashRouter([
           Component: (await import("@/pages/library/ScreenshotsPage")).ScreenshotsPage,
         }),
       },
-      {
-        path: "settings",
-        handle: handle({ hideRail: true }),
-        lazy: async () => ({
-          Component: (await import("@/pages/settings/SettingsLayout")).SettingsLayout,
-        }),
-        children: [
-          { index: true, element: <Navigate to="general" replace /> },
-          {
-            path: "general",
-            lazy: async () => ({
-              Component: (await import("@/pages/settings/GeneralSection")).GeneralSection,
-            }),
-          },
-          {
-            path: "appearance",
-            lazy: async () => ({
-              Component: (await import("@/pages/settings/AppearanceSection")).AppearanceSection,
-            }),
-          },
-          {
-            path: "storage",
-            lazy: async () => ({
-              Component: (await import("@/pages/settings/StorageSection")).StorageSection,
-            }),
-          },
-          {
-            path: "advanced",
-            lazy: async () => ({
-              Component: (await import("@/pages/settings/AdvancedSection")).AdvancedSection,
-            }),
-          },
-          {
-            path: "about",
-            lazy: async () => ({
-              Component: (await import("@/pages/settings/AboutSection")).AboutSection,
-            }),
-          },
-          { path: "*", element: <Navigate to="general" replace /> },
-        ],
-      },
       // The UI kit gallery is a development tool: release builds drop the route and its chunk.
       ...(import.meta.env.DEV
         ? [

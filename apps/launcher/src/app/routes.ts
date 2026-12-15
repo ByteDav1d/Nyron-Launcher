@@ -7,8 +7,6 @@ export const ROUTES = {
   skins: "/skins",
   capes: "/capes",
   screenshots: "/screenshots",
-  settings: "/settings",
-  settingsSection: (section: string) => `/settings/${section}`,
   /** UI kit gallery – the route only exists in development builds. */
   devKit: "/dev/kit",
 } as const;

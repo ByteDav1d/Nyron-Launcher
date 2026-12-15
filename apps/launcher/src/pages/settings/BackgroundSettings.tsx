@@ -30,14 +30,9 @@ export interface BackgroundSettingsProps {
   onChange: (change: Partial<Appearance>) => void;
 }
 
-/** Effect, quality and own background image (design kit 6). */
-export function BackgroundSettings({ appearance, onChange }: BackgroundSettingsProps) {
+/** Background effect and its quality. */
+export function BackgroundEffectRows({ appearance, onChange }: BackgroundSettingsProps) {
   const { t } = useTranslation(["settings"]);
-  const custom = appearance.custom_background;
-  const setCustom = (change: Partial<CustomBackground>) => {
-    onChange({ custom_background: { ...custom, ...change } });
-  };
-
   return (
     <>
       <SettingRow
@@ -73,6 +68,20 @@ export function BackgroundSettings({ appearance, onChange }: BackgroundSettingsP
           }}
         />
       </SettingRow>
+    </>
+  );
+}
+
+/** Own background image with opacity, blur and where it shows. */
+export function CustomBackgroundRows({ appearance, onChange }: BackgroundSettingsProps) {
+  const { t } = useTranslation(["settings"]);
+  const custom = appearance.custom_background;
+  const setCustom = (change: Partial<CustomBackground>) => {
+    onChange({ custom_background: { ...custom, ...change } });
+  };
+
+  return (
+    <>
       <BackgroundImageRow hasImage={custom.file !== null} />
       {custom.file !== null && (
         <>
@@ -161,6 +170,7 @@ function BackgroundImageRow({ hasImage }: { hasImage: boolean }) {
       <div className="flex gap-2">
         <Button
           tone="neutral"
+          size="sm"
           icon={<Icon icon="solar:gallery-add-bold" width={16} height={16} />}
           loading={apply.isPending && apply.variables !== null}
           disabled={apply.isPending}
@@ -173,7 +183,7 @@ function BackgroundImageRow({ hasImage }: { hasImage: boolean }) {
         {hasImage && (
           <Button
             tone="danger"
-            variant="ghost"
+            size="sm"
             icon={<Icon icon="solar:trash-bin-trash-bold" width={16} height={16} />}
             loading={apply.isPending && apply.variables === null}
             disabled={apply.isPending}
@@ -228,7 +238,9 @@ function PercentRow({
             onCommit(next);
           }}
         />
-        <span className="w-12 text-right font-mono text-small text-text-2">{format(shown)}</span>
+        <span className="w-14 text-right font-minecraft text-sm whitespace-nowrap text-white/70">
+          {format(shown)}
+        </span>
       </div>
     </SettingRow>
   );

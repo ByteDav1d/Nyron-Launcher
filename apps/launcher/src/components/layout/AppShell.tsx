@@ -14,6 +14,8 @@ import { useBackdrop } from "@/features/background/useBackdrop";
 import { useGlobalShortcuts } from "@/features/navigation/useGlobalShortcuts";
 import { useNavHistory } from "@/features/navigation/useNavHistory";
 import { CreateProfileDialog } from "@/features/profiles/CreateProfileDialog";
+import { WelcomeScreen } from "@/features/welcome/WelcomeScreen";
+import { SettingsModal } from "@/pages/settings/SettingsModal";
 import { useProfileEvents } from "@/features/profiles/queries";
 import { useSettingsEffects } from "@/features/settings/useSettingsEffects";
 import { useThemeStore } from "@/features/theme/theme-store";
@@ -113,6 +115,8 @@ export function AppShell() {
 
       <LoginDialog />
       <CreateProfileDialog />
+      <SettingsModal />
+      <WelcomeScreen />
     </div>
   );
 }

@@ -50,7 +50,7 @@ export function VersionStep({
   return (
     <div className="flex flex-col gap-5">
       <section className="flex flex-col gap-2">
-        <h3 className="text-label text-text-2">{t("create.minecraftVersion")}</h3>
+        <h3 className="text-label text-white/70">{t("create.minecraftVersion")}</h3>
         <MinecraftVersionPicker
           value={draft.minecraftVersion}
           onChange={(id) => {
@@ -60,7 +60,7 @@ export function VersionStep({
       </section>
 
       <section className="flex flex-col gap-2">
-        <h3 className="text-label text-text-2">{t("create.loader")}</h3>
+        <h3 className="text-label text-white/70">{t("create.loader")}</h3>
         <div className="grid grid-cols-2 gap-3">
           {LOADER_KINDS.map((kind) => {
             const query = kind === "vanilla" ? null : availability[kind];
@@ -91,7 +91,7 @@ export function VersionStep({
 
       {draft.loader !== "vanilla" && (
         <section className="flex flex-col gap-2">
-          <h3 className="text-label text-text-2">{t("create.loaderVersion")}</h3>
+          <h3 className="text-label text-white/70">{t("create.loaderVersion")}</h3>
           <Select
             label={t("create.loaderVersion")}
             value={draft.loaderVersion}

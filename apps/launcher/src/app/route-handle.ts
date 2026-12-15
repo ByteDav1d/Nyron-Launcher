@@ -2,7 +2,7 @@ import { useMatches } from "react-router";
 
 /**
  * Per-route layout options, set via the route's `handle`.
- * - `hideRail`: no rail on the right, the page gets the full width (settings)
+ * - `hideRail`: no rail on the right, the page gets the full width (dev gallery)
  * - `backdrop`: effect drawn under the page (`grid`: perspective grid of the play page)
  * Pages put their contextual rail content in via `<RailPanel>`.
  */

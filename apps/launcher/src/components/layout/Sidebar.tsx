@@ -12,6 +12,7 @@ import { useLocation, useNavigate } from "react-router";
 import { MAIN_NAV, ROUTES, type MainNavKey } from "@/app/routes";
 import logo from "@/assets/brand/nyron-logo.png";
 import { Icon } from "@/components/ui/Icon";
+import { useSettingsModal } from "@/features/settings/settings-modal-store";
 import { useThemeStore } from "@/features/theme/theme-store";
 import { withAlpha } from "@/lib/color";
 import { EASE_POWER2_OUT, playEntrance } from "@/lib/motion";
@@ -31,7 +32,8 @@ interface NavItem {
   id: string;
   icon: string;
   label: string;
-  path: string;
+  /** Route of a page; actions (settings) have none. */
+  path?: string;
   isAction?: boolean;
 }
 
@@ -46,6 +48,8 @@ export function Sidebar() {
   const { pathname } = useLocation();
   const accent = useThemeStore((state) => state.accentColor);
   const showNavLabels = useThemeStore((state) => state.showNavLabels);
+  const settingsOpen = useSettingsModal((state) => state.open);
+  const openSettings = useSettingsModal((state) => state.openSettings);
   const navRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [tooltip, setTooltip] = useState<{ id: string; top: number; left: number } | null>(null);
@@ -61,7 +65,6 @@ export function Sidebar() {
       id: "settings",
       icon: "solar:settings-bold",
       label: t("nav.settings"),
-      path: ROUTES.settings,
       isAction: true,
     },
   ];
@@ -85,30 +88,38 @@ export function Sidebar() {
     setTooltip({ id, top: rect.top + rect.height / 2, left: rect.right + 12 });
   };
 
-  const renderItem = (item: NavItem) => (
-    <div
-      key={item.id}
-      className="nav-item group relative flex flex-col items-center"
-      ref={(element) => {
-        buttonRefs.current[item.id] = element;
-      }}
-    >
-      <NavButton
-        icon={<Icon icon={item.icon} className="h-8 w-8" />}
-        label={!item.isAction && showNavLabels ? item.label : undefined}
-        isActive={isActivePath(pathname, item.path)}
-        aria-label={item.label}
-        aria-current={isActivePath(pathname, item.path) ? "page" : undefined}
-        onClick={() => void navigate(item.path)}
-        onMouseEnter={() => {
-          showTooltipFor(item.id);
+  const renderItem = (item: NavItem) => {
+    const path = item.path;
+    const active =
+      path === undefined ? settingsOpen : !settingsOpen && isActivePath(pathname, path);
+    return (
+      <div
+        key={item.id}
+        className="nav-item group relative flex flex-col items-center"
+        ref={(element) => {
+          buttonRefs.current[item.id] = element;
         }}
-        onMouseLeave={() => {
-          setTooltip(null);
-        }}
-      />
-    </div>
-  );
+      >
+        <NavButton
+          icon={<Icon icon={item.icon} className="h-8 w-8" />}
+          label={!item.isAction && showNavLabels ? item.label : undefined}
+          isActive={active}
+          aria-label={item.label}
+          aria-current={active ? "page" : undefined}
+          onClick={() => {
+            if (path === undefined) openSettings();
+            else void navigate(path);
+          }}
+          onMouseEnter={() => {
+            showTooltipFor(item.id);
+          }}
+          onMouseLeave={() => {
+            setTooltip(null);
+          }}
+        />
+      </div>
+    );
+  };
 
   const tooltipLabel = tooltip ? items.find((item) => item.id === tooltip.id)?.label : undefined;
 
@@ -130,7 +141,9 @@ export function Sidebar() {
             type="button"
             aria-label={t("nav.about")}
             className="relative h-10 w-10 cursor-pointer transition-transform duration-200 hover:scale-105"
-            onClick={() => void navigate(ROUTES.settingsSection("about"))}
+            onClick={() => {
+              openSettings("about");
+            }}
           >
             <img src={logo} alt="" className="h-full w-full object-contain" draggable={false} />
           </button>

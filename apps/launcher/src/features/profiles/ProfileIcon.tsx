@@ -42,7 +42,7 @@ export interface ProfileIconProps {
 /** Custom image when set, otherwise the generated pattern tinted with the loader accent. */
 export function ProfileIcon({ id, loader, iconPath, size = 56, className }: ProfileIconProps) {
   const frame = cn(
-    "shrink-0 overflow-hidden rounded-sm border border-border-strong bg-bg-0",
+    "shrink-0 overflow-hidden rounded-sm border border-white/20 bg-black/40",
     className,
   );
   if (iconPath !== null) {

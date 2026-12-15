@@ -10,7 +10,8 @@ import { cn } from "@/lib/cn";
 
 import { Icon } from "./Icon";
 
-export type ActionButtonVariant = "primary" | "secondary" | "icon-only" | "destructive";
+export type ActionButtonVariant =
+  "primary" | "secondary" | "icon-only" | "destructive" | "highlight";
 
 export interface ActionButtonProps {
   label?: string;
@@ -50,7 +51,8 @@ export function ActionButton({
 }: ActionButtonProps) {
   const accent = useThemeStore((state) => state.accentColor.value);
   const [hovered, setHovered] = useState(false);
-  const effective = label === undefined || label === "" ? "icon-only" : variant;
+  const effective =
+    (label === undefined || label === "") && variant !== "highlight" ? "icon-only" : variant;
   const kind = effective === "icon-only" ? "icon" : "text";
 
   return (
@@ -70,7 +72,8 @@ export function ActionButton({
         setHovered(false);
       }}
       className={cn(
-        "flex items-center gap-2 rounded-lg border font-smallcaps transition-all duration-200 hover:scale-105",
+        "flex items-center gap-2 rounded-lg font-smallcaps transition-all duration-200",
+        effective !== "highlight" && "border hover:scale-105",
         SIZE[size][kind],
         effective === "primary" && "text-white",
         (effective === "secondary" || effective === "icon-only") && NEUTRAL,
@@ -87,7 +90,13 @@ export function ActionButton({
               borderColor: `${accent}${hovered && !disabled ? "80" : "60"}`,
               color: "white",
             }
-          : undefined
+          : effective === "highlight"
+            ? {
+                backgroundColor: hovered && !disabled ? `${accent}20` : "transparent",
+                color: accent,
+                textShadow: hovered && !disabled ? `0 0 8px ${accent}40` : undefined,
+              }
+            : undefined
       }
     >
       <span className={cn("flex items-center justify-center", ICON[size][kind])}>

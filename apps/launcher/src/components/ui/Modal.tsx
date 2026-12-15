@@ -27,6 +27,8 @@ export interface ModalProps {
   raised?: boolean;
   /** Body without padding (lists, galleries that bring their own). */
   flush?: boolean;
+  /** Extra classes for the panel (fixed heights, wider panels). */
+  className?: string;
 }
 
 const WIDTH: Record<ModalSize, string> = {
@@ -55,6 +57,7 @@ export function Modal({
   size = "md",
   raised = false,
   flush = false,
+  className,
 }: ModalProps) {
   const { t } = useTranslation();
   const accent = useThemeStore((state) => state.accentColor.value);
@@ -67,6 +70,7 @@ export function Modal({
             "glass-panel animate-pop-in fixed top-1/2 left-1/2 z-(--nyr-z-modal) flex max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg outline-none",
             raised ? "border-2 border-b-4 shadow-2xl" : "border border-b-2",
             WIDTH[size],
+            className,
           )}
           style={{
             backgroundColor: `${accent}20`,

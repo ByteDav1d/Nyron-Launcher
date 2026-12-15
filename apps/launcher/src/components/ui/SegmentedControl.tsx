@@ -1,3 +1,8 @@
+/*
+ * Single-choice switch.
+ * Visuals adapted from the NoRisk Client launcher (src/components/ui/SegmentedControl.tsx,
+ * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher); behaviour from Radix.
+ */
 import { ToggleGroup } from "radix-ui";
 import type { ReactNode } from "react";
 
@@ -43,7 +48,7 @@ export function SegmentedControl<T extends string>({
         if (match) onChange(match.value);
       }}
       className={cn(
-        "inline-flex gap-1 rounded-md border border-hairline bg-black/40 p-1",
+        "inline-flex gap-1 rounded-lg border border-white/10 bg-black/40 p-1 data-disabled:opacity-50",
         className,
       )}
     >
@@ -53,7 +58,7 @@ export function SegmentedControl<T extends string>({
             key={option.value}
             value={option.value}
             disabled={option.disabled}
-            className="text-button flex h-8 items-center gap-2 rounded-sm px-3 text-white/45 transition-[background-color,color,box-shadow] duration-(--nyr-dur-hover) ease-nyr enabled:hover:bg-white/5 enabled:hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-45 data-[state=on]:bg-primary/30 data-[state=on]:text-white data-[state=on]:shadow-[inset_0_-2px_0_var(--nyr-primary)] data-[state=on]:text-shadow-hard-sm"
+            className="flex items-center gap-2 truncate rounded-md px-3 py-2 font-minecraft text-sm text-white/45 transition-colors enabled:hover:bg-white/5 enabled:hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-45 data-[state=on]:cursor-default data-[state=on]:bg-white/10 data-[state=on]:text-white"
           >
             {option.icon}
             {option.label}

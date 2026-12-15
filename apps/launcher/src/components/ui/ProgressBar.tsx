@@ -16,7 +16,7 @@ export function ProgressBar({ value, label, className }: ProgressBarProps) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={clamped === null ? undefined : Math.round(clamped * 100)}
-      className={cn("relative h-1.5 overflow-hidden rounded-sm bg-bg-3", className)}
+      className={cn("relative h-1.5 overflow-hidden rounded-sm bg-white/5", className)}
     >
       {clamped === null ? (
         <div className="absolute inset-y-0 w-2/5 bg-primary motion-safe:animate-[nyr-indeterminate_1.2s_var(--nyr-ease)_infinite]" />

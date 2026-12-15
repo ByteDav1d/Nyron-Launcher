@@ -33,7 +33,8 @@ Ursachen des „KI-Looks“ laut Vergleich: falsche Schrift, dünne Linien-Icons
 - **Farben:** Die Referenz rechnet Alpha-Stufen inline aus dem Akzent (`${accent}30`). Das wird
   übernommen; der Akzent selbst kommt weiter nur aus den Einstellungen (`features/theme`), feste
   Lila-Werte gibt es in Komponenten nicht.
-- **Maße:** Wurzelschrift 16 px, Standard-Rundung **0 px** (Referenz). Das weicht von
+- **Maße:** Wurzelschrift 16 px, Standard-Rundung **0 px** (Referenz); wie in der Referenz folgt auch
+  `rounded-full` der Rundung (Schalter, Punkte sind bei 0 px eckig). Das weicht von
   `PROJECT_BRIEF` 8.4 (2 px) ab – auf ausdrücklichen Wunsch des Nutzers. Bestehende
   `settings.json` behalten ihren gespeicherten Wert.
 
@@ -41,5 +42,9 @@ Ursachen des „KI-Looks“ laut Vergleich: falsche Schrift, dünne Linien-Icons
 - Neue Abhängigkeiten: `@iconify/react`, `@fontsource/monocraft`, `@fontsource/silkscreen`
   (+ Icon-Sammlungen als Dev-Abhängigkeiten). Entfernt: `lucide-react`, Pixelify Sans, Inter.
 - Neue Icons im Code brauchen `pnpm icons` (fehlende Namen lassen das Skript scheitern).
-- Offen und bewusst später: Einstellungen als Modal wie in der Referenz, Willkommens-Bildschirm,
-  Profil-Detailseite im Referenz-Look.
+- Einstellungen sind ein Dialog über der Seite (Store `useSettingsModal`, Strg+, und Zahnrad öffnen
+  ihn), keine Route mehr. Änderungen speichern sofort wie bisher (kein Entwurfspuffer der Referenz).
+- Willkommens-Bildschirm: statt des Referenz-Artworks läuft Nyrons Retro-Gitter; die Highlights
+  nennen nur, was Nyron wirklich bietet. Sichtbar nur, solange Konten nicht ausgeblendet sind
+  (Release vor Phase 1: nie); „Ohne Account fortfahren“ wird lokal gespeichert.
+- Lader-Kacheln im Profil-Assistenten zeigen Nyrons eigene Pixel-Motive statt der Referenz-Bilder.

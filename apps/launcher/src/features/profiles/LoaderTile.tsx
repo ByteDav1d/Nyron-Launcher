@@ -1,7 +1,14 @@
+/*
+ * Loader tile of the profile wizard.
+ * Layout adapted from the NoRisk Client launcher (src/components/profiles/wizard-v2/
+ * ProfileWizardV2Step2.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher);
+ * the reference's loader artwork is replaced by Nyron's own pixel motifs.
+ */
 import { Icon } from "@/components/ui/Icon";
 import { useId } from "react";
 
 import type { LoaderKind } from "@/lib/ipc/bindings";
+import { useThemeStore } from "@/features/theme/theme-store";
 import { cn } from "@/lib/cn";
 
 import { LOADER_COLOR, LOADER_NAME } from "./loaders";
@@ -44,6 +51,7 @@ export interface LoaderTileProps {
 
 export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }: LoaderTileProps) {
   const color = LOADER_COLOR[kind];
+  const accent = useThemeStore((state) => state.accentColor.value);
   const patternId = `loader-motif-${useId().replace(/:/g, "")}`;
   return (
     <button
@@ -52,16 +60,18 @@ export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }
       aria-pressed={selected}
       onClick={onSelect}
       className={cn(
-        "group relative flex h-[76px] items-center justify-center overflow-hidden rounded-sm border bg-bg-0 text-left transition-[border-color,box-shadow] duration-(--nyr-dur-hover) ease-nyr",
-        selected
-          ? "border-primary shadow-(--nyr-glow)"
-          : "border-border-strong enabled:hover:border-primary/70",
-        "disabled:cursor-not-allowed disabled:opacity-45",
+        "group relative h-28 overflow-hidden rounded-lg border-2 p-4 text-left transition-all duration-200",
+        disabled === true
+          ? "cursor-not-allowed border-transparent opacity-50"
+          : selected
+            ? "cursor-pointer"
+            : "cursor-pointer border-transparent hover:bg-black/30",
       )}
+      style={selected && disabled !== true ? { borderColor: accent, color: accent } : undefined}
     >
       <svg
         shapeRendering="crispEdges"
-        className="absolute inset-0 size-full opacity-30 transition-opacity duration-(--nyr-dur-hover) [mask-image:linear-gradient(90deg,transparent,black_35%,black_65%,transparent)] group-enabled:group-hover:opacity-45"
+        className="absolute inset-0 size-full opacity-60"
         aria-hidden
       >
         <defs>
@@ -86,19 +96,25 @@ export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }
         </defs>
         <rect width="100%" height="100%" fill={`url(#${patternId})`} />
       </svg>
-      <span className="absolute inset-x-0 bottom-0 h-0.5" style={{ background: color }} />
-      <span className="relative flex flex-col items-center gap-0.5 px-2 text-center">
-        <span className="font-display text-[17px] tracking-[0.12em] text-text-1 uppercase [text-shadow:0_2px_0_rgb(0_0_0/0.6)]">
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-0 transition-all duration-200",
+          disabled === true ? "bg-black/80" : selected ? "bg-black/40" : "bg-black/60",
+        )}
+      />
+      <span className="relative z-10 flex h-full flex-col items-center justify-center text-center">
+        <span className="font-smallcaps text-xl text-white drop-shadow-lg">
           {LOADER_NAME[kind]}
         </span>
-        {note !== undefined && <span className="text-small text-text-2">{note}</span>}
+        {note !== undefined && (
+          <span className="mt-1 font-smallcaps text-base text-white/70">{note}</span>
+        )}
       </span>
-      {popular === true && (
+      {popular === true && disabled !== true && (
         <Icon
           icon="solar:star-bold"
-          width={14}
-          height={14}
-          className="absolute top-2 right-2 fill-warning text-warning"
+          className="absolute top-2 right-2 z-20 h-4 w-4 text-yellow-400 drop-shadow-lg"
           aria-hidden
         />
       )}

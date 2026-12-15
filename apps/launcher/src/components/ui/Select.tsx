@@ -34,7 +34,7 @@ export function Select({
       <RadixSelect.Trigger
         aria-label={label}
         className={cn(
-          "nyr-field h-[42px] w-full justify-between px-3.5 text-left text-body data-[state=open]:border-primary-light disabled:cursor-not-allowed disabled:opacity-50",
+          "nyr-field h-[42px] w-full justify-between px-3.5 text-left font-minecraft text-sm data-[state=open]:border-primary-light disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
       >
@@ -54,7 +54,7 @@ export function Select({
               <RadixSelect.Item
                 key={option.value}
                 value={option.value}
-                className="relative flex cursor-pointer items-center gap-2 rounded-sm py-2 pr-3 pl-8 text-body text-text-1 outline-none data-highlighted:bg-primary/25"
+                className="relative flex cursor-pointer items-center gap-2 rounded-sm py-2 pr-3 pl-8 font-minecraft text-sm text-white outline-none data-highlighted:bg-primary/25"
               >
                 <RadixSelect.ItemIndicator className="absolute left-2">
                   <Icon
@@ -66,7 +66,9 @@ export function Select({
                 </RadixSelect.ItemIndicator>
                 <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                 {option.hint !== undefined && (
-                  <span className="ml-auto text-small text-text-3">{option.hint}</span>
+                  <span className="ml-auto font-minecraft text-xs text-white/45">
+                    {option.hint}
+                  </span>
                 )}
               </RadixSelect.Item>
             ))}

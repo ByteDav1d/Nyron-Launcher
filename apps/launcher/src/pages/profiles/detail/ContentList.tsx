@@ -57,11 +57,11 @@ function ContentRow({
   return (
     <li
       className={cn(
-        "flex items-center gap-3 rounded-sm border border-border bg-bg-1/70 px-3 py-2.5",
+        "flex items-center gap-3 rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 transition-colors hover:border-white/20 hover:bg-black/30",
         !file.enabled && "opacity-60",
       )}
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-sm border border-border bg-bg-0 text-text-3">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-white/10 bg-black/30 text-white/50">
         {file.is_dir ? (
           <Icon icon="solar:folder-bold" width={18} height={18} />
         ) : (
@@ -70,13 +70,17 @@ function ContentRow({
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex items-baseline gap-2">
-          <span className="truncate font-display text-[15px] text-text-1">{file.name}</span>
+          <span className="truncate font-minecraft text-base text-white normal-case">
+            {file.name}
+          </span>
           {file.version !== null && (
-            <span className="shrink-0 font-mono text-small text-text-3">{file.version}</span>
+            <span className="shrink-0 font-minecraft text-xs text-white/45">{file.version}</span>
           )}
         </p>
-        <p className="truncate text-small text-text-2">{file.description ?? file.file_name}</p>
-        <p className="truncate text-[11px] text-text-3">
+        <p className="truncate font-minecraft text-xs text-white/60">
+          {file.description ?? file.file_name}
+        </p>
+        <p className="truncate font-minecraft text-[11px] text-white/35">
           {file.world !== null && <>{t("content.inWorld", { world: file.world })} · </>}
           {file.is_dir ? t("content.folder") : formatBytes(file.size, i18n.language)}
         </p>
@@ -147,10 +151,10 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
           }}
           placeholder={t(`profiles:content.search.${kind}`)}
           aria-label={t(`profiles:content.search.${kind}`)}
-          className="h-9 w-72 rounded-sm border border-border-strong bg-bg-0 px-3 text-body text-text-1 outline-none placeholder:text-text-3 focus:border-primary"
+          className="h-10 w-72 rounded-lg border border-white/10 bg-black/50 px-4 font-minecraft text-sm text-white outline-none placeholder:text-white/40 focus:border-white/25"
         />
         {content.data !== undefined && content.data.length > 0 && (
-          <span className="text-small text-text-3">
+          <span className="font-minecraft text-xs text-white/45">
             {t("profiles:content.count", { enabled: enabledCount, total: content.data.length })}
           </span>
         )}
@@ -211,18 +215,14 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
       ) : content.data.length === 0 ? (
         <EmptyState
           className="flex-1"
-          icon={<Icon icon="solar:box-bold" width={22} height={22} />}
+          icon="solar:box-bold"
           title={t(`profiles:content.empty.${kind}`)}
           description={
             canAdd ? t(`profiles:content.emptyText.${kind}`) : t("profiles:content.dataPackNoWorld")
           }
         />
       ) : list.length === 0 ? (
-        <EmptyState
-          compact
-          icon={<Icon icon="solar:magnifer-bold" width={18} height={18} />}
-          title={t("profiles:list.noMatchTitle")}
-        />
+        <EmptyState compact icon="solar:magnifer-bold" title={t("profiles:list.noMatchTitle")} />
       ) : (
         <ul className="flex flex-col gap-1.5">
           {list.map((file) => (

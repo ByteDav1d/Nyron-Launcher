@@ -84,7 +84,8 @@ export function CreateProfileDialog() {
     step === "start" ? undefined : (
       <div className="flex w-full justify-between">
         <Button
-          icon={<Icon icon="solar:arrow-left-bold" width={16} height={16} />}
+          variant="ghost"
+          icon={<Icon icon="solar:arrow-left-bold" className="h-5 w-5" />}
           onClick={() => {
             setStep(step === "details" ? "version" : "start");
           }}
@@ -93,17 +94,20 @@ export function CreateProfileDialog() {
         </Button>
         {step === "version" ? (
           <Button
+            className="min-w-[120px]"
             disabled={!versionStepDone(draft)}
+            icon={<Icon icon="solar:arrow-right-bold" className="h-5 w-5" />}
+            iconPosition="right"
             onClick={() => {
               setStep("details");
             }}
           >
             {t("profiles:create.next")}
-            <Icon icon="solar:arrow-right-bold" width={16} height={16} />
           </Button>
         ) : (
           <Button
-            icon={<Icon icon="solar:check-circle-bold" width={16} height={16} />}
+            className="min-w-[180px]"
+            icon={<Icon icon="solar:check-circle-bold" className="h-5 w-5" />}
             loading={create.isPending}
             disabled={toNewProfile(draft) === null}
             onClick={submit}
@@ -115,7 +119,14 @@ export function CreateProfileDialog() {
     );
 
   return (
-    <Modal open={open} onOpenChange={close} title={title} size="lg" footer={footer}>
+    <Modal
+      open={open}
+      onOpenChange={close}
+      title={title}
+      header={<Icon icon="solar:widget-add-bold" className="h-6 w-6" />}
+      size={step === "start" ? "md" : step === "version" ? "xl" : "lg"}
+      footer={footer}
+    >
       {step === "start" && (
         <StartStep
           onCustom={() => {

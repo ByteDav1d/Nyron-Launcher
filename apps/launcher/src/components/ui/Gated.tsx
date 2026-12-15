@@ -11,13 +11,15 @@ export interface GatedProps {
   children: ReactElement<{ disabled?: boolean }>;
   /** Rendered instead of nothing when the feature is hidden (release builds). */
   fallback?: ReactNode;
+  /** Full-width wrapper for block-level children (rows, list entries). */
+  block?: boolean;
 }
 
 /**
  * Feature-flag gate (PROJECT_BRIEF 3.1): enabled → child as is; development build → child
  * disabled with the tooltip "Not available yet (Phase X)"; release build → not rendered.
  */
-export function Gated({ feature, children, fallback = null }: GatedProps) {
+export function Gated({ feature, children, fallback = null, block = false }: GatedProps) {
   const { t } = useTranslation();
   const visibility = featureVisibility(feature);
   if (visibility === "enabled") return children;
@@ -28,7 +30,12 @@ export function Gated({ feature, children, fallback = null }: GatedProps) {
   return (
     <Tooltip content={t("feature.unavailable", { phase: featurePhase(feature) })}>
       {/* Disabled elements emit no pointer events; the wrapper keeps the tooltip reachable. */}
-      <span tabIndex={0} className="inline-flex cursor-not-allowed rounded-sm">
+      <span
+        tabIndex={0}
+        className={
+          block ? "flex w-full cursor-not-allowed" : "inline-flex cursor-not-allowed rounded-sm"
+        }
+      >
         {disabledChild}
       </span>
     </Tooltip>

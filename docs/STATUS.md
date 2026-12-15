@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** UI-Klon der Referenz auf Branch `phase/ui-clone` (ADR 0009) · Shell, UI-Kit, Spielen, Profile, Mods, Skins, Capes umgesetzt, wartet auf Freigabe.
+**Aktuelle Phase:** UI-Klon der Referenz auf Branch `phase/ui-clone` (ADR 0009) · alle Seiten, Einstellungs-Dialog, Willkommens-Bildschirm und Profil-Assistent umgesetzt, wartet auf Freigabe.
 
 ## Was funktioniert
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -177,3 +177,34 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
   - Wortmarke zeigt „Nyron Client“, Silhouette statt Standard-Skin.
 - Offen: Einstellungen als Modal, Willkommens-Bildschirm, Profil-Detailseite und Profil-Dialog im
   Referenz-Look; Prüfung im echten Tauri-Fenster und bei 1100 × 700.
+
+### 15.12.2026 – Session 5, Teil 2 (restliche Teile im Referenz-Look)
+- Freigabe durch den Nutzer: „Ja, weitermachen“ (Einstellungen, Willkommen, Profil-Details, Assistent).
+- Gemacht:
+  - **Einstellungen als Dialog** statt Route: Seitenleiste mit Suche (filtert Zeilen und Abschnitte),
+    Tabs mit Icons, Sprungmarken mit Scroll-Verfolgung, „Verzeichnis öffnen“ im Kopf. Tabs:
+    Allgemein (Sprache, Akzentfarbe, Verhalten, Oberfläche), Hintergrund (Effekt, eigenes Bild),
+    Speicher, Erweitert, Über; Spiel/Konten/Downloads/Inhalte gesperrt mit Phasen-Tooltip (Dev) bzw.
+    ausgeblendet (Release). Strg+, und das Logo öffnen ihn; die Routen `/settings/*` entfallen.
+  - Bausteine im Referenz-Look: Schalter, Segment-Umschalter, Schieberegler, Farbfelder, Zeilen und
+    Abschnitte; neue ActionButton-Variante `highlight`; `rounded-full` folgt der Rundung.
+  - **Willkommens-Bildschirm** beim Start ohne Konto (Retro-Gitter statt Fremd-Artwork, Parallaxe,
+    gestaffelter Eingang). Anmelden ist bis Phase 1 gesperrt (Tooltip), „Ohne Account fortfahren“
+    wird gespeichert; Disclaimer im Fußtext.
+  - **Profil-Details:** Kopfleiste mit „PROFILE / Name“, Ordner-Knopf und Menü; Kopfbereich mit
+    Icon, Loader-Marke, Zuletzt gespielt, Chips (Version → Versionsdialog, Loader, Gruppe), großem
+    Spielen-Knopf und Einstellungs-Knopf; Bereichs-Navigation (Inhalte/Welt mit Mod-Anzahl) in der
+    Rail. Inhaltszeilen im Referenz-Stil.
+  - **Profil-Assistent:** Quellenauswahl wie die Referenz, Versions-Raster mit Release/Snapshot/
+    Beta-Alpha, Lader-Kacheln mit eigenen Pixel-Motiven.
+  - Alte Design-Tokens (`text-text-*`, `bg-bg-*`, `border-border*`) in Profil-Unterseiten und
+    Formularfeldern per Skript auf Referenz-Werte umgestellt.
+- Geprüft im Browser-Vorschaufenster bei 1280 × 800 mit temporären Testdaten (nur im Browser):
+  Einstellungen (alle Tabs, Suche), Willkommen (inkl. Überspringen), Profil-Details, Assistent
+  (Start, Version), Dev-Galerie. Dabei behoben: Filterknöpfe im Assistenten liefen aus dem Dialog,
+  „Weiter“-Pfeil brach um, Importzeilen waren nicht volle Breite und nicht sichtbar gesperrt, Wert
+  „0 px“ am Regler brach um.
+- Gates: Lint, Prettier, Typecheck, Vitest (48) grün; Rust unverändert. Verbotene-Begriffe-Suche
+  ohne Treffer außerhalb der Herkunftshinweise.
+- Offen: Prüfung im echten Tauri-Fenster (inkl. Fensterknöpfe auf dem Willkommens-Bildschirm) und
+  bei 1100 × 700; Welten-, Screenshot- und Log-Ansicht des Profils nur farblich angeglichen.

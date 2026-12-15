@@ -20,7 +20,7 @@ export function WorldsList({ profileId }: { profileId: string }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-small text-text-3">
+        <span className="font-minecraft text-xs text-white/45">
           {worlds.data !== undefined && t("profiles:worlds.count", { count: worlds.data.length })}
         </span>
         <Button
@@ -53,22 +53,22 @@ export function WorldsList({ profileId }: { profileId: string }) {
           {worlds.data.map((world) => (
             <li
               key={world.folder}
-              className="flex items-center gap-3 rounded-sm border border-border bg-bg-1/70 p-3"
+              className="flex items-center gap-3 rounded-sm border border-white/10 bg-black/20 p-3"
             >
               {world.icon !== null ? (
                 <img
                   src={convertFileSrc(world.icon)}
                   alt=""
-                  className="size-14 shrink-0 rounded-sm border border-border [image-rendering:pixelated]"
+                  className="size-14 shrink-0 rounded-sm border border-white/10 [image-rendering:pixelated]"
                 />
               ) : (
-                <span className="grid size-14 shrink-0 place-items-center rounded-sm border border-border bg-bg-0 text-text-3">
+                <span className="grid size-14 shrink-0 place-items-center rounded-sm border border-white/10 bg-black/40 text-white/45">
                   <Icon icon="solar:earth-bold" width={22} height={22} />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[15px] text-text-1">{world.folder}</p>
-                <p className="text-small text-text-2">
+                <p className="truncate font-display text-[15px] text-white">{world.folder}</p>
+                <p className="font-minecraft text-xs text-white/70">
                   {world.last_played === null
                     ? t("profiles:meta.neverPlayed")
                     : formatRelativeTime(new Date(world.last_played), i18n.language)}
@@ -76,7 +76,7 @@ export function WorldsList({ profileId }: { profileId: string }) {
                   {formatBytes(world.size, i18n.language)}
                 </p>
                 {world.datapack_count > 0 && (
-                  <p className="flex items-center gap-1 text-[11px] text-text-3">
+                  <p className="flex items-center gap-1 text-[11px] text-white/45">
                     <Icon icon="solar:box-minimalistic-bold" width={11} height={11} />
                     {t("profiles:worlds.datapacks", { count: world.datapack_count })}
                   </p>

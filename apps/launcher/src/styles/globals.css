@@ -48,7 +48,7 @@
   --font-body: var(--nyr-font-body);
   --font-mono: var(--nyr-font-mono);
 
-  /* Every rounding follows the radius slider; only `rounded-full` stays circular. */
+  /* Every rounding follows the radius slider (reference.css), `rounded-full` included. */
   --radius-xs: var(--nyr-radius-sm);
   --radius-sm: var(--nyr-radius-sm);
   --radius-md: var(--nyr-radius-md);

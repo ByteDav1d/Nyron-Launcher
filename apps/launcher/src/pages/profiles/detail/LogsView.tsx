@@ -18,7 +18,7 @@ import { formatBytes, formatDateTime } from "@/lib/format";
 function lineTone(line: string): string {
   if (/\b(ERROR|FATAL)\b|Exception|^\s+at /.test(line)) return "text-danger";
   if (/\bWARN\b/.test(line)) return "text-warning";
-  return "text-text-2";
+  return "text-white/70";
 }
 
 /** Log files and crash reports of the profile with a read-only viewer (last 2 MiB). */
@@ -58,7 +58,9 @@ export function LogsView({ profileId }: { profileId: string }) {
                 }}
                 className={cn(
                   "flex w-full items-start gap-2 rounded-sm border px-2.5 py-2 text-left transition-colors duration-(--nyr-dur-hover)",
-                  active ? "border-primary/70 bg-primary-soft" : "border-transparent hover:bg-bg-3",
+                  active
+                    ? "border-primary/70 bg-primary-soft"
+                    : "border-transparent hover:bg-white/5",
                 )}
               >
                 {log.kind === "crash_report" ? (
@@ -73,14 +75,14 @@ export function LogsView({ profileId }: { profileId: string }) {
                     icon="solar:file-text-bold"
                     width={15}
                     height={15}
-                    className="mt-0.5 shrink-0 text-text-3"
+                    className="mt-0.5 shrink-0 text-white/45"
                   />
                 )}
                 <span className="min-w-0">
-                  <span className="block truncate font-mono text-small text-text-1">
+                  <span className="block truncate font-mono text-xs text-white">
                     {log.file_name}
                   </span>
-                  <span className="block text-[11px] text-text-3">
+                  <span className="block text-[11px] text-white/45">
                     {log.modified !== null && formatDateTime(log.modified, i18n.language)}
                     {" · "}
                     {formatBytes(log.size, i18n.language)}
@@ -105,9 +107,9 @@ export function LogsView({ profileId }: { profileId: string }) {
             {t("profiles:logs.openFolder")}
           </Button>
         </div>
-        <pre className="min-h-0 flex-1 overflow-auto rounded-sm border border-border bg-bg-0 p-3 font-mono text-[12px] leading-5 select-text">
+        <pre className="min-h-0 flex-1 overflow-auto rounded-sm border border-white/10 bg-black/40 p-3 font-mono text-[12px] leading-5 select-text">
           {text.isPending ? (
-            <span className="text-text-3">{t("profiles:logs.loading")}</span>
+            <span className="text-white/45">{t("profiles:logs.loading")}</span>
           ) : text.error ? (
             <span className="text-danger">{errorMessage(text.error)}</span>
           ) : (

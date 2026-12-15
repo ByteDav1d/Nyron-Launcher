@@ -76,8 +76,8 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-sm border border-border bg-bg-1/70 p-4">
-      <h3 className="mb-3 flex items-center gap-2 text-label text-text-2">
+    <section className="rounded-sm border border-white/10 bg-black/20 p-4">
+      <h3 className="mb-3 flex items-center gap-2 text-label text-white/70">
         <span className="text-primary">{icon}</span>
         {title}
       </h3>
@@ -196,7 +196,9 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
             error={form.name.trim() === "" ? t("profiles:create.nameRequired") : undefined}
           />
           <div className="flex flex-col gap-1.5">
-            <span className="text-body text-text-2">{t("profiles:create.group")}</span>
+            <span className="font-minecraft text-sm text-white/70">
+              {t("profiles:create.group")}
+            </span>
             <Select
               label={t("profiles:create.group")}
               value={form.groupId ?? NO_GROUP}
@@ -232,10 +234,10 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
       >
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="font-display text-[15px] text-text-1">
+            <p className="font-display text-[15px] text-white">
               Minecraft {profile.minecraft_version}
             </p>
-            <p className="text-small text-text-2">{loaderLabel(profile)}</p>
+            <p className="font-minecraft text-xs text-white/70">{loaderLabel(profile)}</p>
           </div>
           <Button
             onClick={() => {
@@ -246,7 +248,9 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
           </Button>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="text-body text-text-2">{t("profiles:settings.resolution")}</span>
+          <span className="font-minecraft text-sm text-white/70">
+            {t("profiles:settings.resolution")}
+          </span>
           <div className="flex flex-wrap items-center gap-3">
             <SegmentedControl
               label={t("profiles:settings.resolution")}
@@ -275,9 +279,9 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
                       set({ resolution: { ...form.resolution, width: Number(e.target.value) } });
                     }
                   }}
-                  className="h-9 w-24 rounded-sm border border-border-strong bg-bg-0 px-2 font-mono text-body text-text-1 outline-none focus:border-primary"
+                  className="h-9 w-24 rounded-sm border border-white/20 bg-black/40 px-2 font-minecraft text-sm text-white outline-none focus:border-primary"
                 />
-                <span className="text-text-3">×</span>
+                <span className="text-white/45">×</span>
                 <input
                   type="number"
                   min={240}
@@ -289,7 +293,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
                       set({ resolution: { ...form.resolution, height: Number(e.target.value) } });
                     }
                   }}
-                  className="h-9 w-24 rounded-sm border border-border-strong bg-bg-0 px-2 font-mono text-body text-text-1 outline-none focus:border-primary"
+                  className="h-9 w-24 rounded-sm border border-white/20 bg-black/40 px-2 font-minecraft text-sm text-white outline-none focus:border-primary"
                 />
                 <Checkbox
                   checked={form.resolution.fullscreen}
@@ -325,8 +329,8 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
           />
           <span
             className={cn(
-              "min-w-0 flex-1 truncate text-small text-text-2",
-              form.java.mode === "custom" && "font-mono",
+              "min-w-0 flex-1 truncate font-minecraft text-xs text-white/70",
+              form.java.mode === "custom" && "font-minecraft",
             )}
           >
             {form.java.mode === "custom" ? form.java.path : t("profiles:settings.javaAutoText")}
@@ -338,7 +342,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
           value={form.jvmArgs}
           maxLength={4096}
           spellCheck={false}
-          className="font-mono"
+          className="font-minecraft"
           onChange={(e) => {
             set({ jvmArgs: e.target.value });
           }}
@@ -350,8 +354,8 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         icon={<Icon icon="solar:cpu-bold" width={14} height={14} />}
       >
         <div className="flex items-baseline justify-between">
-          <p className="font-display text-[18px] text-text-1">{mb(memory)}</p>
-          <span className="text-small text-text-3">
+          <p className="font-display text-[18px] text-white">{mb(memory)}</p>
+          <span className="font-minecraft text-xs text-white/45">
             {t("profiles:create.memoryRecommended", { value: mb(bounds.recommended) })}
           </span>
         </div>
@@ -373,7 +377,9 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         icon={<Icon icon="solar:trash-bin-trash-bold" width={14} height={14} />}
       >
         <div className="flex items-center justify-between gap-3">
-          <p className="text-small text-text-2">{t("profiles:settings.deleteText")}</p>
+          <p className="font-minecraft text-xs text-white/70">
+            {t("profiles:settings.deleteText")}
+          </p>
           <Button
             tone="danger"
             icon={<Icon icon="solar:trash-bin-trash-bold" width={15} height={15} />}
@@ -387,8 +393,10 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
       </Section>
 
       {dirty && (
-        <div className="animate-fade-in sticky bottom-0 flex items-center justify-between gap-3 rounded-sm border border-primary/60 bg-bg-2 p-3 shadow-(--nyr-shadow-panel)">
-          <span className="text-body text-text-1">{t("profiles:settings.unsaved")}</span>
+        <div className="animate-fade-in sticky bottom-0 flex items-center justify-between gap-3 rounded-sm border border-primary/60 bg-black/30 p-3 shadow-(--nyr-shadow-panel)">
+          <span className="font-minecraft text-sm text-white">
+            {t("profiles:settings.unsaved")}
+          </span>
           <div className="flex gap-2">
             <Button
               icon={<Icon icon="solar:undo-left-round-bold" width={15} height={15} />}

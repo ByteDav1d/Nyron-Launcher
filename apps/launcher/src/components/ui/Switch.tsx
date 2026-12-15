@@ -1,5 +1,12 @@
+/*
+ * Toggle switch.
+ * Visuals adapted from the NoRisk Client launcher (src/components/ui/ToggleSwitch.tsx, GPL-3.0,
+ * https://github.com/NoRiskClient/noriskclient-launcher); GSAP tweens replaced by CSS
+ * transitions with the same timing. Behaviour from Radix Switch.
+ */
 import { Switch as RadixSwitch } from "radix-ui";
 
+import { useThemeStore } from "@/features/theme/theme-store";
 import { cn } from "@/lib/cn";
 
 export interface SwitchProps {
@@ -12,17 +19,12 @@ export interface SwitchProps {
   className?: string;
 }
 
-const TRACK = { sm: "h-5 w-9", md: "h-6 w-11", lg: "h-7 w-14" } as const;
-const KNOB = {
-  sm: "size-3.5 data-[state=checked]:translate-x-[18px]",
-  md: "size-4.5 data-[state=checked]:translate-x-[22px]",
-  lg: "size-5 data-[state=checked]:translate-x-[30px]",
+const SIZE = {
+  sm: { track: "h-4 w-8", knob: "h-3 w-3", shift: 16 },
+  md: { track: "h-5 w-10", knob: "h-4 w-4", shift: 20 },
+  lg: { track: "h-7 w-14", knob: "h-5 w-5", shift: 28 },
 } as const;
 
-/**
- * Toggle of the design kit (DESIGN-SPEC 10): accent track (30 % off, 50 % on) with a 3 px
- * bottom edge, white knob with an accent ring that springs across.
- */
 export function Switch({
   checked,
   onCheckedChange,
@@ -31,6 +33,8 @@ export function Switch({
   size = "md",
   className,
 }: SwitchProps) {
+  const accent = useThemeStore((state) => state.accentColor);
+  const config = SIZE[size];
   return (
     <RadixSwitch.Root
       checked={checked}
@@ -38,16 +42,29 @@ export function Switch({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "relative shrink-0 cursor-pointer rounded-full border-2 border-b-[3px] border-primary/30 border-b-primary/45 bg-primary/20 shadow-[inset_0_1px_0_var(--nyr-primary-a15)] transition-[background-color,border-color] duration-(--nyr-dur-panel) ease-nyr enabled:hover:border-primary/50 data-[state=checked]:border-primary/80 data-[state=checked]:border-b-primary-dark data-[state=checked]:bg-primary/50 disabled:cursor-not-allowed disabled:opacity-50",
-        TRACK[size],
+        "group relative shrink-0 cursor-pointer rounded-full border-2 border-b-[3px] border-solid transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50",
+        config.track,
         className,
       )}
+      style={{
+        backgroundColor: checked ? `${accent.value}80` : `${accent.value}30`,
+        borderColor: checked ? `${accent.value}CC` : `${accent.value}50`,
+        borderBottomColor: checked ? accent.dark : `${accent.value}70`,
+        boxShadow: `inset 0 1px 0 ${accent.value}20`,
+      }}
     >
       <RadixSwitch.Thumb
         className={cn(
-          "absolute top-1/2 left-0.5 block -translate-y-1/2 rounded-full bg-white/90 shadow-[0_1px_3px_rgb(0_0_0/0.3)] transition-[translate,background-color,box-shadow] duration-(--nyr-dur-panel) ease-nyr-out-strong data-[state=checked]:bg-white data-[state=checked]:shadow-[0_1px_3px_rgb(0_0_0/0.3),0_0_0_2px_var(--nyr-primary-a25)]",
-          KNOB[size],
+          "absolute top-1/2 left-0.5 block rounded-full transition-[transform,background-color,box-shadow] duration-300 ease-in-out group-enabled:group-hover:scale-[1.15] group-enabled:group-active:scale-[0.85]",
+          config.knob,
         )}
+        style={{
+          translate: `${String(checked ? config.shift : 0)}px -50%`,
+          backgroundColor: checked ? "#ffffff" : "#f0f0f0",
+          boxShadow: checked
+            ? `0 1px 3px rgba(0,0,0,0.3), 0 0 0 2px ${accent.value}40`
+            : "0 1px 3px rgba(0,0,0,0.3)",
+        }}
       />
     </RadixSwitch.Root>
   );

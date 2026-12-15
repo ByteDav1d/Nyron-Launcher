@@ -1,9 +1,13 @@
 {
   "title": "Einstellungen",
-  "sectionsLabel": "Bereiche der Einstellungen",
-  "sections": {
+  "searchPlaceholder": "Suchen...",
+  "loading": "Einstellungen werden geladen...",
+  "loadFailed": "Einstellungen konnten nicht geladen werden",
+  "openDirectory": "Verzeichnis öffnen",
+  "openDirectoryTooltip": "Launcher-Verzeichnis öffnen",
+  "tabs": {
     "general": "Allgemein",
-    "appearance": "Darstellung",
+    "appearance": "Hintergrund",
     "game": "Spiel",
     "accounts": "Konten",
     "downloads": "Downloads",
@@ -11,6 +15,20 @@
     "content": "Inhalte",
     "advanced": "Erweitert",
     "about": "Über"
+  },
+  "sub": {
+    "language": "Sprache",
+    "accent": "Akzentfarbe",
+    "behaviour": "Verhalten",
+    "interface": "Oberfläche",
+    "background": "Hintergrundeffekt",
+    "customBackground": "Eigener Hintergrund",
+    "dataDir": "Datenordner",
+    "logs": "Protokolle",
+    "devKit": "Komponenten-Galerie",
+    "about": "Über",
+    "legal": "Rechtliche Hinweise",
+    "licenses": "Open-Source-Komponenten"
   },
   "general": {
     "language": {

@@ -31,7 +31,7 @@ export function RecentProfilesPanel() {
               <button
                 type="button"
                 onClick={() => void navigate(ROUTES.profileDetail(profile.id))}
-                className="flex w-full items-center gap-2.5 rounded-sm p-1.5 text-left hover:bg-bg-3"
+                className="flex w-full items-center gap-2.5 rounded-sm p-1.5 text-left hover:bg-white/5"
               >
                 <ProfileIcon
                   id={profile.id}
@@ -40,8 +40,10 @@ export function RecentProfilesPanel() {
                   size={32}
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-body text-text-1">{profile.name}</span>
-                  <span className="block text-[11px] text-text-3">
+                  <span className="block truncate font-minecraft text-sm text-white">
+                    {profile.name}
+                  </span>
+                  <span className="block text-[11px] text-white/45">
                     {profile.last_played_at !== null &&
                       formatRelativeTime(new Date(profile.last_played_at), i18n.language)}
                   </span>

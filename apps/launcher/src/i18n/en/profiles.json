@@ -119,7 +119,11 @@
       "screenshots": "Screenshots",
       "logs": "Logs",
       "settings": "Settings"
-    }
+    },
+    "back": "Profiles",
+    "noGroup": "No group",
+    "playtime": "Playtime",
+    "navLabel": "Profile sections"
   },
   "content": {
     "kinds": {
@@ -250,7 +254,13 @@
     "snapshot": "Snapshots",
     "old": "Beta & Alpha",
     "search": "Search version …",
-    "noMatch": "No version matches “{{query}}”."
+    "noMatch": "No version matches “{{query}}”.",
+    "kind": {
+      "release": "Release",
+      "snapshot": "Snapshot",
+      "old": "Beta / Alpha",
+      "unknown": "Other"
+    }
   },
   "createNew": "Create New Profile",
   "noProfilesFound": "no profiles found",

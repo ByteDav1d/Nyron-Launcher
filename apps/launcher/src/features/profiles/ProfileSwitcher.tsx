@@ -59,7 +59,7 @@ export function ProfileSwitcher({ trigger }: { trigger: ReactNode }) {
             />
             <span className="min-w-0 flex-1">
               <span className="block truncate">{profile.name}</span>
-              <span className="block truncate text-[11px] text-text-3">
+              <span className="block truncate text-[11px] text-white/45">
                 {profile.minecraft_version} · {loaderLabel(profile)}
               </span>
             </span>

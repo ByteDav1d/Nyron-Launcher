@@ -95,5 +95,24 @@
     "notesPlaceholder": "Coordinates, seeds, to-dos...",
     "calculator": "Calculator",
     "stacks": "{{stacks}} stacks + {{rest}} · {{shulkers}} shulker boxes"
+  },
+  "welcome": {
+    "hero": {
+      "line1": "Minecraft,",
+      "line2": "without limits."
+    },
+    "highlight": {
+      "mods": "Easy mod installation",
+      "versions": "All versions & loaders",
+      "profiles": "Separate profiles",
+      "openSource": "Open source (GPL-3.0)"
+    },
+    "panel": {
+      "title": "Welcome",
+      "subtitle": "Sign in with your Microsoft account to play and to manage your skins, capes and profiles.",
+      "cta": "Sign in with Microsoft",
+      "skip": "Continue without an account",
+      "footnote": "Without an account you can browse profiles and mods, but not launch the game."
+    }
   }
 }

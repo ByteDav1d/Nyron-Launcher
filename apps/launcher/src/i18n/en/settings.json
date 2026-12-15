@@ -1,9 +1,13 @@
 {
   "title": "Settings",
-  "sectionsLabel": "Settings sections",
-  "sections": {
+  "searchPlaceholder": "Search...",
+  "loading": "Loading Settings...",
+  "loadFailed": "Settings could not be loaded",
+  "openDirectory": "Open directory",
+  "openDirectoryTooltip": "Open launcher directory",
+  "tabs": {
     "general": "General",
-    "appearance": "Appearance",
+    "appearance": "Background",
     "game": "Game",
     "accounts": "Accounts",
     "downloads": "Downloads",
@@ -11,6 +15,20 @@
     "content": "Content",
     "advanced": "Advanced",
     "about": "About"
+  },
+  "sub": {
+    "language": "Language",
+    "accent": "Accent Color",
+    "behaviour": "Behaviour",
+    "interface": "Interface",
+    "background": "Background Effect",
+    "customBackground": "Custom Background",
+    "dataDir": "Data folder",
+    "logs": "Logs",
+    "devKit": "Component gallery",
+    "about": "About",
+    "legal": "Legal notice",
+    "licenses": "Open-source components"
   },
   "general": {
     "language": {
