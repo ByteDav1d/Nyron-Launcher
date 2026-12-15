@@ -8,8 +8,7 @@ Oberfläche geprüft – Bezeichnungen können leicht abweichen.
 ### ☐ 1. Entscheidungen aus der ersten Session bestätigen
 - **App-Identifier:** `app.nyronclient.launcher` (ADR 0002). Später kaum änderbar – bitte bestätigen
   oder eine eigene Domain nennen (Identifier wird dann umgekehrt aus der Domain gebildet).
-- **Git-Remote:** derzeit nur lokales Repository. Wenn gewünscht: leeres GitHub-Repository anlegen und
-  die URL nennen (dann läuft auch die CI).
+- ☑ **Git-Remote:** öffentliches GitHub-Repository als `origin` verbunden, `main` gepusht (15.12.2026).
 - **Git-Identität:** Für die Commits wurde *lokal im Repository* `user.name = david`,
   `user.email = david@localhost` gesetzt. Bitte durch deine echten Werte ersetzen:
   `git config user.name "…"` und `git config user.email "…"`.
@@ -31,6 +30,9 @@ App-Icon. Optional: eine vereinfachte Kleinformat-Variante ohne Glow für 16–3
 ## Phase 1 – Konten
 
 ### ☐ 4. Microsoft-Anmeldung einrichten – Schritt für Schritt
+**Stand 15.12.2026:** 4.1–4.4 erledigt (Azure-Konto, App „Nyron Client“, Client-ID in `.env`,
+Antrag bei Mojang gestellt). Offen: Freigabe durch Mojang.
+
 Damit „Mit Microsoft anmelden“ funktioniert, braucht Nyron eine **eigene App bei Microsoft** und eine
 **Freigabe durch Mojang**. Ohne beides scheitert jede Anmeldung, egal wie gut der Code ist.
 

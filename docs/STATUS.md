@@ -214,3 +214,13 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   Tauri-Fenster bei 1100 × 700 durch mich steht weiter aus.
 - Merge: Auf Wunsch des Nutzers `phase/ui-clone` per Fast-Forward nach `main` übernommen (kein Remote,
   nichts gepusht).
+
+### 15.12.2026 – Session 5, Teil 3 (Vorbereitung Microsoft-Anmeldung)
+- Recherche: einfachster regelkonformer Weg ist die Gerätecode-Anmeldung mit eigener Azure-App; ohne
+  Mojang-Freigabe endet jede Anmeldung mit 403, ohne Verzeichnis (Azure-Konto) ist keine App-Registrierung
+  mehr möglich. Anleitung in `USER_ACTIONS.md` Punkt 4 neu geschrieben.
+- Nutzer hat Azure-Konto und App angelegt, öffentliche Clientflows aktiviert, Antrag bei Mojang gestellt;
+  Client-ID steht in `.env` (nicht eingecheckt).
+- GitHub-Repository verbunden; der Erst-Upload über die Weboberfläche (enthielt `.env`, nur mit Client-ID)
+  wurde per Force-Push durch den vollständigen Verlauf ersetzt. README um englische Beschreibung ergänzt.
+- Erster CI-Lauf auf GitHub gestartet; Ergebnis beim nächsten Mal prüfen.
