@@ -6,7 +6,7 @@
 use std::fmt::Write as _;
 
 use nyron_core::event::names;
-use nyron_core::settings::{AnimationMode, CloseBehavior, Language, Settings};
+use nyron_core::settings::{AnimationMode, Appearance, CloseBehavior, Language, Settings};
 use nyron_core::task::{Progress, TaskInfo, TaskKind, TaskState};
 use ts_rs::{Config, TS};
 
@@ -46,6 +46,7 @@ pub fn render() -> String {
     out.push_str(&decl::<Language>(&cfg));
     out.push_str(&decl::<CloseBehavior>(&cfg));
     out.push_str(&decl::<AnimationMode>(&cfg));
+    out.push_str(&decl::<Appearance>(&cfg));
     out.push_str(&decl::<Settings>(&cfg));
 
     out.push_str("\n// ---- Tasks ----\n");

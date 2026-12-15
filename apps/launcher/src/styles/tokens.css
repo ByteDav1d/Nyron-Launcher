@@ -1,40 +1,71 @@
 /*
- * Nyron design tokens (PROJECT_BRIEF 8.2–8.4). The single source of colours, fonts, radii,
- * shadows and motion. New colours only as tokens with a reason in docs/DESIGN_SYSTEM.md.
+ * Nyron design tokens (PROJECT_BRIEF 8.2–8.4, design kit DESIGN-SPEC). The single source of
+ * colours, fonts, radii, shadows and motion. New colours only as tokens with a reason in
+ * docs/DESIGN_SYSTEM.md.
+ *
+ * Everything colourful derives from ONE runtime value: `--nyr-primary` (the accent, set from
+ * Settings → Appearance by features/appearance). Surfaces, borders, glows and alpha steps are
+ * `color-mix()` of it, so changing the accent re-tints the whole launcher without a reload.
+ * `--nyr-radius` (corner radius slider) works the same way for shapes.
  */
 :root {
-  /* Surfaces – dark, slightly violet black */
-  --nyr-bg-0: #0b0812;
-  --nyr-bg-1: #100b1a;
-  --nyr-bg-2: #171023;
-  --nyr-bg-3: #20162f;
-  --nyr-sidebar: #25143b;
-  /* Active navigation tile and boxed chrome buttons (reference: filled sidebar, boxed tiles) */
-  --nyr-sidebar-active: #3d2160;
-  --nyr-chrome: #1a1029;
-  --nyr-overlay: rgb(5 3 9 / 0.72);
-
-  /* Borders */
-  --nyr-border: #2e2045;
-  --nyr-border-strong: #463068;
-
-  /* Brand */
+  /* ---- Accent (runtime) ---- */
   --nyr-primary: #c45ff0;
-  --nyr-primary-hover: #d17ff5;
-  --nyr-primary-active: #a23fd0;
-  --nyr-primary-soft: rgb(196 95 240 / 0.14);
-  --nyr-primary-glow: rgb(196 95 240 / 0.45);
+  --nyr-primary-light: color-mix(in srgb, var(--nyr-primary) 80%, white);
+  --nyr-primary-dark: color-mix(in srgb, var(--nyr-primary) 80%, black);
+  --nyr-primary-hover: var(--nyr-primary-light);
+  --nyr-primary-active: var(--nyr-primary-dark);
   --nyr-on-primary: #14091f;
 
-  /* Text */
+  /* Alpha steps of the accent: frames, fills, glows, scrollbars (reference: `${accent}30` …). */
+  --nyr-primary-a05: color-mix(in srgb, var(--nyr-primary) 5%, transparent);
+  --nyr-primary-a10: color-mix(in srgb, var(--nyr-primary) 10%, transparent);
+  --nyr-primary-a15: color-mix(in srgb, var(--nyr-primary) 15%, transparent);
+  --nyr-primary-a20: color-mix(in srgb, var(--nyr-primary) 20%, transparent);
+  --nyr-primary-a25: color-mix(in srgb, var(--nyr-primary) 25%, transparent);
+  --nyr-primary-a30: color-mix(in srgb, var(--nyr-primary) 30%, transparent);
+  --nyr-primary-a40: color-mix(in srgb, var(--nyr-primary) 40%, transparent);
+  --nyr-primary-a50: color-mix(in srgb, var(--nyr-primary) 50%, transparent);
+  --nyr-primary-a60: color-mix(in srgb, var(--nyr-primary) 60%, transparent);
+  --nyr-primary-a70: color-mix(in srgb, var(--nyr-primary) 70%, transparent);
+  --nyr-primary-a80: color-mix(in srgb, var(--nyr-primary) 80%, transparent);
+  --nyr-primary-a90: color-mix(in srgb, var(--nyr-primary) 90%, transparent);
+  --nyr-primary-light-a25: color-mix(in srgb, var(--nyr-primary-light) 25%, transparent);
+  --nyr-primary-soft: var(--nyr-primary-a15);
+  --nyr-primary-glow: color-mix(in srgb, var(--nyr-primary) 45%, transparent);
+
+  /* ---- Surfaces: near-black, tinted by the accent ---- */
+  /* Launcher base = accent RGB × 0.1 (reference `launcherBaseColor`; the 30-cap never binds). */
+  --nyr-base: color-mix(in srgb, var(--nyr-primary) 10%, black);
+  --nyr-neutral: #07060a;
+  --nyr-bg-0: color-mix(in srgb, var(--nyr-primary) 3%, var(--nyr-neutral));
+  --nyr-bg-1: color-mix(in srgb, var(--nyr-primary) 6%, var(--nyr-neutral));
+  --nyr-bg-2: color-mix(in srgb, var(--nyr-primary) 10%, var(--nyr-neutral));
+  --nyr-bg-3: color-mix(in srgb, var(--nyr-primary) 15%, var(--nyr-neutral));
+  --nyr-sidebar: color-mix(in srgb, var(--nyr-primary) 17%, var(--nyr-neutral));
+  --nyr-sidebar-active: color-mix(in srgb, var(--nyr-primary) 32%, var(--nyr-neutral));
+  --nyr-chrome: color-mix(in srgb, var(--nyr-primary) 9%, var(--nyr-neutral));
+  --nyr-overlay: rgb(0 0 0 / 0.7);
+  /* Opaque stand-in for glass when blur is off (`html.no-backdrop-blur`). */
+  --nyr-glass-solid: color-mix(in srgb, var(--nyr-primary) 14%, #0c0b10);
+
+  /* ---- Borders ---- */
+  --nyr-border: color-mix(in srgb, var(--nyr-primary) 22%, #100e16);
+  --nyr-border-strong: color-mix(in srgb, var(--nyr-primary) 34%, #100e16);
+  /* Neutral hairlines between rows and sections (reference `white/10`). */
+  --nyr-hairline: rgb(255 255 255 / 0.1);
+  --nyr-hairline-strong: rgb(255 255 255 / 0.2);
+
+  /* ---- Text (fixed, contrast checked against the surfaces) ---- */
   --nyr-text-1: #f4eefb;
   --nyr-text-2: #bbadcf;
   --nyr-text-3: #8e7fa6;
 
-  /* Status */
+  /* ---- Status ---- */
   --nyr-success: #4ade80;
   --nyr-warning: #fbbf24;
   --nyr-danger: #f26363;
+  --nyr-danger-dark: #c93c3c;
   --nyr-info: var(--nyr-primary);
 
   /* Loader accents (tiles and badges only, never large surfaces) */
@@ -44,46 +75,78 @@
   --nyr-loader-neoforge: #e58a45;
   --nyr-loader-forge: #a3a7b3;
 
-  /* Typography */
+  /* ---- Typography ---- */
   --nyr-font-display: "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
   --nyr-font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --nyr-font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+  --nyr-text-shadow: 0 2px 6px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0);
+  --nyr-text-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0);
+  --nyr-text-shadow-lg: 0 4px 10px rgb(0 0 0 / 0.9), 0 0 5px rgb(0 0 0);
 
-  /* Shape */
-  --nyr-radius-sm: 2px;
-  --nyr-radius-md: 4px;
+  /* ---- Shape (runtime: Settings → Appearance → corner radius) ---- */
+  --nyr-radius: 2px;
+  --nyr-radius-sm: var(--nyr-radius);
+  --nyr-radius-md: calc(var(--nyr-radius) + 2px);
 
-  /* Depth */
+  /* ---- 3D haptics: thick bottom edge + hard shadow; hover lifts, press sinks ---- */
+  --nyr-shadow-3d: 0 4px 0 rgb(0 0 0 / 0.3), 0 6px 10px rgb(0 0 0 / 0.35);
+  --nyr-shadow-3d-hover: 0 6px 0 rgb(0 0 0 / 0.25), 0 8px 12px rgb(0 0 0 / 0.4);
+  --nyr-shadow-3d-press: 0 2px 0 rgb(0 0 0 / 0.3), 0 3px 6px rgb(0 0 0 / 0.3);
+  --nyr-shadow-3d-lg: 0 8px 0 rgb(0 0 0 / 0.3), 0 10px 15px rgb(0 0 0 / 0.35);
+  --nyr-shadow-3d-xl: 0 10px 0 rgb(0 0 0 / 0.3), 0 15px 25px rgb(0 0 0 / 0.5);
+  /* Active nav tile: deeper drop, lifts further on hover, short on press. */
+  --nyr-shadow-tile: 0 6px 0 rgb(0 0 0 / 0.25), 0 8px 15px rgb(0 0 0 / 0.3);
+  --nyr-shadow-tile-hover: 0 8px 0 rgb(0 0 0 / 0.2), 0 10px 20px rgb(0 0 0 / 0.25);
+  --nyr-shadow-tile-press: 0 3px 0 rgb(0 0 0 / 0.15), 0 4px 8px rgb(0 0 0 / 0.2);
+  /* Inner sheen of raised accent elements: light top line + faint accent ring. */
+  --nyr-inner-3d:
+    inset 0 1px 0 var(--nyr-primary-light-a25), inset 0 0 0 1px var(--nyr-primary-a10);
+  --nyr-sheen: radial-gradient(circle, rgb(255 255 255 / 0.3), transparent 70%);
+
+  /* ---- Glow, frame, panels ---- */
+  --nyr-glow: 0 0 0 1px var(--nyr-primary), 0 0 18px var(--nyr-primary-glow);
+  --nyr-frame-shadow: 0 0 15px var(--nyr-primary-a20), inset 0 0 10px var(--nyr-primary-a10);
+  --nyr-edge-glow: var(--nyr-primary-a70);
   --nyr-highlight: rgb(255 255 255 / 0.05);
   --nyr-shadow-panel: 0 12px 32px -16px rgb(0 0 0 / 0.7);
-  --nyr-hero-fade: rgb(11 8 18 / 0.92);
-
-  /* Effects */
-  --nyr-glow: 0 0 0 1px var(--nyr-primary), 0 0 18px var(--nyr-primary-glow);
+  --nyr-hero-fade: color-mix(in srgb, var(--nyr-bg-0) 92%, transparent);
   --nyr-raise-primary: inset 0 -2px 0 var(--nyr-primary);
   --nyr-raise-neutral: inset 0 -2px 0 var(--nyr-border-strong);
+  --nyr-blur: 16px;
+  --nyr-blur-sm: 12px;
 
-  /* Motion */
+  /* ---- Motion ---- */
   --nyr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* GSAP equivalents used by the reference: power2.out, power3.out, welcome rise. */
+  --nyr-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --nyr-ease-out-strong: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --nyr-ease-rise: cubic-bezier(0.22, 1, 0.36, 1);
   --nyr-dur-hover: 120ms;
   --nyr-dur-fade: 180ms;
+  --nyr-dur-press: 200ms;
   --nyr-dur-panel: 240ms;
+  --nyr-dur-tile: 300ms;
+  --nyr-dur-enter: 400ms;
+  --nyr-dur-header: 500ms;
+  --nyr-dur-welcome: 550ms;
+  --nyr-dur-window: 800ms;
+  --nyr-stagger: 50ms;
+  --nyr-dur-grid: 10s;
 
-  /* Layers */
+  /* ---- Layers ---- */
   --nyr-z-sticky: 10;
+  --nyr-z-rail: 20;
   --nyr-z-dropdown: 50;
   --nyr-z-modal: 100;
   --nyr-z-toast: 200;
   --nyr-z-tooltip: 300;
+  --nyr-z-welcome: 900;
 
-  /* Layout */
+  /* ---- Layout (design kit section 3) ---- */
   --nyr-sidebar-width: 96px;
-  --nyr-titlebar-height: 64px;
-  --nyr-aside-width: 320px;
-}
-
-@media (max-width: 1199px) {
-  :root {
-    --nyr-aside-width: 280px;
-  }
+  --nyr-titlebar-height: 80px;
+  /* Rail: 300 content + 2×12 padding + 2×2 border = 328, plus 12 gap to the window edge. */
+  --nyr-aside-width: 328px;
+  --nyr-rail-gap: 12px;
+  --nyr-page-padding: 32px;
 }

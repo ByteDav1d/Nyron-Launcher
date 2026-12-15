@@ -8,6 +8,8 @@ export interface SliderProps {
   max: number;
   step: number;
   onChange: (value: number) => void;
+  /** Fires once when the user lets go (pointer up / key release): persist here, preview in onChange. */
+  onCommit?: (value: number) => void;
   label: string;
   /** Optional marker (e.g. the recommended value) drawn on the track. */
   marker?: number;
@@ -21,6 +23,7 @@ export function Slider({
   max,
   step,
   onChange,
+  onCommit,
   label,
   marker,
   disabled,
@@ -36,6 +39,9 @@ export function Slider({
       disabled={disabled}
       onValueChange={([next]) => {
         if (next !== undefined) onChange(next);
+      }}
+      onValueCommit={([next]) => {
+        if (next !== undefined) onCommit?.(next);
       }}
       aria-label={label}
       className={cn(

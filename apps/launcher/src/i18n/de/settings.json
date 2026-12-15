@@ -3,6 +3,7 @@
   "sectionsLabel": "Bereiche der Einstellungen",
   "sections": {
     "general": "Allgemein",
+    "appearance": "Darstellung",
     "game": "Spiel",
     "accounts": "Konten",
     "downloads": "Downloads",
@@ -33,6 +34,42 @@
       "off": "Aus"
     },
     "saveFailed": "Die Einstellung konnte nicht gespeichert werden."
+  },
+  "appearance": {
+    "accent": {
+      "label": "Akzentfarbe",
+      "description": "Färbt Rahmen, Schaltflächen, Leuchten und Hintergrund. Alles leitet sich von dieser einen Farbe ab.",
+      "custom": "Eigene Farbe",
+      "pick": "Farbe auswählen",
+      "customActive": "Eigene Farbe aktiv",
+      "presets": {
+        "nyron": "Nyron-Lila",
+        "violet": "Veilchen",
+        "orchid": "Orchidee",
+        "magenta": "Magenta",
+        "sakura": "Kirschblüte",
+        "rose": "Rose",
+        "crimson": "Karmesin",
+        "coral": "Koralle",
+        "amber": "Bernstein",
+        "gold": "Gold",
+        "lime": "Limette",
+        "emerald": "Smaragd",
+        "mint": "Minze",
+        "teal": "Petrol",
+        "dusk": "Dämmerung",
+        "graphite": "Graphit"
+      }
+    },
+    "radius": {
+      "label": "Eckenradius",
+      "description": "Rundung von Schaltflächen und Feldern. Nyron-Standard: {{value}} px (kantiger Pixel-Look).",
+      "value": "{{value}} px"
+    },
+    "glass": {
+      "label": "Glaseffekt",
+      "description": "Weichzeichner hinter Leisten und Dialogen. Aus: undurchsichtige Flächen – schneller auf schwacher Grafik."
+    }
   },
   "storage": {
     "dataDir": {

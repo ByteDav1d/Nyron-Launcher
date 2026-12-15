@@ -2,8 +2,10 @@
 @import "./fonts.css";
 @import "./tokens.css";
 
-/* Expose tokens to Tailwind utilities (bg-bg-2, text-text-1, border-border, font-display, …). */
+/* Expose tokens to Tailwind utilities (bg-bg-2, text-text-1, border-border, font-display, …).
+   Opacity modifiers (`bg-primary/30`) mix with the runtime accent, so they follow it too. */
 @theme inline {
+  --color-base: var(--nyr-base);
   --color-bg-0: var(--nyr-bg-0);
   --color-bg-1: var(--nyr-bg-1);
   --color-bg-2: var(--nyr-bg-2);
@@ -12,9 +14,14 @@
   --color-sidebar-active: var(--nyr-sidebar-active);
   --color-chrome: var(--nyr-chrome);
   --color-overlay: var(--nyr-overlay);
+  --color-glass-solid: var(--nyr-glass-solid);
   --color-border: var(--nyr-border);
   --color-border-strong: var(--nyr-border-strong);
+  --color-hairline: var(--nyr-hairline);
+  --color-hairline-strong: var(--nyr-hairline-strong);
   --color-primary: var(--nyr-primary);
+  --color-primary-light: var(--nyr-primary-light);
+  --color-primary-dark: var(--nyr-primary-dark);
   --color-primary-hover: var(--nyr-primary-hover);
   --color-primary-active: var(--nyr-primary-active);
   --color-primary-soft: var(--nyr-primary-soft);
@@ -26,6 +33,7 @@
   --color-success: var(--nyr-success);
   --color-warning: var(--nyr-warning);
   --color-danger: var(--nyr-danger);
+  --color-danger-dark: var(--nyr-danger-dark);
   --color-loader-vanilla: var(--nyr-loader-vanilla);
   --color-loader-fabric: var(--nyr-loader-fabric);
   --color-loader-quilt: var(--nyr-loader-quilt);
@@ -36,10 +44,35 @@
   --font-body: var(--nyr-font-body);
   --font-mono: var(--nyr-font-mono);
 
+  /* Every rounding follows the radius slider; only `rounded-full` stays circular. */
+  --radius-xs: var(--nyr-radius-sm);
   --radius-sm: var(--nyr-radius-sm);
   --radius-md: var(--nyr-radius-md);
+  --radius-lg: var(--nyr-radius-md);
+  --radius-xl: var(--nyr-radius-md);
+
+  /* shadow-3d, shadow-3d-hover, … (3D haptics) */
+  --shadow-3d: var(--nyr-shadow-3d);
+  --shadow-3d-hover: var(--nyr-shadow-3d-hover);
+  --shadow-3d-press: var(--nyr-shadow-3d-press);
+  --shadow-3d-lg: var(--nyr-shadow-3d-lg);
+  --shadow-3d-xl: var(--nyr-shadow-3d-xl);
+  --shadow-tile: var(--nyr-shadow-tile);
+  --shadow-tile-hover: var(--nyr-shadow-tile-hover);
+  --shadow-tile-press: var(--nyr-shadow-tile-press);
+  --shadow-glow: var(--nyr-glow);
+  --shadow-frame: var(--nyr-frame-shadow);
+  --inset-shadow-3d: var(--nyr-inner-3d);
+
+  /* text-shadow-hard, text-shadow-hard-sm, text-shadow-hard-lg (wordmark, nav, name tag) */
+  --text-shadow-hard: var(--nyr-text-shadow);
+  --text-shadow-hard-sm: var(--nyr-text-shadow-sm);
+  --text-shadow-hard-lg: var(--nyr-text-shadow-lg);
 
   --ease-nyr: var(--nyr-ease);
+  --ease-nyr-out: var(--nyr-ease-out);
+  --ease-nyr-out-strong: var(--nyr-ease-out-strong);
+  --ease-nyr-rise: var(--nyr-ease-rise);
 }
 
 /* Typography scale (PROJECT_BRIEF 8.3) */
@@ -84,6 +117,52 @@
   font-size: 24px;
   line-height: 30px;
 }
+/* Display face with the small-caps feel of the reference: pixel font, spaced, upper case. */
+@utility font-caps {
+  font-family: var(--nyr-font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---- Glass (design kit 3): blur behind translucent accent surfaces ---- */
+@utility glass {
+  -webkit-backdrop-filter: blur(var(--nyr-blur));
+  backdrop-filter: blur(var(--nyr-blur));
+}
+@utility glass-sm {
+  -webkit-backdrop-filter: blur(var(--nyr-blur-sm));
+  backdrop-filter: blur(var(--nyr-blur-sm));
+}
+/* Marker for panels that must stay readable without blur: becomes opaque in the fallback. */
+@utility glass-panel {
+  -webkit-backdrop-filter: blur(var(--nyr-blur));
+  backdrop-filter: blur(var(--nyr-blur));
+}
+@utility glass-scrim {
+  background-color: var(--nyr-overlay);
+  -webkit-backdrop-filter: blur(var(--nyr-blur-sm));
+  backdrop-filter: blur(var(--nyr-blur-sm));
+}
+
+/* ---- Scrollbar variants ---- */
+/* Hidden until the area is hovered (rails, long lists). */
+@utility scrollbar-hover {
+  scrollbar-color: transparent transparent;
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--nyr-primary-a40) transparent;
+  }
+}
+/* Keeps the gutter so content does not jump when the bar appears. */
+@utility scrollbar-reserved {
+  scrollbar-gutter: stable;
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
 
 @layer base {
   html,
@@ -93,7 +172,8 @@
   }
 
   html {
-    background: var(--nyr-bg-0);
+    /* The window is transparent (tauri.conf.json); the page paints the launcher base. */
+    background: var(--nyr-base);
     color: var(--nyr-text-1);
     font-family: var(--nyr-font-body);
     font-size: 14px;
@@ -128,25 +208,47 @@
   }
 
   ::selection {
-    background: var(--nyr-primary-soft);
+    background: var(--nyr-primary-a40);
     color: var(--nyr-text-1);
   }
 
-  /* Thin, on-brand scrollbars */
+  /* Accent scrollbar (design kit 10): 8 px, thumb accent 40 % → 60 % hover → 80 % drag. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--nyr-primary-a40) transparent;
+  }
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
-  ::-webkit-scrollbar-track {
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--nyr-border-strong);
+    background: var(--nyr-primary-a40);
     border-radius: var(--nyr-radius-sm);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--nyr-primary-active);
+    background: var(--nyr-primary-a60);
   }
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--nyr-primary-a80);
+  }
+}
+
+/* ---- Performance fallback: no backdrop blur (Settings → Appearance → glass) ---- */
+html.no-backdrop-blur *,
+html.no-backdrop-blur *::before,
+html.no-backdrop-blur *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.no-backdrop-blur .glass-panel {
+  background-color: var(--nyr-glass-solid) !important;
+}
+html.no-backdrop-blur .glass-scrim {
+  background-color: rgb(0 0 0 / 0.85) !important;
 }
 
 /* Motion: `data-motion` on <html> is "full" | "reduced" | "off" (settings + OS preference). */
@@ -156,6 +258,10 @@ html[data-motion="off"] *::after {
   animation-duration: 0s !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0s !important;
+}
+/* Reduced: short UI transitions stay, everything looping or decorative stops. */
+html[data-motion="reduced"] .motion-ambient {
+  animation: none !important;
 }
 
 @keyframes nyr-fade-in {
@@ -178,12 +284,91 @@ html[data-motion="off"] *::after {
   }
 }
 
+/* Window entrance (reference: GSAP from opacity 0, scale .95, 0.8 s power3.out). */
+@keyframes nyr-window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Nav items slide in from the left, staggered via `animation-delay`. */
+@keyframes nyr-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Header controls drop in from above. */
+@keyframes nyr-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Welcome / page sections rise into place. */
+@keyframes nyr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* One highlight pass across a button (re-keyed on every hover). */
+@keyframes nyr-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(420%);
+  }
+}
+
+/* Slow breathing of hero artwork. */
+@keyframes nyr-drift {
+  0%,
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
 @keyframes nyr-shimmer {
   from {
     background-position: -200% 0;
   }
   to {
     background-position: 200% 0;
+  }
+}
+
+@keyframes nyr-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
   }
 }
 
@@ -202,17 +387,57 @@ html[data-motion="off"] *::after {
   }
 }
 
+@keyframes nyr-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(100% + 32px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nyr-toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + 32px));
+  }
+}
+
+/* Entrances use `backwards` fill over a visible base style: if the animation never runs,
+   the element is simply there (visibility is never tied to an animation finishing). */
 @utility animate-fade-in {
   animation: nyr-fade-in var(--nyr-dur-fade) var(--nyr-ease) both;
 }
 @utility animate-pop-in {
   animation: nyr-pop-in var(--nyr-dur-fade) var(--nyr-ease) both;
 }
+@utility animate-window-in {
+  animation: nyr-window-in var(--nyr-dur-window) var(--nyr-ease-out-strong) backwards;
+}
+@utility animate-slide-in-left {
+  animation: nyr-slide-in-left var(--nyr-dur-enter) var(--nyr-ease-out) backwards;
+}
+@utility animate-drop-in {
+  animation: nyr-drop-in var(--nyr-dur-header) var(--nyr-ease-out-strong) backwards;
+}
+@utility animate-rise {
+  animation: nyr-rise var(--nyr-dur-welcome) var(--nyr-ease-rise) backwards;
+}
+@utility animate-skeleton {
+  animation: nyr-skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
 @utility animate-spin-nyr {
   animation: nyr-spin 0.9s linear infinite;
 }
 
-/* Perspective grid of the play page (BackgroundGrid). One cell = 48px; scrolls 10 cells in 20s. */
+/* Perspective grid of the play page (BackgroundGrid). One cell = 48px; scrolls 10 cells in 20s.
+   Replaced by the design-kit retro grid in UI refresh step 4. */
 @keyframes nyr-grid-scroll {
   from {
     background-position: 50% 0;
@@ -225,8 +450,8 @@ html[data-motion="off"] *::after {
 .nyr-grid-plane {
   transform: rotateX(74deg);
   background-image:
-    linear-gradient(to right, rgb(196 95 240 / 0.38) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(196 95 240 / 0.38) 1px, transparent 1px);
+    linear-gradient(to right, var(--nyr-primary-a40) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nyr-primary-a40) 1px, transparent 1px);
   background-size: 48px 48px;
   animation: nyr-grid-scroll 20s linear infinite;
   mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 40%, transparent 75%);

@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
+import { applyAppearance } from "@/features/appearance/accent";
 import { effectiveMotion } from "@/features/ui/motion";
 import { useUiStore } from "@/features/ui/ui-store";
 import { resolveLanguage } from "@/i18n";
@@ -31,7 +32,8 @@ function useOsPrefersReducedMotion(): boolean {
 
 /**
  * Applies settings to the running UI: language (i18n + <html lang>), motion level
- * (<html data-motion>) and keeps the cache in sync with `settings://changed`.
+ * (<html data-motion>), appearance (accent, radius, blur as CSS variables on <html>) and keeps
+ * the cache in sync with `settings://changed`.
  */
 export function useSettingsEffects() {
   const { data: settings } = useSettings();
@@ -70,4 +72,9 @@ export function useSettingsEffects() {
     document.documentElement.dataset.motion = motion;
     setMotion(motion);
   }, [animationSetting, osReduced, setMotion]);
+
+  const appearance = settings?.appearance;
+  useEffect(() => {
+    if (appearance !== undefined) applyAppearance(appearance);
+  }, [appearance]);
 }

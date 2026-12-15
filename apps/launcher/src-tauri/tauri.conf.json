@@ -18,13 +18,13 @@
         "title": "Nyron Client",
         "width": 1280,
         "height": 800,
-        "minWidth": 1100,
-        "minHeight": 700,
+        "minWidth": 1080,
+        "minHeight": 690,
         "center": true,
         "resizable": true,
         "decorations": false,
         "shadow": true,
-        "backgroundColor": "#0B0812",
+        "transparent": true,
         "dragDropEnabled": false
       }
     ],

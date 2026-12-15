@@ -3,6 +3,7 @@
   "sectionsLabel": "Settings sections",
   "sections": {
     "general": "General",
+    "appearance": "Appearance",
     "game": "Game",
     "accounts": "Accounts",
     "downloads": "Downloads",
@@ -33,6 +34,42 @@
       "off": "Off"
     },
     "saveFailed": "The setting could not be saved."
+  },
+  "appearance": {
+    "accent": {
+      "label": "Accent colour",
+      "description": "Tints frames, buttons, glows and the background. Everything derives from this one colour.",
+      "custom": "Custom colour",
+      "pick": "Pick a colour",
+      "customActive": "Custom colour active",
+      "presets": {
+        "nyron": "Nyron purple",
+        "violet": "Violet",
+        "orchid": "Orchid",
+        "magenta": "Magenta",
+        "sakura": "Cherry blossom",
+        "rose": "Rose",
+        "crimson": "Crimson",
+        "coral": "Coral",
+        "amber": "Amber",
+        "gold": "Gold",
+        "lime": "Lime",
+        "emerald": "Emerald",
+        "mint": "Mint",
+        "teal": "Teal",
+        "dusk": "Dusk",
+        "graphite": "Graphite"
+      }
+    },
+    "radius": {
+      "label": "Corner radius",
+      "description": "Rounding of buttons and fields. Nyron default: {{value}} px (square pixel look).",
+      "value": "{{value}} px"
+    },
+    "glass": {
+      "label": "Glass effect",
+      "description": "Blur behind bars and dialogs. Off: opaque surfaces – faster on weak graphics."
+    }
   },
   "storage": {
     "dataDir": {

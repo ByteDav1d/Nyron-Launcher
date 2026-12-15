@@ -14,6 +14,7 @@ import { ProfilesAside } from "@/pages/profiles/ProfilesAside";
 import { ProfilesPage } from "@/pages/profiles/ProfilesPage";
 import { AboutSection } from "@/pages/settings/AboutSection";
 import { AdvancedSection } from "@/pages/settings/AdvancedSection";
+import { AppearanceSection } from "@/pages/settings/AppearanceSection";
 import { GeneralSection } from "@/pages/settings/GeneralSection";
 import { SettingsLayout } from "@/pages/settings/SettingsLayout";
 import { StorageSection } from "@/pages/settings/StorageSection";
@@ -43,6 +44,7 @@ export const router = createHashRouter([
         children: [
           { index: true, element: <Navigate to="general" replace /> },
           { path: "general", element: <GeneralSection /> },
+          { path: "appearance", element: <AppearanceSection /> },
           { path: "storage", element: <StorageSection /> },
           { path: "advanced", element: <AdvancedSection /> },
           { path: "about", element: <AboutSection /> },

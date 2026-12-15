@@ -6,20 +6,25 @@ in Tailwind gespiegelt über `@theme inline` in `globals.css`. Spezifikation: `P
 ## Grundsätze
 - Dunkel, kantig, pixeliger Gaming-Look, Lila-Akzent **`#C45FF0`**; keine blaue Farbwelt.
 - Neue Farben nur als Token mit Begründung in diesem Dokument.
+- **Ein Akzent, alles abgeleitet** (ADR 0006): `--nyr-primary` wird zur Laufzeit gesetzt
+  (Einstellungen → Darstellung); Flächen, Rahmen, Alpha-Stufen und Glas entstehen per `color-mix()`.
+  Nie feste Lila-Werte in Komponenten – immer Tokens oder `primary/NN`.
 - Großbuchstaben kommen aus CSS (`text-label`, `text-button`, `text-app`), Texte in i18n stehen normal.
 
 ## Tokens (Auszug)
 | Gruppe | Tokens |
 |---|---|
-| Flächen | `bg-0` #0B0812 · `bg-1` #100B1A · `bg-2` #171023 · `bg-3` #20162F · `sidebar` #1C1030 · `overlay` |
-| Rahmen | `border` #2E2045 · `border-strong` #463068 |
-| Marke | `primary` #C45FF0 · `primary-hover` · `primary-active` · `primary-soft` (14 %) · `primary-glow` (45 %) · `on-primary` |
+| Akzent | `primary` (Laufzeit, Standard #C45FF0) · `primary-light`/`-dark` (±20 %) · `--nyr-primary-a05 … a90` · `primary-soft` (15 %) · `primary-glow` (45 %) · `on-primary` (nach Kontrast) |
+| Flächen | `base` (Akzent × 0,1) · `bg-0 … bg-3`, `sidebar`, `chrome` = Akzent 3–17 % in Fast-Schwarz · `glass-solid` (Ersatz ohne Blur) · `overlay` |
+| Rahmen | `border` (22 %) · `border-strong` (34 %) · `hairline` weiß 10 % · `hairline-strong` 20 % |
 | Text | `text-1` #F4EEFB · `text-2` #BBADCF · `text-3` #8E7FA6 |
 | Status | `success` · `warning` · `danger` (`info` = primary) |
-| Form | `radius-sm` 2 px (Standard) · `radius-md` 4 px |
-| Bewegung | 120 ms Hover · 180 ms Fade · 240 ms Panel · Easing `cubic-bezier(.2,.8,.2,1)` |
-| Ebenen | Sticky 10 · Dropdown 50 · Modal 100 · Toast 200 · Tooltip 300 |
-| Layout | Sidebar 96 px · Titelleiste 56 px · rechte Leiste 320 px (280 px unter 1200 px Breite) |
+| Form | `--nyr-radius` (Laufzeit, 0–32, Standard 2 px); alle `rounded-*` außer `rounded-full` folgen |
+| 3D | `shadow-3d` / `-hover` / `-press` / `-lg` / `-xl`, `shadow-tile*`, `inset-shadow-3d`, `text-shadow-hard(-sm/-lg)` |
+| Glas | `glass`, `glass-sm`, `glass-panel`, `glass-scrim`; Fallback `html.no-backdrop-blur` |
+| Bewegung | 120 Hover · 180 Fade · 200 Druck · 240 Panel · 300 Kachel · 400 Eingang · 500 Header · 550 Willkommen · 800 Fenster ms · Stagger 50 ms · Easings `nyr`, `nyr-out`, `nyr-out-strong`, `nyr-rise` |
+| Ebenen | Sticky 10 · Rail 20 · Dropdown 50 · Modal 100 · Toast 200 · Tooltip 300 · Willkommen 900 |
+| Layout | Sidebar 96 px · Header 80 px · Rail 328 px + 12 px Abstand · Seitenrand 32 px · Fenster min. 1080 × 690 |
 
 ## Schriften (lokal gebündelt, OFL-1.1, via `@fontsource`)
 - **Pixelify Sans** – Display (Labels, Buttons, Titel, Namensschild)

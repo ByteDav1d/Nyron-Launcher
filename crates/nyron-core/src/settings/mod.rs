@@ -8,8 +8,8 @@ use std::sync::{PoisonError, RwLock};
 
 pub use migrate::migrate;
 pub use model::{
-    AnimationMode, CONCURRENT_DOWNLOADS_RANGE, CloseBehavior, Language, SETTINGS_SCHEMA_VERSION,
-    Settings,
+    AnimationMode, Appearance, CONCURRENT_DOWNLOADS_RANGE, CORNER_RADIUS_RANGE, CloseBehavior,
+    DEFAULT_ACCENT_COLOR, DEFAULT_CORNER_RADIUS, Language, SETTINGS_SCHEMA_VERSION, Settings,
 };
 
 use crate::CoreError;

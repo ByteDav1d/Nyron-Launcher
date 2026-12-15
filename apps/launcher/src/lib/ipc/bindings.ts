@@ -6,7 +6,20 @@
 export type Language = "system" | "de" | "en";
 export type CloseBehavior = "exit" | "minimize_to_tray";
 export type AnimationMode = "full" | "reduced" | "off";
-export type Settings = { schema_version: number, language: Language, close_behavior: CloseBehavior, animations: AnimationMode, pause_animations_while_playing: boolean, concurrent_downloads: number, };
+export type Appearance = { 
+/**
+ * Accent colour as `#RRGGBB`.
+ */
+accent_color: string, 
+/**
+ * Corner radius of controls and panels in px.
+ */
+corner_radius: number, 
+/**
+ * Frosted-glass blur behind panels. Off renders opaque panels (faster on weak GPUs).
+ */
+glass_blur: boolean, };
+export type Settings = { schema_version: number, language: Language, close_behavior: CloseBehavior, animations: AnimationMode, pause_animations_while_playing: boolean, concurrent_downloads: number, appearance: Appearance, };
 
 // ---- Tasks ----
 export type TaskKind = "install_version" | "install_content" | "import_modpack" | "repair";

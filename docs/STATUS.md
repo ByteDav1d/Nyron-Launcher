@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** 0 – Fundament · umgesetzt auf Branch `phase/0-foundation`, wartet auf Freigabe.
+**Aktuelle Phase:** UI-Refresh (Design-Kit) auf Branch `phase/ui-refresh` · Schritt 1 (Fundament) umgesetzt, wartet auf Freigabe.
 
 ## Was funktioniert
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -55,3 +55,18 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
 - Nicht übernommen: Login (fremde Client-IDs), Dienste/Marke des Originalanbieters.
 - Offen: echter Spielstart braucht Konto (Phase 1); Frontend-Text für Stufe „Prozessoren“;
   weitere Übernahmen (Modpack-/CurseForge-/Launcher-Import, Absturzanalyse) nach Bedarf.
+
+### 15.12.2026 – Session 4 (UI-Refresh, Schritt 1: Fundament)
+- Offene Arbeit + `docs/design-kit/` auf `phase/2-profiles` committet, Branch `phase/ui-refresh`.
+- Gemacht: Tokens neu – alles aus **einem** Akzent `--nyr-primary` per `color-mix()` abgeleitet
+  (Alpha-Stufen a05–a90, Hell/Dunkel, Flächen, Rahmen, Glas-Ersatz), 3D-Schatten, Text-Schatten,
+  Bewegungs-/Ebenen-/Layout-Tokens nach Spec (Header 80 px, Rail 328 px). Basis-Styles: Akzent-
+  Scrollbar (40/60/80 %), Glas-Utilities + Fallback `html.no-backdrop-blur`, Eingangs-Keyframes.
+- Neu: `Settings.appearance` (Rust, validiert: `#RRGGBB`, Radius 0–32, Glas an/aus), Bindings,
+  Laufzeit-Anwendung (`features/appearance`), Einstellungen → **Darstellung** (16 Voreinstellungen
+  ohne Blau, eigene Farbe, Eckenradius, Glaseffekt). Fenster transparent, min. 1080 × 690 (ADR 0006).
+- Geprüft: alle Gates grün; im Dev-Fenster Akzentwechsel zur Laufzeit (Smaragd → Lila) per
+  Screenshot bestätigt. Radius-Regler nur per Unit-Test geprüft (Ziehen ging im Hintergrund nicht).
+- Abweichung: Screenshots bei exakt 1280 × 800 / 1100 × 700 noch nicht – das Fenster war
+  maximiert; Layout ändert sich erst ab Schritt 2, dort wird bei beiden Größen verglichen.
+- Offen: Freigabe Schritt 1 → Schritt 2 (Shell: Rahmen mit Leuchtkanten, Sidebar, Header, Rail).
