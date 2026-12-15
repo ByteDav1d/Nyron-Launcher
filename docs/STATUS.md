@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** UI-Refresh (Design-Kit) auf Branch `phase/ui-refresh` · Schritt 2 (Shell) umgesetzt, wartet auf Freigabe.
+**Aktuelle Phase:** UI-Refresh (Design-Kit) auf Branch `phase/ui-refresh` · Schritt 4 (Hintergrund) umgesetzt, wartet auf Freigabe.
 
 ## Was funktioniert
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -23,7 +23,9 @@
 - Azure-/Entra-Anleitung und CurseForge-Konsole gegen aktuelle Oberfläche prüfen (`USER_ACTIONS.md`).
 - CI-Action-Versionen (`actions/checkout@v4` u. a.) beim ersten Remote-Lauf prüfen.
 - Hinweis bei wiederhergestellten Einstellungen: Benachrichtigung erst ab Phase 6.
-- Manuell zu bestätigen: Fensterknöpfe/Kürzel, 150 % Skalierung, Sprache nach Neustart, Gitter-Pause.
+- Manuell zu bestätigen: Fensterknöpfe/Kürzel, 150 % Skalierung, Sprache nach Neustart, Gitter-Pause bei
+  Fokusverlust, eigenes Hintergrundbild (Dateidialog im Hintergrundbetrieb nicht testbar).
+- `pause_animations_while_playing` wird noch nicht beachtet (Spielzustand in der Oberfläche fehlt, Schritt 5).
 
 ## Nächste Schritte
 Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
@@ -110,3 +112,32 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
   - Slider noch im alten Stil (kommt mit dem Einstellungs-Dialog, Schritt 10);
   - Icons weiter lucide.
 - Offen: Freigabe Schritt 3 → Schritt 4 (Hintergrund).
+
+### 15.12.2026 – Session 4, Schritt 4 (Hintergrund)
+- Freigabe Schritt 3 durch den Nutzer.
+- Gemacht:
+  - Retro-Gitter nach Kit 6: Boden und Decke, 40 × 20 px, Akzent 50 %, Maske 10 → 60 %, 10-s-Schleife,
+    Decke läuft rückwärts. Die Bewegung pausiert bei Fokusverlust, verstecktem Fenster und Animationen
+    ≠ „An“.
+  - Die Perspektive skaliert mit der Höhe (`20cqh`), siehe ADR 0008.
+  - Einstellungen → Darstellung:
+    - „Hintergrund-Effekt“ (Gitter/Partikel/Schlicht/Aus);
+    - „Effekt-Qualität“ (Niedrig/Mittel/Hoch, wirkt auf Partikel);
+    - „Eigenes Hintergrundbild“ mit Deckkraft, Unschärfe, „Nur auf Spielen“ und „Effekt ausblenden“.
+  - Partikel: eigene Pixel-Quadrate (Canvas, DPR-scharf, FPS-Deckel je Stufe).
+  - Rust:
+    - neue Settings-Felder (`background_effect`, `effect_quality`, `custom_background`) mit
+      Validierung;
+    - Bild-Import mit Prüfung der Dateisignatur nach `backgrounds/`;
+    - Commands `appearance_set_background` und `appearance_background_path`;
+    - Asset-Scope nur auf diesen Ordner.
+- Geprüft im Dev-Fenster bei **1280 × 800** und **1100 × 700**: Gitter auf Spielen, Einstellungen,
+  Partikel (Hoch).
+  - Dabei behoben: Bei 1100 × 700 war das Gitter wegen der festen 150-px-Perspektive zu einem
+    dünnen Band zusammengeklappt.
+  - Alle Gates grün (48 Vitest-Tests, neue Rust-Tests für Settings und Bild-Import).
+- Bewusste Abweichungen von der Referenz:
+  - keine Fremd-Effekte, stattdessen Pixel-Partikel;
+  - Perspektive relativ statt fix;
+  - Qualität gilt nur für Partikel (das Gitter ist reines CSS).
+- Offen: Freigabe Schritt 4 → Schritt 5 (Spielen-Seite).

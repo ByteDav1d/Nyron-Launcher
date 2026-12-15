@@ -6,6 +6,29 @@
 export type Language = "system" | "de" | "en";
 export type CloseBehavior = "exit" | "minimize_to_tray";
 export type AnimationMode = "full" | "reduced" | "off";
+export type BackgroundEffect = "grid" | "particles" | "plain" | "off";
+export type EffectQuality = "low" | "medium" | "high";
+export type CustomBackground = { 
+/**
+ * File name inside the `backgrounds` folder; `None` = no own background.
+ */
+file: string | null, 
+/**
+ * Opacity in percent.
+ */
+opacity: number, 
+/**
+ * Blur in px.
+ */
+blur: number, 
+/**
+ * Show it only on the play page.
+ */
+play_only: boolean, 
+/**
+ * Hide the effect layer while it is visible.
+ */
+hides_effect: boolean, };
 export type Appearance = { 
 /**
  * Accent colour as `#RRGGBB`.
@@ -22,7 +45,19 @@ glass_blur: boolean,
 /**
  * Text labels under the sidebar icons.
  */
-show_nav_labels: boolean, };
+show_nav_labels: boolean, 
+/**
+ * Animated layer behind the pages.
+ */
+background_effect: BackgroundEffect, 
+/**
+ * Quality level of the background effect.
+ */
+effect_quality: EffectQuality, 
+/**
+ * The user's own background image.
+ */
+custom_background: CustomBackground, };
 export type Settings = { schema_version: number, language: Language, close_behavior: CloseBehavior, animations: AnimationMode, pause_animations_while_playing: boolean, concurrent_downloads: number, appearance: Appearance, };
 
 // ---- Tasks ----

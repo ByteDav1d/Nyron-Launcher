@@ -125,6 +125,11 @@ impl DataDirs {
         self.root.join("logs")
     }
 
+    /// `backgrounds\` (the user's own background image).
+    pub fn backgrounds_dir(&self) -> PathBuf {
+        self.root.join("backgrounds")
+    }
+
     /// `tmp\` (cleaned on every start).
     pub fn tmp_dir(&self) -> PathBuf {
         self.root.join("tmp")

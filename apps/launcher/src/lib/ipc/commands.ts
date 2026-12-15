@@ -79,6 +79,9 @@ export const commands = {
   appVersion: () => getVersion(),
   settingsGet: () => call<Settings>("settings_get"),
   settingsUpdate: (settings: Settings) => call<Settings>("settings_update", { settings }),
+  appearanceSetBackground: (path: string | null) =>
+    call<Settings>("appearance_set_background", { path }),
+  appearanceBackgroundPath: () => call<string | null>("appearance_background_path"),
   openPath: (target: OpenTarget) => call<null>("system_open_path", { target }),
   openUrl: (url: string) => call<null>("system_open_url", { url }),
   systemInfo: () => call<SystemInfo>("system_info"),

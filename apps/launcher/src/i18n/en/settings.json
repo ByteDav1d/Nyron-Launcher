@@ -73,6 +73,41 @@
     "navLabels": {
       "label": "Navigation labels",
       "description": "Shows the name under each icon in the left bar."
+    },
+    "effect": {
+      "label": "Background effect",
+      "description": "Grid: retro grid on “Play”. Particles: rising pixels across the window. Plain: flat surface without gradient.",
+      "grid": "Grid",
+      "particles": "Particles",
+      "plain": "Plain",
+      "off": "Off"
+    },
+    "quality": {
+      "label": "Effect quality",
+      "description": "More particles, stronger and faster – costs a little more performance.",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "onlyParticles": "Applies to the particle effect."
+    },
+    "background": {
+      "label": "Own background image",
+      "description": "PNG, JPEG or WebP up to 16 MB. The image is copied into the Nyron folder.",
+      "pick": "Choose image",
+      "pickTitle": "Choose background image",
+      "replace": "Replace",
+      "remove": "Remove",
+      "failed": "The background image could not be applied.",
+      "opacity": "Opacity",
+      "opacityDescription": "How strongly the image shows through.",
+      "blur": "Blur",
+      "blurDescription": "Soften the image so text stays readable.",
+      "percent": "{{value}} %",
+      "px": "{{value}} px",
+      "playOnly": "Only on “Play”",
+      "playOnlyDescription": "Other pages keep the normal background.",
+      "hidesEffect": "Hide effect",
+      "hidesEffectDescription": "While the image is visible, no grid and no particles are drawn."
     }
   },
   "storage": {

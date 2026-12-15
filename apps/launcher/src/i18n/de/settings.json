@@ -73,6 +73,41 @@
     "navLabels": {
       "label": "Beschriftung in der Navigation",
       "description": "Zeigt den Namen unter jedem Symbol der linken Leiste."
+    },
+    "effect": {
+      "label": "Hintergrund-Effekt",
+      "description": "Gitter: Retro-Gitter auf „Spielen“. Partikel: aufsteigende Pixel im ganzen Fenster. Schlicht: flache Fläche ohne Verlauf.",
+      "grid": "Gitter",
+      "particles": "Partikel",
+      "plain": "Schlicht",
+      "off": "Aus"
+    },
+    "quality": {
+      "label": "Effekt-Qualität",
+      "description": "Mehr Partikel, kräftiger und schneller – kostet etwas mehr Leistung.",
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "onlyParticles": "Gilt für den Partikel-Effekt."
+    },
+    "background": {
+      "label": "Eigenes Hintergrundbild",
+      "description": "PNG, JPEG oder WebP bis 16 MB. Das Bild wird in den Nyron-Ordner kopiert.",
+      "pick": "Bild wählen",
+      "pickTitle": "Hintergrundbild wählen",
+      "replace": "Ersetzen",
+      "remove": "Entfernen",
+      "failed": "Das Hintergrundbild konnte nicht übernommen werden.",
+      "opacity": "Deckkraft",
+      "opacityDescription": "Wie stark das Bild durchscheint.",
+      "blur": "Unschärfe",
+      "blurDescription": "Weichzeichnen, damit Text lesbar bleibt.",
+      "percent": "{{value}} %",
+      "px": "{{value}} px",
+      "playOnly": "Nur auf „Spielen“",
+      "playOnlyDescription": "Auf den anderen Seiten bleibt der normale Hintergrund.",
+      "hidesEffect": "Effekt ausblenden",
+      "hidesEffectDescription": "Solange das Bild sichtbar ist, wird kein Gitter und keine Partikel gezeichnet."
     }
   },
   "storage": {

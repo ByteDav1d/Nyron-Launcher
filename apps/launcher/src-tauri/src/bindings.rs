@@ -6,7 +6,10 @@
 use std::fmt::Write as _;
 
 use nyron_core::event::names;
-use nyron_core::settings::{AnimationMode, Appearance, CloseBehavior, Language, Settings};
+use nyron_core::settings::{
+    AnimationMode, Appearance, BackgroundEffect, CloseBehavior, CustomBackground, EffectQuality,
+    Language, Settings,
+};
 use nyron_core::task::{Progress, TaskInfo, TaskKind, TaskState};
 use ts_rs::{Config, TS};
 
@@ -46,6 +49,9 @@ pub fn render() -> String {
     out.push_str(&decl::<Language>(&cfg));
     out.push_str(&decl::<CloseBehavior>(&cfg));
     out.push_str(&decl::<AnimationMode>(&cfg));
+    out.push_str(&decl::<BackgroundEffect>(&cfg));
+    out.push_str(&decl::<EffectQuality>(&cfg));
+    out.push_str(&decl::<CustomBackground>(&cfg));
     out.push_str(&decl::<Appearance>(&cfg));
     out.push_str(&decl::<Settings>(&cfg));
 

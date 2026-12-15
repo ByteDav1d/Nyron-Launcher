@@ -20,9 +20,10 @@ import { usePatchSettings, useSettings } from "@/features/settings/queries";
 import type { Appearance } from "@/lib/ipc/bindings";
 import { cn } from "@/lib/cn";
 
+import { BackgroundSettings } from "./BackgroundSettings";
 import { SettingRow, SettingsSection } from "./SettingRow";
 
-/** Settings → Appearance: accent colour, corner radius, glass blur. */
+/** Settings → Appearance: accent colour, corner radius, glass, nav labels, background. */
 export function AppearanceSection() {
   const { t } = useTranslation(["settings"]);
   const { data: settings, error, refetch } = useSettings();
@@ -90,6 +91,7 @@ export function AppearanceSection() {
           }}
         />
       </SettingRow>
+      <BackgroundSettings appearance={appearance} onChange={update} />
     </SettingsSection>
   );
 }

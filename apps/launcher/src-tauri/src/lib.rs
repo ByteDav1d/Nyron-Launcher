@@ -121,6 +121,13 @@ pub fn run() {
             {
                 tracing::warn!("cannot allow profile images: {err}");
             }
+            // The own background image lives in `backgrounds`; nothing else of the data folder.
+            if let Err(err) = app
+                .asset_protocol_scope()
+                .allow_directory(dirs.backgrounds_dir(), false)
+            {
+                tracing::warn!("cannot allow background images: {err}");
+            }
             let sink = Arc::new(TauriEventSink::new(app.handle().clone()));
             app.manage(AppState::new(
                 dirs,
@@ -171,6 +178,8 @@ pub fn run() {
             commands::profiles::profile_update,
             commands::profiles::profile_worlds,
             commands::profiles::profiles_list,
+            commands::settings::appearance_background_path,
+            commands::settings::appearance_set_background,
             commands::settings::settings_get,
             commands::settings::settings_update,
             commands::system::system_info,

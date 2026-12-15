@@ -44,7 +44,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] 1 Fundament: Tokens aus einem Akzent, Basis-Styles, Akzent/Radius/Glas einstellbar, Fenster (ADR 0006)
 - [x] 2 Shell: Rahmen + Leuchtkanten, Sidebar 96 px, Header 80 px, Rail 328 px mit Portal-API, Lazy-Routen
 - [x] 3 UI-Kit: Ton × Variante × Größe als CSS-Skin (Button, IconButton, SplitButton, Card, Modal, Toast, Tooltip, Felder, Toggle, Tabs, Badge/TagBadge, EmptyState, Skeleton) + Dev-Galerie
-- [ ] 4 Hintergrund: Retro-Grid nach Spec, Qualitätsstufen, Effekt-Einstellung
+- [x] 4 Hintergrund: Retro-Grid nach Spec, Qualitätsstufen, Effekt-Einstellung, eigenes Bild (ADR 0008)
 - [ ] 5 Spielen: 3D-Spielermodell, Launch-Split-Button mit allen Zuständen
 - [ ] 6 Willkommen/Abgemeldet, Konto-Button im Header
 - [ ] 7 Profile · 8 Mods · 9 Skins/Capes · 10 Einstellungs-Dialog · 11 Feinschliff

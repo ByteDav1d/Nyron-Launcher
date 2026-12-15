@@ -454,23 +454,65 @@ html[data-motion="reduced"] .motion-ambient {
   animation: nyr-spin 0.9s linear infinite;
 }
 
-/* Perspective grid of the play page (BackgroundGrid). One cell = 48px; scrolls 10 cells in 20s.
-   Replaced by the design-kit retro grid in UI refresh step 4. */
-@keyframes nyr-grid-scroll {
+/* Retro grid of the play page (design kit 6): two tilted planes in perspective, 1px accent
+   lines at 50 % in 40×20 cells, faded out by a mask, scrolling 200px in 10s.
+   The kit uses a fixed 150px perspective, which only works for a page about 750px tall: lower
+   windows fold the planes into a thin band. 20 % of the height (= 150px at 750px) keeps the
+   same picture at every window size (ADR 0008). */
+@keyframes nyr-grid-move {
   from {
-    background-position: 50% 0;
+    background-position-y: 0;
   }
   to {
-    background-position: 50% 480px;
+    background-position-y: -200px;
+  }
+}
+@keyframes nyr-grid-move-reverse {
+  from {
+    background-position-y: -200px;
+  }
+  to {
+    background-position-y: 0;
   }
 }
 
-.nyr-grid-plane {
-  transform: rotateX(74deg);
+.nyr-retro-grid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.nyr-retro-grid-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 20cqh;
+}
+.nyr-retro-grid-plane {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 60%;
   background-image:
-    linear-gradient(to right, var(--nyr-primary-a40) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--nyr-primary-a40) 1px, transparent 1px);
-  background-size: 48px 48px;
-  animation: nyr-grid-scroll 20s linear infinite;
-  mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 40%, transparent 75%);
+    linear-gradient(to right, var(--nyr-primary-a50) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nyr-primary-a50) 1px, transparent 1px);
+  background-size: 40px 20px;
+  animation-duration: var(--nyr-dur-grid);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.nyr-retro-grid-plane[data-side="bottom"] {
+  bottom: -10%;
+  transform: rotateX(140deg);
+  animation-name: nyr-grid-move;
+  mask-image: linear-gradient(to top, black 10%, transparent 60%);
+}
+.nyr-retro-grid-plane[data-side="top"] {
+  top: -10%;
+  transform: rotateX(-140deg);
+  animation-name: nyr-grid-move-reverse;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 60%);
+}
+.nyr-retro-grid[data-running="false"] .nyr-retro-grid-plane {
+  animation-play-state: paused;
 }

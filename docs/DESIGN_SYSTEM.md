@@ -64,11 +64,21 @@ Erweitert → „Komponenten-Galerie“ (Route `/dev/kit`, nur Dev-Build; im Rel
 | `Gated` | Feature-Flag-Hülle (Dev deaktiviert + Tooltip, Release ausgeblendet) |
 | `FeatureUnavailable`, `QueryErrorState` | ehrliche Seiten- bzw. Fehlerzustände |
 
+## Hintergrund (`components/background/`, ADR 0008)
+- **Gitter** (`RetroGrid`, nur Spielen): Boden `rotateX(140deg)` + Decke `rotateX(-140deg)`, je 150 % × 60 %,
+  Perspektive `20cqh`, 1-px-Linien Akzent 50 % in 40 × 20 px, Maske `#000 10 % → transparent 60 %`,
+  `nyr-grid-move` 200 px in `--nyr-dur-grid` (10 s), Decke rückwärts. Andere Seiten: Akzent-Tönung 5 %.
+- **Partikel** (`PixelParticles`): Canvas über das ganze Fenster, Akzent-Quadrate steigen auf;
+  Stufen `low/medium/high` = 30/50/80 Stück, Deckkraft .2/.3/.4, Tempo .5/1/1.5, 20/24/30 fps.
+- **Schlicht** = Grundfläche, **Aus** = nichts.
+- **Eigenes Bild**: unter dem Effekt, Deckkraft 10–100 %, Unschärfe 0–24 px (mit `scale(1.06)` gegen helle
+  Ränder), optional nur auf Spielen und/oder statt des Effekts.
+- Bewegung läuft nur bei Fokus, sichtbarem Fenster und Animationen „An“ (`useAmbientMotion`).
+
 ## Screens (Phase 0)
 - **Rahmen:** Sidebar (Logo → Spielen, 5 Hauptpunkte, Zahnrad unten), Titelleiste, rechte Leiste
   (kontextueller Teil oben, Schnellbeitritt unten; in den Einstellungen ausgeblendet).
-- **Spielen:** perspektivisches Gitter (Horizont 45 %, 48-px-Zellen, 20-s-Schleife, Vignette),
-  Namensschild, neutrale Silhouette (zur Laufzeit generierte 64×64-Textur, keine Mojang-Grafik),
+- **Spielen:** Retro-Gitter (siehe „Hintergrund“), Namensschild, neutrale Silhouette (zur Laufzeit generierte 64×64-Textur, keine Mojang-Grafik),
   Hero-Button.
 - **Profile / Inhalte / Skins / Capes / Screenshots / Einstellungen:** ehrliche Leer- bzw. Gating-Zustände.
 

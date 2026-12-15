@@ -1,15 +1,21 @@
 //! Settings persistence: loading (with migration and corrupt-file recovery) and saving.
 
+mod background;
 mod migrate;
 mod model;
 
 use std::path::{Path, PathBuf};
 use std::sync::{PoisonError, RwLock};
 
+pub use background::{
+    MAX_BACKGROUND_BYTES, background_path, import_background, remove_backgrounds_except,
+};
 pub use migrate::migrate;
 pub use model::{
-    AnimationMode, Appearance, CONCURRENT_DOWNLOADS_RANGE, CORNER_RADIUS_RANGE, CloseBehavior,
-    DEFAULT_ACCENT_COLOR, DEFAULT_CORNER_RADIUS, Language, SETTINGS_SCHEMA_VERSION, Settings,
+    AnimationMode, Appearance, BACKGROUND_BLUR_RANGE, BACKGROUND_EXTENSIONS,
+    BACKGROUND_OPACITY_RANGE, BackgroundEffect, CONCURRENT_DOWNLOADS_RANGE, CORNER_RADIUS_RANGE,
+    CloseBehavior, CustomBackground, DEFAULT_ACCENT_COLOR, DEFAULT_CORNER_RADIUS, EffectQuality,
+    Language, SETTINGS_SCHEMA_VERSION, Settings, is_background_file_name,
 };
 
 use crate::CoreError;
