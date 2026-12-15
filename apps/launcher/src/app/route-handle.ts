@@ -1,14 +1,14 @@
-import type { ComponentType } from "react";
 import { useMatches } from "react-router";
 
 /**
  * Per-route layout options, set via the route's `handle`.
- * - `aside`: component for the contextual top of the right panel
- * - `hideAside`: hide the right panel completely (settings)
+ * - `hideRail`: no rail on the right, the page gets the full width (settings)
+ * - `backdrop`: effect drawn under the page (`grid`: perspective grid of the play page)
+ * Pages put their contextual rail content in via `<RailPanel>`.
  */
 export interface RouteHandle {
-  aside?: ComponentType;
-  hideAside?: boolean;
+  hideRail?: boolean;
+  backdrop?: "grid";
 }
 
 function isRouteHandle(value: unknown): value is RouteHandle {

@@ -1,3 +1,5 @@
+import { RailPanel } from "@/components/layout/Rail";
+import { CapesAside } from "@/pages/library/LibraryAsides";
 import { Flag, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -8,7 +10,7 @@ import { useUiStore } from "@/features/ui/ui-store";
 import { featureVisibility } from "@/lib/features";
 
 /** Capes belong to the Minecraft account – signed out there is nothing to show. */
-export function CapesPage() {
+function CapesPageContent() {
   const { t } = useTranslation("library");
   const setLoginOpen = useUiStore((s) => s.setLoginOpen);
   return (
@@ -33,5 +35,17 @@ export function CapesPage() {
         }
       />
     </Page>
+  );
+}
+
+/** Route component: page plus its contextual rail content. */
+export function CapesPage() {
+  return (
+    <>
+      <CapesPageContent />
+      <RailPanel>
+        <CapesAside />
+      </RailPanel>
+    </>
   );
 }

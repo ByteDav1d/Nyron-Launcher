@@ -148,5 +148,14 @@
   /* Rail: 300 content + 2×12 padding + 2×2 border = 328, plus 12 gap to the window edge. */
   --nyr-aside-width: 328px;
   --nyr-rail-gap: 12px;
+  --nyr-rail-space: calc(var(--nyr-aside-width) + var(--nyr-rail-gap));
+  /* Rail fill: accent wash over black 30 % (`bg-black/30` underneath). */
+  --nyr-rail-bg: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--nyr-primary) 12%, transparent),
+    color-mix(in srgb, var(--nyr-primary) 4%, transparent)
+  );
+  /* Window surface: launcher base fading to near-black (design kit 2). */
+  --nyr-surface: linear-gradient(to bottom right, var(--nyr-base), rgb(0 0 0 / 0.9));
   --nyr-page-padding: 32px;
 }

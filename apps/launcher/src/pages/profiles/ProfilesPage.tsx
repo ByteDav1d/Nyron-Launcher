@@ -1,3 +1,5 @@
+import { RailPanel } from "@/components/layout/Rail";
+import { ProfilesAside } from "@/pages/profiles/ProfilesAside";
 import {
   ArrowDownUp,
   Check,
@@ -105,7 +107,7 @@ function FirstProfileGuide({ onCreate }: { onCreate: () => void }) {
 }
 
 /** Profile list with search, sort and the group filter from the right panel. */
-export function ProfilesPage() {
+function ProfilesPageContent() {
   const { t } = useTranslation("profiles");
   const profiles = useProfiles();
   const versions = useMinecraftVersions();
@@ -192,5 +194,17 @@ export function ProfilesPage() {
         </ul>
       )}
     </Page>
+  );
+}
+
+/** Route component: page plus its contextual rail content. */
+export function ProfilesPage() {
+  return (
+    <>
+      <ProfilesPageContent />
+      <RailPanel>
+        <ProfilesAside />
+      </RailPanel>
+    </>
   );
 }

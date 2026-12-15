@@ -49,12 +49,18 @@ describe("onAccentColor", () => {
 describe("applyAppearance", () => {
   it("writes variables and the blur fallback class", () => {
     const root = document.createElement("div");
-    applyAppearance({ accent_color: "#34c77b", corner_radius: 40, glass_blur: false }, root);
+    applyAppearance(
+      { accent_color: "#34c77b", corner_radius: 40, glass_blur: false, show_nav_labels: true },
+      root,
+    );
     expect(root.style.getPropertyValue("--nyr-primary")).toBe("#34C77B");
     expect(root.style.getPropertyValue("--nyr-radius")).toBe("32px");
     expect(root.classList.contains("no-backdrop-blur")).toBe(true);
 
-    applyAppearance({ accent_color: "broken", corner_radius: 2, glass_blur: true }, root);
+    applyAppearance(
+      { accent_color: "broken", corner_radius: 2, glass_blur: true, show_nav_labels: true },
+      root,
+    );
     expect(root.style.getPropertyValue("--nyr-primary")).toBe(DEFAULT_ACCENT);
     expect(root.classList.contains("no-backdrop-blur")).toBe(false);
   });

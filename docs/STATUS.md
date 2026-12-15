@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** UI-Refresh (Design-Kit) auf Branch `phase/ui-refresh` · Schritt 1 (Fundament) umgesetzt, wartet auf Freigabe.
+**Aktuelle Phase:** UI-Refresh (Design-Kit) auf Branch `phase/ui-refresh` · Schritt 2 (Shell) umgesetzt, wartet auf Freigabe.
 
 ## Was funktioniert
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -70,3 +70,19 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
 - Abweichung: Screenshots bei exakt 1280 × 800 / 1100 × 700 noch nicht – das Fenster war
   maximiert; Layout ändert sich erst ab Schritt 2, dort wird bei beiden Größen verglichen.
 - Offen: Freigabe Schritt 1 → Schritt 2 (Shell: Rahmen mit Leuchtkanten, Sidebar, Header, Rail).
+
+### 15.12.2026 – Session 4, Schritt 2 (Shell)
+- Freigabe Schritt 1 durch den Nutzer.
+- Gemacht: Fensterrahmen (Fläche aus Akzent × 0,1, Rand + vier Leuchtkanten, Einblendung 0,8 s);
+  Sidebar als Akzent-Glas mit 3D-NavButtons (aktiv/inaktiv/Hover/Druck), gestaffeltem Einflug und
+  Glas-Tooltips rechts (+12 px, ohne Verzögerung); Kopfleiste 80 px mit Verlauf-Pfeilen, Wortmarke +
+  Version, Kamera/Glocke rahmenlos, Instanzen/Konto als flache 40-px-Knöpfe, eigene Pixel-Fensterknöpfe;
+  Rail 328 px + 12 px Abstand mit Portal-API (`RailPanel`, `RailHeader`), Schnellbeitritt unten fest;
+  alle Seiten als Lazy-Routen (three.js nur noch im Skin-Chunk). Einstellung „Beschriftung in der
+  Navigation“ (`appearance.show_nav_labels`). Fenster-Hintergrund jetzt wirklich transparent.
+- Geprüft im Dev-Fenster bei **1280 × 800** und **1100 × 700**: Spielen, Profile (Gruppen in der Rail),
+  Inhalte (Filter in der Rail), Einstellungen (ohne Rail) – nichts abgeschnitten. Alle Gates grün.
+- Bewusste Abweichungen von der Referenz: Icons aus lucide (Linien) statt gefüllter Solar-Icons;
+  Logo führt zu „Über“ statt Credits-Dialog; Einstellungen noch Seite statt Dialog (Schritt 10);
+  keine Freunde-/Social-Knöpfe, kein rotes Zählbadge ohne echte Benachrichtigungen.
+- Offen: Freigabe Schritt 2 → Schritt 3 (UI-Kit + Galerie).

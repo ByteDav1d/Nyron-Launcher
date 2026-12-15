@@ -78,6 +78,18 @@ export function AppearanceSection() {
           }}
         />
       </SettingRow>
+      <SettingRow
+        label={t("settings:appearance.navLabels.label")}
+        description={t("settings:appearance.navLabels.description")}
+      >
+        <Switch
+          label={t("settings:appearance.navLabels.label")}
+          checked={appearance.show_nav_labels}
+          onCheckedChange={(show_nav_labels) => {
+            update({ show_nav_labels });
+          }}
+        />
+      </SettingRow>
     </SettingsSection>
   );
 }

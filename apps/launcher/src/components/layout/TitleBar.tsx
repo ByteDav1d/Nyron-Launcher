@@ -1,45 +1,56 @@
 import {
-  ArrowLeft,
-  ArrowRight,
   Bell,
   Camera,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Gamepad2,
   UserRound,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
 import { ROUTES } from "@/app/routes";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { IconButton } from "@/components/ui/IconButton";
 import { Popover } from "@/components/ui/Popover";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useAppVersion } from "@/features/app/queries";
 import { useUiStore } from "@/features/ui/ui-store";
+import { cn } from "@/lib/cn";
 import { featurePhase, featureVisibility } from "@/lib/features";
 
 import { ChromeButton } from "./ChromeButton";
 import { WindowControls } from "./WindowControls";
 
-/** Account box: avatar placeholder, "sign in" and an arrow (reference: account dropdown). */
+/** Header controls drop in one after another (design kit 5). */
+function dropIn(index: number): CSSProperties {
+  return { animationDelay: `calc(${String(index)} * var(--nyr-stagger))` };
+}
+
+/** Account box: avatar placeholder, "sign in" and an arrow. Full dropdown in UI step 6. */
 function AccountButton({
   disabled = false,
   onClick,
+  className,
+  style,
 }: {
   disabled?: boolean;
   onClick?: () => void;
+  className?: string;
+  style?: CSSProperties;
 }) {
   const { t } = useTranslation();
   return (
     <ChromeButton
-      className="min-w-44 pl-1.5"
+      className={cn("min-w-44 pl-1.5", className)}
+      style={style}
       disabled={disabled}
       onClick={onClick}
       icon={
         <span
           aria-hidden="true"
-          className="grid size-7 place-items-center rounded-sm bg-bg-3 text-text-3"
+          className="grid size-7 place-items-center rounded-sm bg-black/30 text-white/60"
         >
           <UserRound size={17} strokeWidth={2} />
         </span>
@@ -53,6 +64,40 @@ function AccountButton({
   );
 }
 
+/** Back/forward through the in-app navigation history. */
+function HistoryArrows({
+  canGoBack,
+  canGoForward,
+  onBack,
+  onForward,
+}: Pick<TitleBarProps, "canGoBack" | "canGoForward" | "onBack" | "onForward">) {
+  const { t } = useTranslation();
+  const arrow =
+    "grid size-8 place-items-center rounded-sm text-white/70 transition-[color,transform] duration-(--nyr-dur-hover) ease-nyr outline-none hover:text-white active:translate-y-px focus-visible:outline-2 focus-visible:outline-primary disabled:pointer-events-none disabled:text-white/25";
+  return (
+    <div className="flex items-center">
+      <button
+        type="button"
+        aria-label={t("actions.back")}
+        className={arrow}
+        disabled={!canGoBack}
+        onClick={onBack}
+      >
+        <ChevronLeft size={22} strokeWidth={2.5} />
+      </button>
+      <button
+        type="button"
+        aria-label={t("actions.forward")}
+        className={arrow}
+        disabled={!canGoForward}
+        onClick={onForward}
+      >
+        <ChevronRight size={22} strokeWidth={2.5} />
+      </button>
+    </div>
+  );
+}
+
 export interface TitleBarProps {
   canGoBack: boolean;
   canGoForward: boolean;
@@ -61,9 +106,10 @@ export interface TitleBarProps {
 }
 
 /**
- * Custom title bar: navigation arrows, app name with version below, icon actions and boxed
- * buttons (instances, account) – modelled on the reference layout. Empty areas carry
- * `data-tauri-drag-region` (drag + double-click maximise); interactive elements must not.
+ * Header (design kit 5): 80 px, faint accent glass, history arrows and the wordmark with the
+ * version below on the left; flat 40 px buttons and the window controls on the right.
+ * Empty areas carry `data-tauri-drag-region` (drag + double-click maximise); interactive
+ * elements must not.
  */
 export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBarProps) {
   const { t } = useTranslation();
@@ -75,44 +121,43 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
   return (
     <header
       data-tauri-drag-region
-      className="flex h-(--nyr-titlebar-height) shrink-0 items-center gap-2 border-b border-primary/35 bg-bg-1 pl-4"
+      className="glass-panel z-10 flex h-(--nyr-titlebar-height) shrink-0 cursor-move items-center justify-between gap-4 border-b-2 border-primary/25 bg-primary/[0.01] px-8"
     >
-      <div className="flex items-center gap-0.5">
-        <IconButton
-          label={t("actions.back")}
-          icon={<ArrowLeft size={18} strokeWidth={2} />}
-          disabled={!canGoBack}
-          onClick={onBack}
-        />
-        <IconButton
-          label={t("actions.forward")}
-          icon={<ArrowRight size={18} strokeWidth={2} />}
-          disabled={!canGoForward}
-          onClick={onForward}
-        />
-      </div>
-
-      <div data-tauri-drag-region className="ml-3 flex min-w-0 flex-col leading-none">
-        <span
-          data-tauri-drag-region
-          className="truncate font-display text-[20px] leading-6 tracking-wide text-text-1 uppercase"
-        >
-          {t("app.name")}
-        </span>
-        {version !== undefined && (
-          <span data-tauri-drag-region className="font-mono text-[11px] text-text-3">
-            {t("app.versionShort", { version })}
+      <div data-tauri-drag-region className="flex min-w-0 items-center gap-4">
+        <div className="cursor-default">
+          <HistoryArrows
+            canGoBack={canGoBack}
+            canGoForward={canGoForward}
+            onBack={onBack}
+            onForward={onForward}
+          />
+        </div>
+        <div data-tauri-drag-region className="flex min-w-0 flex-col items-start gap-1">
+          <span
+            data-tauri-drag-region
+            className="truncate font-display text-2xl leading-7 font-semibold tracking-wider text-white uppercase text-shadow-hard"
+          >
+            {t("app.name")}
           </span>
-        )}
+          {version !== undefined && (
+            <span
+              data-tauri-drag-region
+              className="font-display text-[9px] leading-none tracking-wide text-white/70"
+            >
+              {t("app.versionShort", { version })}
+            </span>
+          )}
+        </div>
       </div>
 
-      <div data-tauri-drag-region className="h-full flex-1" />
-
-      <div className="flex items-center gap-2">
+      <div className="flex cursor-default items-center gap-2">
         <Tooltip content={t("titlebar.screenshots")}>
-          <IconButton
-            label={t("titlebar.screenshots")}
+          <ChromeButton
+            aria-label={t("titlebar.screenshots")}
+            variant="ghost"
             icon={<Camera size={19} strokeWidth={2} />}
+            className="animate-drop-in"
+            style={dropIn(0)}
             onClick={() => void navigate(ROUTES.screenshots)}
           />
         </Tooltip>
@@ -120,9 +165,12 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
         <Popover
           title={t("notifications.title")}
           trigger={
-            <IconButton
-              label={t("titlebar.notifications")}
+            <ChromeButton
+              aria-label={t("titlebar.notifications")}
+              variant="ghost"
               icon={<Bell size={19} strokeWidth={2} />}
+              className="animate-drop-in"
+              style={dropIn(1)}
             />
           }
         >
@@ -132,7 +180,11 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
         <Popover
           title={t("instances.title")}
           trigger={
-            <ChromeButton icon={<Gamepad2 size={16} strokeWidth={2} />} className="ml-1">
+            <ChromeButton
+              icon={<Gamepad2 size={16} strokeWidth={2} />}
+              className="animate-drop-in"
+              style={dropIn(2)}
+            >
               {t("titlebar.instancesNone")}
             </ChromeButton>
           }
@@ -146,21 +198,25 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
 
         {accounts === "hidden" ? (
           <Tooltip content={t("feature.unavailable", { phase: featurePhase("accounts") })}>
-            <span tabIndex={0} className="flex cursor-not-allowed">
+            <span
+              tabIndex={0}
+              className="animate-drop-in flex cursor-not-allowed"
+              style={dropIn(3)}
+            >
               <AccountButton disabled />
             </span>
           </Tooltip>
         ) : (
           <AccountButton
+            className="animate-drop-in"
+            style={dropIn(3)}
             onClick={() => {
               setLoginOpen(true);
             }}
           />
         )}
-      </div>
 
-      <div className="ml-3 h-full">
-        <WindowControls />
+        <WindowControls className="animate-drop-in ml-4" />
       </div>
     </header>
   );

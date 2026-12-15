@@ -1,15 +1,16 @@
-import { Copy, Minus, Square, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/cn";
 import { appWindow, isTauri } from "@/lib/ipc/window";
 
-const BUTTON =
-  "inline-flex h-full w-12 items-center justify-center text-text-2 transition-colors duration-(--nyr-dur-hover) ease-nyr hover:text-text-1";
+import { PixelClose, PixelExpand, PixelMinus, PixelRestore } from "./PixelIcons";
 
-/** Minimise / maximise-restore / close for the frameless window. */
-export function WindowControls() {
+const BUTTON =
+  "grid size-7 place-items-center rounded-sm text-white/60 transition-colors duration-(--nyr-dur-hover) ease-nyr outline-none focus-visible:outline-2 focus-visible:outline-primary";
+
+/** Minimise / maximise-restore / close for the frameless window (design kit 5). */
+export function WindowControls({ className }: { className?: string }) {
   const { t } = useTranslation();
   const [maximized, setMaximized] = useState(false);
 
@@ -34,34 +35,30 @@ export function WindowControls() {
   }, []);
 
   return (
-    <div className="flex h-full items-stretch">
+    <div className={cn("flex items-center gap-2", className)}>
       <button
         type="button"
         aria-label={t("window.minimize")}
-        className={cn(BUTTON, "hover:bg-bg-3")}
+        className={cn(BUTTON, "hover:text-white")}
         onClick={() => void appWindow.minimize()}
       >
-        <Minus size={16} strokeWidth={1.75} />
+        <PixelMinus />
       </button>
       <button
         type="button"
         aria-label={maximized ? t("window.restore") : t("window.maximize")}
-        className={cn(BUTTON, "hover:bg-bg-3")}
+        className={cn(BUTTON, "hover:text-white")}
         onClick={() => void appWindow.toggleMaximize()}
       >
-        {maximized ? (
-          <Copy size={14} strokeWidth={1.75} />
-        ) : (
-          <Square size={14} strokeWidth={1.75} />
-        )}
+        {maximized ? <PixelRestore /> : <PixelExpand />}
       </button>
       <button
         type="button"
         aria-label={t("window.close")}
-        className={cn(BUTTON, "hover:bg-danger hover:text-bg-0")}
+        className={cn(BUTTON, "hover:text-danger")}
         onClick={() => void appWindow.close()}
       >
-        <X size={18} strokeWidth={1.75} />
+        <PixelClose />
       </button>
     </div>
   );

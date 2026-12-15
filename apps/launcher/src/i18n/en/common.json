@@ -58,6 +58,7 @@
   "nav": {
     "label": "Main navigation",
     "home": "Go to the play page",
+    "about": "About Nyron Client",
     "play": "Play",
     "profiles": "Profiles",
     "content": "Content",

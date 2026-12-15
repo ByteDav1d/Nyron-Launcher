@@ -1,7 +1,8 @@
+import { RailPanel } from "@/components/layout/Rail";
+import { PlayAside } from "@/pages/play/PlayAside";
 import { useTranslation } from "react-i18next";
 
 import logo from "@/assets/brand/nyron-logo.png";
-import { BackgroundGrid } from "@/components/layout/BackgroundGrid";
 import { SkinViewer3D } from "@/components/minecraft/SkinViewer3D";
 import { PlayButton } from "@/features/launch/PlayButton";
 
@@ -19,11 +20,10 @@ function NamePlate({ name }: { name: string }) {
  * Play page: full-height hero with the name plate, the player model and the launch control
  * centred below it. Nothing else – no version or system information.
  */
-export function PlayPage() {
+function PlayPageContent() {
   const { t } = useTranslation("play");
   return (
     <section className="animate-fade-in relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
-      <BackgroundGrid />
       <div className="relative flex flex-col items-center">
         <NamePlate name={t("notSignedIn")} />
         <SkinViewer3D
@@ -38,5 +38,17 @@ export function PlayPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Route component: page plus its contextual rail content. */
+export function PlayPage() {
+  return (
+    <>
+      <PlayPageContent />
+      <RailPanel>
+        <PlayAside />
+      </RailPanel>
+    </>
   );
 }

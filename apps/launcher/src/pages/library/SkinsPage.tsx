@@ -1,3 +1,5 @@
+import { RailPanel } from "@/components/layout/Rail";
+import { SkinsAside } from "@/pages/library/LibraryAsides";
 import { FileImage, Globe, Info, Library, PersonStanding, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -23,7 +25,7 @@ function Fact({ icon, title, text }: { icon: ReactNode; title: string; text: str
 }
 
 /** Skin library (phase 5). The add tile is the only entry while the library is empty. */
-export function SkinsPage() {
+function SkinsPageContent() {
   const { t } = useTranslation("library");
   return (
     <Page>
@@ -81,5 +83,17 @@ export function SkinsPage() {
         </ul>
       </Panel>
     </Page>
+  );
+}
+
+/** Route component: page plus its contextual rail content. */
+export function SkinsPage() {
+  return (
+    <>
+      <SkinsPageContent />
+      <RailPanel>
+        <SkinsAside />
+      </RailPanel>
+    </>
   );
 }

@@ -1,3 +1,5 @@
+import { RailPanel } from "@/components/layout/Rail";
+import { ContentAside } from "@/pages/content/ContentAside";
 import { ArrowDownUp, ChevronDown, SearchX } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -54,7 +56,7 @@ function ResultSkeleton() {
 }
 
 /** Content browser: real Modrinth search (read-only); installing follows in Phase 4. */
-export function ContentPage() {
+function ContentPageContent() {
   const { t, i18n } = useTranslation(["content", "common"]);
   const filters = useContentFilters();
   const search = useContentSearch({
@@ -185,5 +187,17 @@ export function ContentPage() {
         </Button>
       )}
     </Page>
+  );
+}
+
+/** Route component: page plus its contextual rail content. */
+export function ContentPage() {
+  return (
+    <>
+      <ContentPageContent />
+      <RailPanel>
+        <ContentAside />
+      </RailPanel>
+    </>
   );
 }

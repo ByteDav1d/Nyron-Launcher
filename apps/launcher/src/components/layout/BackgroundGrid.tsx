@@ -12,10 +12,7 @@ export function BackgroundGrid() {
   const running = visible && motion === "full";
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-bg-0"
-    >
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Soft glow above the horizon */}
       <div className="absolute inset-x-0 top-[20%] h-[30%] bg-[radial-gradient(ellipse_at_50%_100%,var(--nyr-primary-soft),transparent_70%)]" />
       <div className="absolute inset-x-0 top-[45%] bottom-0 perspective-[360px] perspective-origin-[50%_0%]">
@@ -28,8 +25,8 @@ export function BackgroundGrid() {
       </div>
       {/* Horizon line, fade into the sky and vignette */}
       <div className="absolute inset-x-0 top-[45%] h-px bg-primary/40 shadow-[0_0_24px_var(--nyr-primary-glow)]" />
-      <div className="absolute inset-x-0 top-[45%] h-[18%] bg-linear-to-b from-bg-0 to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,transparent_45%,var(--nyr-bg-0)_100%)]" />
+      <div className="absolute inset-x-0 top-[45%] h-[18%] bg-linear-to-b from-base to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,transparent_45%,var(--nyr-base)_100%)]" />
     </div>
   );
 }

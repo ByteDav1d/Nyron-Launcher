@@ -42,7 +42,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 
 ## UI-Refresh (Design-Kit, `docs/design-kit/NYRON-DESIGN-PROMPT.md`)  ·  Branch `phase/ui-refresh`
 - [x] 1 Fundament: Tokens aus einem Akzent, Basis-Styles, Akzent/Radius/Glas einstellbar, Fenster (ADR 0006)
-- [ ] 2 Shell: Rahmen + Leuchtkanten, Sidebar 96 px, Header 80 px, Rail 328 px mit Portal-API, Lazy-Routen
+- [x] 2 Shell: Rahmen + Leuchtkanten, Sidebar 96 px, Header 80 px, Rail 328 px mit Portal-API, Lazy-Routen
 - [ ] 3 UI-Kit (3D-Buttons u. a.) + Dev-Galerie
 - [ ] 4 Hintergrund: Retro-Grid nach Spec, Qualitätsstufen, Effekt-Einstellung
 - [ ] 5 Spielen: 3D-Spielermodell, Launch-Split-Button mit allen Zuständen

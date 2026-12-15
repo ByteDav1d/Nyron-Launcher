@@ -69,6 +69,10 @@
     "glass": {
       "label": "Glass effect",
       "description": "Blur behind bars and dialogs. Off: opaque surfaces – faster on weak graphics."
+    },
+    "navLabels": {
+      "label": "Navigation labels",
+      "description": "Shows the name under each icon in the left bar."
     }
   },
   "storage": {

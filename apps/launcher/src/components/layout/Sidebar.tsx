@@ -1,11 +1,14 @@
 import { Blocks, Flag, FolderOpen, Play, Settings, Shirt, type LucideIcon } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
 
 import { MAIN_NAV, ROUTES, type MainNavKey } from "@/app/routes";
 import logo from "@/assets/brand/nyron-logo.png";
-import { Tooltip } from "@/components/ui/Tooltip";
-import { cn } from "@/lib/cn";
+import { useSettings } from "@/features/settings/queries";
+
+import { NavButton } from "./NavButton";
+import { NavTooltip } from "./NavTooltip";
 
 const ICONS: Record<MainNavKey, LucideIcon> = {
   play: Play,
@@ -15,91 +18,103 @@ const ICONS: Record<MainNavKey, LucideIcon> = {
   capes: Flag,
 };
 
+/** Staggered entrance (design kit 4): 50 ms per item. */
+function staggered(index: number): CSSProperties {
+  return { animationDelay: `calc(${String(index)} * var(--nyr-stagger))` };
+}
+
 interface NavItemProps {
   to: string;
   label: string;
   shortcut: string;
   icon: LucideIcon;
+  index: number;
   end?: boolean;
-  /** Icon only (settings at the bottom); the label stays for screen readers. */
-  iconOnly?: boolean;
+  showLabel: boolean;
 }
 
-/** One navigation entry: a square tile, filled and framed while active. */
-function NavItem({ to, label, shortcut, icon: Icon, end = false, iconOnly = false }: NavItemProps) {
+function NavItem({ to, label, shortcut, icon: Icon, index, end = false, showLabel }: NavItemProps) {
   return (
-    <Tooltip content={iconOnly ? `${label} · ${shortcut}` : shortcut} side="right">
-      <NavLink
-        to={to}
-        end={end}
-        aria-label={iconOnly ? label : undefined}
-        className="group flex w-full justify-center py-1.5 outline-none"
-      >
-        {({ isActive }) => (
-          <span
-            className={cn(
-              "flex size-16 flex-col items-center justify-center gap-1.5 rounded-sm border transition-colors duration-(--nyr-dur-hover) ease-nyr group-focus-visible:border-primary",
-              isActive
-                ? "border-primary bg-sidebar-active text-text-1 shadow-[inset_0_-3px_0_var(--nyr-primary),inset_0_1px_0_var(--nyr-highlight),0_0_18px_var(--nyr-primary-soft)]"
-                : "border-transparent text-text-2 group-hover:bg-white/5 group-hover:text-text-1",
-            )}
-          >
-            <Icon
-              size={iconOnly ? 24 : 26}
-              strokeWidth={2}
-              fill={isActive && Icon === Play ? "currentColor" : "none"}
-              aria-hidden="true"
+    <li className="animate-slide-in-left" style={staggered(index)}>
+      <NavTooltip label={label} hint={shortcut}>
+        <NavLink
+          to={to}
+          end={end}
+          aria-label={label}
+          className="group flex justify-center outline-none"
+        >
+          {({ isActive }) => (
+            <NavButton
+              active={isActive}
+              label={showLabel ? label : undefined}
+              icon={
+                <Icon
+                  size={28}
+                  strokeWidth={2.25}
+                  fill={isActive && Icon === Play ? "currentColor" : "none"}
+                  aria-hidden="true"
+                />
+              }
             />
-            {!iconOnly && (
-              <span className="text-[10px] font-display tracking-wider uppercase">{label}</span>
-            )}
-          </span>
-        )}
-      </NavLink>
-    </Tooltip>
+          )}
+        </NavLink>
+      </NavTooltip>
+    </li>
   );
 }
 
-/** Left navigation column: logo, square tiles, settings at the bottom (reference layout). */
+/**
+ * Left navigation column (design kit 3/4): accent-tinted glass strip with the logo, the main
+ * tiles and settings separated at the bottom.
+ */
 export function Sidebar() {
   const { t } = useTranslation();
+  const { data: settings } = useSettings();
+  const showLabels = settings?.appearance.show_nav_labels ?? true;
+
   return (
     <nav
       aria-label={t("nav.label")}
-      className="flex w-(--nyr-sidebar-width) shrink-0 flex-col items-stretch border-r border-primary/35 bg-sidebar shadow-[inset_-1px_0_0_var(--nyr-highlight)]"
+      className="glass-panel z-10 flex h-full w-(--nyr-sidebar-width) shrink-0 flex-col items-center border-x-2 border-primary/40 bg-primary/40 py-6 shadow-[inset_0_0_10px_var(--nyr-primary-a20)]"
     >
       <NavLink
-        to={ROUTES.play}
-        aria-label={t("nav.home")}
-        data-tauri-drag-region
-        className="flex h-(--nyr-titlebar-height) shrink-0 items-center justify-center"
+        to={ROUTES.settingsSection("about")}
+        aria-label={t("nav.about")}
+        className="animate-slide-in-left mb-12 rounded-md transition-transform duration-(--nyr-dur-tile) ease-nyr outline-none hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40"
       >
-        <img src={logo} alt="" className="size-10 select-none" draggable={false} />
+        <img
+          src={logo}
+          alt=""
+          className="size-12 drop-shadow-[0_4px_0_rgb(0_0_0/0.3)] select-none"
+          draggable={false}
+        />
       </NavLink>
 
-      <ul className="flex flex-col gap-1 pt-3">
+      <ul className="flex flex-1 flex-col items-center gap-4">
         {MAIN_NAV.map((item, index) => (
-          <li key={item.key}>
-            <NavItem
-              to={item.path}
-              end={item.path === ROUTES.play}
-              label={t(`nav.${item.key}`)}
-              shortcut={t("nav.shortcut", { key: index + 1 })}
-              icon={ICONS[item.key]}
-            />
-          </li>
+          <NavItem
+            key={item.key}
+            index={index + 1}
+            to={item.path}
+            end={item.path === ROUTES.play}
+            label={t(`nav.${item.key}`)}
+            shortcut={t("nav.shortcut", { key: index + 1 })}
+            icon={ICONS[item.key]}
+            showLabel={showLabels}
+          />
         ))}
       </ul>
 
-      <div className="mt-auto pb-3">
+      <ul className="mt-4 flex flex-col items-center">
         <NavItem
+          index={MAIN_NAV.length + 1}
           to={ROUTES.settings}
           label={t("nav.settings")}
           shortcut={t("nav.shortcut", { key: "," })}
           icon={Settings}
-          iconOnly
+          showLabel={false}
         />
-      </div>
+      </ul>
     </nav>
   );
 }

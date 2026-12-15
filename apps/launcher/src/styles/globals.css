@@ -172,8 +172,8 @@
   }
 
   html {
-    /* The window is transparent (tauri.conf.json); the page paints the launcher base. */
-    background: var(--nyr-base);
+    /* The window is transparent (tauri.conf.json); the shell frame paints the surface. */
+    background: transparent;
     color: var(--nyr-text-1);
     font-family: var(--nyr-font-body);
     font-size: 14px;
@@ -306,6 +306,22 @@ html[data-motion="reduced"] .motion-ambient {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Sidebar tooltip: fade + slide in from the left (design kit 4). */
+@keyframes nyr-nav-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav-tooltip[data-state="delayed-open"],
+.nav-tooltip[data-state="instant-open"] {
+  animation: nyr-nav-tooltip-in var(--nyr-dur-tile) var(--nyr-ease-out) both;
 }
 
 /* Header controls drop in from above. */

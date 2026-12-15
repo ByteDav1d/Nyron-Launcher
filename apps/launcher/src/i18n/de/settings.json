@@ -69,6 +69,10 @@
     "glass": {
       "label": "Glaseffekt",
       "description": "Weichzeichner hinter Leisten und Dialogen. Aus: undurchsichtige Flächen – schneller auf schwacher Grafik."
+    },
+    "navLabels": {
+      "label": "Beschriftung in der Navigation",
+      "description": "Zeigt den Namen unter jedem Symbol der linken Leiste."
     }
   },
   "storage": {

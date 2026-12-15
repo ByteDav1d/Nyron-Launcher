@@ -25,6 +25,7 @@ in Tailwind gespiegelt über `@theme inline` in `globals.css`. Spezifikation: `P
 | Bewegung | 120 Hover · 180 Fade · 200 Druck · 240 Panel · 300 Kachel · 400 Eingang · 500 Header · 550 Willkommen · 800 Fenster ms · Stagger 50 ms · Easings `nyr`, `nyr-out`, `nyr-out-strong`, `nyr-rise` |
 | Ebenen | Sticky 10 · Rail 20 · Dropdown 50 · Modal 100 · Toast 200 · Tooltip 300 · Willkommen 900 |
 | Layout | Sidebar 96 px · Header 80 px · Rail 328 px + 12 px Abstand · Seitenrand 32 px · Fenster min. 1080 × 690 |
+| Shell | Rahmen `border-2 primary/20` + `shadow-frame` + 4 Leuchtkanten (`--nyr-edge-glow`) · Sidebar `primary/40` Glas, `border-x-2 primary/40` · Header `border-b-2 primary/25` · Rail `border-2 primary/25`, `bg-black/30` + `--nyr-rail-bg` |
 
 ## Schriften (lokal gebündelt, OFL-1.1, via `@fontsource`)
 - **Pixelify Sans** – Display (Labels, Buttons, Titel, Namensschild)

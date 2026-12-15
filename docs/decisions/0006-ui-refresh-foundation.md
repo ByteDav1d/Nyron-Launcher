@@ -27,9 +27,9 @@ waren Nyrons Farben feste Hex-Werte in `tokens.css`. Außerdem widersprechen sic
    Blur entfällt, Glasflächen werden deckend (`--nyr-glass-solid`) – für schwache GPUs.
 6. **Fenster:** rahmenlos, `transparent: true`, Start 1280×800, **Mindestgröße 1080×690** nach Spec
    (ersetzt 1100×700 aus `PROJECT_BRIEF` 8.1). Grund: Das Layout des Kits (Sidebar 96 + Rail 328 +
-   Inhalt) ist darauf ausgelegt; die Abnahme prüft weiterhin bei 1100×700. Die Seite malt den
-   Grundton selbst (`html { background: var(--nyr-base) }`), damit beim Start kein weißer Blitz
-   entsteht; der leuchtende Fensterrahmen folgt in Schritt 2.
+   Inhalt) ist darauf ausgelegt; die Abnahme prüft weiterhin bei 1100×700. Den Grundton malt
+   der Fensterrahmen der Shell (`--nyr-surface`); `html` bleibt durchsichtig. Ein weißer Blitz
+   beim Start entsteht nicht, weil das WebView selbst transparent ist (Nachtrag Schritt 2).
 
 ## Folgen
 - Neue Farben entstehen nur noch als Ableitung von `--nyr-primary` oder als neutrale/Status-Tokens.

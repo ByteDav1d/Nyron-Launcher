@@ -18,7 +18,11 @@ corner_radius: number,
 /**
  * Frosted-glass blur behind panels. Off renders opaque panels (faster on weak GPUs).
  */
-glass_blur: boolean, };
+glass_blur: boolean, 
+/**
+ * Text labels under the sidebar icons.
+ */
+show_nav_labels: boolean, };
 export type Settings = { schema_version: number, language: Language, close_behavior: CloseBehavior, animations: AnimationMode, pause_animations_while_playing: boolean, concurrent_downloads: number, appearance: Appearance, };
 
 // ---- Tasks ----

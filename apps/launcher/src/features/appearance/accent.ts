@@ -106,6 +106,7 @@ export interface AppearanceValues {
   accent_color: string;
   corner_radius: number;
   glass_blur: boolean;
+  show_nav_labels: boolean;
 }
 
 /** Writes the appearance into CSS variables / classes on `root` (default: `<html>`). */

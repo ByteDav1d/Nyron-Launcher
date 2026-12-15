@@ -67,6 +67,8 @@ pub struct Appearance {
     pub corner_radius: u8,
     /// Frosted-glass blur behind panels. Off renders opaque panels (faster on weak GPUs).
     pub glass_blur: bool,
+    /// Text labels under the sidebar icons.
+    pub show_nav_labels: bool,
 }
 
 impl Default for Appearance {
@@ -75,6 +77,7 @@ impl Default for Appearance {
             accent_color: DEFAULT_ACCENT_COLOR.to_owned(),
             corner_radius: DEFAULT_CORNER_RADIUS,
             glass_blur: true,
+            show_nav_labels: true,
         }
     }
 }
@@ -191,5 +194,6 @@ mod tests {
         assert_eq!(parsed.appearance.corner_radius, 8);
         assert_eq!(parsed.appearance.accent_color, DEFAULT_ACCENT_COLOR);
         assert!(parsed.appearance.glass_blur);
+        assert!(parsed.appearance.show_nav_labels);
     }
 }
