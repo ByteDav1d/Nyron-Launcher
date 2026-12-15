@@ -1,29 +1,29 @@
-import { RailPanel } from "@/components/layout/Rail";
-import { ContentAside } from "@/pages/content/ContentAside";
-import { ArrowDownUp, ChevronDown, SearchX } from "lucide-react";
+/*
+ * Content browser: content type tabs, search bar with sort, provider toggle and result rows.
+ * Layout adapted from the NoRisk Client launcher (src/components/tabs/ModrinthTabV2.tsx and
+ * modrinth/v2/ModrinthSearchControlsV2.tsx, GPL-3.0,
+ * https://github.com/NoRiskClient/noriskclient-launcher). Real Modrinth search (read-only);
+ * installing follows in phase 4.
+ */
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Page, PageToolbar } from "@/components/layout/Page";
+import { RailPanel } from "@/components/layout/Rail";
 import { Button } from "@/components/ui/Button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/DropdownMenu";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { NotConfiguredNotice } from "@/components/ui/NotConfiguredNotice";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import { SearchInput } from "@/components/ui/SearchInput";
-import { SegmentedControl, type SegmentOption } from "@/components/ui/SegmentedControl";
+import { SearchWithFilters, type SortOption } from "@/components/ui/SearchWithFilters";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useContentFilters } from "@/features/content/content-store";
 import { useContentSearch } from "@/features/content/queries";
+import { cn } from "@/lib/cn";
+import { featurePhase, featureVisibility, isFeatureEnabled } from "@/lib/features";
 import type { ContentSort, ContentType } from "@/lib/ipc/bindings";
 import { toAppError } from "@/lib/ipc/commands";
-import { featurePhase, featureVisibility, isFeatureEnabled } from "@/lib/features";
-import { formatNumber } from "@/lib/format";
+import { ContentAside } from "@/pages/content/ContentAside";
 
 import { ContentCard } from "./ContentCard";
 
@@ -34,8 +34,17 @@ const TABS: readonly { key: string; type: ContentType }[] = [
   { key: "shaders", type: "shader" },
   { key: "datapacks", type: "datapack" },
 ];
-const SORTS: readonly ContentSort[] = ["relevance", "downloads", "follows", "newest", "updated"];
-type Provider = "modrinth" | "curseforge";
+
+const SORT_ICONS: Record<ContentSort, string> = {
+  relevance: "solar:star-bold",
+  downloads: "solar:download-minimalistic-bold",
+  follows: "solar:heart-bold",
+  newest: "solar:calendar-add-bold",
+  updated: "solar:refresh-bold",
+};
+const SORTS = Object.keys(SORT_ICONS) as ContentSort[];
+
+const SEARCH_DEBOUNCE_MS = 300;
 
 function tabKeyOf(type: ContentType): string {
   return TABS.find((tab) => tab.type === type)?.key ?? "mods";
@@ -43,22 +52,64 @@ function tabKeyOf(type: ContentType): string {
 
 function ResultSkeleton() {
   return (
-    <li className="flex gap-4 rounded-sm border border-border bg-bg-2 p-3">
-      <Skeleton className="size-16 shrink-0" />
+    <li className="flex items-center gap-4 rounded-lg border border-white/10 bg-black/20 p-3">
+      <Skeleton className="h-20 w-20 shrink-0" />
       <div className="flex flex-1 flex-col gap-2">
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-2/3" />
       </div>
-      <Skeleton className="h-16 w-44" />
     </li>
   );
 }
 
-/** Content browser: real Modrinth search (read-only); installing follows in Phase 4. */
+/** Provider choice (reference platform buttons); CurseForge stays gated until its phase. */
+function ProviderToggle() {
+  const { t } = useTranslation(["content", "common"]);
+  const curseforge = featureVisibility("curseforge");
+  const base =
+    "flex min-h-[2.5rem] items-center gap-1.5 rounded-md border px-2 py-1 font-smallcaps text-base transition-all duration-200";
+  return (
+    <div
+      role="group"
+      aria-label={t("content:provider.label")}
+      className="flex items-center gap-1 rounded-lg border border-white/10 p-0.5"
+    >
+      <button
+        type="button"
+        aria-pressed="true"
+        className={cn(base, "border-green-300/30 bg-green-400/40 text-white")}
+      >
+        {t("content:provider.modrinth")}
+      </button>
+      {curseforge !== "hidden" && (
+        <Tooltip
+          content={
+            isFeatureEnabled("curseforge")
+              ? t("content:provider.curseforge")
+              : t("common:feature.unavailable", { phase: featurePhase("curseforge") })
+          }
+        >
+          <span tabIndex={0} className="flex cursor-not-allowed">
+            <button
+              type="button"
+              aria-pressed="false"
+              disabled
+              className={cn(base, "border-transparent bg-black/30 text-white/70 opacity-50")}
+            >
+              {t("content:provider.curseforge")}
+            </button>
+          </span>
+        </Tooltip>
+      )}
+    </div>
+  );
+}
+
 function ContentPageContent() {
-  const { t, i18n } = useTranslation(["content", "common"]);
+  const { t } = useTranslation(["content", "common"]);
   const filters = useContentFilters();
+  const [query, setQuery] = useState(filters.query);
   const search = useContentSearch({
     query: filters.query,
     content_type: filters.contentType,
@@ -70,30 +121,32 @@ function ContentPageContent() {
   const tabKey = tabKeyOf(filters.contentType);
   const notConfigured = search.isError && toAppError(search.error).code === "NotConfigured";
   const hits = search.data?.pages.flatMap((page) => page.hits) ?? [];
-  const total = search.data?.pages[0]?.total_hits ?? 0;
+  const setStoreQuery = filters.setQuery;
 
-  const providerOptions: SegmentOption<Provider>[] = [
-    { value: "modrinth", label: t("content:provider.modrinth") },
-  ];
-  if (featureVisibility("curseforge") !== "hidden") {
-    providerOptions.push({
-      value: "curseforge",
-      label: t("content:provider.curseforge"),
-      disabled: !isFeatureEnabled("curseforge"),
-      tooltip: isFeatureEnabled("curseforge")
-        ? undefined
-        : t("common:feature.unavailable", { phase: featurePhase("curseforge") }),
-    });
-  }
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setStoreQuery(query);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [query, setStoreQuery]);
+
+  const sortOptions: SortOption<ContentSort>[] = SORTS.map((sort) => ({
+    value: sort,
+    label: t(`content:sort.${sort}`),
+    icon: SORT_ICONS[sort],
+  }));
 
   return (
-    <Page>
+    <div className="relative flex h-full flex-col overflow-hidden p-4">
       <Tabs
         value={tabKey}
         onValueChange={(value) => {
           const tab = TABS.find((entry) => entry.key === value);
           if (tab !== undefined) filters.setContentType(tab.type);
         }}
+        className="mb-4"
       >
         <TabsList aria-label={t("content:tabs.label")}>
           {TABS.map((tab) => (
@@ -103,90 +156,66 @@ function ContentPageContent() {
           ))}
         </TabsList>
       </Tabs>
-      <PageToolbar>
-        <SearchInput
-          key={filters.contentType}
-          placeholder={t(`content:searchPlaceholder.${tabKey}` as "content:searchPlaceholder.mods")}
-          defaultValue={filters.query}
-          onSearch={filters.setQuery}
-          className="w-96"
-          claimShortcut
-        />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button tone="neutral" icon={<ArrowDownUp size={15} strokeWidth={1.75} />}>
-              {t(`content:sort.${filters.sort}`)}
-              <ChevronDown size={14} strokeWidth={1.75} aria-hidden="true" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" aria-label={t("content:sort.label")}>
-            {SORTS.map((sort) => (
-              <DropdownMenuItem
-                key={sort}
-                onSelect={() => {
-                  filters.setSort(sort);
-                }}
-                className={sort === filters.sort ? "text-primary" : undefined}
-              >
-                {t(`content:sort.${sort}`)}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <div className="flex-1" />
-        <SegmentedControl
-          label={t("content:provider.label")}
-          value="modrinth"
-          options={providerOptions}
-          onChange={() => undefined}
-        />
-      </PageToolbar>
 
-      {search.isSuccess && (
-        <div className="flex items-baseline gap-2 text-small">
-          <span className="font-display text-[15px] text-text-1">
-            {t("content:results.count", { value: formatNumber(total, i18n.language) })}
-          </span>
-          <span className="text-text-3">{t("content:results.source")}</span>
+      <div className="mb-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex min-w-[420px] flex-1 items-center gap-2">
+            <SearchWithFilters
+              className="flex-1"
+              placeholder={t(
+                `content:searchPlaceholder.${tabKey}` as "content:searchPlaceholder.mods",
+              )}
+              value={query}
+              onChange={setQuery}
+              sortOptions={sortOptions}
+              sortValue={filters.sort}
+              onSortChange={filters.setSort}
+              claimShortcut
+            />
+          </div>
+          <ProviderToggle />
         </div>
-      )}
+      </div>
 
-      {notConfigured && <NotConfiguredNotice service="Modrinth" variable="NYRON_CONTACT" />}
-      {search.isError && !notConfigured && (
-        <QueryErrorState error={search.error} onRetry={() => void search.refetch()} />
-      )}
-      {search.isPending && (
-        <ul className="flex flex-col gap-2">
-          {Array.from({ length: 5 }, (_, i) => (
-            <ResultSkeleton key={i} />
-          ))}
-        </ul>
-      )}
-      {search.isSuccess && hits.length === 0 && (
-        <EmptyState
-          icon={<SearchX size={22} strokeWidth={1.75} />}
-          title={t("content:results.empty")}
-          description={t("content:results.emptyHint")}
-        />
-      )}
-      {hits.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {hits.map((hit) => (
-            <ContentCard key={hit.id} hit={hit} />
-          ))}
-        </ul>
-      )}
-      {search.hasNextPage && (
-        <Button
-          tone="neutral"
-          className="self-center"
-          loading={search.isFetchingNextPage}
-          onClick={() => void search.fetchNextPage()}
-        >
-          {t("content:results.loadMore")}
-        </Button>
-      )}
-    </Page>
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pr-1">
+        {notConfigured && <NotConfiguredNotice service="Modrinth" variable="NYRON_CONTACT" />}
+        {search.isError && !notConfigured && (
+          <QueryErrorState error={search.error} onRetry={() => void search.refetch()} />
+        )}
+        {search.isPending && (
+          <ul className="flex flex-col gap-3">
+            {Array.from({ length: 5 }, (_, i) => (
+              <ResultSkeleton key={i} />
+            ))}
+          </ul>
+        )}
+        {search.isSuccess && hits.length === 0 && (
+          <EmptyState
+            icon="solar:magnifer-bold"
+            title={t("content:results.empty")}
+            description={t("content:results.emptyHint")}
+          />
+        )}
+        {hits.length > 0 && (
+          <ul className="flex flex-col gap-3">
+            {hits.map((hit) => (
+              <ContentCard key={hit.id} hit={hit} />
+            ))}
+          </ul>
+        )}
+        {search.hasNextPage && (
+          <div className="mt-4 flex justify-center">
+            <Button
+              tone="neutral"
+              loading={search.isFetchingNextPage}
+              onClick={() => void search.fetchNextPage()}
+            >
+              {t("content:results.loadMore")}
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

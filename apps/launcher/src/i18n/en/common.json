@@ -43,9 +43,10 @@
     "screenshots": "Screenshots",
     "notifications": "Notifications",
     "signIn": "Sign in",
-    "instancesNone": "No instances",
+    "instancesNone": "No Instances",
     "instancesRunning_one": "{{count}} instance running",
-    "instancesRunning_other": "{{count}} instances running"
+    "instancesRunning_other": "{{count}} instances running",
+    "addAccount": "Add Account"
   },
   "notifications": {
     "title": "Notifications",
@@ -61,7 +62,7 @@
     "about": "About Nyron Client",
     "play": "Play",
     "profiles": "Profiles",
-    "content": "Content",
+    "content": "Mods",
     "skins": "Skins",
     "capes": "Capes",
     "settings": "Settings",
@@ -83,5 +84,16 @@
     "title": "{{service}} is not set up",
     "dev": "Add {{variable}} to the .env file and restart the launcher.",
     "release": "{{service}} is not available in this build."
+  },
+  "railWidgets": {
+    "previous": "Previous widget",
+    "next": "Next widget",
+    "noProfile": "No profile played yet",
+    "continue": "Continue playing",
+    "clock": "Clock",
+    "notes": "Notes",
+    "notesPlaceholder": "Coordinates, seeds, to-dos...",
+    "calculator": "Calculator",
+    "stacks": "{{stacks}} stacks + {{rest}} · {{shulkers}} shulker boxes"
   }
 }

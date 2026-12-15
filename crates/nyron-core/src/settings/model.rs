@@ -14,7 +14,7 @@ pub const CONCURRENT_DOWNLOADS_RANGE: std::ops::RangeInclusive<u8> = 1..=64;
 pub const DEFAULT_ACCENT_COLOR: &str = "#C45FF0";
 
 /// Default corner radius in px: square pixel look (`PROJECT_BRIEF` 8.4).
-pub const DEFAULT_CORNER_RADIUS: u8 = 2;
+pub const DEFAULT_CORNER_RADIUS: u8 = 0;
 
 /// Allowed corner radius in px (design kit: radius slider 0–32).
 pub const CORNER_RADIUS_RANGE: std::ops::RangeInclusive<u8> = 0..=32;
@@ -273,7 +273,7 @@ mod tests {
     fn default_settings_are_valid() {
         assert!(Settings::default().validate().is_ok());
         assert_eq!(Settings::default().appearance.accent_color, "#C45FF0");
-        assert_eq!(Settings::default().appearance.corner_radius, 2);
+        assert_eq!(Settings::default().appearance.corner_radius, 0);
     }
 
     #[test]

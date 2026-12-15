@@ -8,7 +8,7 @@
 export const DEFAULT_ACCENT = "#C45FF0";
 
 /** Default corner radius in px (pixel look, PROJECT_BRIEF 8.4). */
-export const DEFAULT_RADIUS = 2;
+export const DEFAULT_RADIUS = 0;
 export const RADIUS_MIN = 0;
 export const RADIUS_MAX = 32;
 

@@ -8,11 +8,11 @@
     "datapacks": "Datenpakete"
   },
   "searchPlaceholder": {
-    "modpacks": "Modpacks durchsuchen …",
-    "mods": "Mods durchsuchen …",
-    "resourcepacks": "Ressourcenpakete durchsuchen …",
-    "shaders": "Shader durchsuchen …",
-    "datapacks": "Datenpakete durchsuchen …"
+    "modpacks": "Modpacks durchsuchen...",
+    "mods": "Mods durchsuchen...",
+    "resourcepacks": "Ressourcenpakete durchsuchen...",
+    "shaders": "Shader durchsuchen...",
+    "datapacks": "Datenpakete durchsuchen..."
   },
   "provider": {
     "label": "Anbieter",

@@ -1,4 +1,4 @@
-import { FolderOpen } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/Button";
@@ -18,7 +18,7 @@ export function StorageSection() {
       <SettingRow label={t("storage.dataDir.label")} description={t("storage.dataDir.description")}>
         <Button
           tone="neutral"
-          icon={<FolderOpen size={16} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:folder-open-bold" width={16} height={16} />}
           loading={open.isPending}
           onClick={() => {
             open.mutate("data_dir");

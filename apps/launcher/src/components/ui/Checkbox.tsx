@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { Checkbox as RadixCheckbox } from "radix-ui";
 import { useId, type ReactNode } from "react";
 
@@ -35,7 +35,7 @@ export function Checkbox({
         className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-sm border border-b-2 border-primary/50 border-b-primary-dark bg-primary/20 transition-colors duration-(--nyr-dur-hover) ease-nyr enabled:hover:border-primary-light data-[state=checked]:bg-primary/55 data-[state=checked]:border-b-primary-dark disabled:cursor-not-allowed"
       >
         <RadixCheckbox.Indicator>
-          <Check size={16} strokeWidth={3} className="text-white" />
+          <Icon icon="solar:check-circle-bold" width={16} height={16} className="text-white" />
         </RadixCheckbox.Indicator>
       </RadixCheckbox.Root>
       <label htmlFor={id} className="min-w-0 cursor-pointer select-none">

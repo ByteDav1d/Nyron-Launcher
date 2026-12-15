@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { open } from "@tauri-apps/plugin-dialog";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -161,7 +161,7 @@ function BackgroundImageRow({ hasImage }: { hasImage: boolean }) {
       <div className="flex gap-2">
         <Button
           tone="neutral"
-          icon={<ImagePlus size={16} strokeWidth={2} />}
+          icon={<Icon icon="solar:gallery-add-bold" width={16} height={16} />}
           loading={apply.isPending && apply.variables !== null}
           disabled={apply.isPending}
           onClick={() => void pick()}
@@ -174,7 +174,7 @@ function BackgroundImageRow({ hasImage }: { hasImage: boolean }) {
           <Button
             tone="danger"
             variant="ghost"
-            icon={<Trash2 size={16} strokeWidth={2} />}
+            icon={<Icon icon="solar:trash-bin-trash-bold" width={16} height={16} />}
             loading={apply.isPending && apply.variables === null}
             disabled={apply.isPending}
             onClick={() => {

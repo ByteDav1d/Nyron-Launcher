@@ -1,4 +1,4 @@
-import { Box, Clock, Gamepad2, Timer } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import type { ProfileEntry } from "@/lib/ipc/bindings";
@@ -25,14 +25,15 @@ export function ProfileMeta({
       {withVersion && (
         <>
           <span className="flex items-center gap-1.5">
-            <Gamepad2 size={13} strokeWidth={1.75} className="text-text-3" />
+            <Icon icon="solar:gamepad-bold" width={13} height={13} className="text-text-3" />
             <span className="font-mono">{profile.minecraft_version}</span>
           </span>
           <span className="h-3 w-px bg-border-strong" />
           <span className="flex items-center gap-1.5">
-            <Box
-              size={13}
-              strokeWidth={1.75}
+            <Icon
+              icon="solar:box-bold"
+              width={13}
+              height={13}
               style={{ color: LOADER_COLOR[profile.loader.kind] }}
             />
             {loaderLabel(profile)}
@@ -41,14 +42,14 @@ export function ProfileMeta({
         </>
       )}
       <span className="flex items-center gap-1.5">
-        <Clock size={13} strokeWidth={1.75} className="text-text-3" />
+        <Icon icon="solar:clock-circle-bold" width={13} height={13} className="text-text-3" />
         {lastPlayed}
       </span>
       {profile.play_time_secs > 0 && (
         <>
           <span className="h-3 w-px bg-border-strong" />
           <span className="flex items-center gap-1.5">
-            <Timer size={13} strokeWidth={1.75} className="text-text-3" />
+            <Icon icon="solar:stopwatch-bold" width={13} height={13} className="text-text-3" />
             {formatDuration(profile.play_time_secs)}
           </span>
         </>

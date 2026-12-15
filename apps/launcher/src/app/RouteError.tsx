@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/Button";
@@ -10,7 +10,7 @@ export function RouteError() {
   return (
     <div className="flex h-full items-center justify-center bg-bg-0">
       <EmptyState
-        icon={<TriangleAlert size={24} strokeWidth={1.75} />}
+        icon={<Icon icon="solar:danger-triangle-bold" width={24} height={24} />}
         title={t("error.title")}
         description={t("error.description")}
         action={

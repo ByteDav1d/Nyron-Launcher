@@ -1,4 +1,4 @@
-import { Camera } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { Page } from "@/components/layout/Page";
@@ -12,7 +12,7 @@ export function ScreenshotsPage() {
       <h1 className="text-title text-text-1">{t("screenshots.title")}</h1>
       <EmptyState
         className="flex-1"
-        icon={<Camera size={24} strokeWidth={1.75} />}
+        icon={<Icon icon="solar:camera-bold" width={24} height={24} />}
         title={t("screenshots.emptyTitle")}
         description={t("screenshots.emptyDescription")}
       />

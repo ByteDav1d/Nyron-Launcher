@@ -1,4 +1,4 @@
-import { Copy, Download, FolderOpen, MoreHorizontal, Trash2 } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -49,12 +49,12 @@ export function ProfileMenu({
         <DropdownMenuTrigger asChild>
           <IconButton
             label={t("common:actions.more")}
-            icon={<MoreHorizontal size={18} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:menu-dots-bold" width={18} height={18} />}
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem
-            icon={<FolderOpen size={16} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:folder-open-bold" width={16} height={16} />}
             onSelect={() => {
               commands
                 .profileOpenFolder(profile.id, "game")
@@ -64,7 +64,7 @@ export function ProfileMenu({
             {t("profiles:actions.openFolder")}
           </DropdownMenuItem>
           <DropdownMenuItem
-            icon={<Copy size={16} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:copy-bold" width={16} height={16} />}
             onSelect={() => {
               const name = t("profiles:actions.copyName", { name: profile.name }).slice(0, 64);
               duplicate.mutate(
@@ -82,14 +82,17 @@ export function ProfileMenu({
             {t("profiles:actions.duplicate")}
           </DropdownMenuItem>
           {exportVisibility !== "hidden" && (
-            <DropdownMenuItem icon={<Download size={16} strokeWidth={1.75} />} disabled>
+            <DropdownMenuItem
+              icon={<Icon icon="solar:download-minimalistic-bold" width={16} height={16} />}
+              disabled
+            >
               {t("profiles:actions.export")}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
           <DropdownMenuItem
             destructive
-            icon={<Trash2 size={16} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:trash-bin-trash-bold" width={16} height={16} />}
             onSelect={() => {
               setConfirmOpen(true);
             }}

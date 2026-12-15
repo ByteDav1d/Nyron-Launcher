@@ -85,17 +85,17 @@
   --nyr-loader-forge: #a3a7b3;
 
   /* ---- Typography ---- */
-  --nyr-font-display: "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
-  --nyr-font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --nyr-font-display: "Nyron SmallCaps", monospace;
+  --nyr-font-body: "Nyron Minecraft", monospace;
   --nyr-font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
   --nyr-text-shadow: 0 2px 6px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0);
   --nyr-text-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0);
   --nyr-text-shadow-lg: 0 4px 10px rgb(0 0 0 / 0.9), 0 0 5px rgb(0 0 0);
 
   /* ---- Shape (runtime: Settings → Appearance → corner radius) ---- */
-  --nyr-radius: 2px;
+  --nyr-radius: var(--border-radius, 0px);
   --nyr-radius-sm: var(--nyr-radius);
-  --nyr-radius-md: calc(var(--nyr-radius) + 2px);
+  --nyr-radius-md: var(--nyr-radius);
 
   /* ---- 3D haptics: thick bottom edge + hard shadow; hover lifts, press sinks ---- */
   --nyr-shadow-3d: 0 4px 0 rgb(0 0 0 / 0.3), 0 6px 10px rgb(0 0 0 / 0.35);

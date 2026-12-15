@@ -8,11 +8,11 @@
     "datapacks": "Data packs"
   },
   "searchPlaceholder": {
-    "modpacks": "Search modpacks …",
-    "mods": "Search mods …",
-    "resourcepacks": "Search resource packs …",
-    "shaders": "Search shaders …",
-    "datapacks": "Search data packs …"
+    "modpacks": "Search modpacks...",
+    "mods": "Search mods...",
+    "resourcepacks": "Search resource packs...",
+    "shaders": "Search shaders...",
+    "datapacks": "Search data packs..."
   },
   "provider": {
     "label": "Provider",

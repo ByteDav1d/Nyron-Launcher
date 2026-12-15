@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** UI-Refresh (Design-Kit) auf Branch `phase/ui-refresh` · Schritt 4 (Hintergrund) umgesetzt, wartet auf Freigabe.
+**Aktuelle Phase:** UI-Klon der Referenz auf Branch `phase/ui-clone` (ADR 0009) · Shell, UI-Kit, Spielen, Profile, Mods, Skins, Capes umgesetzt, wartet auf Freigabe.
 
 ## Was funktioniert
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -141,3 +141,39 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
   - Perspektive relativ statt fix;
   - Qualität gilt nur für Partikel (das Gitter ist reines CSS).
 - Offen: Freigabe Schritt 4 → Schritt 5 (Spielen-Seite).
+
+### 15.12.2026 – Session 5 (UI-Klon der Referenz, Branch `phase/ui-clone`)
+- Auftrag des Nutzers: Oberfläche 1:1 wie die Referenz (Schrift, Animationen, Texte, Struktur), Name
+  „Nyron Client“ und Akzent `#C45FF0` bleiben. Entscheidungen in ADR 0009.
+- Gemacht:
+  - Shell portiert: Fensterrahmen mit Leuchtkanten, Sidebar (Solar-Icons, gestaffelter Eingang),
+    Header (Verlauf, Titel, Screenshots, Benachrichtigungen, „Keine Instanzen“, Konto-Knopf,
+    Pixel-Fensterknöpfe), Rail mit Widget-Karussell (Weiterspielen, Uhr, Notizen, Rechner).
+  - Theme-Store (Akzent-Varianten, Rundung, Labels) aus den Einstellungen; Wurzelschrift 16 px;
+    Standard-Rundung 0 px (Rust + TS, Test angepasst).
+  - Schriften: Silkscreen und Monocraft mit `size-adjust` auf die Referenz-Geometrie gemessen
+    (Versalhöhe/Vorschub identisch). Icons: Solar/Pixel/SVG-Spinners als Offline-Bundle
+    (`pnpm icons`), Lucide vollständig ersetzt (Codemod über 43 Dateien).
+  - UI-Kit im Referenz-Look: Button/IconButton (Varianten, 3D, `heightClassName`), ActionButton,
+    ToolbarButton, Card, Modal, Tooltip, Dropdown, Tabs, Accordion, Panel, EmptyState (Eingang +
+    elastisches Icon), Toaster, Suchleiste mit Sortierung (`SearchWithFilters`), SearchInput.
+  - Seiten: Spielen (Spielermodell 225 × 450 mit Namensschild „ANMELDEN“, Launch-Split-Button
+    w-80 × h-20 über den Beinen), Profile (Suche + Sortierung, Ansicht Liste/Raster/Kompakt –
+    gespeichert –, ERSTELLEN/IMPORTIEREN, Karten mit Spielen/Mods/Einstellungen), Mods (Typ-Tabs,
+    Suchleiste, Anbieter-Umschalter, Ergebniszeilen, Filter-Akkordeons in der Rail), Skins und Capes
+    (Abgemeldet-Zustand mit Anmelde-Knopf wie die aktuelle Referenz).
+  - `NOTICE.md`, Lizenzliste unter „Über“, `DESIGN_SYSTEM.md`, ADR 0009.
+- Geprüft im Browser-Vorschaufenster bei 1280 × 800 (Profile und Mods mit temporären Testdaten im
+  Browser, nicht im Code): Shell, Spielen, Profile, Mods, Skins, Einstellungen, Dev-Galerie.
+  Dabei behoben: Basisregeln lagen außerhalb von `@layer base` und überstimmten Utilities
+  (Profilname in falscher Schrift); synthetische Kapitälchen wichen sichtbar von der Referenz ab.
+- Gates: Lint, Prettier, Typecheck, Vitest (48) grün; `nyron-core` fmt/clippy/test grün.
+  `cargo fmt/clippy/test --workspace` scheitert an der unfertigen, nicht eingecheckten Kiste
+  `crates/nyron-auth` (fehlende `flow.rs`) einer anderen Session – nicht Teil dieses Commits.
+- Bewusste Abweichungen von der Referenz:
+  - keine fremden Dienste (News, Freunde, Schnellbeitritt-Server, Werbung, Kosmetik, Referral);
+  - Pfeil am Launch-Knopf öffnet die Profilauswahl statt zur Profilseite zu springen;
+  - Gitter animiert nach Nyrons Bewegungs-Einstellung (Referenz standardmäßig statisch);
+  - Wortmarke zeigt „Nyron Client“, Silhouette statt Standard-Skin.
+- Offen: Einstellungen als Modal, Willkommens-Bildschirm, Profil-Detailseite und Profil-Dialog im
+  Referenz-Look; Prüfung im echten Tauri-Fenster und bei 1100 × 700.

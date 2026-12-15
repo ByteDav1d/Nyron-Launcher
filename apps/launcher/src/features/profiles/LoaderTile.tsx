@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useId } from "react";
 
 import type { LoaderKind } from "@/lib/ipc/bindings";
@@ -94,9 +94,10 @@ export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }
         {note !== undefined && <span className="text-small text-text-2">{note}</span>}
       </span>
       {popular === true && (
-        <Star
-          size={14}
-          strokeWidth={1.75}
+        <Icon
+          icon="solar:star-bold"
+          width={14}
+          height={14}
           className="absolute top-2 right-2 fill-warning text-warning"
           aria-hidden
         />

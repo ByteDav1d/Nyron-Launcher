@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { Select as RadixSelect } from "radix-ui";
 
 import { cn } from "@/lib/cn";
@@ -40,7 +40,7 @@ export function Select({
       >
         <RadixSelect.Value placeholder={placeholder} />
         <RadixSelect.Icon>
-          <ChevronDown size={16} strokeWidth={1.75} />
+          <Icon icon="solar:alt-arrow-down-bold" width={16} height={16} />
         </RadixSelect.Icon>
       </RadixSelect.Trigger>
       <RadixSelect.Portal>
@@ -57,7 +57,12 @@ export function Select({
                 className="relative flex cursor-pointer items-center gap-2 rounded-sm py-2 pr-3 pl-8 text-body text-text-1 outline-none data-highlighted:bg-primary/25"
               >
                 <RadixSelect.ItemIndicator className="absolute left-2">
-                  <Check size={14} strokeWidth={2} className="text-primary" />
+                  <Icon
+                    icon="solar:check-circle-bold"
+                    width={14}
+                    height={14}
+                    className="text-primary"
+                  />
                 </RadixSelect.ItemIndicator>
                 <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                 {option.hint !== undefined && (

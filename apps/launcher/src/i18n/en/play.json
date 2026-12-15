@@ -4,7 +4,7 @@
   "button": {
     "signIn": "Sign in with Microsoft",
     "createProfile": "Create profile",
-    "play": "Play",
+    "play": "Launch",
     "preparing": "Preparing · {{percent}} %",
     "launching": "Launching …",
     "running": "Running",
@@ -24,5 +24,6 @@
   "detail": {
     "signIn": "Microsoft account",
     "noProfile": "No profile"
-  }
+  },
+  "nameTagSignedOut": "SIGN IN"
 }

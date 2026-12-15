@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -141,7 +141,13 @@ function AccentPicker({ value, onChange }: { value: string; onChange: (color: st
                   selected && "outline-2 outline-offset-2 outline-text-1",
                 )}
               >
-                {selected && <Check aria-hidden className="size-5 text-black/70" strokeWidth={3} />}
+                {selected && (
+                  <Icon
+                    icon="solar:check-circle-bold"
+                    aria-hidden
+                    className="size-5 text-black/70"
+                  />
+                )}
               </button>
             </Tooltip>
           );

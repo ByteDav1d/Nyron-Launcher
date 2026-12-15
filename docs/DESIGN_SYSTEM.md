@@ -19,7 +19,7 @@ in Tailwind gespiegelt über `@theme inline` in `globals.css`. Spezifikation: `P
 | Rahmen | `border` (22 %) · `border-strong` (34 %) · `hairline` weiß 10 % · `hairline-strong` 20 % |
 | Text | `text-1` #F4EEFB · `text-2` #BBADCF · `text-3` #8E7FA6 |
 | Status | `success` · `warning` · `danger` (`info` = primary) |
-| Form | `--nyr-radius` (Laufzeit, 0–32, Standard 2 px); alle `rounded-*` außer `rounded-full` folgen |
+| Form | `--nyr-radius` / `--border-radius` (Laufzeit, 0–32, Standard 0 px, ADR 0009); alle `rounded-*` außer `rounded-full` folgen |
 | 3D | `shadow-3d` / `-hover` / `-press` / `-lg` / `-xl`, `shadow-tile*`, `inset-shadow-3d`, `text-shadow-hard(-sm/-lg)` |
 | Glas | `glass`, `glass-sm`, `glass-panel`, `glass-scrim`; Fallback `html.no-backdrop-blur` |
 | Bewegung | 120 Hover · 180 Fade · 200 Druck · 240 Panel · 300 Kachel · 400 Eingang · 500 Header · 550 Willkommen · 800 Fenster ms · Stagger 50 ms · Easings `nyr`, `nyr-out`, `nyr-out-strong`, `nyr-rise` |
@@ -28,10 +28,16 @@ in Tailwind gespiegelt über `@theme inline` in `globals.css`. Spezifikation: `P
 | Shell | Rahmen `border-2 primary/20` + `shadow-frame` + 4 Leuchtkanten (`--nyr-edge-glow`) · Sidebar `primary/40` Glas, `border-x-2 primary/40` · Header `border-b-2 primary/25` · Rail `border-2 primary/25`, `bg-black/30` + `--nyr-rail-bg` |
 
 ## Schriften (lokal gebündelt, OFL-1.1, via `@fontsource`)
-- **Pixelify Sans** – Display (Labels, Buttons, Titel, Namensschild)
-- **Inter Variable** – Fließtext
-- **JetBrains Mono Variable** – Versionen, Pfade, Zahlen
+Seit ADR 0009 mit der Geometrie der Referenz (über `size-adjust` in `styles/fonts.css`):
+- **„Nyron SmallCaps“ = Silkscreen** – Labels, Buttons, Titel (`font-smallcaps`, Standard im `body`);
+  nur Großbuchstaben, Versalhöhe 0,5 em
+- **„Nyron Minecraft“ = Monocraft** – Namen, Eingaben, Beschreibungen (`font-minecraft`)
+- **JetBrains Mono Variable** – Logs
 Keine Minecraft-Schrift (Regel 3.6).
+
+## Icons
+Solar (gefüllt, `solar:*-bold`), Pixel Icons (Fensterknöpfe) und SVG Spinners über
+`components/ui/Icon` (`@iconify/react/offline`). Neue Icon-Namen → `pnpm icons` im Launcher.
 
 ## Typo-Utilities
 `text-label` 11/14 · `text-button` 13/16 · `text-body` 14/20 · `text-small` 12/16 · `text-title` 20/26 ·

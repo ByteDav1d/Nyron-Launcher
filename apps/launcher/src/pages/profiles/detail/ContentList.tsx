@@ -1,5 +1,5 @@
 import { open } from "@tauri-apps/plugin-dialog";
-import { Box, FileBox, Folder, FolderOpen, Plus, SearchX, Trash2 } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -63,9 +63,9 @@ function ContentRow({
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-sm border border-border bg-bg-0 text-text-3">
         {file.is_dir ? (
-          <Folder size={18} strokeWidth={1.75} />
+          <Icon icon="solar:folder-bold" width={18} height={18} />
         ) : (
-          <FileBox size={18} strokeWidth={1.75} />
+          <Icon icon="solar:archive-bold" width={18} height={18} />
         )}
       </span>
       <div className="min-w-0 flex-1">
@@ -89,7 +89,7 @@ function ContentRow({
       />
       <IconButton
         label={t("content.remove")}
-        icon={<Trash2 size={16} strokeWidth={1.75} />}
+        icon={<Icon icon="solar:trash-bin-trash-bold" width={16} height={16} />}
         disabled={busy}
         onClick={onRemove}
       />
@@ -156,7 +156,7 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
         )}
         <div className="flex-1" />
         <Button
-          icon={<FolderOpen size={15} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:folder-open-bold" width={15} height={15} />}
           onClick={() => {
             commands
               .profileOpenFolder(profileId, FOLDER[kind])
@@ -167,7 +167,7 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
         </Button>
         {kind !== "data_pack" ? (
           <Button
-            icon={<Plus size={15} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:add-circle-bold" width={15} height={15} />}
             loading={mutations.add.isPending}
             onClick={() => void addFiles(null)}
           >
@@ -177,7 +177,7 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                icon={<Plus size={15} strokeWidth={1.75} />}
+                icon={<Icon icon="solar:add-circle-bold" width={15} height={15} />}
                 loading={mutations.add.isPending}
                 disabled={!canAdd}
               >
@@ -211,7 +211,7 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
       ) : content.data.length === 0 ? (
         <EmptyState
           className="flex-1"
-          icon={<Box size={22} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:box-bold" width={22} height={22} />}
           title={t(`profiles:content.empty.${kind}`)}
           description={
             canAdd ? t(`profiles:content.emptyText.${kind}`) : t("profiles:content.dataPackNoWorld")
@@ -220,7 +220,7 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
       ) : list.length === 0 ? (
         <EmptyState
           compact
-          icon={<SearchX size={18} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:magnifer-bold" width={18} height={18} />}
           title={t("profiles:list.noMatchTitle")}
         />
       ) : (

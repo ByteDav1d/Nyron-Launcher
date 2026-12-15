@@ -4,7 +4,7 @@
   "button": {
     "signIn": "Mit Microsoft anmelden",
     "createProfile": "Profil erstellen",
-    "play": "Spielen",
+    "play": "Starten",
     "preparing": "Wird vorbereitet · {{percent}} %",
     "launching": "Startet …",
     "running": "Läuft",
@@ -24,5 +24,6 @@
   "detail": {
     "signIn": "Microsoft-Konto",
     "noProfile": "Kein Profil"
-  }
+  },
+  "nameTagSignedOut": "ANMELDEN"
 }

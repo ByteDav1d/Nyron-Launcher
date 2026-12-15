@@ -30,7 +30,7 @@ describe("Gated", () => {
 });
 
 describe("EmptyState", () => {
-  it("renders title, description and action", () => {
+  it("renders title, description and, after its short delay, the action", async () => {
     render(
       <EmptyState
         title="Nothing here"
@@ -40,6 +40,6 @@ describe("EmptyState", () => {
     );
     expect(screen.getByText("Nothing here")).toBeInTheDocument();
     expect(screen.getByText("Add something")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Add" })).toBeInTheDocument();
   });
 });

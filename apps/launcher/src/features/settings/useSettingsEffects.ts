@@ -3,6 +3,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
 import { applyAppearance } from "@/features/appearance/accent";
+import { useThemeStore } from "@/features/theme/theme-store";
 import { effectiveMotion } from "@/features/ui/motion";
 import { useUiStore } from "@/features/ui/ui-store";
 import { resolveLanguage } from "@/i18n";
@@ -74,7 +75,11 @@ export function useSettingsEffects() {
   }, [animationSetting, osReduced, setMotion]);
 
   const appearance = settings?.appearance;
+  const syncAppearance = useThemeStore((state) => state.syncAppearance);
+  const animationsOn = effectiveMotion(animationSetting, osReduced) === "full";
   useEffect(() => {
-    if (appearance !== undefined) applyAppearance(appearance);
-  }, [appearance]);
+    if (appearance === undefined) return;
+    applyAppearance(appearance);
+    syncAppearance(appearance, animationsOn);
+  }, [appearance, animationsOn, syncAppearance]);
 }

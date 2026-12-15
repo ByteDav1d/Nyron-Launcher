@@ -1,50 +1,20 @@
-import { RailPanel } from "@/components/layout/Rail";
-import { CapesAside } from "@/pages/library/LibraryAsides";
-import { Flag, UserRound } from "lucide-react";
+/*
+ * Capes tab. Capes belong to the Minecraft account, so signed out the page explains that and
+ * offers the sign-in (reference CapesTab, signed-out branch).
+ */
 import { useTranslation } from "react-i18next";
 
-import { Page } from "@/components/layout/Page";
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { useUiStore } from "@/features/ui/ui-store";
-import { featureVisibility } from "@/lib/features";
+import { SignedOutState } from "@/features/accounts/SignedOutState";
 
-/** Capes belong to the Minecraft account – signed out there is nothing to show. */
-function CapesPageContent() {
+export function CapesPage() {
   const { t } = useTranslation("library");
-  const setLoginOpen = useUiStore((s) => s.setLoginOpen);
   return (
-    <Page>
-      <EmptyState
-        className="flex-1"
-        icon={<Flag size={24} strokeWidth={1.75} />}
+    <div className="relative flex h-full flex-col overflow-hidden p-4">
+      <SignedOutState
+        icon="solar:shop-bold"
         title={t("capes.signedOutTitle")}
         description={t("capes.signedOutDescription")}
-        action={
-          featureVisibility("accounts") === "hidden" ? undefined : (
-            <Button
-              icon={<UserRound size={16} strokeWidth={1.75} />}
-              onClick={() => {
-                setLoginOpen(true);
-              }}
-            >
-              {t("capes.signIn")}
-            </Button>
-          )
-        }
       />
-    </Page>
-  );
-}
-
-/** Route component: page plus its contextual rail content. */
-export function CapesPage() {
-  return (
-    <>
-      <CapesPageContent />
-      <RailPanel>
-        <CapesAside />
-      </RailPanel>
-    </>
+    </div>
   );
 }

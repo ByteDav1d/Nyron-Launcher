@@ -1,7 +1,16 @@
-import { ChevronDown, LoaderCircle } from "lucide-react";
+/*
+ * Hero launch control: raised split button with the action and the selected profile below it,
+ * plus an arrow segment that opens the profile choice.
+ * Adapted from the NoRisk Client launcher (src/components/launcher/MainLaunchButton.tsx,
+ * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
+ * Accounts arrive in phase 1, so the honest state today is "signed out".
+ */
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { IconButton } from "@/components/ui/IconButton";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ProfileSwitcher } from "@/features/profiles/ProfileSwitcher";
 import { useSelectedProfile } from "@/features/profiles/useSelectedProfile";
@@ -34,7 +43,7 @@ function labelKey(state: PlayButtonState) {
   }
 }
 
-/** Tooltip "not available yet (phase 1)" around a disabled control in release builds. */
+/** Tooltip "not available yet (phase 1)" around the disabled control. */
 function MaybeUnavailable({
   unavailable,
   children,
@@ -46,22 +55,13 @@ function MaybeUnavailable({
   if (!unavailable) return children;
   return (
     <Tooltip content={t("feature.unavailable", { phase: featurePhase("accounts") })}>
-      <span tabIndex={0} className="flex cursor-not-allowed">
+      <span tabIndex={0} className="flex flex-1 cursor-not-allowed">
         {children}
       </span>
     </Tooltip>
   );
 }
 
-/** Shared frame of both segments: glassy purple box with a bright bottom edge. */
-const SEGMENT =
-  "relative flex h-[76px] items-center justify-center overflow-hidden rounded-sm border border-primary/70 bg-linear-to-b from-sidebar-active/85 to-sidebar/85 text-text-1 shadow-[inset_0_-3px_0_var(--nyr-primary),inset_0_1px_0_var(--nyr-highlight),0_0_28px_var(--nyr-primary-soft)] backdrop-blur-md transition-[border-color,box-shadow,filter] duration-(--nyr-dur-hover) ease-nyr outline-none hover:border-primary hover:brightness-115 hover:shadow-[inset_0_-3px_0_var(--nyr-primary-hover),inset_0_1px_0_var(--nyr-highlight),0_0_36px_var(--nyr-primary-glow)] focus-visible:border-primary disabled:pointer-events-none";
-
-/**
- * Hero launch control (reference layout): a large framed button with the action and the
- * selected profile's version below it, plus an arrow segment that opens the profile choice.
- * Accounts arrive in phase 1, so the honest state today is "signed out".
- */
 export function PlayButton() {
   const { t } = useTranslation("play");
   const setLoginOpen = useUiStore((s) => s.setLoginOpen);
@@ -76,54 +76,66 @@ export function PlayButton() {
 
   // Before phase 1 release builds cannot sign in: the control stays visible but disabled.
   const signInUnavailable = state.kind === "sign_in" && featureVisibility("accounts") === "hidden";
-
-  const detail =
-    selected === null
-      ? state.kind === "sign_in"
-        ? t("detail.signIn")
-        : t("detail.noProfile")
-      : selected.minecraft_version;
   const actionable = isPlayButtonActionable(state) && !signInUnavailable;
+  const detail =
+    selected?.name ?? (state.kind === "sign_in" ? t("detail.signIn") : t("detail.noProfile"));
+  const destructive = state.kind === "running";
 
   return (
-    <div className="flex items-stretch gap-1">
-      <MaybeUnavailable unavailable={signInUnavailable}>
-        <button
-          type="button"
-          aria-label={state.kind === "sign_in" ? t("button.signIn") : undefined}
-          disabled={!actionable}
-          onClick={() => {
-            if (state.kind === "sign_in") setLoginOpen(true);
-          }}
-          className={cn(SEGMENT, "w-[300px] flex-col gap-1 px-6")}
-        >
-          <span className="flex items-center gap-2 font-display text-[24px] leading-7 tracking-[0.14em] uppercase">
-            {state.kind === "launching" && (
-              <LoaderCircle size={20} strokeWidth={2} className="animate-spin-nyr" />
-            )}
-            {t(labelKey(state), { percent: state.kind === "preparing" ? state.percent : 0 })}
-          </span>
-          <span className="max-w-full truncate font-mono text-small text-text-2">{detail}</span>
-          {state.kind === "preparing" && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-primary-hover"
-              style={{ transform: `scaleX(${String(state.percent / 100)})` }}
-            />
-          )}
-        </button>
-      </MaybeUnavailable>
-      <ProfileSwitcher
-        trigger={
-          <button
-            type="button"
-            aria-label={t("button.selectProfile")}
-            className={cn(SEGMENT, "w-16 data-[state=open]:border-primary")}
-          >
-            <ChevronDown size={22} strokeWidth={2.5} />
-          </button>
-        }
-      />
+    <div className="relative flex flex-col justify-center" style={{ maxWidth: 400 }}>
+      <div className="flex flex-col gap-3">
+        <div className="launch-split relative flex items-center">
+          <MaybeUnavailable unavailable={signInUnavailable}>
+            <Button
+              variant="3d"
+              tone={destructive ? "danger" : "accent"}
+              size="xl"
+              disabled={!actionable}
+              aria-label={state.kind === "sign_in" ? t("button.signIn") : undefined}
+              onClick={() => {
+                if (state.kind === "sign_in") setLoginOpen(true);
+              }}
+              className="w-80 flex-1"
+              heightClassName="h-20"
+              contentClassName="min-w-0 max-w-full"
+            >
+              <div className="flex w-full min-w-0 -translate-y-[5px] flex-col items-center justify-center leading-none">
+                <span className="text-center text-3xl">
+                  {t(labelKey(state), { percent: state.kind === "preparing" ? state.percent : 0 })}
+                </span>
+                <span
+                  className={cn(
+                    "block max-w-full overflow-hidden text-center font-minecraft text-xs tracking-normal text-ellipsis whitespace-nowrap normal-case",
+                    state.kind === "error" ? "text-red-400" : "opacity-85",
+                  )}
+                  title={detail}
+                >
+                  {detail}
+                </span>
+              </div>
+              {state.kind === "preparing" && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/70"
+                  style={{ transform: `scaleX(${String(state.percent / 100)})` }}
+                />
+              )}
+            </Button>
+          </MaybeUnavailable>
+          <ProfileSwitcher
+            trigger={
+              <IconButton
+                variant="3d"
+                tone={destructive ? "danger" : "accent"}
+                size="xl"
+                heightClassName="h-20"
+                label={t("button.selectProfile")}
+                icon={<Icon icon="solar:alt-arrow-down-bold" width={24} height={24} />}
+              />
+            }
+          />
+        </div>
+      </div>
     </div>
   );
 }

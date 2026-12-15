@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -93,7 +93,7 @@ export function ChangeVersionDialog({
       }
     >
       <p className="mb-4 flex items-start gap-2 rounded-sm border border-warning/50 bg-warning/10 p-3 text-small text-warning">
-        <TriangleAlert size={16} strokeWidth={1.75} className="mt-px shrink-0" />
+        <Icon icon="solar:danger-triangle-bold" width={16} height={16} className="mt-px shrink-0" />
         {t("profiles:settings.versionWarning")}
       </p>
       {open && <VersionStep draft={draft} onChange={patch} />}

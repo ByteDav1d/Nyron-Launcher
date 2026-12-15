@@ -1,5 +1,5 @@
 import { open } from "@tauri-apps/plugin-dialog";
-import { Coffee, Cpu, Image, ImageOff, Monitor, Pencil, Save, Trash2, Undo2 } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -151,7 +151,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
     <div className="flex flex-col gap-3 pb-16">
       <Section
         title={t("profiles:settings.general")}
-        icon={<Pencil size={14} strokeWidth={1.75} />}
+        icon={<Icon icon="solar:pen-bold" width={14} height={14} />}
       >
         <div className="flex items-end gap-4">
           <ProfileIcon
@@ -163,7 +163,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
           <div className="flex gap-2">
             <Button
               size="xs"
-              icon={<Image size={14} strokeWidth={1.75} />}
+              icon={<Icon icon="solar:gallery-bold" width={14} height={14} />}
               loading={iconBusy}
               onClick={() => void pickIcon()}
             >
@@ -173,7 +173,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
               <Button
                 size="xs"
                 variant="ghost"
-                icon={<ImageOff size={14} strokeWidth={1.75} />}
+                icon={<Icon icon="solar:gallery-remove-bold" width={14} height={14} />}
                 onClick={() => {
                   commands
                     .profileSetIcon(profile.id, null)
@@ -226,7 +226,10 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         />
       </Section>
 
-      <Section title={t("profiles:settings.game")} icon={<Monitor size={14} strokeWidth={1.75} />}>
+      <Section
+        title={t("profiles:settings.game")}
+        icon={<Icon icon="solar:monitor-bold" width={14} height={14} />}
+      >
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="font-display text-[15px] text-text-1">
@@ -303,7 +306,10 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         </div>
       </Section>
 
-      <Section title={t("profiles:settings.java")} icon={<Coffee size={14} strokeWidth={1.75} />}>
+      <Section
+        title={t("profiles:settings.java")}
+        icon={<Icon icon="solar:cup-hot-bold" width={14} height={14} />}
+      >
         <div className="flex flex-wrap items-center gap-3">
           <SegmentedControl
             label={t("profiles:settings.java")}
@@ -339,7 +345,10 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         />
       </Section>
 
-      <Section title={t("profiles:create.memory")} icon={<Cpu size={14} strokeWidth={1.75} />}>
+      <Section
+        title={t("profiles:create.memory")}
+        icon={<Icon icon="solar:cpu-bold" width={14} height={14} />}
+      >
         <div className="flex items-baseline justify-between">
           <p className="font-display text-[18px] text-text-1">{mb(memory)}</p>
           <span className="text-small text-text-3">
@@ -359,12 +368,15 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         />
       </Section>
 
-      <Section title={t("profiles:settings.danger")} icon={<Trash2 size={14} strokeWidth={1.75} />}>
+      <Section
+        title={t("profiles:settings.danger")}
+        icon={<Icon icon="solar:trash-bin-trash-bold" width={14} height={14} />}
+      >
         <div className="flex items-center justify-between gap-3">
           <p className="text-small text-text-2">{t("profiles:settings.deleteText")}</p>
           <Button
             tone="danger"
-            icon={<Trash2 size={15} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:trash-bin-trash-bold" width={15} height={15} />}
             onClick={() => {
               setDeleteOpen(true);
             }}
@@ -379,7 +391,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
           <span className="text-body text-text-1">{t("profiles:settings.unsaved")}</span>
           <div className="flex gap-2">
             <Button
-              icon={<Undo2 size={15} strokeWidth={1.75} />}
+              icon={<Icon icon="solar:undo-left-round-bold" width={15} height={15} />}
               onClick={() => {
                 setForm(formOf(profile));
               }}
@@ -387,7 +399,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
               {t("profiles:settings.discard")}
             </Button>
             <Button
-              icon={<Save size={15} strokeWidth={1.75} />}
+              icon={<Icon icon="solar:diskette-bold" width={15} height={15} />}
               loading={update.isPending}
               disabled={form.name.trim() === ""}
               onClick={() => {

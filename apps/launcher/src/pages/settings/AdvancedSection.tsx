@@ -1,4 +1,4 @@
-import { LayoutGrid, ScrollText } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -17,7 +17,7 @@ export function AdvancedSection() {
       <SettingRow label={t("advanced.logs.label")} description={t("advanced.logs.description")}>
         <Button
           tone="neutral"
-          icon={<ScrollText size={16} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:document-text-bold" width={16} height={16} />}
           loading={open.isPending}
           onClick={() => {
             open.mutate("logs_dir");
@@ -33,7 +33,7 @@ export function AdvancedSection() {
         >
           <Button
             tone="neutral"
-            icon={<LayoutGrid size={16} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:widget-bold" width={16} height={16} />}
             onClick={() => void navigate(ROUTES.devKit)}
           >
             {t("advanced.devKit.open")}

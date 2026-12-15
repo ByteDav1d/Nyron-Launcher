@@ -1,4 +1,4 @@
-import { Hourglass } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { featurePhase, type FeatureKey } from "@/lib/features";
@@ -20,7 +20,9 @@ export function FeatureUnavailable({
   return (
     <EmptyState
       compact={compact}
-      icon={<Hourglass size={compact ? 18 : 24} strokeWidth={1.75} />}
+      icon={
+        <Icon icon="solar:hourglass-bold" width={compact ? 18 : 24} height={compact ? 18 : 24} />
+      }
       title={t("feature.unavailableTitle", { feature: t(`featureNames.${feature}`) })}
       description={
         import.meta.env.DEV

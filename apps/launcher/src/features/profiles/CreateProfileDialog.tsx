@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -84,7 +84,7 @@ export function CreateProfileDialog() {
     step === "start" ? undefined : (
       <div className="flex w-full justify-between">
         <Button
-          icon={<ArrowLeft size={16} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:arrow-left-bold" width={16} height={16} />}
           onClick={() => {
             setStep(step === "details" ? "version" : "start");
           }}
@@ -99,11 +99,11 @@ export function CreateProfileDialog() {
             }}
           >
             {t("profiles:create.next")}
-            <ArrowRight size={16} strokeWidth={1.75} />
+            <Icon icon="solar:arrow-right-bold" width={16} height={16} />
           </Button>
         ) : (
           <Button
-            icon={<Check size={16} strokeWidth={2} />}
+            icon={<Icon icon="solar:check-circle-bold" width={16} height={16} />}
             loading={create.isPending}
             disabled={toNewProfile(draft) === null}
             onClick={submit}

@@ -3,6 +3,8 @@
 @import "./tokens.css";
 /* Component skins in the components layer, so utilities on an element still win. */
 @import "./components.css" layer(components);
+/* Launcher look ported from the reference (typography, scrollbars, radius, motion). */
+@import "./reference.css";
 
 /* Expose tokens to Tailwind utilities (bg-bg-2, text-text-1, border-border, font-display, …).
    Opacity modifiers (`bg-primary/30`) mix with the runtime accent, so they follow it too. */
@@ -178,7 +180,7 @@
     background: transparent;
     color: var(--nyr-text-1);
     font-family: var(--nyr-font-body);
-    font-size: 14px;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     color-scheme: dark;
   }

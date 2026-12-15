@@ -1,11 +1,11 @@
 {
-  "searchPlaceholder": "Search profiles …",
+  "searchPlaceholder": "Search profiles...",
   "sort": {
     "label": "Sort",
-    "lastPlayed": "Last played",
+    "lastPlayed": "Last Played",
     "name": "Name",
-    "created": "Created",
-    "version": "Minecraft version"
+    "created": "Date Created",
+    "version": "Newest Version"
   },
   "createShort": "Create",
   "create": {
@@ -68,7 +68,7 @@
   },
   "row": {
     "play": "Play",
-    "content": "Content",
+    "content": "Mods",
     "settings": "Settings"
   },
   "groups": {
@@ -251,5 +251,12 @@
     "old": "Beta & Alpha",
     "search": "Search version …",
     "noMatch": "No version matches “{{query}}”."
+  },
+  "createNew": "Create New Profile",
+  "noProfilesFound": "no profiles found",
+  "layout": {
+    "switchToGrid": "Switch to grid view",
+    "switchToCompact": "Switch to compact view",
+    "switchToList": "Switch to list view"
   }
 }

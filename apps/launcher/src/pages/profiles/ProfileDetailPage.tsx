@@ -1,4 +1,4 @@
-import { FileQuestion } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -115,7 +115,7 @@ export function ProfileDetailPage() {
       <Page>
         <EmptyState
           className="flex-1"
-          icon={<FileQuestion size={24} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:file-bold" width={24} height={24} />}
           title={t("detail.notFoundTitle")}
           description={t("detail.notFoundDescription")}
           action={

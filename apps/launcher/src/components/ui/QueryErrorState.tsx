@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { toAppError } from "@/lib/ipc/commands";
@@ -13,7 +13,7 @@ export function QueryErrorState({ error, onRetry }: { error: unknown; onRetry: (
   return (
     <EmptyState
       compact
-      icon={<TriangleAlert size={18} strokeWidth={1.75} />}
+      icon={<Icon icon="solar:danger-triangle-bold" width={18} height={18} />}
       title={t("common:error.title")}
       description={t(`errors:${appError.code}`)}
       action={

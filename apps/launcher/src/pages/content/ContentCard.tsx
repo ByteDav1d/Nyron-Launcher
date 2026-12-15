@@ -1,12 +1,18 @@
-import { Clock, Download, ExternalLink, Heart } from "lucide-react";
+/*
+ * One search result row.
+ * Adapted from the NoRisk Client launcher (src/components/modrinth/v2/ModrinthProjectCardV2.tsx
+ * and ui/TagBadge.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
+ * Installing arrives with phase 4; the install action stays gated until then.
+ */
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components/ui/Button";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Gated } from "@/components/ui/Gated";
-import { IconButton } from "@/components/ui/IconButton";
+import { Icon } from "@/components/ui/Icon";
+import { useThemeStore } from "@/features/theme/theme-store";
 import type { ContentHit } from "@/lib/ipc/bindings";
 import { commands } from "@/lib/ipc/commands";
-import { formatCompact, formatRelativeTime } from "@/lib/format";
+import { formatNumber } from "@/lib/format";
 
 /** Modrinth category slug → readable label ("game-mechanics" → "Game mechanics"). */
 export function categoryLabel(slug: string): string {
@@ -14,82 +20,87 @@ export function categoryLabel(slug: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-const MAX_CHIPS = 4;
+const MAX_CHIPS = 3;
 
-/** One search result: icon, text, real stats, install (Phase 4) and "view on Modrinth". */
+function TagBadge({ children }: { children: string }) {
+  const accent = useThemeStore((state) => state.accentColor.value);
+  return (
+    <span
+      className="inline-flex min-h-[12px] items-center rounded-sm border px-1.5 py-0.5 font-minecraft text-[0.75em] text-white"
+      style={{ backgroundColor: `${accent}20`, borderColor: `${accent}40` }}
+    >
+      {children}
+    </span>
+  );
+}
+
 export function ContentCard({ hit }: { hit: ContentHit }) {
   const { t, i18n } = useTranslation("content");
-  const lang = i18n.language;
+  const accent = useThemeStore((state) => state.accentColor.value);
   return (
-    <li className="group flex gap-4 rounded-sm border border-border bg-linear-to-r from-bg-2 to-bg-1 p-3 shadow-[inset_0_1px_0_var(--nyr-highlight)] transition-colors duration-(--nyr-dur-hover) hover:border-border-strong">
-      {hit.icon_url === null ? (
-        <span className="size-16 shrink-0 rounded-sm bg-bg-3" />
-      ) : (
-        <img
-          src={hit.icon_url}
-          alt=""
-          loading="lazy"
-          draggable={false}
-          className="size-16 shrink-0 rounded-sm bg-bg-3 object-cover"
-        />
-      )}
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div className="flex min-w-0 items-baseline gap-2">
-          <h3 className="truncate font-display text-[16px] text-text-1">{hit.title}</h3>
-          <span className="shrink-0 truncate text-small text-text-3">
+    <li className="relative flex items-center gap-4 rounded-lg border border-white/10 bg-black/20 p-3 transition-all duration-200 hover:border-white/20">
+      <div className="absolute top-3 right-3 flex items-center gap-0.5 font-minecraft text-xs text-white/50">
+        <Icon icon="solar:download-minimalistic-bold" className="h-3 w-3" aria-hidden="true" />
+        <span aria-hidden="true">{formatNumber(hit.downloads, i18n.language)}</span>
+        <span className="sr-only">
+          {t("results.downloads", { value: formatNumber(hit.downloads, i18n.language) })}
+        </span>
+      </div>
+
+      <div
+        className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border"
+        style={{ borderColor: `${accent}30`, backgroundColor: `${accent}10` }}
+      >
+        {hit.icon_url === null ? (
+          <div className="flex h-full w-full items-center justify-center bg-gray-700/50">
+            <span className="text-xl text-gray-500">?</span>
+          </div>
+        ) : (
+          <img
+            src={hit.icon_url}
+            alt=""
+            loading="lazy"
+            draggable={false}
+            className="h-full w-full object-cover"
+          />
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="mb-1 flex flex-row items-baseline gap-1.5 pr-28">
+          <h3 className="overflow-hidden font-minecraft text-lg text-ellipsis whitespace-nowrap text-white normal-case">
+            {hit.title}
+          </h3>
+          <span className="min-w-0 shrink truncate font-minecraft text-xs text-gray-400">
             {t("results.by", { author: hit.author })}
           </span>
         </div>
-        <p className="line-clamp-2 text-body text-text-2">{hit.description}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-1.5">
-          {hit.newest_game_version !== null && (
-            <span className="rounded-sm border border-primary/40 bg-primary-soft px-1.5 py-0.5 font-mono text-[11px] text-text-1">
-              {t("results.upTo", { version: hit.newest_game_version })}
-            </span>
-          )}
+        <p className="mb-2 line-clamp-2 min-h-[2rem] font-minecraft text-xs leading-tight text-gray-300">
+          {hit.description}
+        </p>
+        <div className="flex items-center gap-1 font-minecraft text-sm">
           {hit.categories.slice(0, MAX_CHIPS).map((category) => (
-            <span
-              key={category}
-              className="rounded-sm border border-border bg-bg-3/60 px-1.5 py-0.5 text-[11px] text-text-2"
-            >
-              {categoryLabel(category)}
-            </span>
+            <TagBadge key={category}>{category.replace(/-/g, " ")}</TagBadge>
           ))}
         </div>
       </div>
-      <div className="flex w-44 shrink-0 flex-col justify-between gap-2">
-        <dl className="flex flex-col gap-1 text-small">
-          <div className="flex items-center gap-2 text-text-2">
-            <Download size={13} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
-            <dt className="sr-only">Downloads</dt>
-            <dd>{t("results.downloads", { value: formatCompact(hit.downloads, lang) })}</dd>
-          </div>
-          <div className="flex items-center gap-2 text-text-2">
-            <Heart size={13} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
-            <dt className="sr-only">Follows</dt>
-            <dd>{t("results.follows", { value: formatCompact(hit.follows, lang) })}</dd>
-          </div>
-          <div className="flex items-center gap-2 text-text-3">
-            <Clock size={13} strokeWidth={1.75} aria-hidden="true" />
-            <dt className="sr-only">Updated</dt>
-            <dd className="truncate">
-              {t("results.updated", { when: formatRelativeTime(new Date(hit.updated), lang) })}
-            </dd>
-          </div>
-        </dl>
-        <div className="flex items-center gap-1.5">
-          <Gated feature="content">
-            <Button size="xs" className="flex-1">
-              {t("results.install")}
-            </Button>
-          </Gated>
-          <IconButton
-            label={t("results.open")}
-            icon={<ExternalLink size={15} strokeWidth={1.75} />}
-            className="size-8"
-            onClick={() => void commands.openUrl(hit.page_url)}
+
+      <div className="flex items-center gap-1 self-end">
+        <Gated feature="content">
+          <ActionButton
+            label={t("results.install")}
+            icon="solar:download-minimalistic-bold"
+            variant="primary"
+            size="sm"
           />
-        </div>
+        </Gated>
+        <ActionButton
+          icon="solar:square-arrow-right-up-bold"
+          variant="icon-only"
+          size="sm"
+          tooltip={t("results.open")}
+          onClick={() => void commands.openUrl(hit.page_url)}
+        />
       </div>
     </li>
   );

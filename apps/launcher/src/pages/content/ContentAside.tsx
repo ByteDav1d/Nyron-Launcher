@@ -1,4 +1,4 @@
-import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -13,12 +13,14 @@ import {
   useContentFilters,
 } from "@/features/content/content-store";
 import { useContentCategories } from "@/features/content/queries";
+import { useThemeStore } from "@/features/theme/theme-store";
 import { releasesOf, useMinecraftVersions } from "@/features/game/queries";
 import { cn } from "@/lib/cn";
 import { isFeatureEnabled } from "@/lib/features";
 
 import { categoryLabel } from "./ContentCard";
 
+/** Filter row (reference FilterOption): full width, accent tint and check when selected. */
 function Chip({
   active,
   onClick,
@@ -28,19 +30,29 @@ function Chip({
   onClick: () => void;
   children: ReactNode;
 }) {
+  const accent = useThemeStore((state) => state.accentColor.value);
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-sm border px-2 py-1 text-small transition-colors duration-(--nyr-dur-hover) ease-nyr",
-        active
-          ? "border-primary bg-primary-soft text-text-1"
-          : "border-border bg-bg-2 text-text-2 hover:border-border-strong hover:text-text-1",
+        "mb-1 flex w-full cursor-pointer items-center justify-between rounded-md border border-white/10 bg-black/20 p-1.5 font-smallcaps text-sm transition-colors duration-200 hover:border-white/20",
+        active ? "text-white" : "text-gray-300 hover:text-white",
       )}
+      style={{
+        backgroundColor: active ? `${accent}20` : undefined,
+        borderColor: active ? `${accent}60` : undefined,
+      }}
     >
-      {children}
+      <span className="flex grow items-center truncate text-left">{children}</span>
+      {active && (
+        <Icon
+          icon="solar:check-circle-bold"
+          className="ml-2 h-4 w-4 shrink-0"
+          style={{ color: accent }}
+        />
+      )}
     </button>
   );
 }
@@ -56,7 +68,7 @@ function GameVersionFilter() {
       {versions.data === undefined ? (
         <Skeleton className="h-24 w-full" />
       ) : (
-        <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-1">
+        <div className="custom-scrollbar flex max-h-56 flex-col overflow-y-auto pr-1">
           <Chip active={gameVersion === null} onClick={() => setGameVersion(null)}>
             {t("filters.allVersions")}
           </Chip>
@@ -66,7 +78,7 @@ function GameVersionFilter() {
               active={gameVersion === release.id}
               onClick={() => setGameVersion(gameVersion === release.id ? null : release.id)}
             >
-              <span className="font-mono">{release.id}</span>
+              <span>{release.id}</span>
             </Chip>
           ))}
         </div>
@@ -81,7 +93,7 @@ function LoaderFilter() {
   const setLoader = useContentFilters((s) => s.setLoader);
   return (
     <Collapsible title={t("filters.loaders")} defaultOpen>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col pr-1">
         <Chip active={loader === null} onClick={() => setLoader(null)}>
           {t("filters.anyLoader")}
         </Chip>
@@ -116,12 +128,12 @@ function CategoryFilter() {
         <div className="flex flex-col gap-3">
           {headers.map((header) => (
             <div key={header}>
-              <p className="text-label mb-1.5 text-text-3">
+              <p className="mb-1.5 font-smallcaps text-xs text-white/50">
                 {t(`filters.headers.${header}` as "filters.headers.categories", {
                   defaultValue: categoryLabel(header),
                 })}
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-col pr-1">
                 {list
                   .filter((c) => c.header === header)
                   .map((c) => (
@@ -153,16 +165,16 @@ export function ContentAside() {
   return (
     <Panel
       title={t("filters.title")}
-      icon={<SlidersHorizontal size={14} strokeWidth={1.75} />}
+      icon={<Icon icon="solar:tuning-2-bold" width={14} height={14} />}
       actions={
         activeCount > 0 ? (
           <div className="flex items-center gap-1">
-            <span className="font-mono text-small text-primary">
+            <span className="font-minecraft text-xs" style={{ color: "var(--accent)" }}>
               {t("filters.active", { count: activeCount })}
             </span>
             <IconButton
               label={t("filters.reset")}
-              icon={<RotateCcw size={14} strokeWidth={1.75} />}
+              icon={<Icon icon="solar:restart-bold" width={14} height={14} />}
               className="size-7"
               onClick={reset}
             />

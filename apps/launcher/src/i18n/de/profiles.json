@@ -1,11 +1,11 @@
 {
-  "searchPlaceholder": "Profile durchsuchen …",
+  "searchPlaceholder": "Profile durchsuchen...",
   "sort": {
     "label": "Sortierung",
     "lastPlayed": "Zuletzt gespielt",
     "name": "Name",
-    "created": "Erstellt",
-    "version": "Minecraft-Version"
+    "created": "Erstellungsdatum",
+    "version": "Neueste Version"
   },
   "createShort": "Erstellen",
   "create": {
@@ -68,7 +68,7 @@
   },
   "row": {
     "play": "Spielen",
-    "content": "Inhalte",
+    "content": "Mods",
     "settings": "Einstellungen"
   },
   "groups": {
@@ -251,5 +251,12 @@
     "old": "Beta & Alpha",
     "search": "Version suchen …",
     "noMatch": "Keine Version passt zu „{{query}}“."
+  },
+  "createNew": "Neues Profil erstellen",
+  "noProfilesFound": "keine Profile gefunden",
+  "layout": {
+    "switchToGrid": "Zur Gitteransicht wechseln",
+    "switchToCompact": "Zur kompakten Ansicht wechseln",
+    "switchToList": "Zur Listenansicht wechseln"
   }
 }

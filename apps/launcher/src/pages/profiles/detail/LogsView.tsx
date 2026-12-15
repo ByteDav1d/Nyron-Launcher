@@ -1,4 +1,4 @@
-import { FileText, FolderOpen, ScrollText, TriangleAlert } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -37,7 +37,7 @@ export function LogsView({ profileId }: { profileId: string }) {
     return (
       <EmptyState
         className="flex-1"
-        icon={<ScrollText size={22} strokeWidth={1.75} />}
+        icon={<Icon icon="solar:document-text-bold" width={22} height={22} />}
         title={t("profiles:logs.empty")}
         description={t("profiles:logs.emptyText")}
       />
@@ -62,13 +62,19 @@ export function LogsView({ profileId }: { profileId: string }) {
                 )}
               >
                 {log.kind === "crash_report" ? (
-                  <TriangleAlert
-                    size={15}
-                    strokeWidth={1.75}
+                  <Icon
+                    icon="solar:danger-triangle-bold"
+                    width={15}
+                    height={15}
                     className="mt-0.5 shrink-0 text-danger"
                   />
                 ) : (
-                  <FileText size={15} strokeWidth={1.75} className="mt-0.5 shrink-0 text-text-3" />
+                  <Icon
+                    icon="solar:file-text-bold"
+                    width={15}
+                    height={15}
+                    className="mt-0.5 shrink-0 text-text-3"
+                  />
                 )}
                 <span className="min-w-0">
                   <span className="block truncate font-mono text-small text-text-1">
@@ -89,7 +95,7 @@ export function LogsView({ profileId }: { profileId: string }) {
         <div className="flex justify-end">
           <Button
             size="xs"
-            icon={<FolderOpen size={14} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:folder-open-bold" width={14} height={14} />}
             onClick={() => {
               commands.profileOpenFolder(profileId, "logs").catch((error: unknown) => {
                 toast.error(t("profiles:actions.openFolderFailed"), errorMessage(error));

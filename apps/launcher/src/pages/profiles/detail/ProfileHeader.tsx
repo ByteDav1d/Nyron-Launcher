@@ -1,4 +1,4 @@
-import { ArrowLeft, FolderOpen, Gamepad2, Play, Settings } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -36,7 +36,7 @@ export function ProfileHeader({
     <header className="flex shrink-0 items-start gap-4 rounded-sm border border-border bg-bg-1/80 p-4">
       <IconButton
         label={t("profiles:detail.backToList")}
-        icon={<ArrowLeft size={18} strokeWidth={1.75} />}
+        icon={<Icon icon="solar:arrow-left-bold" width={18} height={18} />}
         onClick={() => void navigate(ROUTES.profiles)}
       />
       <ProfileIcon
@@ -51,7 +51,7 @@ export function ProfileHeader({
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <Badge tone="neutral">
-            <Gamepad2 size={12} strokeWidth={1.75} />
+            <Icon icon="solar:gamepad-bold" width={12} height={12} />
             {profile.minecraft_version}
           </Badge>
           <Badge tone="neutral">
@@ -70,19 +70,19 @@ export function ProfileHeader({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <Gated feature="launch">
-          <Button size="md" icon={<Play size={16} strokeWidth={2} />}>
+          <Button size="md" icon={<Icon icon="solar:play-bold" width={16} height={16} />}>
             {t("profiles:row.play")}
           </Button>
         </Gated>
         <IconButton
           label={t("profiles:row.settings")}
-          icon={<Settings size={18} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:settings-bold" width={18} height={18} />}
           active={settingsActive}
           onClick={onSettings}
         />
         <IconButton
           label={t("profiles:actions.openFolder")}
-          icon={<FolderOpen size={18} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:folder-open-bold" width={18} height={18} />}
           onClick={() => {
             commands.profileOpenFolder(profile.id, "game").catch((error: unknown) => {
               toast.error(t("profiles:actions.openFolderFailed"), errorMessage(error));

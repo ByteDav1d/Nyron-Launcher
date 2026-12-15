@@ -1,5 +1,5 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
-import { Camera, ExternalLink, FolderOpen, X } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -32,7 +32,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
             t("profiles:screenshots.count", { count: shots.data.length })}
         </span>
         <Button
-          icon={<FolderOpen size={15} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:folder-open-bold" width={15} height={15} />}
           onClick={() => {
             commands.profileOpenFolder(profileId, "screenshots").catch(fail);
           }}
@@ -51,7 +51,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
       ) : shots.data.length === 0 ? (
         <EmptyState
           className="flex-1"
-          icon={<Camera size={22} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:camera-bold" width={22} height={22} />}
           title={t("profiles:screenshots.empty")}
           description={t("profiles:screenshots.emptyText")}
         />
@@ -92,7 +92,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
         footer={
           <>
             <Button
-              icon={<ExternalLink size={15} strokeWidth={1.75} />}
+              icon={<Icon icon="solar:square-arrow-right-up-bold" width={15} height={15} />}
               onClick={() => {
                 if (preview !== null) {
                   commands.profileScreenshotOpen(profileId, preview.file_name).catch(fail);
@@ -102,7 +102,7 @@ export function ScreenshotsGrid({ profileId }: { profileId: string }) {
               {t("profiles:screenshots.openExternal")}
             </Button>
             <Button
-              icon={<X size={15} strokeWidth={1.75} />}
+              icon={<Icon icon="solar:close-circle-bold" width={15} height={15} />}
               onClick={() => {
                 setPreview(null);
               }}

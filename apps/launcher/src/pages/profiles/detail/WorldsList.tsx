@@ -1,5 +1,5 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
-import { Earth, FolderOpen, Package } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/Button";
@@ -24,7 +24,7 @@ export function WorldsList({ profileId }: { profileId: string }) {
           {worlds.data !== undefined && t("profiles:worlds.count", { count: worlds.data.length })}
         </span>
         <Button
-          icon={<FolderOpen size={15} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:folder-open-bold" width={15} height={15} />}
           onClick={() => {
             commands.profileOpenFolder(profileId, "saves").catch((error: unknown) => {
               toast.error(t("profiles:actions.openFolderFailed"), errorMessage(error));
@@ -44,7 +44,7 @@ export function WorldsList({ profileId }: { profileId: string }) {
       ) : worlds.data.length === 0 ? (
         <EmptyState
           className="flex-1"
-          icon={<Earth size={22} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:earth-bold" width={22} height={22} />}
           title={t("profiles:worlds.empty")}
           description={t("profiles:worlds.emptyText")}
         />
@@ -63,7 +63,7 @@ export function WorldsList({ profileId }: { profileId: string }) {
                 />
               ) : (
                 <span className="grid size-14 shrink-0 place-items-center rounded-sm border border-border bg-bg-0 text-text-3">
-                  <Earth size={22} strokeWidth={1.5} />
+                  <Icon icon="solar:earth-bold" width={22} height={22} />
                 </span>
               )}
               <div className="min-w-0 flex-1">
@@ -77,7 +77,7 @@ export function WorldsList({ profileId }: { profileId: string }) {
                 </p>
                 {world.datapack_count > 0 && (
                   <p className="flex items-center gap-1 text-[11px] text-text-3">
-                    <Package size={11} strokeWidth={1.75} />
+                    <Icon icon="solar:box-minimalistic-bold" width={11} height={11} />
                     {t("profiles:worlds.datapacks", { count: world.datapack_count })}
                   </p>
                 )}

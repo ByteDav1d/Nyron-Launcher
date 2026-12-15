@@ -1,4 +1,4 @@
-import { List, Plus } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -67,7 +67,7 @@ export function ProfileSwitcher({ trigger }: { trigger: ReactNode }) {
         ))}
         {list.length > 0 && <DropdownMenuSeparator />}
         <DropdownMenuItem
-          icon={<Plus size={15} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:add-circle-bold" width={15} height={15} />}
           onSelect={() => {
             setCreateOpen(true);
           }}
@@ -75,7 +75,7 @@ export function ProfileSwitcher({ trigger }: { trigger: ReactNode }) {
           {t("switcher.create")}
         </DropdownMenuItem>
         <DropdownMenuItem
-          icon={<List size={15} strokeWidth={1.75} />}
+          icon={<Icon icon="solar:list-bold" width={15} height={15} />}
           onSelect={() => void navigate(ROUTES.profiles)}
         >
           {t("switcher.all")}

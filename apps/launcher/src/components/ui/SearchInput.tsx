@@ -1,4 +1,4 @@
-import { Search, X } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -17,7 +17,12 @@ export interface SearchInputProps {
   size?: "xs" | "sm" | "md";
 }
 
-/** Search field in the accent field skin: magnifier, clear button, debounce and Ctrl+F focus. */
+const PADDING = { xs: "px-3 py-1.5", sm: "px-3 py-2", md: "px-4 py-3" } as const;
+
+/**
+ * Search field in the reference input look (dark glass, hairline frame, pixel text): magnifier,
+ * clear button, debounce and Ctrl+F focus.
+ */
 export function SearchInput({
   placeholder,
   onSearch,
@@ -62,11 +67,20 @@ export function SearchInput({
 
   return (
     <div
-      className={cn("nyr-field", className)}
-      data-size={size}
-      data-disabled={disabled || undefined}
+      className={cn(
+        "flex min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-black/50 transition-colors hover:border-white/20",
+        PADDING[size],
+        disabled && "cursor-not-allowed opacity-50 hover:border-white/10",
+        className,
+      )}
     >
-      <Search size={18} strokeWidth={2.25} className="shrink-0 text-white" aria-hidden="true" />
+      <Icon
+        icon="solar:magnifer-bold"
+        width={16}
+        height={16}
+        className="shrink-0 text-white/50"
+        aria-hidden="true"
+      />
       <input
         ref={inputRef}
         type="search"
@@ -84,7 +98,7 @@ export function SearchInput({
             onSearchRef.current?.("");
           }
         }}
-        className="selectable font-display text-[15px] tracking-wide disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
+        className="selectable min-w-0 flex-1 bg-transparent font-minecraft text-sm text-white placeholder-white/50 outline-none disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
       />
       {value !== "" && !disabled && (
         <button
@@ -95,9 +109,9 @@ export function SearchInput({
             onSearchRef.current?.("");
             inputRef.current?.focus();
           }}
-          className="flex size-6 shrink-0 items-center justify-center rounded-sm text-white/70 transition-colors duration-(--nyr-dur-hover) hover:text-white"
+          className="flex shrink-0 items-center justify-center text-white/60 transition-colors duration-200 hover:text-white"
         >
-          <X size={16} strokeWidth={2.25} />
+          <Icon icon="solar:close-circle-bold" width={16} height={16} />
         </button>
       )}
     </div>

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { IdleAnimation, SkinViewer } from "skinview3d";
+import { type CSSProperties, useEffect, useRef } from "react";
+import { IdleAnimation, NameTagObject, SkinViewer } from "skinview3d";
 
 import { usePageVisible } from "@/features/ui/usePageVisible";
 import { useUiStore } from "@/features/ui/ui-store";
@@ -13,14 +13,31 @@ export interface SkinViewer3DProps {
   width: number;
   height: number;
   label: string;
+  /** Minecraft-style name tag above the head; `null` hides it. */
+  nameTag?: string | null;
+  /** Camera zoom (skinview3d); lower shows more space around the model. */
+  zoom?: number;
   className?: string;
+  style?: CSSProperties;
 }
+
+/** Name tag face: the launcher's mixed-case pixel font (see styles/fonts.css). */
+const NAME_TAG_FONT = '48px "Nyron Minecraft"';
 
 /**
  * 3D player model (skinview3d). Rendering pauses while the window is hidden; the idle
  * animation only runs with full motion. The WebGL context is released on unmount.
  */
-export function SkinViewer3D({ skinUrl, width, height, label, className }: SkinViewer3DProps) {
+export function SkinViewer3D({
+  skinUrl,
+  width,
+  height,
+  label,
+  nameTag = null,
+  zoom = 0.82,
+  className,
+  style,
+}: SkinViewer3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewerRef = useRef<SkinViewer | null>(null);
   const visible = usePageVisible();
@@ -29,7 +46,7 @@ export function SkinViewer3D({ skinUrl, width, height, label, className }: SkinV
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const viewer = new SkinViewer({ canvas, width, height, zoom: 0.82, fov: 40 });
+    const viewer = new SkinViewer({ canvas, width, height, zoom, fov: 40 });
     viewer.controls.enableZoom = false;
     viewer.controls.enablePan = false;
     viewer.playerObject.rotation.y = -0.38;
@@ -40,7 +57,16 @@ export function SkinViewer3D({ skinUrl, width, height, label, className }: SkinV
       viewerRef.current = null;
       viewer.dispose();
     };
-  }, [width, height]);
+  }, [width, height, zoom]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    viewer.nameTag =
+      nameTag === null
+        ? null
+        : new NameTagObject(nameTag, { font: NAME_TAG_FONT, backgroundStyle: "rgba(0,0,0,0.5)" });
+  }, [nameTag, width, height, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -50,18 +76,18 @@ export function SkinViewer3D({ skinUrl, width, height, label, className }: SkinV
     } else {
       void viewer.loadSkin(skinUrl, { model: "auto-detect" });
     }
-  }, [skinUrl, width, height]);
+  }, [skinUrl, width, height, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer) return;
     viewer.animation = motion === "full" ? new IdleAnimation() : null;
-  }, [motion, width, height]);
+  }, [motion, width, height, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
     if (viewer) viewer.renderPaused = !visible;
-  }, [visible, width, height]);
+  }, [visible, width, height, zoom]);
 
   return (
     <canvas
@@ -69,7 +95,7 @@ export function SkinViewer3D({ skinUrl, width, height, label, className }: SkinV
       role="img"
       aria-label={label}
       className={cn("cursor-grab active:cursor-grabbing", className)}
-      style={{ width, height }}
+      style={{ width, height, ...style }}
     />
   );
 }

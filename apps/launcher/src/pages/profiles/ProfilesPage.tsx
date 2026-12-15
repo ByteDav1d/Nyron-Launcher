@@ -1,122 +1,99 @@
-import { RailPanel } from "@/components/layout/Rail";
-import { ProfilesAside } from "@/pages/profiles/ProfilesAside";
-import {
-  ArrowDownUp,
-  Check,
-  Import,
-  Plus,
-  Rocket,
-  SearchX,
-  Settings2,
-  SquareStack,
-} from "lucide-react";
-import type { ReactNode } from "react";
+/*
+ * Profiles tab: search/sort header, layout toggle and the profile list.
+ * Adapted from the NoRisk Client launcher (src/components/tabs/ProfilesTabV2.tsx, GPL-3.0,
+ * https://github.com/NoRiskClient/noriskclient-launcher).
+ */
 import { useTranslation } from "react-i18next";
 
-import { Page, PageToolbar } from "@/components/layout/Page";
+import { RailPanel } from "@/components/layout/Rail";
+import { ToolbarButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/DropdownMenu";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Gated } from "@/components/ui/Gated";
-import { Panel } from "@/components/ui/Panel";
+import { Icon } from "@/components/ui/Icon";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import { SearchInput } from "@/components/ui/SearchInput";
+import { SearchWithFilters, type SortOption } from "@/components/ui/SearchWithFilters";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useMinecraftVersions } from "@/features/game/queries";
 import { type ProfileSort, useProfileUi } from "@/features/profiles/profile-store";
 import { useProfiles } from "@/features/profiles/queries";
 import { arrangeProfiles } from "@/features/profiles/sorting";
+import { featurePhase, featureVisibility } from "@/lib/features";
+import { cn } from "@/lib/cn";
 
 import { ProfileRow } from "./ProfileRow";
+import { ProfilesAside } from "./ProfilesAside";
 
-const SORTS = [
-  { value: "last_played", key: "sort.lastPlayed" },
-  { value: "name", key: "sort.name" },
-  { value: "created", key: "sort.created" },
-  { value: "version", key: "sort.version" },
-] as const satisfies readonly { value: ProfileSort; key: string }[];
+const LAYOUT_ICONS = {
+  list: "solar:list-bold",
+  grid: "solar:widget-2-bold",
+  compact: "solar:widget-4-bold",
+} as const;
 
-function Step({
-  n,
-  icon,
-  title,
-  text,
-}: {
-  n: number;
-  icon: ReactNode;
-  title: string;
-  text: string;
-}) {
-  return (
-    <li className="flex flex-1 gap-3 rounded-sm border border-border bg-bg-0/40 p-3">
-      <span className="grid size-9 shrink-0 place-items-center rounded-sm border border-primary/50 bg-primary-soft text-primary">
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <p className="font-display text-[15px] text-text-1">
-          <span className="mr-1.5 font-mono text-small text-primary">{n}.</span>
-          {title}
-        </p>
-        <p className="mt-0.5 text-small text-text-2">{text}</p>
-      </div>
-    </li>
-  );
-}
+const NEXT_LAYOUT = { list: "grid", grid: "compact", compact: "list" } as const;
 
-function FirstProfileGuide({ onCreate }: { onCreate: () => void }) {
-  const { t } = useTranslation("profiles");
-  return (
-    <Panel
-      title={t("empty.title")}
-      icon={<Rocket size={14} strokeWidth={1.75} />}
-      className="shrink-0"
-      actions={
-        <Button size="xs" onClick={onCreate}>
-          {t("empty.action")}
-        </Button>
-      }
-    >
-      <p className="mb-3 text-body text-text-2">{t("empty.description")}</p>
-      <ol className="flex gap-3">
-        <Step
-          n={1}
-          icon={<SquareStack size={18} strokeWidth={1.75} />}
-          title={t("guide.step1.title")}
-          text={t("guide.step1.text")}
-        />
-        <Step
-          n={2}
-          icon={<Settings2 size={18} strokeWidth={1.75} />}
-          title={t("guide.step2.title")}
-          text={t("guide.step2.text")}
-        />
-        <Step
-          n={3}
-          icon={<Rocket size={18} strokeWidth={1.75} />}
-          title={t("guide.step3.title")}
-          text={t("guide.step3.text")}
-        />
-      </ol>
-    </Panel>
-  );
-}
+const LAYOUT_HINT = {
+  list: "layout.switchToGrid",
+  grid: "layout.switchToCompact",
+  compact: "layout.switchToList",
+} as const;
 
-/** Profile list with search, sort and the group filter from the right panel. */
+const GRID_COLS = { list: "grid-cols-1", grid: "grid-cols-2", compact: "grid-cols-5" } as const;
+
 function ProfilesPageContent() {
-  const { t } = useTranslation("profiles");
+  const { t } = useTranslation(["profiles", "common"]);
   const profiles = useProfiles();
   const versions = useMinecraftVersions();
-  const { query, setQuery, sort, setSort, groupFilter, setCreateOpen } = useProfileUi();
+  const { query, setQuery, sort, setSort, groupFilter, setCreateOpen, layout, setLayout } =
+    useProfileUi();
+  const importVisibility = featureVisibility("profile_import");
   const openCreate = () => {
     setCreateOpen(true);
   };
 
-  const list = arrangeProfiles(profiles.data ?? [], {
+  const sortOptions: SortOption<ProfileSort>[] = [
+    { value: "name", label: t("sort.name"), icon: "solar:text-bold" },
+    { value: "last_played", label: t("sort.lastPlayed"), icon: "solar:clock-circle-bold" },
+    { value: "created", label: t("sort.created"), icon: "solar:calendar-add-bold" },
+    { value: "version", label: t("sort.version"), icon: "solar:arrow-down-bold" },
+  ];
+
+  if (profiles.isPending) {
+    return (
+      <div className="flex h-full flex-col gap-3 p-4">
+        <Skeleton className="h-[5.5rem]" />
+        <Skeleton className="h-[5.5rem]" />
+        <Skeleton className="h-[5.5rem]" />
+      </div>
+    );
+  }
+
+  if (profiles.error) {
+    return (
+      <div className="h-full p-4">
+        <QueryErrorState error={profiles.error} onRetry={() => void profiles.refetch()} />
+      </div>
+    );
+  }
+
+  if (profiles.data.length === 0) {
+    return (
+      <EmptyState
+        icon="solar:widget-bold"
+        title={t("noProfilesFound")}
+        action={
+          <Button
+            size="md"
+            icon={<Icon icon="solar:widget-add-bold" className="h-5 w-5" />}
+            onClick={openCreate}
+          >
+            {t("createNew")}
+          </Button>
+        }
+      />
+    );
+  }
+
+  const list = arrangeProfiles(profiles.data, {
     group: groupFilter,
     query,
     sort,
@@ -124,76 +101,69 @@ function ProfilesPageContent() {
   });
 
   return (
-    <Page>
-      <PageToolbar>
-        <SearchInput
-          placeholder={t("searchPlaceholder")}
-          className="w-80"
-          claimShortcut
-          defaultValue={query}
-          onSearch={setQuery}
-        />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button icon={<ArrowDownUp size={15} strokeWidth={1.75} />}>
-              {t(SORTS.find((s) => s.value === sort)?.key ?? "sort.label")}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            {SORTS.map((option) => (
-              <DropdownMenuItem
-                key={option.value}
-                icon={
-                  <Check
-                    size={14}
-                    strokeWidth={2}
-                    className={option.value === sort ? "text-primary" : "invisible"}
-                  />
+    <div className="relative flex h-full flex-col overflow-hidden p-4">
+      <div className="mb-6 border-b border-white/10 pb-4">
+        <div className="flex items-center gap-4">
+          <div className="flex flex-1 items-center gap-2">
+            <SearchWithFilters
+              className="flex-1"
+              placeholder={t("searchPlaceholder")}
+              value={query}
+              onChange={setQuery}
+              sortOptions={sortOptions}
+              sortValue={sort}
+              onSortChange={setSort}
+              claimShortcut
+            />
+            <button
+              type="button"
+              onClick={() => {
+                setLayout(NEXT_LAYOUT[layout]);
+              }}
+              title={t(LAYOUT_HINT[layout])}
+              aria-label={t(LAYOUT_HINT[layout])}
+              className="flex min-h-[2.5rem] items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-4 py-2 font-smallcaps text-base text-white/70 transition-all duration-200 hover:border-white/20 hover:bg-black/40 hover:text-white"
+            >
+              <span className="flex h-8 w-4 items-center justify-center">
+                <Icon icon={LAYOUT_ICONS[layout]} className="h-8 w-8" />
+              </span>
+            </button>
+          </div>
+          <div className="flex items-center gap-3">
+            {importVisibility !== "hidden" && (
+              <ToolbarButton
+                label={t("import")}
+                icon="solar:import-bold"
+                disabled={importVisibility === "disabled"}
+                tooltip={
+                  importVisibility === "disabled"
+                    ? t("common:feature.unavailable", { phase: featurePhase("profile_import") })
+                    : undefined
                 }
-                onSelect={() => {
-                  setSort(option.value);
-                }}
-              >
-                {t(option.key)}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <div className="flex-1" />
-        <Gated feature="profile_import">
-          <Button tone="neutral" icon={<Import size={16} strokeWidth={1.75} />}>
-            {t("import")}
-          </Button>
-        </Gated>
-        <Button icon={<Plus size={16} strokeWidth={1.75} />} onClick={openCreate}>
-          {t("createShort")}
-        </Button>
-      </PageToolbar>
-
-      {profiles.isPending ? (
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
+              />
+            )}
+            <ToolbarButton
+              label={t("createShort")}
+              icon="solar:widget-add-bold"
+              tooltip={t("createNew")}
+              onClick={openCreate}
+            />
+          </div>
         </div>
-      ) : profiles.error ? (
-        <QueryErrorState error={profiles.error} onRetry={() => void profiles.refetch()} />
-      ) : profiles.data.length === 0 ? (
-        <FirstProfileGuide onCreate={openCreate} />
-      ) : list.length === 0 ? (
-        <EmptyState
-          className="flex-1"
-          icon={<SearchX size={22} strokeWidth={1.75} />}
-          title={t("list.noMatchTitle")}
-          description={t("list.noMatchText")}
-        />
-      ) : (
-        <ul className="flex flex-col gap-2 overflow-y-auto pr-1">
-          {list.map((profile) => (
-            <ProfileRow key={profile.id} profile={profile} />
-          ))}
-        </ul>
-      )}
-    </Page>
+      </div>
+
+      <div className="custom-scrollbar h-full min-h-0 flex-1 overflow-y-auto">
+        {list.length === 0 ? (
+          <EmptyState icon="solar:widget-bold" title={t("noProfilesFound")} />
+        ) : (
+          <div className={cn("mb-3 grid gap-3", GRID_COLS[layout])}>
+            {list.map((profile) => (
+              <ProfileRow key={profile.id} profile={profile} layout={layout} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

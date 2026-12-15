@@ -1,120 +1,166 @@
-import { Blocks, Flag, FolderOpen, Play, Settings, Shirt, type LucideIcon } from "lucide-react";
-import type { CSSProperties } from "react";
+/*
+ * Left navigation column.
+ * Adapted from the NoRisk Client launcher (src/components/navigation/VerticalNavbar.tsx,
+ * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher). GSAP stagger replaced by
+ * the Web Animations API with the same timing.
+ */
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { NavLink } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import { MAIN_NAV, ROUTES, type MainNavKey } from "@/app/routes";
 import logo from "@/assets/brand/nyron-logo.png";
-import { useSettings } from "@/features/settings/queries";
+import { Icon } from "@/components/ui/Icon";
+import { useThemeStore } from "@/features/theme/theme-store";
+import { withAlpha } from "@/lib/color";
+import { EASE_POWER2_OUT, playEntrance } from "@/lib/motion";
 
 import { NavButton } from "./NavButton";
 import { NavTooltip } from "./NavTooltip";
 
-const ICONS: Record<MainNavKey, LucideIcon> = {
-  play: Play,
-  profiles: FolderOpen,
-  content: Blocks,
-  skins: Shirt,
-  capes: Flag,
+const NAV_ICON: Record<MainNavKey, string> = {
+  play: "solar:play-bold",
+  profiles: "solar:user-id-bold",
+  content: "solar:widget-bold",
+  skins: "solar:emoji-funny-circle-bold",
+  capes: "solar:shop-bold",
 };
 
-/** Staggered entrance (design kit 4): 50 ms per item. */
-function staggered(index: number): CSSProperties {
-  return { animationDelay: `calc(${String(index)} * var(--nyr-stagger))` };
-}
-
-interface NavItemProps {
-  to: string;
+interface NavItem {
+  id: string;
+  icon: string;
   label: string;
-  shortcut: string;
-  icon: LucideIcon;
-  index: number;
-  end?: boolean;
-  showLabel: boolean;
+  path: string;
+  isAction?: boolean;
 }
 
-function NavItem({ to, label, shortcut, icon: Icon, index, end = false, showLabel }: NavItemProps) {
-  return (
-    <li className="animate-slide-in-left" style={staggered(index)}>
-      <NavTooltip label={label} hint={shortcut}>
-        <NavLink
-          to={to}
-          end={end}
-          aria-label={label}
-          className="group flex justify-center outline-none"
-        >
-          {({ isActive }) => (
-            <NavButton
-              active={isActive}
-              label={showLabel ? label : undefined}
-              icon={
-                <Icon
-                  size={28}
-                  strokeWidth={2.25}
-                  fill={isActive && Icon === Play ? "currentColor" : "none"}
-                  aria-hidden="true"
-                />
-              }
-            />
-          )}
-        </NavLink>
-      </NavTooltip>
-    </li>
-  );
+function isActivePath(pathname: string, path: string): boolean {
+  if (path === ROUTES.play) return pathname === "/";
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
-/**
- * Left navigation column (design kit 3/4): accent-tinted glass strip with the logo, the main
- * tiles and settings separated at the bottom.
- */
 export function Sidebar() {
   const { t } = useTranslation();
-  const { data: settings } = useSettings();
-  const showLabels = settings?.appearance.show_nav_labels ?? true;
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const accent = useThemeStore((state) => state.accentColor);
+  const showNavLabels = useThemeStore((state) => state.showNavLabels);
+  const navRef = useRef<HTMLDivElement>(null);
+  const buttonRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [tooltip, setTooltip] = useState<{ id: string; top: number; left: number } | null>(null);
+
+  const items: NavItem[] = [
+    ...MAIN_NAV.map((entry) => ({
+      id: entry.key,
+      icon: NAV_ICON[entry.key],
+      label: t(`nav.${entry.key}`),
+      path: entry.path,
+    })),
+    {
+      id: "settings",
+      icon: "solar:settings-bold",
+      label: t("nav.settings"),
+      path: ROUTES.settings,
+      isAction: true,
+    },
+  ];
+
+  useEffect(() => {
+    navRef.current?.querySelectorAll(".nav-item").forEach((element, index) => {
+      playEntrance(
+        element,
+        [
+          { opacity: 0, transform: "translateX(-20px)" },
+          { opacity: 1, transform: "translateX(0)" },
+        ],
+        { duration: 400, delay: index * 50, easing: EASE_POWER2_OUT },
+      );
+    });
+  }, []);
+
+  const showTooltipFor = (id: string) => {
+    const rect = buttonRefs.current[id]?.getBoundingClientRect();
+    if (!rect) return;
+    setTooltip({ id, top: rect.top + rect.height / 2, left: rect.right + 12 });
+  };
+
+  const renderItem = (item: NavItem) => (
+    <div
+      key={item.id}
+      className="nav-item group relative flex flex-col items-center"
+      ref={(element) => {
+        buttonRefs.current[item.id] = element;
+      }}
+    >
+      <NavButton
+        icon={<Icon icon={item.icon} className="h-8 w-8" />}
+        label={!item.isAction && showNavLabels ? item.label : undefined}
+        isActive={isActivePath(pathname, item.path)}
+        aria-label={item.label}
+        aria-current={isActivePath(pathname, item.path) ? "page" : undefined}
+        onClick={() => void navigate(item.path)}
+        onMouseEnter={() => {
+          showTooltipFor(item.id);
+        }}
+        onMouseLeave={() => {
+          setTooltip(null);
+        }}
+      />
+    </div>
+  );
+
+  const tooltipLabel = tooltip ? items.find((item) => item.id === tooltip.id)?.label : undefined;
 
   return (
-    <nav
-      aria-label={t("nav.label")}
-      className="glass-panel z-10 flex h-full w-(--nyr-sidebar-width) shrink-0 flex-col items-center border-x-2 border-primary/40 bg-primary/40 py-6 shadow-[inset_0_0_10px_var(--nyr-primary-a20)]"
-    >
-      <NavLink
-        to={ROUTES.settingsSection("about")}
-        aria-label={t("nav.about")}
-        className="animate-slide-in-left mb-12 rounded-md transition-transform duration-(--nyr-dur-tile) ease-nyr outline-none hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40"
+    <>
+      <nav
+        ref={navRef}
+        aria-label={t("nav.label")}
+        className="z-10 flex h-full w-24 shrink-0 flex-col items-center py-6 backdrop-blur-lg"
+        style={{
+          backgroundColor: withAlpha(accent.value, 0.4),
+          borderRight: `2px solid ${accent.value}60`,
+          borderLeft: `2px solid ${accent.value}60`,
+          boxShadow: `0 0 10px ${accent.value}30 inset`,
+        }}
       >
-        <img
-          src={logo}
-          alt=""
-          className="size-12 drop-shadow-[0_4px_0_rgb(0_0_0/0.3)] select-none"
-          draggable={false}
-        />
-      </NavLink>
+        <div className="mb-12">
+          <button
+            type="button"
+            aria-label={t("nav.about")}
+            className="relative h-10 w-10 cursor-pointer transition-transform duration-200 hover:scale-105"
+            onClick={() => void navigate(ROUTES.settingsSection("about"))}
+          >
+            <img src={logo} alt="" className="h-full w-full object-contain" draggable={false} />
+          </button>
+        </div>
 
-      <ul className="flex flex-1 flex-col items-center gap-4">
-        {MAIN_NAV.map((item, index) => (
-          <NavItem
-            key={item.key}
-            index={index + 1}
-            to={item.path}
-            end={item.path === ROUTES.play}
-            label={t(`nav.${item.key}`)}
-            shortcut={t("nav.shortcut", { key: index + 1 })}
-            icon={ICONS[item.key]}
-            showLabel={showLabels}
-          />
-        ))}
-      </ul>
+        <div className="flex min-h-[400px] flex-1 flex-col items-center space-y-4">
+          {items.filter((item) => item.isAction !== true).map(renderItem)}
+        </div>
 
-      <ul className="mt-4 flex flex-col items-center">
-        <NavItem
-          index={MAIN_NAV.length + 1}
-          to={ROUTES.settings}
-          label={t("nav.settings")}
-          shortcut={t("nav.shortcut", { key: "," })}
-          icon={Settings}
-          showLabel={false}
-        />
-      </ul>
-    </nav>
+        <div className="mt-4 flex flex-col items-center space-y-4">
+          {items.filter((item) => item.isAction === true).map(renderItem)}
+        </div>
+      </nav>
+
+      {tooltip !== null &&
+        tooltipLabel !== undefined &&
+        createPortal(
+          <div
+            className="pointer-events-none fixed"
+            style={{
+              top: `${String(tooltip.top)}px`,
+              left: `${String(tooltip.left)}px`,
+              zIndex: 9999,
+              transform: "translateY(-50%)",
+            }}
+          >
+            <NavTooltip>{tooltipLabel}</NavTooltip>
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }

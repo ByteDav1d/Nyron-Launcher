@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { useThemeStore } from "@/features/theme/theme-store";
 import { cn } from "@/lib/cn";
 
 import { usePanelMode } from "./panel-context";
@@ -20,8 +21,9 @@ export interface PanelProps {
 }
 
 /**
- * Framed surface (a flat `nyr-card`) with a separated title band and an icon tile. Inside the
- * rail (`PanelModeContext` "section") it renders as a plain section with a label header.
+ * Section surface in the reference look: dark glass card with a hairline frame and a small-caps
+ * title. Inside the rail (`PanelModeContext` "section") it renders as a plain section with the
+ * rail header (accent icon + muted small-caps title), like the reference side column.
  */
 export function Panel({
   title,
@@ -34,6 +36,7 @@ export function Panel({
   bare = false,
 }: PanelProps) {
   const mode = usePanelMode();
+  const accent = useThemeStore((state) => state.accentColor.value);
   const hasHeader = title !== undefined || actions !== undefined;
   if (mode === "section") {
     return (
@@ -41,12 +44,16 @@ export function Panel({
         {hasHeader && (
           <header className="flex h-7 shrink-0 items-center gap-2">
             {icon !== undefined && (
-              <span aria-hidden="true" className="flex shrink-0 text-primary">
+              <span
+                aria-hidden="true"
+                className="flex h-4 w-4 shrink-0 items-center justify-center [&>svg]:h-4 [&>svg]:w-4"
+                style={{ color: accent }}
+              >
                 {icon}
               </span>
             )}
             {title !== undefined && (
-              <h2 className="text-label flex-1 truncate text-text-2">{title}</h2>
+              <h2 className="flex-1 truncate font-smallcaps text-base text-white/70">{title}</h2>
             )}
             {actions}
           </header>
@@ -58,33 +65,39 @@ export function Panel({
   }
   return (
     <section
-      data-variant={bare ? undefined : "flat"}
-      className={cn("relative flex min-h-0 flex-col", !bare && "nyr-card", className)}
+      className={cn(
+        "relative flex min-h-0 flex-col",
+        !bare && "rounded-lg border border-white/10 bg-black/20 backdrop-blur-sm",
+        className,
+      )}
     >
       {hasHeader && (
         <header
           className={cn(
-            "flex h-10 shrink-0 items-center gap-2 px-3",
-            !bare && "border-b border-primary/25 bg-primary/10",
+            "flex min-h-12 shrink-0 items-center gap-2.5 px-4 py-2",
+            !bare && "border-b border-white/10",
           )}
         >
           {icon !== undefined && (
             <span
               aria-hidden="true"
-              className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary/25 text-white"
+              className="flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5"
+              style={{ color: accent }}
             >
               {icon}
             </span>
           )}
           {title !== undefined && (
-            <h2 className="text-label flex-1 truncate text-white text-shadow-hard-sm">{title}</h2>
+            <h2 className="flex-1 truncate font-smallcaps text-lg text-white text-shadow-sm">
+              {title}
+            </h2>
           )}
           {actions}
         </header>
       )}
-      <div className={cn("min-h-0 flex-1 p-3", bodyClassName)}>{children}</div>
+      <div className={cn("min-h-0 flex-1 p-4", bodyClassName)}>{children}</div>
       {footer !== undefined && (
-        <footer className="flex shrink-0 items-center border-t border-hairline px-3 py-2">
+        <footer className="flex shrink-0 items-center border-t border-white/10 px-4 py-2">
           {footer}
         </footer>
       )}

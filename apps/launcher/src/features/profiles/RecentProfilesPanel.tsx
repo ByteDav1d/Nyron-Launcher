@@ -1,4 +1,4 @@
-import { History } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -18,7 +18,10 @@ export function RecentProfilesPanel() {
   const profiles = useProfiles();
   const recent = recentlyPlayed(profiles.data ?? []);
   return (
-    <Panel title={t("recent.title")} icon={<History size={14} strokeWidth={1.75} />}>
+    <Panel
+      title={t("recent.title")}
+      icon={<Icon icon="solar:history-bold" width={14} height={14} />}
+    >
       {recent.length === 0 ? (
         <EmptyState compact title={t("recent.empty")} />
       ) : (

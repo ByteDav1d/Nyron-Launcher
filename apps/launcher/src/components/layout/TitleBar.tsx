@@ -1,100 +1,105 @@
-import {
-  Bell,
-  Camera,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Gamepad2,
-  UserRound,
-} from "lucide-react";
-import type { CSSProperties } from "react";
+/*
+ * Header bar: history arrows, wordmark + version, header buttons and window controls.
+ * Adapted from the NoRisk Client launcher (src/components/layout/AppLayout.tsx `HeaderBar`,
+ * src/components/header/UserProfileBar.tsx, src/components/ui/NavigationHistory.tsx,
+ * src/components/account/CurrentAccountDisplay.tsx, GPL-3.0,
+ * https://github.com/NoRiskClient/noriskclient-launcher). Only features Nyron really has are
+ * shown; friends, socials and the server statistic are left out.
+ */
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
 import { ROUTES } from "@/app/routes";
+import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Icon } from "@/components/ui/Icon";
 import { Popover } from "@/components/ui/Popover";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useAppVersion } from "@/features/app/queries";
+import { useThemeStore } from "@/features/theme/theme-store";
 import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
+import { hexToRgb } from "@/lib/color";
 import { featurePhase, featureVisibility } from "@/lib/features";
+import { EASE_POWER3_OUT, playEntrance } from "@/lib/motion";
 
-import { ChromeButton } from "./ChromeButton";
 import { WindowControls } from "./WindowControls";
 
-/** Header controls drop in one after another (design kit 5). */
-function dropIn(index: number): CSSProperties {
-  return { animationDelay: `calc(${String(index)} * var(--nyr-stagger))` };
-}
-
-/** Account box: avatar placeholder, "sign in" and an arrow. Full dropdown in UI step 6. */
-function AccountButton({
-  disabled = false,
+function HistoryButton({
+  icon,
+  label,
+  disabled,
   onClick,
-  className,
-  style,
 }: {
-  disabled?: boolean;
-  onClick?: () => void;
-  className?: string;
-  style?: CSSProperties;
+  icon: string;
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
 }) {
-  const { t } = useTranslation();
   return (
-    <ChromeButton
-      className={cn("min-w-44 pl-1.5", className)}
-      style={style}
-      disabled={disabled}
+    <button
+      type="button"
       onClick={onClick}
-      icon={
-        <span
-          aria-hidden="true"
-          className="grid size-7 place-items-center rounded-sm bg-black/30 text-white/60"
-        >
-          <UserRound size={17} strokeWidth={2} />
-        </span>
-      }
+      disabled={disabled}
+      aria-label={label}
+      className={cn(
+        "flex h-8 w-8 items-center justify-center rounded duration-150 focus:ring-0 focus:outline-none",
+        disabled
+          ? "cursor-not-allowed opacity-30"
+          : "text-white hover:bg-white/5 hover:text-white active:bg-transparent",
+      )}
     >
-      <span className="flex items-center gap-3">
-        {t("titlebar.signIn")}
-        <ChevronDown size={15} strokeWidth={2.5} aria-hidden="true" />
-      </span>
-    </ChromeButton>
+      <Icon icon={icon} className="h-4 w-4 text-current" />
+    </button>
   );
 }
 
-/** Back/forward through the in-app navigation history. */
-function HistoryArrows({
-  canGoBack,
-  canGoForward,
-  onBack,
-  onForward,
-}: Pick<TitleBarProps, "canGoBack" | "canGoForward" | "onBack" | "onForward">) {
+const HEADER_ICON = "relative p-2 text-white/70 hover:text-white transition-colors cursor-pointer";
+
+function AccountButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
   const { t } = useTranslation();
-  const arrow =
-    "grid size-8 place-items-center rounded-sm text-white/70 transition-[color,transform] duration-(--nyr-dur-hover) ease-nyr outline-none hover:text-white active:translate-y-px focus-visible:outline-2 focus-visible:outline-primary disabled:pointer-events-none disabled:text-white/25";
+  const accent = useThemeStore((state) => state.accentColor);
+  const [hovered, setHovered] = useState(false);
   return (
-    <div className="flex items-center">
-      <button
-        type="button"
-        aria-label={t("actions.back")}
-        className={arrow}
-        disabled={!canGoBack}
-        onClick={onBack}
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      onMouseEnter={() => {
+        setHovered(true);
+      }}
+      onMouseLeave={() => {
+        setHovered(false);
+      }}
+      className="relative flex h-10 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-b-2 px-4 py-1 font-smallcaps tracking-wider text-white backdrop-blur-md transition-all duration-200 text-shadow-sm hover:brightness-110 active:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
+      style={{
+        backgroundColor: `${accent.value}30`,
+        borderColor: `${accent.value}80`,
+        borderBottomColor: hovered ? accent.hoverValue : accent.value,
+        filter: hovered ? "brightness(1.1)" : "brightness(1)",
+      }}
+    >
+      <span
+        className="relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-sm border-2"
+        style={{ borderColor: `${accent.value}60`, backgroundColor: `${accent.value}20` }}
       >
-        <ChevronLeft size={22} strokeWidth={2.5} />
-      </button>
-      <button
-        type="button"
-        aria-label={t("actions.forward")}
-        className={arrow}
-        disabled={!canGoForward}
-        onClick={onForward}
-      >
-        <ChevronRight size={22} strokeWidth={2.5} />
-      </button>
-    </div>
+        <span className="font-smallcaps text-xs text-white">+</span>
+      </span>
+      <span className="flex min-w-0 items-center gap-1">
+        <span className="font-smallcaps text-sm text-white">{t("titlebar.addAccount")}</span>
+      </span>
+      <Icon icon="solar:alt-arrow-down-bold" className="ml-1 h-4 w-4 shrink-0 text-white/90" />
+    </button>
+  );
+}
+
+function Gated({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <Tooltip content={t("feature.unavailable", { phase: featurePhase("accounts") })}>
+      <span>{children}</span>
+    </Tooltip>
   );
 }
 
@@ -105,118 +110,127 @@ export interface TitleBarProps {
   onForward: () => void;
 }
 
-/**
- * Header (design kit 5): 80 px, faint accent glass, history arrows and the wordmark with the
- * version below on the left; flat 40 px buttons and the window controls on the right.
- * Empty areas carry `data-tauri-drag-region` (drag + double-click maximise); interactive
- * elements must not.
- */
 export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBarProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: version } = useAppVersion();
+  const accent = useThemeStore((state) => state.accentColor.value);
   const setLoginOpen = useUiStore((state) => state.setLoginOpen);
   const accounts = featureVisibility("accounts");
+  const barRef = useRef<HTMLDivElement>(null);
+  const { r, g, b } = hexToRgb(accent);
+
+  useEffect(() => {
+    playEntrance(
+      barRef.current,
+      [
+        { opacity: 0, transform: "translateY(-10px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      { duration: 500, easing: EASE_POWER3_OUT },
+    );
+  }, []);
+
+  const account = (
+    <AccountButton
+      disabled={accounts !== "enabled"}
+      onClick={() => {
+        setLoginOpen(true);
+      }}
+    />
+  );
 
   return (
     <header
       data-tauri-drag-region
-      className="glass-panel z-10 flex h-(--nyr-titlebar-height) shrink-0 cursor-move items-center justify-between gap-4 border-b-2 border-primary/25 bg-primary/[0.01] px-8"
+      className="z-10 flex h-20 shrink-0 items-center justify-between border-b-2 px-8 backdrop-blur-lg"
+      style={{
+        borderColor: `${accent}40`,
+        backgroundColor: `rgba(${String(r)}, ${String(g)}, ${String(b)}, 0.01)`,
+      }}
     >
-      <div data-tauri-drag-region className="flex min-w-0 items-center gap-4">
-        <div className="cursor-default">
-          <HistoryArrows
-            canGoBack={canGoBack}
-            canGoForward={canGoForward}
-            onBack={onBack}
-            onForward={onForward}
+      <div className="flex items-center gap-4" data-tauri-drag-region>
+        <div className="flex items-center gap-1">
+          <HistoryButton
+            icon="solar:arrow-left-bold"
+            label={t("actions.back")}
+            disabled={!canGoBack}
+            onClick={onBack}
+          />
+          <HistoryButton
+            icon="solar:arrow-right-bold"
+            label={t("actions.forward")}
+            disabled={!canGoForward}
+            onClick={onForward}
           />
         </div>
-        <div data-tauri-drag-region className="flex min-w-0 flex-col items-start gap-1">
-          <span
+
+        <div className="flex flex-col items-start" data-tauri-drag-region>
+          <h1
+            className="font-smallcaps text-2xl font-bold tracking-wider text-shadow"
             data-tauri-drag-region
-            className="truncate font-display text-2xl leading-7 font-semibold tracking-wider text-white uppercase text-shadow-hard"
           >
             {t("app.name")}
-          </span>
-          {version !== undefined && (
-            <span
-              data-tauri-drag-region
-              className="font-display text-[9px] leading-none tracking-wide text-white/70"
-            >
-              {t("app.versionShort", { version })}
+          </h1>
+          <div className="relative inline-flex h-3 min-w-[3.5rem] items-center">
+            <span className="flex items-center font-minecraft text-[8px] leading-none font-normal whitespace-nowrap text-white/70">
+              {version !== undefined ? t("app.versionShort", { version }) : "v?.?.?"}
             </span>
-          )}
+          </div>
         </div>
       </div>
 
-      <div className="flex cursor-default items-center gap-2">
-        <Tooltip content={t("titlebar.screenshots")}>
-          <ChromeButton
+      <div className="flex items-center gap-4">
+        <div ref={barRef} className="relative flex items-center gap-2">
+          <button
+            type="button"
+            className={HEADER_ICON}
             aria-label={t("titlebar.screenshots")}
-            variant="ghost"
-            icon={<Camera size={19} strokeWidth={2} />}
-            className="animate-drop-in"
-            style={dropIn(0)}
+            title={t("titlebar.screenshots")}
             onClick={() => void navigate(ROUTES.screenshots)}
-          />
-        </Tooltip>
+          >
+            <Icon icon="solar:camera-bold" className="h-5 w-5" />
+          </button>
 
-        <Popover
-          title={t("notifications.title")}
-          trigger={
-            <ChromeButton
-              aria-label={t("titlebar.notifications")}
-              variant="ghost"
-              icon={<Bell size={19} strokeWidth={2} />}
-              className="animate-drop-in"
-              style={dropIn(1)}
+          <Popover
+            title={t("notifications.title")}
+            trigger={
+              <button
+                type="button"
+                className={HEADER_ICON}
+                aria-label={t("titlebar.notifications")}
+              >
+                <Icon icon="solar:bell-bold" className="h-5 w-5" />
+              </button>
+            }
+          >
+            <EmptyState compact title={t("notifications.empty")} />
+          </Popover>
+
+          <Popover
+            title={t("instances.title")}
+            trigger={
+              <Button
+                variant="flat"
+                size="sm"
+                className="h-10"
+                icon={<Icon icon="solar:monitor-bold" className="h-4 w-4" />}
+              >
+                {t("titlebar.instancesNone")}
+              </Button>
+            }
+          >
+            <EmptyState
+              compact
+              title={t("titlebar.instancesNone")}
+              description={t("instances.empty")}
             />
-          }
-        >
-          <EmptyState compact title={t("notifications.empty")} />
-        </Popover>
+          </Popover>
 
-        <Popover
-          title={t("instances.title")}
-          trigger={
-            <ChromeButton
-              icon={<Gamepad2 size={16} strokeWidth={2} />}
-              className="animate-drop-in"
-              style={dropIn(2)}
-            >
-              {t("titlebar.instancesNone")}
-            </ChromeButton>
-          }
-        >
-          <EmptyState
-            compact
-            title={t("titlebar.instancesNone")}
-            description={t("instances.empty")}
-          />
-        </Popover>
+          {accounts !== "hidden" && (accounts === "enabled" ? account : <Gated>{account}</Gated>)}
+        </div>
 
-        {accounts === "hidden" ? (
-          <Tooltip content={t("feature.unavailable", { phase: featurePhase("accounts") })}>
-            <span
-              tabIndex={0}
-              className="animate-drop-in flex cursor-not-allowed"
-              style={dropIn(3)}
-            >
-              <AccountButton disabled />
-            </span>
-          </Tooltip>
-        ) : (
-          <AccountButton
-            className="animate-drop-in"
-            style={dropIn(3)}
-            onClick={() => {
-              setLoginOpen(true);
-            }}
-          />
-        )}
-
-        <WindowControls className="animate-drop-in ml-4" />
+        <WindowControls className="ml-4" />
       </div>
     </header>
   );

@@ -1,43 +1,65 @@
-import { RailPanel } from "@/components/layout/Rail";
-import { PlayAside } from "@/pages/play/PlayAside";
+/*
+ * Play tab: player model with its name tag and the launch control over its legs.
+ * Adapted from the NoRisk Client launcher (src/components/tabs/PlayTab.tsx,
+ * launcher/PlayerActionsDisplay.tsx and launcher/PlayerRig.tsx, GPL-3.0,
+ * https://github.com/NoRiskClient/noriskclient-launcher). Signed out, the model is the neutral
+ * silhouette (no Mojang skin) and the name tag asks to sign in.
+ */
 import { useTranslation } from "react-i18next";
 
-import logo from "@/assets/brand/nyron-logo.png";
+import { RailPanel } from "@/components/layout/Rail";
 import { SkinViewer3D } from "@/components/minecraft/SkinViewer3D";
 import { PlayButton } from "@/features/launch/PlayButton";
+import { PlayAside } from "@/pages/play/PlayAside";
 
-/** Name plate above the player model (reference: player name in a dark tag). */
-function NamePlate({ name }: { name: string }) {
+const RIG_WIDTH = 225;
+const RIG_HEIGHT = 450;
+const CANVAS_WIDTH = 420;
+const CANVAS_HEIGHT = 540;
+const RIG_SHADOW = "drop-shadow(5px 10px 5px rgba(0,0,0,0.75))";
+
+function PlayerRig() {
+  const { t } = useTranslation("play");
   return (
-    <div className="flex items-center gap-2.5 rounded-sm bg-bg-0/70 px-3.5 py-1.5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.8)] backdrop-blur-sm">
-      <img src={logo} alt="" className="size-6" draggable={false} />
-      <span className="font-display text-[26px] leading-8 text-text-1">{name}</span>
+    <div className="relative shrink-0" style={{ width: RIG_WIDTH, height: RIG_HEIGHT }}>
+      <SkinViewer3D
+        skinUrl={null}
+        width={CANVAS_WIDTH}
+        height={CANVAS_HEIGHT}
+        zoom={0.74}
+        nameTag={t("nameTagSignedOut")}
+        label={t("modelLabel")}
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          maxWidth: "none",
+          filter: RIG_SHADOW,
+        }}
+      />
     </div>
   );
 }
 
-/**
- * Play page: full-height hero with the name plate, the player model and the launch control
- * centred below it. Nothing else – no version or system information.
- */
 function PlayPageContent() {
-  const { t } = useTranslation("play");
   return (
-    <section className="animate-fade-in relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
-      <div className="relative flex flex-col items-center">
-        <NamePlate name={t("notSignedIn")} />
-        <SkinViewer3D
-          skinUrl={null}
-          width={260}
-          height={380}
-          label={t("modelLabel")}
-          className="-mt-1 drop-shadow-[0_0_28px_var(--nyr-primary-soft)]"
-        />
-        <div className="relative -mt-16">
-          <PlayButton />
+    <div className="relative flex h-full">
+      <div className="relative z-[15] flex grow flex-col items-center justify-center p-8">
+        <div className="relative z-10">
+          <div className="flex flex-col items-center">
+            <div className="relative flex w-full max-w-[500px] flex-col items-center">
+              <PlayerRig />
+              <div className="absolute inset-x-0 bottom-2 flex justify-center px-4">
+                <div className="max-w-xs sm:max-w-sm">
+                  <PlayButton />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

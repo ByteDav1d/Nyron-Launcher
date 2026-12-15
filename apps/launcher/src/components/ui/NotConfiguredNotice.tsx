@@ -1,4 +1,4 @@
-import { PlugZap } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState } from "./EmptyState";
@@ -20,7 +20,9 @@ export function NotConfiguredNotice({
   return (
     <EmptyState
       compact={compact}
-      icon={<PlugZap size={compact ? 18 : 22} strokeWidth={1.75} />}
+      icon={
+        <Icon icon="solar:plug-circle-bold" width={compact ? 18 : 22} height={compact ? 18 : 22} />
+      }
       title={t("notConfigured.title", { service })}
       description={
         import.meta.env.DEV

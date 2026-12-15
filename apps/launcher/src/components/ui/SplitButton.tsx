@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { DropdownMenu as Menu } from "radix-ui";
 import type { ReactNode } from "react";
 
@@ -102,7 +102,11 @@ export function SplitButton({
             className={cn("nyr-btn px-0", ARROW[size])}
           >
             <span className="nyr-btn-content">
-              <ChevronDown size={hero ? 24 : 16} strokeWidth={2.5} />
+              <Icon
+                icon="solar:alt-arrow-down-bold"
+                width={hero ? 24 : 16}
+                height={hero ? 24 : 16}
+              />
             </span>
           </Menu.Trigger>
           <Menu.Portal>

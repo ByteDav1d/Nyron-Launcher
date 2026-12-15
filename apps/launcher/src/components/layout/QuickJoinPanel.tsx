@@ -1,4 +1,4 @@
-import { Plus, Server } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -12,12 +12,12 @@ export function QuickJoinPanel() {
   return (
     <Panel
       title={t("quickJoin.title")}
-      icon={<Server size={16} strokeWidth={1.75} />}
+      icon={<Icon icon="solar:server-bold" width={16} height={16} />}
       actions={
         <Gated feature="servers">
           <IconButton
             label={t("quickJoin.add")}
-            icon={<Plus size={16} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:add-circle-bold" width={16} height={16} />}
             className="size-7"
           />
         </Gated>

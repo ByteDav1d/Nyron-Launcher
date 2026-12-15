@@ -1,4 +1,4 @@
-import { ArrowRight, FileArchive, Layers, Package, SquarePlus } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -43,7 +43,7 @@ export function StartStep({ onCustom }: { onCustom: () => void }) {
         className="group flex items-center gap-4 rounded-sm border border-primary/70 bg-primary-soft/40 p-4 text-left transition-[border-color,box-shadow] duration-(--nyr-dur-hover) ease-nyr hover:border-primary hover:shadow-(--nyr-glow)"
       >
         <span className="grid size-14 shrink-0 place-items-center rounded-sm bg-bg-2 text-primary">
-          <SquarePlus size={26} strokeWidth={1.75} />
+          <Icon icon="solar:add-square-bold" width={26} height={26} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-[20px] text-text-1">
@@ -51,9 +51,10 @@ export function StartStep({ onCustom }: { onCustom: () => void }) {
           </span>
           <span className="block text-body text-text-2">{t("create.custom.text")}</span>
         </span>
-        <ArrowRight
-          size={20}
-          strokeWidth={1.75}
+        <Icon
+          icon="solar:arrow-right-bold"
+          width={20}
+          height={20}
           className="text-primary transition-transform duration-(--nyr-dur-hover) group-hover:translate-x-1"
         />
       </button>
@@ -68,21 +69,21 @@ export function StartStep({ onCustom }: { onCustom: () => void }) {
           <div className="flex flex-col gap-2">
             <Gated feature="profile_import">
               <SourceRow
-                icon={<Package size={18} strokeWidth={1.75} />}
+                icon={<Icon icon="solar:box-minimalistic-bold" width={18} height={18} />}
                 title={t("create.fromModpack.title")}
                 text={t("create.fromModpack.text")}
               />
             </Gated>
             <Gated feature="profile_import">
               <SourceRow
-                icon={<FileArchive size={18} strokeWidth={1.75} />}
+                icon={<Icon icon="solar:zip-file-bold" width={18} height={18} />}
                 title={t("create.fromFile.title")}
                 text={t("create.fromFile.text")}
               />
             </Gated>
             <Gated feature="profile_import">
               <SourceRow
-                icon={<Layers size={18} strokeWidth={1.75} />}
+                icon={<Icon icon="solar:layers-bold" width={18} height={18} />}
                 title={t("create.fromLauncher.title")}
                 text={t("create.fromLauncher.text")}
               />

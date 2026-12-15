@@ -18,6 +18,8 @@ interface ProfileUiState {
   setQuery: (query: string) => void;
   createOpen: boolean;
   setCreateOpen: (open: boolean) => void;
+  layout: "list" | "grid" | "compact";
+  setLayout: (layout: "list" | "grid" | "compact") => void;
 }
 
 /** Client-only state around profiles; the profiles themselves live in TanStack Query. */
@@ -44,10 +46,18 @@ export const useProfileUi = create<ProfileUiState>()(
       setCreateOpen: (createOpen) => {
         set({ createOpen });
       },
+      layout: "list",
+      setLayout: (layout) => {
+        set({ layout });
+      },
     }),
     {
       name: "nyron.profiles",
-      partialize: (state) => ({ selectedProfileId: state.selectedProfileId, sort: state.sort }),
+      partialize: (state) => ({
+        selectedProfileId: state.selectedProfileId,
+        sort: state.sort,
+        layout: state.layout,
+      }),
     },
   ),
 );

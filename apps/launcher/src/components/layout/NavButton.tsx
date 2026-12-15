@@ -1,49 +1,62 @@
-import type { ReactNode } from "react";
+/*
+ * Adapted from the NoRisk Client launcher (src/components/ui/nav/NavButton.tsx, GPL-3.0,
+ * https://github.com/NoRiskClient/noriskclient-launcher).
+ */
+import type { CSSProperties, ComponentPropsWithRef, ReactNode } from "react";
 
+import { useThemeStore } from "@/features/theme/theme-store";
 import { cn } from "@/lib/cn";
 
-/**
- * Visual of a sidebar tile (design kit 4). Rendered inside a `NavLink`/button, which owns
- * focus and the hover/press state (`group`).
- * - Active: accent 25 % fill, accent frame with light top and dark bottom edge, thick bottom
- *   border + hard drop shadow, white radial sheen; lifts 2 px on hover, sinks 2 px on press.
- * - Inactive: no frame, text white 56 %; lifts 2 px on hover, sinks 1 px on press.
- */
-export function NavButton({
-  icon,
-  label,
-  active,
-}: {
+interface NavButtonProps extends ComponentPropsWithRef<"button"> {
   icon: ReactNode;
-  /** Text under the icon; omitted for icon-only tiles (settings) or when labels are off. */
-  label?: string;
-  active: boolean;
-}) {
+  isActive?: boolean;
+  label?: ReactNode;
+}
+
+export function NavButton({ className, icon, isActive = false, label, ...rest }: NavButtonProps) {
+  const accent = useThemeStore((state) => state.accentColor);
+  const main = accent.value;
+  const light = accent.hoverValue;
+
+  const activeStyle: CSSProperties = {
+    backgroundColor: `${main}40`,
+    borderColor: `${main}90`,
+    borderTopColor: light,
+    borderBottomColor: main,
+    boxShadow: `0 6px 0 rgba(0,0,0,0.25), 0 8px 15px rgba(0,0,0,0.3), inset 0 1px 0 ${light}40, inset 0 0 0 1px ${main}20`,
+    color: "#ffffff",
+  };
+
   return (
-    <span
+    <button
+      type="button"
       className={cn(
-        "relative flex w-16 items-center justify-center overflow-hidden rounded-md border-2 border-b-4 text-white transition-[transform,box-shadow,filter,background-color] duration-(--nyr-dur-tile) ease-nyr text-shadow-hard-sm group-hover:brightness-110 group-active:brightness-90 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-white/40",
-        label === undefined ? "h-16" : "py-2",
-        active
-          ? "border-primary/55 border-t-primary-light border-b-primary-dark bg-primary/25 shadow-[var(--nyr-shadow-tile),var(--nyr-inner-3d)] group-hover:-translate-y-0.5 group-hover:shadow-[var(--nyr-shadow-tile-hover),var(--nyr-inner-3d)] group-active:translate-y-0.5 group-active:shadow-[var(--nyr-shadow-tile-press),var(--nyr-inner-3d)]"
-          : "border-transparent text-white/55 group-hover:-translate-y-0.5 group-active:translate-y-px",
+        "relative flex w-16 items-center justify-center overflow-hidden rounded-md border-2 border-b-4 border-transparent font-smallcaps text-white transition-all duration-300 text-shadow-sm",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30",
+        label ? "py-2" : "h-16",
+        isActive
+          ? "shadow-[0_6px_0_rgba(0,0,0,0.25),0_8px_15px_rgba(0,0,0,0.3)] hover:-translate-y-[2px] active:translate-y-[2px]"
+          : "hover:-translate-y-[2px] active:translate-y-[1px]",
+        "hover:brightness-110 active:brightness-90",
+        className,
       )}
+      style={isActive ? activeStyle : { color: "#ffffff90", borderColor: "transparent" }}
+      {...rest}
     >
       <span
-        aria-hidden="true"
         className={cn(
-          "absolute inset-0 bg-(image:--nyr-sheen) transition-opacity duration-(--nyr-dur-tile)",
-          active ? "opacity-30" : "opacity-0",
+          "absolute inset-0 bg-gradient-radial from-white/30 via-transparent to-transparent",
+          isActive ? "opacity-30" : "opacity-0 transition-opacity duration-300",
         )}
       />
-      <span className="relative flex flex-col items-center justify-center gap-1">
-        <span className="flex size-8 items-center justify-center">{icon}</span>
+      <span className="relative z-10 flex flex-col items-center justify-center gap-1">
+        <span className="flex h-8 w-8 items-center justify-center">{icon}</span>
         {label !== undefined && (
-          <span className="font-display text-[11px] leading-tight tracking-wider whitespace-nowrap uppercase [text-shadow:none]">
+          <span className="text-center font-smallcaps text-xs leading-tight whitespace-nowrap [text-shadow:none]">
             {label}
           </span>
         )}
       </span>
-    </span>
+    </button>
   );
 }

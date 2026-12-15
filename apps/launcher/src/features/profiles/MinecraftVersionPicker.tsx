@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -56,7 +56,12 @@ export function MinecraftVersionPicker({
           ]}
         />
         <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-sm border border-border-strong bg-bg-0 px-3 focus-within:border-primary">
-          <Search size={14} strokeWidth={1.75} className="shrink-0 text-text-3" />
+          <Icon
+            icon="solar:magnifer-bold"
+            width={14}
+            height={14}
+            className="shrink-0 text-text-3"
+          />
           <input
             value={query}
             onChange={(e) => {

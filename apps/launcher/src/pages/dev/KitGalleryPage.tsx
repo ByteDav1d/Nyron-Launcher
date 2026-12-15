@@ -4,17 +4,7 @@
  * Labels are plain English on purpose: this page is a developer tool, never shown to users,
  * and contains no content data (no names, servers or numbers presented as real).
  */
-import {
-  Bell,
-  Box,
-  ChevronRight,
-  Download,
-  Inbox,
-  Play,
-  Plus,
-  Settings2,
-  Trash2,
-} from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { type ReactNode, useState } from "react";
 
 import { Badge, type BadgeTone, TagBadge } from "@/components/ui/Badge";
@@ -83,8 +73,13 @@ function ButtonsSection() {
         ))}
       </Row>
       <Row label="states">
-        <Button icon={<Plus size={16} strokeWidth={2.5} />}>Icon left</Button>
-        <Button icon={<ChevronRight size={16} strokeWidth={2.5} />} iconPosition="right">
+        <Button icon={<Icon icon="solar:add-circle-bold" width={16} height={16} />}>
+          Icon left
+        </Button>
+        <Button
+          icon={<Icon icon="solar:alt-arrow-right-bold" width={16} height={16} />}
+          iconPosition="right"
+        >
           Icon right
         </Button>
         <Button loading>Loading</Button>
@@ -108,16 +103,42 @@ function IconButtonsSection() {
               variant={variant}
               size={size}
               label={`${variant} ${size}`}
-              icon={<Settings2 size={size === "xs" ? 16 : 20} strokeWidth={2.25} />}
+              icon={
+                <Icon
+                  icon="solar:settings-minimalistic-bold"
+                  width={size === "xs" ? 16 : 20}
+                  height={size === "xs" ? 16 : 20}
+                />
+              }
             />
           ))}
-          <IconButton variant={variant} label="active" active icon={<Box size={16} />} />
-          <IconButton variant={variant} tone="danger" label="danger" icon={<Trash2 size={16} />} />
+          <IconButton
+            variant={variant}
+            label="active"
+            active
+            icon={<Icon icon="solar:box-bold" width={16} height={16} />}
+          />
+          <IconButton
+            variant={variant}
+            tone="danger"
+            label="danger"
+            icon={<Icon icon="solar:trash-bin-trash-bold" width={16} height={16} />}
+          />
         </Row>
       ))}
       <Row label="badge">
-        <IconButton variant="default" label="badge" badge={3} icon={<Bell size={16} />} />
-        <IconButton variant="default" label="badge 99+" badge={120} icon={<Bell size={16} />} />
+        <IconButton
+          variant="default"
+          label="badge"
+          badge={3}
+          icon={<Icon icon="solar:bell-bold" width={16} height={16} />}
+        />
+        <IconButton
+          variant="default"
+          label="badge 99+"
+          badge={120}
+          icon={<Icon icon="solar:bell-bold" width={16} height={16} />}
+        />
       </Row>
     </Section>
   );
@@ -126,9 +147,18 @@ function IconButtonsSection() {
 function SplitButtonsSection() {
   const menu = (
     <>
-      <DropdownMenuItem icon={<Play size={14} />}>Menu item</DropdownMenuItem>
-      <DropdownMenuItem icon={<Download size={14} />}>Another item</DropdownMenuItem>
-      <DropdownMenuItem icon={<Trash2 size={14} />} destructive>
+      <DropdownMenuItem icon={<Icon icon="solar:play-bold" width={14} height={14} />}>
+        Menu item
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        icon={<Icon icon="solar:download-minimalistic-bold" width={14} height={14} />}
+      >
+        Another item
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        icon={<Icon icon="solar:trash-bin-trash-bold" width={14} height={14} />}
+        destructive
+      >
         Destructive item
       </DropdownMenuItem>
     </>
@@ -243,7 +273,7 @@ function OverlaysSection() {
           }}
           title={`Modal ${modal.size}`}
           description="Optional description line"
-          header={<Box size={22} strokeWidth={2} />}
+          header={<Icon icon="solar:box-bold" width={22} height={22} />}
           size={modal.size}
           raised={modal.raised}
           footer={
@@ -393,14 +423,18 @@ function FeedbackSection() {
       <div className="grid grid-cols-2 gap-4">
         <Card variant="flat">
           <EmptyState
-            icon={<Inbox />}
+            icon={<Icon icon="solar:inbox-bold" width={24} height={24} />}
             title="Empty state"
             description="Explains why nothing is here and what to do next."
             action={<Button variant="3d">Next step</Button>}
           />
         </Card>
         <Card variant="flat" className="flex flex-col gap-3 p-4">
-          <EmptyState compact icon={<Inbox />} title="Compact empty state" />
+          <EmptyState
+            compact
+            icon={<Icon icon="solar:inbox-bold" width={24} height={24} />}
+            title="Compact empty state"
+          />
           <div className="flex gap-3">
             <Skeleton className="size-14 shrink-0" />
             <div className="flex flex-1 flex-col gap-2">

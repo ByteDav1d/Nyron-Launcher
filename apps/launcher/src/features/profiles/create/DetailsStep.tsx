@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -114,7 +114,12 @@ export function DetailsStep({
         <div className="flex justify-between text-small text-text-3">
           <span>{mb(bounds.min)}</span>
           <span className="flex items-center gap-1">
-            <Star size={12} strokeWidth={1.75} className="fill-warning text-warning" />
+            <Icon
+              icon="solar:star-bold"
+              width={12}
+              height={12}
+              className="fill-warning text-warning"
+            />
             {mb(bounds.recommended)}
           </span>
           <span>{mb(bounds.max)}</span>

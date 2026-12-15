@@ -1,4 +1,4 @@
-import { ChevronRight, Globe, Smartphone } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -32,7 +32,11 @@ export function LoginDialog() {
     >
       <div className="flex flex-col gap-2">
         <Gated feature="accounts">
-          <Button size="md" className="w-full" icon={<Globe size={18} strokeWidth={1.75} />}>
+          <Button
+            size="md"
+            className="w-full"
+            icon={<Icon icon="solar:global-bold" width={18} height={18} />}
+          >
             {t("auth:browser")}
           </Button>
         </Gated>
@@ -40,7 +44,7 @@ export function LoginDialog() {
           <Button
             tone="neutral"
             className="w-full"
-            icon={<Smartphone size={16} strokeWidth={1.75} />}
+            icon={<Icon icon="solar:smartphone-bold" width={16} height={16} />}
           >
             {t("auth:deviceCode")}
           </Button>
@@ -58,7 +62,9 @@ export function LoginDialog() {
       >
         {STEPS.map((step, index) => (
           <Fragment key={step}>
-            {index > 0 && <ChevronRight aria-hidden="true" size={14} strokeWidth={1.75} />}
+            {index > 0 && (
+              <Icon icon="solar:alt-arrow-right-bold" aria-hidden="true" width={14} height={14} />
+            )}
             <li className="text-label">{t(`auth:steps.${step}`)}</li>
           </Fragment>
         ))}

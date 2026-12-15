@@ -45,7 +45,8 @@
     "signIn": "Anmelden",
     "instancesNone": "Keine Instanzen",
     "instancesRunning_one": "{{count}} Instanz läuft",
-    "instancesRunning_other": "{{count}} Instanzen laufen"
+    "instancesRunning_other": "{{count}} Instanzen laufen",
+    "addAccount": "Konto hinzufügen"
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -61,7 +62,7 @@
     "about": "Über Nyron Client",
     "play": "Spielen",
     "profiles": "Profile",
-    "content": "Inhalte",
+    "content": "Mods",
     "skins": "Skins",
     "capes": "Capes",
     "settings": "Einstellungen",
@@ -83,5 +84,16 @@
     "title": "{{service}} ist nicht eingerichtet",
     "dev": "Trage {{variable}} in die .env-Datei ein und starte den Launcher neu.",
     "release": "{{service}} ist in diesem Build nicht verfügbar."
+  },
+  "railWidgets": {
+    "previous": "Vorheriges Widget",
+    "next": "Nächstes Widget",
+    "noProfile": "Noch kein Profil gespielt",
+    "continue": "Weiterspielen",
+    "clock": "Uhr",
+    "notes": "Notizen",
+    "notesPlaceholder": "Koordinaten, Seeds, To-dos...",
+    "calculator": "Rechner",
+    "stacks": "{{stacks}} Stacks + {{rest}} · {{shulkers}} Shulker-Kisten"
   }
 }

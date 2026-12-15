@@ -1,14 +1,15 @@
-import { LoaderCircle } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 
 import { cn } from "@/lib/cn";
 
 export function Spinner({ size = 18, className }: { size?: number; className?: string }) {
   return (
-    <LoaderCircle
+    <Icon
+      icon="svg-spinners:ring-resize"
       aria-hidden="true"
-      size={size}
-      strokeWidth={1.75}
-      className={cn("animate-spin-nyr text-primary", className)}
+      width={size}
+      height={size}
+      className={cn(" text-primary", className)}
     />
   );
 }

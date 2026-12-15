@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
@@ -90,7 +90,7 @@ export function TagBadge({
           onClick={onRemove}
           className="-mr-1 ml-0.5 grid size-4 place-items-center rounded-sm text-current opacity-70 transition-opacity duration-(--nyr-dur-hover) hover:opacity-100"
         >
-          <X size={12} strokeWidth={3} />
+          <Icon icon="solar:close-circle-bold" width={12} height={12} />
         </button>
       )}
     </span>
