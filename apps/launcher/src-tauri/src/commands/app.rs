@@ -24,6 +24,8 @@ pub struct AppInfo {
     pub logs_dir: String,
     /// Whether a contact for the HTTP User-Agent was configured at build time.
     pub user_agent_contact_configured: bool,
+    /// Whether this build has a Microsoft client id (`NYRON_MSA_CLIENT_ID`), i.e. can sign in.
+    pub sign_in_configured: bool,
 }
 
 #[tauri::command]
@@ -42,6 +44,7 @@ pub fn app_info(app: AppHandle, state: State<'_, AppState>) -> AppInfo {
         data_dir: state.dirs.root().display().to_string(),
         logs_dir: state.dirs.logs_dir().display().to_string(),
         user_agent_contact_configured: !env!("NYRON_CONTACT").trim().is_empty(),
+        sign_in_configured: state.auth.is_some(),
     }
 }
 

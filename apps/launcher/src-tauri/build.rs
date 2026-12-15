@@ -13,6 +13,13 @@ const FORWARDED: &[&str] = &["NYRON_CONTACT", "NYRON_MSA_CLIENT_ID"];
 /// App commands callable from the frontend. Each gets an `allow-<name>` permission that
 /// `capabilities/default.json` must grant explicitly.
 const COMMANDS: &[&str] = &[
+    "account_login_cancel",
+    "account_login_finish",
+    "account_login_start",
+    "account_remove",
+    "account_set_active",
+    "account_skin_texture",
+    "accounts_list",
     "app_info",
     "content_categories",
     "content_search",

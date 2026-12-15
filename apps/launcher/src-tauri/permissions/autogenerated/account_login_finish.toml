@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-account-login-finish"
+description = "Enables the account_login_finish command without any pre-configured scope."
+commands.allow = ["account_login_finish"]
+
+[[permission]]
+identifier = "deny-account-login-finish"
+description = "Denies the account_login_finish command without any pre-configured scope."
+commands.deny = ["account_login_finish"]

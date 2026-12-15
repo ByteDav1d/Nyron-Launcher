@@ -137,6 +137,7 @@ pub fn run() {
                 contact_configured,
                 log_guard,
             ));
+            tauri::async_runtime::spawn(commands::accounts::refresh_all(app.handle().clone()));
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -152,6 +153,13 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            commands::accounts::account_login_cancel,
+            commands::accounts::account_login_finish,
+            commands::accounts::account_login_start,
+            commands::accounts::account_remove,
+            commands::accounts::account_set_active,
+            commands::accounts::account_skin_texture,
+            commands::accounts::accounts_list,
             commands::app::app_info,
             commands::content::content_categories,
             commands::content::content_search,

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-account-skin-texture"
+description = "Enables the account_skin_texture command without any pre-configured scope."
+commands.allow = ["account_skin_texture"]
+
+[[permission]]
+identifier = "deny-account-skin-texture"
+description = "Denies the account_skin_texture command without any pre-configured scope."
+commands.deny = ["account_skin_texture"]

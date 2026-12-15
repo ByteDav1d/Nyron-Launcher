@@ -7,6 +7,7 @@ members = [
     "crates/nyron-profiles",
     "crates/nyron-loaders",
     "crates/nyron-java",
+    "crates/nyron-auth",
     "crates/nyron-cli",
     "apps/launcher/src-tauri",
 ]
@@ -26,13 +27,14 @@ nyron-content = { path = "crates/nyron-content" }
 nyron-profiles = { path = "crates/nyron-profiles" }
 nyron-loaders = { path = "crates/nyron-loaders" }
 nyron-java = { path = "crates/nyron-java" }
+nyron-auth = { path = "crates/nyron-auth" }
 
 # async
 tokio = { version = "1", features = ["rt-multi-thread", "fs", "sync", "time", "macros", "process", "io-util"] }
 tokio-util = { version = "0.7", features = ["rt"] }
 
 # http
-reqwest = { version = "0.13", default-features = false, features = ["rustls", "charset", "http2", "system-proxy", "json", "query", "stream", "gzip"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "charset", "http2", "system-proxy", "json", "query", "form", "stream", "gzip"] }
 
 # serialization
 serde = { version = "1", features = ["derive"] }

@@ -10,6 +10,10 @@ import { createSilhouetteTexture } from "./silhouetteTexture";
 export interface SkinViewer3DProps {
   /** Skin texture URL; `null` shows the neutral silhouette. */
   skinUrl: string | null;
+  /** Arm model of the skin; `null` detects it from the texture. */
+  slim?: boolean | null;
+  /** Cape texture URL; `null` shows none. */
+  capeUrl?: string | null;
   width: number;
   height: number;
   label: string;
@@ -30,6 +34,8 @@ const NAME_TAG_FONT = '48px "Nyron Minecraft"';
  */
 export function SkinViewer3D({
   skinUrl,
+  slim = null,
+  capeUrl = null,
   width,
   height,
   label,
@@ -74,9 +80,17 @@ export function SkinViewer3D({
     if (skinUrl === null) {
       viewer.loadSkin(createSilhouetteTexture(), { model: "default" });
     } else {
-      void viewer.loadSkin(skinUrl, { model: "auto-detect" });
+      const model = slim === null ? "auto-detect" : slim ? "slim" : "default";
+      void viewer.loadSkin(skinUrl, { model });
     }
-  }, [skinUrl, width, height, zoom]);
+  }, [skinUrl, slim, width, height, zoom]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    if (capeUrl === null) viewer.loadCape(null);
+    else void viewer.loadCape(capeUrl);
+  }, [capeUrl, width, height, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;

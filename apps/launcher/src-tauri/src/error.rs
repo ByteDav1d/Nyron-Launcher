@@ -28,6 +28,34 @@ pub enum ErrorCode {
     NotConfigured,
     /// The requested item (profile, group, file) does not exist (anymore).
     NotFound,
+    /// The user cancelled a running operation.
+    Cancelled,
+    /// Mojang has not approved this build's Azure app for the Minecraft API yet.
+    NotApproved,
+    /// The user declined the sign-in at Microsoft.
+    SignInDeclined,
+    /// The sign-in code expired before it was used.
+    SignInExpired,
+    /// Microsoft, Xbox or Minecraft refused the sign-in for another reason (`details`).
+    SignInFailed,
+    /// The stored sign-in is no longer valid; the user has to sign in again.
+    ReauthRequired,
+    /// The account does not own Minecraft: Java Edition.
+    NotOwned,
+    /// The account has no Minecraft: Java Edition profile yet.
+    NoMinecraftProfile,
+    /// XSTS 2148916227.
+    XboxBanned,
+    /// XSTS 2148916233.
+    XboxNoProfile,
+    /// XSTS 2148916235.
+    XboxCountryUnavailable,
+    /// XSTS 2148916236 / 2148916237.
+    XboxAgeVerification,
+    /// XSTS 2148916238.
+    XboxChildAccount,
+    /// A service rate-limited us; `details` holds the seconds to wait when known.
+    RateLimited,
 }
 
 /// Serializable error returned by every command.
@@ -136,9 +164,96 @@ impl From<nyron_loaders::LoaderError> for AppError {
     }
 }
 
+impl From<nyron_auth::AuthError> for AppError {
+    fn from(err: nyron_auth::AuthError) -> Self {
+        use nyron_auth::{AuthError, XboxError};
+        let message = err.to_string();
+        match err {
+            AuthError::Core(core) => core.into(),
+            AuthError::NotConfigured => Self::new(ErrorCode::NotConfigured, message),
+            AuthError::Cancelled => Self::new(ErrorCode::Cancelled, message),
+            AuthError::Declined => Self::new(ErrorCode::SignInDeclined, message),
+            AuthError::CodeExpired => Self::new(ErrorCode::SignInExpired, message),
+            AuthError::ReauthRequired => Self::new(ErrorCode::ReauthRequired, message),
+            AuthError::NotApproved => Self::new(ErrorCode::NotApproved, message),
+            AuthError::NotOwned => Self::new(ErrorCode::NotOwned, message),
+            AuthError::NoProfile => Self::new(ErrorCode::NoMinecraftProfile, message),
+            AuthError::Xbox(xbox) => match xbox {
+                XboxError::Banned => Self::new(ErrorCode::XboxBanned, message),
+                XboxError::NoXboxProfile => Self::new(ErrorCode::XboxNoProfile, message),
+                XboxError::CountryUnavailable => {
+                    Self::new(ErrorCode::XboxCountryUnavailable, message)
+                }
+                XboxError::AgeVerification => Self::new(ErrorCode::XboxAgeVerification, message),
+                XboxError::ChildAccount => Self::new(ErrorCode::XboxChildAccount, message),
+                // Already retried once by the chain; another attempt may still work.
+                XboxError::ExpiredToken => Self::new(ErrorCode::SignInFailed, message).retryable(),
+                XboxError::Other(code) => {
+                    Self::new(ErrorCode::SignInFailed, message).with_details(format!("XErr {code}"))
+                }
+            },
+            AuthError::RateLimited { retry_after, .. } => {
+                let error = Self::new(ErrorCode::RateLimited, message).retryable();
+                match retry_after {
+                    Some(seconds) => error.with_details(seconds.to_string()),
+                    None => error,
+                }
+            }
+            AuthError::Microsoft(code) => {
+                Self::new(ErrorCode::SignInFailed, message).with_details(code)
+            }
+            AuthError::Unexpected { status, .. } => {
+                let error = Self::new(ErrorCode::SignInFailed, message)
+                    .with_details(format!("HTTP {status}"));
+                if status >= 500 {
+                    error.retryable()
+                } else {
+                    error
+                }
+            }
+            AuthError::InvalidResponse { .. } => {
+                Self::new(ErrorCode::SignInFailed, message).retryable()
+            }
+            AuthError::UnknownAccount => Self::new(ErrorCode::NotFound, message),
+            AuthError::StorageUnavailable | AuthError::SecretStore(_) => {
+                Self::new(ErrorCode::Io, message)
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn auth_errors_map_to_codes() {
+        use nyron_auth::{AuthError, XboxError};
+        let cases = [
+            (AuthError::NotApproved, ErrorCode::NotApproved),
+            (AuthError::NotOwned, ErrorCode::NotOwned),
+            (AuthError::NoProfile, ErrorCode::NoMinecraftProfile),
+            (AuthError::ReauthRequired, ErrorCode::ReauthRequired),
+            (
+                AuthError::Xbox(XboxError::ChildAccount),
+                ErrorCode::XboxChildAccount,
+            ),
+            (
+                AuthError::Microsoft("x".to_owned()),
+                ErrorCode::SignInFailed,
+            ),
+        ];
+        for (err, code) in cases {
+            assert_eq!(AppError::from(err).code, code);
+        }
+        let limited = AppError::from(AuthError::RateLimited {
+            service: "Xbox Live",
+            retry_after: Some(30),
+        });
+        assert_eq!(limited.code, ErrorCode::RateLimited);
+        assert_eq!(limited.details.as_deref(), Some("30"));
+        assert!(limited.retryable);
+    }
 
     #[test]
     fn core_errors_map_to_codes() {

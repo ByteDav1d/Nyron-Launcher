@@ -7,7 +7,9 @@ interface UiState {
   motion: Motion;
   setMotion: (motion: Motion) => void;
   loginOpen: boolean;
-  setLoginOpen: (open: boolean) => void;
+  /** Name of the account whose sign-in expired, when the dialog was opened to renew it. */
+  loginReauthName: string | null;
+  setLoginOpen: (open: boolean, reauthName?: string | null) => void;
 }
 
 /** Small client-only UI state. Server/IPC state belongs in TanStack Query. */
@@ -17,7 +19,8 @@ export const useUiStore = create<UiState>((set) => ({
     set({ motion });
   },
   loginOpen: false,
-  setLoginOpen: (loginOpen) => {
-    set({ loginOpen });
+  loginReauthName: null,
+  setLoginOpen: (loginOpen, reauthName = null) => {
+    set({ loginOpen, loginReauthName: loginOpen ? reauthName : null });
   },
 }));

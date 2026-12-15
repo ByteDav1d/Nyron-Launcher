@@ -114,5 +114,15 @@
       "skip": "Ohne Account fortfahren",
       "footnote": "Ohne Account kannst du Profile und Mods anschauen, aber das Spiel nicht starten."
     }
+  },
+  "accounts": {
+    "title": "Konten",
+    "add": "Konto hinzufügen",
+    "active": "Aktiv",
+    "reauthRequired": "Anmeldung erforderlich",
+    "signOut": "Abmelden",
+    "signOutNamed": "{{name}} abmelden",
+    "signOutTitle": "{{name}} abmelden?",
+    "signOutDescription": "Das Konto und seine Anmeldedaten werden von diesem PC entfernt. Profile und Welten bleiben erhalten; du kannst dich jederzeit wieder anmelden."
   }
 }

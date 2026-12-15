@@ -1,8 +1,10 @@
 # Status
 
-**Aktuelle Phase:** UI-Klon der Referenz auf Branch `phase/ui-clone` (ADR 0009) · alle Seiten, Einstellungs-Dialog, Willkommens-Bildschirm und Profil-Assistent umgesetzt, vom Nutzer freigegeben (15.12.2026).
+**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Gerätecode-Anmeldung, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; echte Anmeldung wartet auf die Freigabe der Azure-App durch Mojang.
 
 ## Was funktioniert
+- Microsoft-Anmeldung per Gerätecode bis zum Xbox-/XSTS-Schritt; der Minecraft-Schritt antwortet bis zur
+  Mojang-Freigabe mit 403 und der Dialog sagt das. Konten werden verschlüsselt (DPAPI) gespeichert.
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
 - Spielen-Seite mit Gitter, neutraler Silhouette, Login-Dialog („Noch nicht verfügbar (Phase 1)“, nur Dev).
 - Einstellungen Allgemein/Speicher/Erweitert/Über, DE/EN, Persistenz in `settings.json`.
@@ -224,3 +226,32 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - GitHub-Repository verbunden; der Erst-Upload über die Weboberfläche (enthielt `.env`, nur mit Client-ID)
   wurde per Force-Push durch den vollständigen Verlauf ersetzt. README um englische Beschreibung ergänzt.
 - Erster CI-Lauf auf GitHub gestartet; Ergebnis beim nächsten Mal prüfen.
+
+### 15.12.2026 – Session 6 (Phase 1: Microsoft-Anmeldung)
+- Fortgesetzt an der Stelle, an der die vorige Session wegen des Nutzungslimits stoppte (unfertiges
+  `crates/nyron-auth`: Fehler, Modell, `SecretString`/DPAPI).
+- Gemacht: `nyron-auth` fertig – Gerätecode-Ablauf mit Abbruch, `slow_down`, Ablaufzeit; Refresh mit
+  Rotation; Xbox → XSTS (XErr 2148916262 einmal neu) → `login_with_xbox` (403 = nicht freigegeben) →
+  Besitz → Profil; `refresh_account` (nur Profil neu laden, solange der Token ≥ 2 h gilt);
+  `AccountStore` (`accounts.json` + `secrets/accounts.bin` mit DPAPI, atomar, nie still löschen).
+  Endpunkte gegen Microsoft Learn und minecraft.wiki geprüft, Gerätecode-Anfrage live mit der echten
+  Client-ID erfolgreich (`docs/integrations/microsoft-auth.md`, ADR 0010).
+- Tauri: Commands `accounts_list`, `account_login_start/finish/cancel`, `account_set_active`,
+  `account_remove`, `account_skin_texture` (Texturen nur von `textures.minecraft.net`, Cache
+  `cache/textures`), Event `accounts://login-step`, 14 neue Fehlercodes, stiller Refresh beim Start,
+  `AppInfo.sign_in_configured`. Feature `accounts` an, neues Flag `browser_sign_in` (aus).
+- Oberfläche: Login-Dialog (Code mit Kopieren, Link aus der Antwort, Countdown, Schritte, Fehler mit
+  Erklärung + Link + „Erneut versuchen“ nur wo sinnvoll), Kontomenü in der Titelleiste (Kopf lokal aus
+  der Skin-Textur gerendert, wechseln, hinzufügen, abmelden mit Bestätigung), Einstellungen → Konten,
+  Spielen-Seite mit echtem Namen, Skin und Cape, Start-Knopf mit echtem Anmeldestatus („Starten“ bleibt
+  bis Phase 2 gesperrt), Willkommen verschwindet bei angemeldetem Konto, Skins/Capes zeigen angemeldet
+  „Phase 5“.
+- Geprüft: alle Gates grün (Rust-Tests inkl. 16 `wiremock`-Tests aller Fehlerpfade und DPAPI-Roundtrip,
+  Vitest), `cargo deny` grün, Verbotene-Begriffe-Suche ohne neue Treffer. Dialog im Browser-Pane mit
+  simulierten Backend-Antworten angesehen (Start, Code, Abbrechen, „nicht freigeschaltet“); dabei
+  Umbruch des Codes behoben.
+- Nicht geprüft: echte Anmeldung bis zum Ende (braucht Mojang-Freigabe), Darstellung im echten
+  Tauri-Fenster, Kopf/Skin mit echter Textur.
+- Offen: Browser-Anmeldung (PKCE), Token-Erneuerung vor dem Spielstart (Phase 2), Benachrichtigung bei
+  „Anmeldung erforderlich“ (Phase 6). `apps/launcher/src-tauri/src/commands/play.rs` ist eingecheckt,
+  aber nicht eingebunden und nutzt `ErrorCode::NotSignedIn`, den es nicht gibt.

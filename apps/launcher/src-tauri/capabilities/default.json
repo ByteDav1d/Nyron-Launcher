@@ -45,6 +45,13 @@
     "allow-profile-worlds",
     "allow-profiles-list",
     "dialog:allow-open",
-    "allow-loader-versions"
+    "allow-loader-versions",
+    "allow-accounts-list",
+    "allow-account-login-start",
+    "allow-account-login-finish",
+    "allow-account-login-cancel",
+    "allow-account-set-active",
+    "allow-account-remove",
+    "allow-account-skin-texture"
   ]
 }

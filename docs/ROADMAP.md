@@ -58,11 +58,16 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Freigabe durch den Nutzer (15.12.2026)
 - [ ] Eigene Prüfung im Tauri-Fenster bei 1100 × 700
 
-## Phase 1 – Konten
-- [ ] Microsoft-Anmeldung (Auth-Code + PKCE, Device-Code-Fallback), Kette bis Profil, Besitzprüfung
-- [ ] DPAPI-Speicherung, Refresh mit Rotation, Mehrfachkonten, Kontomenü, Konto entfernen
-- [ ] Alle Fehlerfälle aus 10.1.4 mit Meldungen; `wiremock`-Tests aller Fehlerpfade
-- [ ] Spielen-Seite eingeloggt: echter Name, 3D-Skin + Cape, Kopf in der Titelleiste
+## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: in Arbeit, wartet auf Mojang-Freigabe
+- [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)
+- [ ] Browser-Anmeldung (Auth-Code + PKCE, Loopback) – Flag `browser_sign_in`, braucht zusätzlich die
+      Umleitungs-URI `http://localhost` in Azure
+- [x] DPAPI-Speicherung (ADR 0010), Refresh mit Rotation, stiller Refresh beim Start, Mehrfachkonten,
+      Kontomenü, Konto entfernen, Einstellungen → Konten
+- [x] Alle Fehlerfälle aus 10.1.4 mit Meldungen und Aktionen; `wiremock`-Tests aller Fehlerpfade
+- [x] Spielen-Seite eingeloggt: echter Name, 3D-Skin + Cape, Kopf in der Titelleiste (lokal gerendert,
+      Texturen gecacht)
+- [ ] Token-Erneuerung vor dem Spielstart (Funktion `refresh_account` fertig, Anbindung mit Phase 2)
 - [ ] Abnahme: echtes Konto (nach Azure-Freigabe), Neustart behält Anmeldung, keine Tokens im Klartext
 
 ## Phase 2 – Profile und Vanilla-Spielstart

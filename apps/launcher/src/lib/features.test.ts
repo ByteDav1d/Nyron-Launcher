@@ -5,11 +5,11 @@ import { FEATURES, type FeatureKey } from "./ipc/bindings";
 
 describe("feature flags", () => {
   it("shows unfinished features disabled in development builds", () => {
-    expect(featureVisibility("accounts", true)).toBe("disabled");
+    expect(featureVisibility("skins", true)).toBe("disabled");
   });
 
   it("hides unfinished features in release builds", () => {
-    expect(featureVisibility("accounts", false)).toBe("hidden");
+    expect(featureVisibility("skins", false)).toBe("hidden");
   });
 
   it("treats enabled features the same in every build", () => {
@@ -27,6 +27,6 @@ describe("feature flags", () => {
     const enabled = Object.entries(FEATURES)
       .filter(([, flag]) => flag.enabled)
       .map(([key]) => key as FeatureKey);
-    expect(enabled.sort()).toEqual(["profiles", "tray"]);
+    expect(enabled.sort()).toEqual(["accounts", "profiles", "tray"]);
   });
 });

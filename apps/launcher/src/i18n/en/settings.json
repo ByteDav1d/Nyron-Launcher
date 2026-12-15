@@ -28,7 +28,8 @@
     "devKit": "Component gallery",
     "about": "About",
     "legal": "Legal notice",
-    "licenses": "Open-source components"
+    "licenses": "Open-source components",
+    "accountList": "Microsoft accounts"
   },
   "general": {
     "language": {
@@ -163,5 +164,12 @@
     "privacy": "Nyron Client does not send usage data without your explicit consent (no telemetry).",
     "licensesTitle": "Open-source components",
     "licensesDescription": "Among others, Nyron Client is built on these open-source projects:"
+  },
+  "accounts": {
+    "empty": "No account signed in yet.",
+    "use": "Use",
+    "signInAgain": "Sign in again",
+    "signOutAll": "Sign out all accounts",
+    "signOutAllTitle": "Sign out all accounts?"
   }
 }

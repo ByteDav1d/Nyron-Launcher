@@ -12,8 +12,10 @@ use serde::Serialize;
 pub mod names {
     /// Payload: `TaskInfo`.
     pub const TASK_UPDATED: &str = "task://updated";
-    /// Payload: list of accounts (never tokens).
+    /// Payload: `AccountsSnapshot` (never tokens).
     pub const ACCOUNTS_CHANGED: &str = "accounts://changed";
+    /// Payload: `LoginStep` of the running sign-in.
+    pub const ACCOUNTS_LOGIN_STEP: &str = "accounts://login-step";
     /// Payload: `{ profile_id }`.
     pub const PROFILES_CHANGED: &str = "profiles://changed";
     /// Payload: list of running instances.
@@ -31,6 +33,7 @@ pub mod names {
     pub const ALL: &[(&str, &str)] = &[
         ("TASK_UPDATED", TASK_UPDATED),
         ("ACCOUNTS_CHANGED", ACCOUNTS_CHANGED),
+        ("ACCOUNTS_LOGIN_STEP", ACCOUNTS_LOGIN_STEP),
         ("PROFILES_CHANGED", PROFILES_CHANGED),
         ("INSTANCES_CHANGED", INSTANCES_CHANGED),
         ("INSTANCE_LOG", INSTANCE_LOG),

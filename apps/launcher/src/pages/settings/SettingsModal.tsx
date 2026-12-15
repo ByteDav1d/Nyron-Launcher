@@ -22,6 +22,7 @@ import { featurePhase, featureVisibility } from "@/lib/features";
 import { cn } from "@/lib/cn";
 
 import { AboutTab } from "./AboutTab";
+import { AccountsTab } from "./AccountsTab";
 import { AdvancedTab } from "./AdvancedTab";
 import { AppearanceTab } from "./AppearanceTab";
 import { GeneralTab } from "./GeneralTab";
@@ -151,6 +152,7 @@ function SettingsBody({ initialTab }: { initialTab: SettingsTabId }) {
 
   const renderTab = (id: SettingsTabId): ReactNode => {
     if (id === "storage") return <StorageTab />;
+    if (id === "accounts") return <AccountsTab />;
     if (id === "advanced") return <AdvancedTab />;
     if (id === "about") return <AboutTab />;
     if (settings.error) {

@@ -9,7 +9,7 @@ describe("Gated", () => {
   it("disables an unfinished feature in development builds", () => {
     render(
       <TooltipProvider>
-        <Gated feature="accounts">
+        <Gated feature="skins">
           <button type="button">Sign in</button>
         </Gated>
       </TooltipProvider>,

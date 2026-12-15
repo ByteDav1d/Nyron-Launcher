@@ -7,7 +7,7 @@ Geplante Dateien (werden mit der jeweiligen Phase angelegt):
 
 | Datei | Phase |
 |---|---|
-| `microsoft-auth.md`, `minecraft-services.md` | 1 |
+| `microsoft-auth.md` (inkl. Minecraft-Dienste) | 1 – angelegt |
 | `mojang-meta.md`, `java-runtime.md` | 2 |
 | `fabric.md`, `quilt.md` | 3 |
 | `modrinth.md` | 4 |

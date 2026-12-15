@@ -3,12 +3,14 @@
  * Adapted from the NoRisk Client launcher (src/components/tabs/PlayTab.tsx,
  * launcher/PlayerActionsDisplay.tsx and launcher/PlayerRig.tsx, GPL-3.0,
  * https://github.com/NoRiskClient/noriskclient-launcher). Signed out, the model is the neutral
- * silhouette (no Mojang skin) and the name tag asks to sign in.
+ * silhouette (no Mojang skin) and the name tag asks to sign in; signed in, it wears the
+ * account's own skin and cape under its real name.
  */
 import { useTranslation } from "react-i18next";
 
 import { RailPanel } from "@/components/layout/Rail";
 import { SkinViewer3D } from "@/components/minecraft/SkinViewer3D";
+import { activeSkin, useActiveAccount, useTextureUrl } from "@/features/accounts/queries";
 import { PlayButton } from "@/features/launch/PlayButton";
 import { PlayAside } from "@/pages/play/PlayAside";
 
@@ -20,14 +22,21 @@ const RIG_SHADOW = "drop-shadow(5px 10px 5px rgba(0,0,0,0.75))";
 
 function PlayerRig() {
   const { t } = useTranslation("play");
+  const account = useActiveAccount();
+  const skin = activeSkin(account);
+  const cape = account?.capes.find((c) => c.active) ?? null;
+  const { data: skinUrl } = useTextureUrl(skin?.url ?? null);
+  const { data: capeUrl } = useTextureUrl(cape?.url ?? null);
   return (
     <div className="relative shrink-0" style={{ width: RIG_WIDTH, height: RIG_HEIGHT }}>
       <SkinViewer3D
-        skinUrl={null}
+        skinUrl={account === null ? null : (skinUrl ?? null)}
+        slim={skin === null ? null : skin.variant === "slim"}
+        capeUrl={account === null ? null : (capeUrl ?? null)}
         width={CANVAS_WIDTH}
         height={CANVAS_HEIGHT}
         zoom={0.74}
-        nameTag={t("nameTagSignedOut")}
+        nameTag={account?.name ?? t("nameTagSignedOut")}
         label={t("modelLabel")}
         style={{
           position: "absolute",

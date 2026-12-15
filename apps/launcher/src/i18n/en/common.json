@@ -114,5 +114,15 @@
       "skip": "Continue without an account",
       "footnote": "Without an account you can browse profiles and mods, but not launch the game."
     }
+  },
+  "accounts": {
+    "title": "Accounts",
+    "add": "Add account",
+    "active": "Active",
+    "reauthRequired": "Sign-in required",
+    "signOut": "Sign out",
+    "signOutNamed": "Sign out {{name}}",
+    "signOutTitle": "Sign out {{name}}?",
+    "signOutDescription": "The account and its sign-in data are removed from this PC. Profiles and worlds stay; you can sign in again at any time."
   }
 }

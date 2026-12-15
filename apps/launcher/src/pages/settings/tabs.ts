@@ -24,7 +24,8 @@ export type SettingsSectionId =
   | "devKit"
   | "about"
   | "legal"
-  | "licenses";
+  | "licenses"
+  | "accountList";
 
 export interface SettingsTabDef {
   id: SettingsTabId;
@@ -44,7 +45,12 @@ export const SETTINGS_TABS: readonly SettingsTabDef[] = [
   },
   { id: "appearance", icon: "solar:palette-bold", sections: ["background", "customBackground"] },
   { id: "game", icon: "solar:gamepad-bold", feature: "game_defaults", sections: [] },
-  { id: "accounts", icon: "solar:user-circle-bold", feature: "accounts", sections: [] },
+  {
+    id: "accounts",
+    icon: "solar:user-circle-bold",
+    feature: "accounts",
+    sections: ["accountList"],
+  },
   {
     id: "downloads",
     icon: "solar:download-minimalistic-bold",
@@ -65,6 +71,7 @@ export const SETTINGS_TABS: readonly SettingsTabDef[] = [
 export const SEARCHABLE_TABS: readonly SettingsTabId[] = [
   "general",
   "appearance",
+  "accounts",
   "storage",
   "advanced",
 ];

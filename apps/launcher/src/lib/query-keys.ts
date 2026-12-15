@@ -4,6 +4,8 @@ import type { ContentKind, ContentSearchRequest, LoaderKind, LogKind } from "./i
 export const queryKeys = {
   appInfo: ["app", "info"] as const,
   appVersion: ["app", "version"] as const,
+  accounts: ["accounts"] as const,
+  skinTexture: (url: string) => ["accounts", "texture", url] as const,
   settings: ["settings"] as const,
   backgroundPath: (file: string | null) => ["settings", "background", file] as const,
   systemInfo: ["system", "info"] as const,

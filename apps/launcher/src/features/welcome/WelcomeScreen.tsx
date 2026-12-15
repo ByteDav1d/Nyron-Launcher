@@ -13,6 +13,7 @@ import { WindowControls } from "@/components/layout/WindowControls";
 import { Icon } from "@/components/ui/Icon";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useThemeStore } from "@/features/theme/theme-store";
+import { useAccounts } from "@/features/accounts/queries";
 import { useUiStore } from "@/features/ui/ui-store";
 import { featurePhase, featureVisibility, isFeatureEnabled } from "@/lib/features";
 
@@ -49,7 +50,9 @@ const KEYFRAMES = `
 export function WelcomeScreen() {
   const dismissed = useWelcomeStore((state) => state.dismissed);
   const loginOpen = useUiStore((state) => state.loginOpen);
-  if (dismissed || loginOpen || featureVisibility("accounts") === "hidden") return null;
+  const { data: accounts } = useAccounts();
+  const signedIn = (accounts?.accounts.length ?? 0) > 0;
+  if (dismissed || loginOpen || signedIn || featureVisibility("accounts") === "hidden") return null;
   return <WelcomeOverlay />;
 }
 

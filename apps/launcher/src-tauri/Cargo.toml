@@ -21,6 +21,7 @@ tauri-build.workspace = true
 
 [dependencies]
 nyron-content.workspace = true
+nyron-auth = { workspace = true, features = ["ts"] }
 nyron-core = { workspace = true, features = ["ts"] }
 nyron-game.workspace = true
 nyron-loaders = { workspace = true, features = ["ts"] }
@@ -37,6 +38,7 @@ tauri-plugin-single-instance.workspace = true
 tauri-plugin-window-state.workspace = true
 time.workspace = true
 tokio.workspace = true
+tokio-util.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
 uuid.workspace = true

@@ -6,7 +6,7 @@
  * https://github.com/NoRiskClient/noriskclient-launcher). Only features Nyron really has are
  * shown; friends, socials and the server statistic are left out.
  */
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -15,13 +15,11 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
 import { Popover } from "@/components/ui/Popover";
-import { Tooltip } from "@/components/ui/Tooltip";
+import { AccountMenu } from "@/features/accounts/AccountMenu";
 import { useAppVersion } from "@/features/app/queries";
 import { useThemeStore } from "@/features/theme/theme-store";
-import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
 import { hexToRgb } from "@/lib/color";
-import { featurePhase, featureVisibility } from "@/lib/features";
 import { EASE_POWER3_OUT, playEntrance } from "@/lib/motion";
 
 import { WindowControls } from "./WindowControls";
@@ -57,52 +55,6 @@ function HistoryButton({
 
 const HEADER_ICON = "relative p-2 text-white/70 hover:text-white transition-colors cursor-pointer";
 
-function AccountButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
-  const { t } = useTranslation();
-  const accent = useThemeStore((state) => state.accentColor);
-  const [hovered, setHovered] = useState(false);
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      onMouseEnter={() => {
-        setHovered(true);
-      }}
-      onMouseLeave={() => {
-        setHovered(false);
-      }}
-      className="relative flex h-10 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-b-2 px-4 py-1 font-smallcaps tracking-wider text-white backdrop-blur-md transition-all duration-200 text-shadow-sm hover:brightness-110 active:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
-      style={{
-        backgroundColor: `${accent.value}30`,
-        borderColor: `${accent.value}80`,
-        borderBottomColor: hovered ? accent.hoverValue : accent.value,
-        filter: hovered ? "brightness(1.1)" : "brightness(1)",
-      }}
-    >
-      <span
-        className="relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-sm border-2"
-        style={{ borderColor: `${accent.value}60`, backgroundColor: `${accent.value}20` }}
-      >
-        <span className="font-smallcaps text-xs text-white">+</span>
-      </span>
-      <span className="flex min-w-0 items-center gap-1">
-        <span className="font-smallcaps text-sm text-white">{t("titlebar.addAccount")}</span>
-      </span>
-      <Icon icon="solar:alt-arrow-down-bold" className="ml-1 h-4 w-4 shrink-0 text-white/90" />
-    </button>
-  );
-}
-
-function Gated({ children }: { children: ReactNode }) {
-  const { t } = useTranslation();
-  return (
-    <Tooltip content={t("feature.unavailable", { phase: featurePhase("accounts") })}>
-      <span>{children}</span>
-    </Tooltip>
-  );
-}
-
 export interface TitleBarProps {
   canGoBack: boolean;
   canGoForward: boolean;
@@ -115,8 +67,6 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
   const navigate = useNavigate();
   const { data: version } = useAppVersion();
   const accent = useThemeStore((state) => state.accentColor.value);
-  const setLoginOpen = useUiStore((state) => state.setLoginOpen);
-  const accounts = featureVisibility("accounts");
   const barRef = useRef<HTMLDivElement>(null);
   const { r, g, b } = hexToRgb(accent);
 
@@ -130,15 +80,6 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
       { duration: 500, easing: EASE_POWER3_OUT },
     );
   }, []);
-
-  const account = (
-    <AccountButton
-      disabled={accounts !== "enabled"}
-      onClick={() => {
-        setLoginOpen(true);
-      }}
-    />
-  );
 
   return (
     <header
@@ -227,7 +168,7 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
             />
           </Popover>
 
-          {accounts !== "hidden" && (accounts === "enabled" ? account : <Gated>{account}</Gated>)}
+          <AccountMenu />
         </div>
 
         <WindowControls className="ml-4" />

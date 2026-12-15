@@ -7,5 +7,19 @@
   "OpenFailed": "Windows konnte den Ordner oder Link nicht öffnen.",
   "Network": "Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut.",
   "NotConfigured": "Diese Funktion ist in diesem Build nicht eingerichtet.",
-  "NotFound": "Das gibt es nicht (mehr). Vielleicht wurde es gerade gelöscht oder verschoben."
+  "NotFound": "Das gibt es nicht (mehr). Vielleicht wurde es gerade gelöscht oder verschoben.",
+  "Cancelled": "Abgebrochen.",
+  "NotApproved": "Die Anmeldung ist für diese Nyron-Version noch nicht freigeschaltet.",
+  "SignInDeclined": "Die Anmeldung wurde bei Microsoft abgelehnt.",
+  "SignInExpired": "Der Anmeldecode ist abgelaufen.",
+  "SignInFailed": "Die Anmeldung ist fehlgeschlagen.",
+  "ReauthRequired": "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.",
+  "NotOwned": "Mit diesem Konto ist Minecraft: Java Edition nicht gekauft.",
+  "NoMinecraftProfile": "Dieses Konto hat noch kein Java-Edition-Profil.",
+  "XboxBanned": "Dieses Konto ist von Xbox gesperrt.",
+  "XboxNoProfile": "Dieses Konto hat noch kein Xbox-Profil.",
+  "XboxCountryUnavailable": "Xbox Live ist in deinem Land nicht verfügbar.",
+  "XboxAgeVerification": "Für dieses Konto ist eine Altersbestätigung nötig.",
+  "XboxChildAccount": "Kinderkonten müssen zuerst einer Microsoft-Familie hinzugefügt werden.",
+  "RateLimited": "Zu viele Anfragen. Bitte warte kurz und versuche es erneut."
 }

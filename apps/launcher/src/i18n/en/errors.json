@@ -7,5 +7,19 @@
   "OpenFailed": "Windows could not open the folder or link.",
   "Network": "No connection. Check your internet connection and try again.",
   "NotConfigured": "This feature is not set up in this build.",
-  "NotFound": "This no longer exists. It may have just been deleted or moved."
+  "NotFound": "This no longer exists. It may have just been deleted or moved.",
+  "Cancelled": "Cancelled.",
+  "NotApproved": "Signing in is not enabled for this Nyron version yet.",
+  "SignInDeclined": "The sign-in was declined at Microsoft.",
+  "SignInExpired": "The sign-in code has expired.",
+  "SignInFailed": "The sign-in failed.",
+  "ReauthRequired": "The sign-in has expired. Please sign in again.",
+  "NotOwned": "This account does not own Minecraft: Java Edition.",
+  "NoMinecraftProfile": "This account has no Java Edition profile yet.",
+  "XboxBanned": "This account is banned from Xbox.",
+  "XboxNoProfile": "This account has no Xbox profile yet.",
+  "XboxCountryUnavailable": "Xbox Live is not available in your country.",
+  "XboxAgeVerification": "This account needs age verification.",
+  "XboxChildAccount": "Child accounts have to be added to a Microsoft family first.",
+  "RateLimited": "Too many requests. Please wait a moment and try again."
 }

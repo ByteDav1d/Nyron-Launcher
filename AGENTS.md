@@ -50,6 +50,7 @@ Verbotene-Begriffe-Suche (Begriffe aus Regel 3.3 einsetzen; Treffer in `NOTICE.m
 | `crates/nyron-core` | Pfade, Dateisystem (atomic_write, safe_join), Settings, Tasks, Events, HTTP, Logging |
 | `crates/nyron-game` | Mojang-Versionsmanifest (ETag, Platten-Cache, Offline-Fallback) |
 | `crates/nyron-content` | Modrinth-API-Client (Suche, Kategorien) – nur lesend |
+| `crates/nyron-auth` | Microsoft-Anmeldung (Gerätecode, Xbox/XSTS, Minecraft), Konten-Speicher mit DPAPI |
 | `crates/nyron-cli` | Entwickler-CLI (`paths`, `settings show`) |
 | `apps/launcher/src-tauri` | Tauri-Schicht: AppState, AppError, Commands, Feature-Flags, Bindings, Tray |
 | `apps/launcher/src` | Frontend: `app/` (Router), `components/` (ui, layout, minecraft), `features/`, `pages/`, `i18n/`, `lib/ipc/` |

@@ -70,6 +70,64 @@ export type Progress = {
 stage: string | null, current: number, total: number | null, bytes_done: number, bytes_total: number | null, };
 export type TaskInfo = { id: string, kind: TaskKind, title_key: string, title_args: { [key in string]: string }, state: TaskState, progress: Progress, cancellable: boolean, started_at: string, };
 
+// ---- Accounts ----
+export type SkinVariant = "classic" | "slim";
+export type SkinInfo = { id: string, 
+/**
+ * Texture URL on `textures.minecraft.net`.
+ */
+url: string, variant: SkinVariant, 
+/**
+ * Whether the skin is the one currently worn.
+ */
+active: boolean, };
+export type CapeInfo = { id: string, 
+/**
+ * Texture URL on `textures.minecraft.net`.
+ */
+url: string, 
+/**
+ * Mojang's name of the cape, e.g. "Migrator".
+ */
+alias: string | null, 
+/**
+ * Whether the cape is the one currently worn.
+ */
+active: boolean, };
+export type AccountStatus = "ready" | "reauth_required";
+export type Account = { 
+/**
+ * Minecraft profile id (32 hex digits, no dashes) – the account's key.
+ */
+uuid: string, 
+/**
+ * Minecraft player name.
+ */
+name: string, skins: Array<SkinInfo>, capes: Array<CapeInfo>, status: AccountStatus, added_at: string, 
+/**
+ * Last successful sign-in or refresh.
+ */
+refreshed_at: string, };
+export type AccountsSnapshot = { accounts: Array<Account>, 
+/**
+ * `uuid` of the active account.
+ */
+active: string | null, };
+export type LoginStep = "microsoft" | "xbox" | "minecraft" | "profile";
+export type DeviceCodeInfo = { 
+/**
+ * The code to enter, e.g. `ABCD-1234`.
+ */
+user_code: string, 
+/**
+ * Where to enter it (from Microsoft's answer).
+ */
+verification_uri: string, 
+/**
+ * RFC 3339 time at which the code expires.
+ */
+expires_at: string, };
+
 // ---- App / system ----
 export type AppInfo = { name: string, version: string, 
 /**
@@ -79,7 +137,11 @@ build_date: string | null, debug_build: boolean, identifier: string, os: string,
 /**
  * Whether a contact for the HTTP User-Agent was configured at build time.
  */
-user_agent_contact_configured: boolean, };
+user_agent_contact_configured: boolean, 
+/**
+ * Whether this build has a Microsoft client id (`NYRON_MSA_CLIENT_ID`), i.e. can sign in.
+ */
+sign_in_configured: boolean, };
 export type OpenTarget = "data_dir" | "logs_dir";
 export type SystemInfo = { os_name: string | null, os_version: string | null, cpu_name: string | null, cpu_threads: number, cpu_cores: number | null, 
 /**
@@ -253,13 +315,14 @@ export type ContentSearchResult = { hits: Array<ContentHit>, offset: number, lim
 export type ContentCategory = { name: string, content_type: string, header: string, };
 
 // ---- Errors ----
-export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound";
+export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited";
 export type AppError = { code: ErrorCode, message: string, details: string | null, retryable: boolean, };
 
 // ---- Event names (nyron_core::event::names) ----
 export const EVENTS = {
   TASK_UPDATED: "task://updated",
   ACCOUNTS_CHANGED: "accounts://changed",
+  ACCOUNTS_LOGIN_STEP: "accounts://login-step",
   PROFILES_CHANGED: "profiles://changed",
   INSTANCES_CHANGED: "instances://changed",
   INSTANCE_LOG: "instance://log",
@@ -271,7 +334,8 @@ export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 
 // ---- Feature flags (src-tauri/src/features.rs) ----
 export const FEATURES = {
-  accounts: { enabled: false, phase: 1 },
+  accounts: { enabled: true, phase: 1 },
+  browser_sign_in: { enabled: false, phase: 1 },
   profiles: { enabled: true, phase: 2 },
   launch: { enabled: false, phase: 2 },
   instances: { enabled: false, phase: 2 },

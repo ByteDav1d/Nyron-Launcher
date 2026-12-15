@@ -6,6 +6,9 @@ import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
 
 import type {
+  Account,
+  AccountsSnapshot,
+  DeviceCodeInfo,
   AppError,
   AppInfo,
   ContentCategory,
@@ -41,6 +44,20 @@ const ERROR_CODES: readonly ErrorCode[] = [
   "Network",
   "NotConfigured",
   "NotFound",
+  "Cancelled",
+  "NotApproved",
+  "SignInDeclined",
+  "SignInExpired",
+  "SignInFailed",
+  "ReauthRequired",
+  "NotOwned",
+  "NoMinecraftProfile",
+  "XboxBanned",
+  "XboxNoProfile",
+  "XboxCountryUnavailable",
+  "XboxAgeVerification",
+  "XboxChildAccount",
+  "RateLimited",
 ];
 
 function isErrorCode(value: unknown): value is ErrorCode {
@@ -131,4 +148,14 @@ export const commands = {
   profileLogs: (id: string) => call<LogFile[]>("profile_logs", { id }),
   profileLogRead: (id: string, kind: LogKind, fileName: string) =>
     call<string>("profile_log_read", { id, kind, fileName }),
+
+  accountsList: () => call<AccountsSnapshot>("accounts_list"),
+  accountLoginStart: () => call<DeviceCodeInfo>("account_login_start"),
+  /** Resolves once the user signed in at Microsoft and the whole chain succeeded. */
+  accountLoginFinish: () => call<Account>("account_login_finish"),
+  accountLoginCancel: () => call<null>("account_login_cancel"),
+  accountSetActive: (uuid: string) => call<AccountsSnapshot>("account_set_active", { uuid }),
+  accountRemove: (uuid: string) => call<AccountsSnapshot>("account_remove", { uuid }),
+  /** PNG bytes of a skin or cape texture (cached by the backend). */
+  accountSkinTexture: (url: string) => call<ArrayBuffer>("account_skin_texture", { url }),
 };

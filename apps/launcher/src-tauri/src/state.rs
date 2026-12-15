@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use nyron_auth::{AccountStore, AuthClient, DeviceCode, DpapiStore};
 use nyron_content::modrinth::{Category, ModrinthClient, SearchQuery, SearchResponse};
 use nyron_core::event::EventSink;
 use nyron_core::logging::LogGuard;
@@ -14,6 +15,7 @@ use nyron_game::manifest::LoadedManifest;
 use nyron_loaders::LoaderVersion;
 use nyron_loaders::meta::{LoaderFamily, LoaderMeta};
 use tokio::sync::Mutex;
+use tokio_util::sync::CancellationToken;
 
 /// How long the version manifest is reused before asking Mojang again.
 pub const MANIFEST_TTL: Duration = Duration::from_mins(10);
@@ -41,7 +43,21 @@ pub struct AppState {
     pub caches: Caches,
     pub profiles: nyron_profiles::ProfileStore,
     pub loader_meta: LoaderMeta,
+    /// Signed-in accounts (tokens DPAPI-encrypted on disk).
+    pub accounts: AccountStore,
+    /// Microsoft sign-in; `None` without a client id (`NYRON_MSA_CLIENT_ID`).
+    pub auth: Option<AuthClient>,
+    /// The device code sign-in in progress, if any.
+    pub login: std::sync::Mutex<LoginSlot>,
     _log_guard: Option<LogGuard>,
+}
+
+/// A started device code sign-in: the code waits in `pending` until `account_login_finish`
+/// takes it; `cancel` stops it at any point.
+#[derive(Debug, Default)]
+pub struct LoginSlot {
+    pub pending: Option<DeviceCode>,
+    pub cancel: Option<CancellationToken>,
 }
 
 /// Cached loader version lists.
@@ -93,6 +109,14 @@ impl AppState {
         let modrinth = contact_configured.then(|| ModrinthClient::new(http.clone()));
         let profiles = nyron_profiles::ProfileStore::new(dirs.clone());
         let loader_meta = LoaderMeta::new(http.clone());
+        let accounts = AccountStore::load(&dirs, Arc::new(DpapiStore));
+        let auth = match AuthClient::new(http.clone(), env!("NYRON_MSA_CLIENT_ID")) {
+            Ok(client) => Some(client),
+            Err(err) => {
+                tracing::warn!("Microsoft sign-in disabled: {err}");
+                None
+            }
+        };
         Self {
             dirs,
             settings,
@@ -103,6 +127,9 @@ impl AppState {
             caches: Caches::default(),
             profiles,
             loader_meta,
+            accounts,
+            auth,
+            login: std::sync::Mutex::default(),
             _log_guard: log_guard,
         }
     }

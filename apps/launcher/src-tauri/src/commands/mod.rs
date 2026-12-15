@@ -6,6 +6,7 @@
 // Tauri injects `AppHandle`, `State` and deserialised arguments by value; borrowing is impossible.
 #![allow(clippy::needless_pass_by_value)]
 
+pub mod accounts;
 pub mod app;
 pub mod content;
 pub mod game;

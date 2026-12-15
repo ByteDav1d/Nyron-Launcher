@@ -3,7 +3,7 @@
  * plus an arrow segment that opens the profile choice.
  * Adapted from the NoRisk Client launcher (src/components/launcher/MainLaunchButton.tsx,
  * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
- * Accounts arrive in phase 1, so the honest state today is "signed out".
+ * Signed in with a profile, the start itself is still gated until phase 2 (launch).
  */
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,11 +12,13 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { IconButton } from "@/components/ui/IconButton";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { useActiveAccount } from "@/features/accounts/queries";
+import { useProfileUi } from "@/features/profiles/profile-store";
 import { ProfileSwitcher } from "@/features/profiles/ProfileSwitcher";
 import { useSelectedProfile } from "@/features/profiles/useSelectedProfile";
 import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
-import { featurePhase, featureVisibility } from "@/lib/features";
+import { featurePhase, featureVisibility, type FeatureKey } from "@/lib/features";
 
 import {
   derivePlayButtonState,
@@ -43,18 +45,18 @@ function labelKey(state: PlayButtonState) {
   }
 }
 
-/** Tooltip "not available yet (phase 1)" around the disabled control. */
+/** Tooltip "not available yet (phase X)" around the disabled control. */
 function MaybeUnavailable({
-  unavailable,
+  feature,
   children,
 }: {
-  unavailable: boolean;
+  feature: FeatureKey | null;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
-  if (!unavailable) return children;
+  if (feature === null) return children;
   return (
-    <Tooltip content={t("feature.unavailable", { phase: featurePhase("accounts") })}>
+    <Tooltip content={t("feature.unavailable", { phase: featurePhase(feature) })}>
       <span tabIndex={0} className="flex flex-1 cursor-not-allowed">
         {children}
       </span>
@@ -65,18 +67,28 @@ function MaybeUnavailable({
 export function PlayButton() {
   const { t } = useTranslation("play");
   const setLoginOpen = useUiStore((s) => s.setLoginOpen);
+  const setCreateOpen = useProfileUi((s) => s.setCreateOpen);
   const selected = useSelectedProfile();
+  const account = useActiveAccount();
   const state = derivePlayButtonState({
-    signedIn: false,
-    profile: null,
+    signedIn: account?.status === "ready",
+    profile:
+      selected === null
+        ? null
+        : { name: selected.name, version: selected.minecraft_version, installed: false },
     installProgress: null,
     instance: null,
     errorKey: null,
   });
 
-  // Before phase 1 release builds cannot sign in: the control stays visible but disabled.
-  const signInUnavailable = state.kind === "sign_in" && featureVisibility("accounts") === "hidden";
-  const actionable = isPlayButtonActionable(state) && !signInUnavailable;
+  // Starting the game arrives with phase 2: until then "Play" stays visible but disabled.
+  const gatedBy: FeatureKey | null =
+    state.kind === "sign_in" && featureVisibility("accounts") !== "enabled"
+      ? "accounts"
+      : state.kind === "play" && featureVisibility("launch") !== "enabled"
+        ? "launch"
+        : null;
+  const actionable = isPlayButtonActionable(state) && gatedBy === null;
   const detail =
     selected?.name ?? (state.kind === "sign_in" ? t("detail.signIn") : t("detail.noProfile"));
   const destructive = state.kind === "running";
@@ -85,7 +97,7 @@ export function PlayButton() {
     <div className="relative flex flex-col justify-center" style={{ maxWidth: 400 }}>
       <div className="flex flex-col gap-3">
         <div className="launch-split relative flex items-center">
-          <MaybeUnavailable unavailable={signInUnavailable}>
+          <MaybeUnavailable feature={gatedBy}>
             <Button
               variant="3d"
               tone={destructive ? "danger" : "accent"}
@@ -93,7 +105,10 @@ export function PlayButton() {
               disabled={!actionable}
               aria-label={state.kind === "sign_in" ? t("button.signIn") : undefined}
               onClick={() => {
-                if (state.kind === "sign_in") setLoginOpen(true);
+                if (state.kind === "sign_in") {
+                  setLoginOpen(true, account?.status === "reauth_required" ? account.name : null);
+                }
+                if (state.kind === "create_profile") setCreateOpen(true);
               }}
               className="w-80 flex-1"
               heightClassName="h-20"
