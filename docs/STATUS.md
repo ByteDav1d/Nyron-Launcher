@@ -28,8 +28,8 @@
 - `pause_animations_while_playing` wird noch nicht beachtet (Spielzustand in der Oberfläche fehlt, Schritt 5).
 
 ## Nächste Schritte
-UI-Klon freigegeben → Merge von `phase/ui-clone` (enthält alle bisherigen `phase/*`-Branches) nach
-`main` nach Entscheidung des Nutzers → Phase 1 (Konten).
+`phase/ui-clone` ist seit 15.12.2026 in `main` (Fast-Forward; enthält Phase 0, UI-Refresh und UI-Klon).
+Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 
 ## Session-Log
 ### 14.12.2026 – Session 1
@@ -211,3 +211,5 @@ UI-Klon freigegeben → Merge von `phase/ui-clone` (enthält alle bisherigen `ph
   bei 1100 × 700; Welten-, Screenshot- und Log-Ansicht des Profils nur farblich angeglichen.
 - Freigabe: Der Nutzer hat den UI-Klon am 15.12.2026 abgenommen („Passt so“). Eine eigene Prüfung im
   Tauri-Fenster bei 1100 × 700 durch mich steht weiter aus.
+- Merge: Auf Wunsch des Nutzers `phase/ui-clone` per Fast-Forward nach `main` übernommen (kein Remote,
+  nichts gepusht).
