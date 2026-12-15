@@ -8,7 +8,10 @@
   --nyr-bg-1: #100b1a;
   --nyr-bg-2: #171023;
   --nyr-bg-3: #20162f;
-  --nyr-sidebar: #1c1030;
+  --nyr-sidebar: #25143b;
+  /* Active navigation tile and boxed chrome buttons (reference: filled sidebar, boxed tiles) */
+  --nyr-sidebar-active: #3d2160;
+  --nyr-chrome: #1a1029;
   --nyr-overlay: rgb(5 3 9 / 0.72);
 
   /* Borders */
@@ -75,7 +78,7 @@
 
   /* Layout */
   --nyr-sidebar-width: 96px;
-  --nyr-titlebar-height: 56px;
+  --nyr-titlebar-height: 64px;
   --nyr-aside-width: 320px;
 }
 

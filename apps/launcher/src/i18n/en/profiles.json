@@ -86,7 +86,6 @@
   "switcher": {
     "label": "Choose profile",
     "create": "New profile",
-    "createHint": "Pick version and loader",
     "all": "All profiles"
   },
   "actions": {

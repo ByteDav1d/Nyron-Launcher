@@ -4,8 +4,7 @@ import logo from "@/assets/brand/nyron-logo.png";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAppInfo } from "@/features/app/queries";
-import { useSystemInfo } from "@/features/system/queries";
-import { formatBytes, formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
 
 import { OSS_COMPONENTS } from "./licenses";
 import { SettingsSection } from "./SettingRow";
@@ -15,55 +14,6 @@ function InfoRow({ label, value }: { label: string; value: string }) {
     <div className="flex gap-4 py-1.5">
       <dt className="w-36 shrink-0 text-small text-text-3">{label}</dt>
       <dd className="selectable min-w-0 truncate font-mono text-small text-text-1">{value}</dd>
-    </div>
-  );
-}
-
-function SystemBlock() {
-  const { t, i18n } = useTranslation("settings");
-  const { data: system, error, refetch } = useSystemInfo();
-  const unknown = t("about.unknown");
-  const bytes = (value: number | null) =>
-    value === null ? unknown : formatBytes(value, i18n.language);
-
-  return (
-    <div className="border-b border-border py-4">
-      <h2 className="text-label mb-2 text-text-2">{t("about.systemTitle")}</h2>
-      {system ? (
-        <dl>
-          <InfoRow label={t("about.os")} value={system.os_name ?? system.os_version ?? unknown} />
-          <InfoRow label={t("about.cpu")} value={system.cpu_name ?? unknown} />
-          <InfoRow
-            label=""
-            value={t("about.cpuThreads", {
-              cores: system.cpu_cores ?? unknown,
-              threads: system.cpu_threads,
-            })}
-          />
-          <InfoRow
-            label={t("about.memory")}
-            value={t("about.ofTotal", {
-              free: bytes(system.memory_available),
-              total: bytes(system.memory_total),
-            })}
-          />
-          <InfoRow
-            label={t("about.drive")}
-            value={
-              system.data_drive === null
-                ? unknown
-                : `${system.data_drive} · ${t("about.ofTotal", {
-                    free: bytes(system.data_drive_available),
-                    total: bytes(system.data_drive_total),
-                  })}`
-            }
-          />
-        </dl>
-      ) : error ? (
-        <QueryErrorState error={error} onRetry={() => void refetch()} />
-      ) : (
-        <Skeleton className="h-28" />
-      )}
     </div>
   );
 }
@@ -107,8 +57,6 @@ export function AboutSection() {
           <Skeleton className="h-40" />
         )}
       </div>
-
-      <SystemBlock />
 
       <div className="border-b border-border py-4">
         <h2 className="text-label mb-2 text-text-2">{t("settings:about.legalTitle")}</h2>

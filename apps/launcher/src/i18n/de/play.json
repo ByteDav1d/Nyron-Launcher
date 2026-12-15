@@ -22,51 +22,7 @@
     "empty": "Hier erscheinen deine zuletzt gespielten Profile."
   },
   "detail": {
-    "signIn": "Microsoft-Konto"
-  },
-  "status": {
-    "account": "Konto",
-    "minecraft": "Minecraft"
-  },
-  "hero": {
-    "newRelease": "Neu: Minecraft {{version}}",
-    "released": "erschienen {{when}}"
-  },
-  "cards": {
-    "minecraft": {
-      "title": "Minecraft",
-      "latestRelease": "Neueste Version",
-      "latestSnapshot": "Neuester Snapshot",
-      "allVersions": "Alle Versionen",
-      "stale": "Offline – Stand {{when}}",
-      "count": "{{count}} Versionen bei Mojang"
-    },
-    "modrinth": {
-      "title": "Beliebt auf Modrinth",
-      "subtitle": "Meistgeladene Modpacks",
-      "discover": "Inhalte entdecken",
-      "downloads": "{{value}} Downloads",
-      "empty": "Gerade keine Ergebnisse."
-    },
-    "system": {
-      "title": "Dein System",
-      "memory": "Arbeitsspeicher",
-      "disk": "Laufwerk {{drive}}",
-      "of": "{{used}} von {{total}}",
-      "cpu": "{{cores}} Kerne · {{threads}} Threads",
-      "threads": "{{threads}} Threads",
-      "recommendation": "Empfohlen für Minecraft: {{gib}} GB",
-      "hint": "Faustregel: ein Viertel des Arbeitsspeichers, 2–8 GB."
-    }
-  },
-  "history": {
-    "title": "Minecraft-Updates",
-    "release": "Release",
-    "snapshot": "Snapshot",
-    "old_beta": "Beta",
-    "old_alpha": "Alpha",
-    "unknown": "Sonstige",
-    "updated": "Stand {{when}}",
-    "refresh": "Versionsliste aktualisieren"
+    "signIn": "Microsoft-Konto",
+    "noProfile": "Kein Profil"
   }
 }

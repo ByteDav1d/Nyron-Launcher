@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
+import { usePanelMode } from "./panel-context";
+
 export interface PanelProps {
   title?: string;
   /** Icon before the title (16 px). */
@@ -31,7 +33,29 @@ export function Panel({
   bodyClassName,
   bare = false,
 }: PanelProps) {
+  const mode = usePanelMode();
   const hasHeader = title !== undefined || actions !== undefined;
+  if (mode === "section") {
+    return (
+      <section className={cn("relative flex min-h-0 flex-col gap-2", className)}>
+        {hasHeader && (
+          <header className="flex h-7 shrink-0 items-center gap-2">
+            {icon !== undefined && (
+              <span aria-hidden="true" className="flex shrink-0 text-primary">
+                {icon}
+              </span>
+            )}
+            {title !== undefined && (
+              <h2 className="text-label flex-1 truncate text-text-2">{title}</h2>
+            )}
+            {actions}
+          </header>
+        )}
+        <div className={cn("min-h-0 flex-1", bodyClassName)}>{children}</div>
+        {footer !== undefined && <footer className="flex shrink-0 items-center">{footer}</footer>}
+      </section>
+    );
+  }
   return (
     <section
       className={cn(

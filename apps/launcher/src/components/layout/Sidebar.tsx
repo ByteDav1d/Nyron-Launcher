@@ -21,65 +21,63 @@ interface NavItemProps {
   shortcut: string;
   icon: LucideIcon;
   end?: boolean;
+  /** Icon only (settings at the bottom); the label stays for screen readers. */
+  iconOnly?: boolean;
 }
 
-function NavItem({ to, label, shortcut, icon: Icon, end = false }: NavItemProps) {
+/** One navigation entry: a square tile, filled and framed while active. */
+function NavItem({ to, label, shortcut, icon: Icon, end = false, iconOnly = false }: NavItemProps) {
   return (
-    <Tooltip content={shortcut} side="right">
+    <Tooltip content={iconOnly ? `${label} · ${shortcut}` : shortcut} side="right">
       <NavLink
         to={to}
         end={end}
-        className={({ isActive }) =>
-          cn(
-            "group relative flex w-full flex-col items-center gap-1.5 py-3 text-text-2 transition-colors duration-(--nyr-dur-hover) ease-nyr hover:bg-bg-3/60 hover:text-text-1",
-            isActive &&
-              "bg-linear-to-r from-primary-soft to-transparent text-text-1 shadow-[inset_0_1px_0_var(--nyr-highlight)]",
-          )
-        }
+        aria-label={iconOnly ? label : undefined}
+        className="group flex w-full justify-center py-1.5 outline-none"
       >
         {({ isActive }) => (
-          <>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute inset-y-2 left-0 w-[3px] bg-primary shadow-[0_0_12px_var(--nyr-primary-glow)] transition-opacity duration-(--nyr-dur-hover)",
-                isActive ? "opacity-100" : "opacity-0",
-              )}
-            />
+          <span
+            className={cn(
+              "flex size-16 flex-col items-center justify-center gap-1.5 rounded-sm border transition-colors duration-(--nyr-dur-hover) ease-nyr group-focus-visible:border-primary",
+              isActive
+                ? "border-primary bg-sidebar-active text-text-1 shadow-[inset_0_-3px_0_var(--nyr-primary),inset_0_1px_0_var(--nyr-highlight),0_0_18px_var(--nyr-primary-soft)]"
+                : "border-transparent text-text-2 group-hover:bg-white/5 group-hover:text-text-1",
+            )}
+          >
             <Icon
-              size={22}
-              strokeWidth={1.75}
-              className={cn(
-                "transition-transform duration-(--nyr-dur-hover) group-hover:-translate-y-px",
-                isActive && "text-primary drop-shadow-[0_0_8px_var(--nyr-primary-glow)]",
-              )}
+              size={iconOnly ? 24 : 26}
+              strokeWidth={2}
+              fill={isActive && Icon === Play ? "currentColor" : "none"}
+              aria-hidden="true"
             />
-            <span className="text-label">{label}</span>
-          </>
+            {!iconOnly && (
+              <span className="text-[10px] font-display tracking-wider uppercase">{label}</span>
+            )}
+          </span>
         )}
       </NavLink>
     </Tooltip>
   );
 }
 
-/** Left navigation column (PROJECT_BRIEF 8.6). */
+/** Left navigation column: logo, square tiles, settings at the bottom (reference layout). */
 export function Sidebar() {
   const { t } = useTranslation();
   return (
     <nav
       aria-label={t("nav.label")}
-      className="flex w-(--nyr-sidebar-width) shrink-0 flex-col items-stretch border-r border-border bg-linear-to-b from-sidebar to-bg-1 shadow-[inset_-1px_0_0_var(--nyr-highlight)]"
+      className="flex w-(--nyr-sidebar-width) shrink-0 flex-col items-stretch border-r border-primary/35 bg-sidebar shadow-[inset_-1px_0_0_var(--nyr-highlight)]"
     >
       <NavLink
         to={ROUTES.play}
         aria-label={t("nav.home")}
         data-tauri-drag-region
-        className="flex h-(--nyr-titlebar-height) shrink-0 items-center justify-center border-b border-border"
+        className="flex h-(--nyr-titlebar-height) shrink-0 items-center justify-center"
       >
         <img src={logo} alt="" className="size-10 select-none" draggable={false} />
       </NavLink>
 
-      <ul className="flex flex-col pt-2">
+      <ul className="flex flex-col gap-1 pt-3">
         {MAIN_NAV.map((item, index) => (
           <li key={item.key}>
             <NavItem
@@ -93,12 +91,13 @@ export function Sidebar() {
         ))}
       </ul>
 
-      <div className="mt-auto border-t border-border">
+      <div className="mt-auto pb-3">
         <NavItem
           to={ROUTES.settings}
           label={t("nav.settings")}
           shortcut={t("nav.shortcut", { key: "," })}
           icon={Settings}
+          iconOnly
         />
       </div>
     </nav>

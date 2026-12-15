@@ -9,6 +9,8 @@
   --color-bg-2: var(--nyr-bg-2);
   --color-bg-3: var(--nyr-bg-3);
   --color-sidebar: var(--nyr-sidebar);
+  --color-sidebar-active: var(--nyr-sidebar-active);
+  --color-chrome: var(--nyr-chrome);
   --color-overlay: var(--nyr-overlay);
   --color-border: var(--nyr-border);
   --color-border-strong: var(--nyr-border-strong);

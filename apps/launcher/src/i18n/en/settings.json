@@ -63,13 +63,6 @@
     "trademark": "“Minecraft” is a trademark of Mojang Synergies AB.",
     "privacy": "Nyron Client does not send usage data without your explicit consent (no telemetry).",
     "licensesTitle": "Open-source components",
-    "licensesDescription": "Among others, Nyron Client is built on these open-source projects:",
-    "systemTitle": "System",
-    "os": "Operating system",
-    "cpu": "Processor",
-    "cpuThreads": "{{cores}} cores · {{threads}} threads",
-    "memory": "Memory",
-    "drive": "Data drive",
-    "ofTotal": "{{free}} free of {{total}}"
+    "licensesDescription": "Among others, Nyron Client is built on these open-source projects:"
   }
 }
