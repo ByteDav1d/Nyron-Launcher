@@ -1,13 +1,41 @@
 # Nyron Client
 
+**English** · [Deutsch](#deutsch)
+
+Nyron Client is an open-source launcher for Minecraft: Java Edition on Windows 10/11, built with
+Tauri 2, Rust and React and licensed under [GPL-3.0-only](LICENSE).
+
+> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+**Status:** early development. The user interface, settings and a read-only Modrinth search are in
+place. Microsoft sign-in is being built now; launching the game follows after that
+([roadmap](docs/ROADMAP.md), in German).
+
+### Microsoft sign-in
+
+The sign-in is being built under these rules:
+
+- Players sign in with their own Microsoft account using the OAuth 2.0 device code flow. The
+  launcher exchanges the result for Xbox Live and XSTS tokens, signs in to Minecraft services,
+  checks game ownership and loads the player profile.
+- There is no offline or cracked mode. Without a valid Minecraft license you cannot play.
+- Game files are downloaded only from Mojang's official servers.
+- Tokens never leave the launcher's Rust process except to Microsoft, Xbox and Minecraft
+  endpoints. They are stored encrypted with Windows DPAPI and are never written to logs.
+
+Build instructions and project documents are in German, see below.
+
+## Deutsch
+
 Launcher für Minecraft: Java Edition unter Windows 10/11 – Tauri 2, Rust und React.
 
 > KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT VON MOJANG ODER MICROSOFT GENEHMIGT ODER MIT MOJANG ODER
 > MICROSOFT VERBUNDEN.
 
-**Stand:** Phase 0 (Fundament) – siehe [`docs/STATUS.md`](docs/STATUS.md) und [`docs/ROADMAP.md`](docs/ROADMAP.md).
+**Stand:** Fundament und Oberfläche fertig, als Nächstes die Microsoft-Anmeldung (Phase 1) – siehe
+[`docs/STATUS.md`](docs/STATUS.md) und [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-## Bauen
+### Bauen
 
 Voraussetzungen und Einrichtung: [`docs/SETUP.md`](docs/SETUP.md).
 
@@ -20,6 +48,6 @@ pnpm tauri build    # Release-Build + NSIS-Installer
 
 Der Installer liegt danach unter `target/release/bundle/nsis/`.
 
-## Struktur und Regeln
+### Struktur und Regeln
 
 Einstieg für Mitwirkende (Menschen wie KI-Sessions): [`AGENTS.md`](AGENTS.md).
