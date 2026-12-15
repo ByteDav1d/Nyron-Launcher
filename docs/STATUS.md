@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** UI-Klon der Referenz auf Branch `phase/ui-clone` (ADR 0009) · alle Seiten, Einstellungs-Dialog, Willkommens-Bildschirm und Profil-Assistent umgesetzt, wartet auf Freigabe.
+**Aktuelle Phase:** UI-Klon der Referenz auf Branch `phase/ui-clone` (ADR 0009) · alle Seiten, Einstellungs-Dialog, Willkommens-Bildschirm und Profil-Assistent umgesetzt, vom Nutzer freigegeben (15.12.2026).
 
 ## Was funktioniert
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -28,7 +28,8 @@
 - `pause_animations_while_playing` wird noch nicht beachtet (Spielzustand in der Oberfläche fehlt, Schritt 5).
 
 ## Nächste Schritte
-Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
+UI-Klon freigegeben → Merge von `phase/ui-clone` (enthält alle bisherigen `phase/*`-Branches) nach
+`main` nach Entscheidung des Nutzers → Phase 1 (Konten).
 
 ## Session-Log
 ### 14.12.2026 – Session 1
@@ -208,3 +209,5 @@ Freigabe Phase 0 → Merge nach `main`, Tag `phase-0-done` → Phase 1 (Konten).
   ohne Treffer außerhalb der Herkunftshinweise.
 - Offen: Prüfung im echten Tauri-Fenster (inkl. Fensterknöpfe auf dem Willkommens-Bildschirm) und
   bei 1100 × 700; Welten-, Screenshot- und Log-Ansicht des Profils nur farblich angeglichen.
+- Freigabe: Der Nutzer hat den UI-Klon am 15.12.2026 abgenommen („Passt so“). Eine eigene Prüfung im
+  Tauri-Fenster bei 1100 × 700 durch mich steht weiter aus.

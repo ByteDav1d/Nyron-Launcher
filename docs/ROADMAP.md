@@ -49,13 +49,14 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] 6 Willkommen/Abgemeldet, Konto-Button im Header
 - [ ] 7 Profile · 8 Mods · 9 Skins/Capes · 10 Einstellungs-Dialog · 11 Feinschliff
 
-## UI-Klon der Referenz (ADR 0009)  ·  Branch `phase/ui-clone`
+## UI-Klon der Referenz (ADR 0009)  ·  Branch `phase/ui-clone`  ·  Status: freigegeben (15.12.2026)
 - [x] Shell 1:1 (Rahmen, Sidebar, Header, Rail mit Widgets), Theme-Store, 16-px-Wurzel, Rundung 0
 - [x] Schriften mit Referenz-Geometrie (Silkscreen/Monocraft), Solar-Icons als Offline-Bundle
 - [x] UI-Kit im Referenz-Look (Buttons, Karten, Modal, Tooltip, Dropdown, Tabs, Akkordeon, Toasts, Suche)
 - [x] Seiten Spielen, Profile, Mods, Skins, Capes
 - [x] Einstellungen als Dialog (Suche, Abschnitts-Navigation) · Willkommens-Bildschirm · Profil-Details · Profil-Assistent
-- [ ] Prüfung im echten Tauri-Fenster und bei 1100 × 700 · Freigabe durch den Nutzer
+- [x] Freigabe durch den Nutzer (15.12.2026)
+- [ ] Eigene Prüfung im Tauri-Fenster bei 1100 × 700
 
 ## Phase 1 – Konten
 - [ ] Microsoft-Anmeldung (Auth-Code + PKCE, Device-Code-Fallback), Kette bis Profil, Besitzprüfung
