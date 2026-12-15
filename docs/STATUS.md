@@ -20,7 +20,8 @@
 - Release-Installer-Lauf dieser Session: Ergebnis siehe Session-Log.
 
 ## Offene VERIFY-Punkte
-- Azure-/Entra-Anleitung und CurseForge-Konsole gegen aktuelle Oberfläche prüfen (`USER_ACTIONS.md`).
+- CurseForge-Konsole gegen aktuelle Oberfläche prüfen (`USER_ACTIONS.md`). Azure-/Mojang-Anleitung am
+  15.12.2026 neu geschrieben und gegen Microsoft Learn, Azure-Seite und Mojang-Formular geprüft.
 - CI-Action-Versionen (`actions/checkout@v4` u. a.) beim ersten Remote-Lauf prüfen.
 - Hinweis bei wiederhergestellten Einstellungen: Benachrichtigung erst ab Phase 6.
 - Manuell zu bestätigen: Fensterknöpfe/Kürzel, 150 % Skalierung, Sprache nach Neustart, Gitter-Pause bei
