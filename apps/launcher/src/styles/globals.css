@@ -518,3 +518,31 @@ html[data-motion="reduced"] .motion-ambient {
 .nyr-retro-grid[data-running="false"] .nyr-retro-grid-plane {
   animation-play-state: paused;
 }
+
+/* Pixel-art cards on the play page (features/art): falling snow and caption glow. Flakes keep
+   their base position when motion is off and stand still in "reduced" (.motion-ambient). */
+@keyframes nyr-snowfall {
+  from {
+    transform: translate(0, var(--nyr-snow-from));
+  }
+  to {
+    transform: translate(6px, var(--nyr-snow-to));
+  }
+}
+.nyr-snowflake {
+  position: absolute;
+  background: var(--nyr-text-1);
+  opacity: 0.8;
+  animation-name: nyr-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.nyr-art-title {
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 2px 0 var(--nyr-neutral),
+    0 0 10px var(--nyr-primary-glow);
+}
+.nyr-art-subtitle {
+  text-shadow: 0 1px 0 var(--nyr-neutral);
+}

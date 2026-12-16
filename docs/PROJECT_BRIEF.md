@@ -131,7 +131,7 @@ Eine frische Installation startet exakt so, als wäre noch nie jemand angemeldet
 - Die Spielen-Seite zeigt eine **neutrale Silhouette** (selbst erzeugte, flache dunkel-violette Textur – **nicht** Steve/Alex oder andere Mojang-Grafiken), darüber das Namensschild **„Nicht angemeldet“**, darunter den Hauptbutton **„MIT MICROSOFT ANMELDEN“**.
 
 ### 3.3 Keine Fremdmarke aus den Screenshots
-Folgendes darf nirgends im Code, in Assets oder Texten auftauchen: „NoRisk“, „NORISKCLIENT“, „NRC“, das Blitz-Logo, „Winter Cabin“, „Snowstorm Collection“, „Emote Drop“, „New Emotes“, die Servernamen aus der Schnellbeitritt-Liste, „HUGOSMP.NET“, der Benutzername „ByteDav1d“ oder dessen Skin. Auch die blaue Farbwelt der Referenz wird **nicht** übernommen. **Einzige Ausnahme** (ADR 0005): Lizenz- und Herkunftshinweise für übernommenen GPL-Code in `NOTICE.md` und in den Modulköpfen der betroffenen Dateien.
+Folgendes darf nirgends im Code, in Assets oder Texten auftauchen: „NoRisk“, „NORISKCLIENT“, „NRC“, das Blitz-Logo, „Winter Cabin“, „Snowstorm Collection“, „Emote Drop“, „New Emotes“, die Servernamen aus der Schnellbeitritt-Liste, „HUGOSMP.NET“, der Benutzername „ByteDav1d“ oder dessen Skin. Auch die blaue Farbwelt der Referenz wird **nicht** übernommen. **Ausnahmen:** (ADR 0005) Lizenz- und Herkunftshinweise für übernommenen GPL-Code in `NOTICE.md` und in den Modulköpfen der betroffenen Dateien; (ADR 0011) „ByteDav1d“ ist das Konto des Gründers – Name und Skin sind in Nyrons eigener Pixel-Art (`tools/pixel-art`, `apps/launcher/src/assets/art`) und im Skill `nyron-pixel-art` erlaubt – nie in Texten der Oberfläche (keine Credits), nie als Vorgabe-Konto oder anstelle der Silhouette.
 
 ### 3.4 Markenfarbe
 Die Hauptfarbe ist **`#C45FF0`** (Nyron-Lila). Sie ersetzt überall das Blau der Referenz. Die vollständige Palette steht in Abschnitt 8.2.
@@ -798,7 +798,7 @@ Von links nach rechts:
 **Rechte Leiste oben:**
 - **„ZULETZT GESPIELT“**: bis zu 3 Profile (Icon, Name, Version, „vor 2 Std.“), Klick wählt aus, Doppelklick startet. Leer: „Hier erscheinen deine zuletzt gespielten Profile.“
 - **„MINECRAFT-UPDATES“** (optional): Prüfe, ob Mojangs öffentlicher Launcher-Content-Feed für Java-Patchnotes (Domain `launchercontent.mojang.com`) zuverlässig und ohne Authentifizierung nutzbar ist. Wenn ja: kompakte Liste (Titel, Version, Datum, Vorschaubild, Link öffnet im Browser). Wenn nein: Abschnitt weglassen. Ein eigener Nyron-News-Feed kommt mit dem Backend über ein `NewsProvider`-Interface.
-- Die Shop-/Event-Banner der Referenz werden **nicht** nachgebaut.
+- Die Shop-/Event-Banner der Referenz werden **nicht** nachgebaut. Stattdessen zeigt die Leiste oben Nyrons **eigene Pixel-Art** mit dem Gründer-Skin (ADR 0011): 1.12.–6.1. Feiertags-Streifen + Winterkarte, sonst eine Willkommenskarte; nur Grüße, keine Angebote oder Events.
 
 ### 9.5 Seite „Profile“
 

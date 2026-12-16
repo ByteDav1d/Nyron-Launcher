@@ -58,6 +58,13 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Freigabe durch den Nutzer (15.12.2026)
 - [ ] Eigene Prüfung im Tauri-Fenster bei 1100 × 700
 
+## Pixel-Art (Nutzerwunsch, ADR 0011)  ·  Branch `phase/1-accounts`  ·  Status: umgesetzt, wartet auf Freigabe
+- [x] Generator `tools/pixel-art` (Spielermodell-Renderer, Hintergrund-Bausteine, Gründer-Skin von Mojang)
+- [x] Motive: Feiertags-Streifen, Winter-Nachtwald, Gründer-Posen auf Neon-Bühne
+- [x] Anzeige oben in der Leiste der Spielen-Seite (nach Datum), Beschriftung DE/EN, Schneefall
+- [x] Skill `nyron-pixel-art` für neue Motive
+- [ ] Freigabe durch den Nutzer · Ansicht im Tauri-Fenster
+
 ## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: in Arbeit, wartet auf Mojang-Freigabe
 - [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)
 - [x] Browser-Anmeldung (Auth-Code + PKCE, Loopback auf `localhost`), Gerätecode als Ausweichweg –

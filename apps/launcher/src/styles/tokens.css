@@ -64,6 +64,8 @@
   /* Board behind the player's name tag in the 3D view: dark and see-through, so the name in
      --nyr-text-1 reads on every background (components/minecraft/nameTag.ts). */
   --nyr-name-tag-bg: rgb(0 0 0 / 0.6);
+  /* Shade behind captions on the pixel-art cards (features/art), fades out into the picture. */
+  --nyr-art-scrim: color-mix(in srgb, var(--nyr-neutral) 70%, transparent);
 
   /* ---- Status ---- */
   --nyr-success: #4ade80;

@@ -322,3 +322,31 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Geprüft: alle Gates grün (160 Rust-Tests, Vitest 57 inkl. Layout-Test des Schilds); im
   Browser-Pane ausgeloggt und mit simuliertem Konto angesehen und gedreht (vorn, seitlich, hinten),
   keine Konsolenfehler. Im echten Tauri-Fenster mit echtem Konto noch nicht gesehen.
+
+### 16.12.2026 – Session 8 (Pixel-Art mit dem Gründer-Skin)
+- Wunsch des Nutzers: eigene, gepixelte Bilder wie in der Referenz, alle Figuren mit dem Skin des
+  Gründers „ByteDav1d“ (eigenes Konto des Nutzers). Dafür Ausnahme von Regel 3.3 → ADR 0011,
+  Brief 3.3/9.4 und `AGENTS.md` angepasst. Regel 3.1 bleibt: nur Grüße/Willkommen, keine Events.
+- Neu: `tools/pixel-art` – Generator ohne Fremd-Abhängigkeiten (Node führt TypeScript direkt aus):
+  PNG-Codec, Software-Renderer fürs Spielermodell (Posen, Randlicht, Innenkontur, Z-Puffer),
+  Hintergrund-Bausteine (Dithering, Sterne, Mond, Polarlicht, Berge, Tannen, Geschenke, Schnee),
+  Skin-Abruf über Mojangs Profil-API (`pnpm art:skin`), Rendern mit `pnpm art`. Typprüfung läuft
+  in `pnpm typecheck` mit. Ergebnis ist deterministisch (zweimal gerendert = byte-gleich).
+- Drei Motive in `apps/launcher/src/assets/art/` (7–21 KB): Feiertags-Streifen (300 × 60),
+  Winter-Nachtwald (300 × 170), Gründer in vier Posen auf Neon-Bühne (300 × 150).
+- Spielen-Seite: `features/art/ArtShowcase` oben in der Leiste – 1.12.–6.1. Streifen + Winterkarte,
+  sonst Willkommenskarte; Beschriftung über i18n (DE/EN), Alternativtexte, Schneefall als CSS
+  (folgt `data-motion`), neues Token `--nyr-art-scrim`.
+- Skill `.claude/skills/nyron-pixel-art/SKILL.md`: Regeln, Ablauf, Stil-Checkliste, Baukasten,
+  erprobte Posen und eine Prompt-Vorlage (auch in `tools/pixel-art/README.md`).
+- Geprüft: `pnpm typecheck`, `pnpm lint`, `pnpm test` (Vitest 60 inkl. Saison-Test), Prettier;
+  Browser-Pane bei 1280 × 800 und 1100 × 700 (Bilder exakt 300 px, pixelgenau, keine
+  Konsolenfehler), Willkommenskarte mit simuliertem Datum (März). Rust nicht geändert, Rust-Gates
+  trotzdem grün (160 Tests). Im Tauri-Fenster noch nicht gesehen. Committet nach Zustimmung des
+  Nutzers; die Freigabe der Optik in der EXE steht noch aus.
+- Hinweis: Der Skin trägt ein kleines Katzenmotiv auf der Hose, das an eine fremde Marke erinnert
+  (siehe ADR 0011, „Folgen“).
+- Nachtrag (Wunsch des Nutzers): keine Credits. Untertitel und Alternativtexte nennen den Gründer
+  nicht mehr („und ein gutes neues Jahr“, „Schön, dass du da bist“; DE/EN), `FOUNDER_NAME` entfernt,
+  ADR 0011 und Brief 3.3 entsprechend enger gefasst. Daneben ein persönlicher Claude-Skill
+  `nyron-launcher-art` (außerhalb des Repos) für neue Launcher-Bilder, Icons und Embleme.

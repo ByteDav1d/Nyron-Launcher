@@ -12,6 +12,8 @@
     "build": "pnpm --filter @nyron/launcher tauri build",
     "tauri": "pnpm --filter @nyron/launcher tauri",
     "bindings": "cargo test -p nyron-launcher --lib bindings::tests::export_bindings",
+    "art": "node tools/pixel-art/render.ts",
+    "art:skin": "node tools/pixel-art/fetch-skin.ts",
     "lint": "pnpm --filter @nyron/launcher lint",
     "typecheck": "pnpm --filter @nyron/launcher typecheck",
     "test": "pnpm --filter @nyron/launcher test",

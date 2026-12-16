@@ -38,12 +38,14 @@ pnpm check                   # ALLE Gates: fmt, clippy, cargo test, lint, typech
 cargo deny check             # Lizenzen/Advisories
 cargo run -p nyron-cli -- paths            # Datenordner anzeigen
 cargo run -p nyron-cli -- settings show    # Einstellungen anzeigen
+pnpm art                     # Pixel-Art neu rendern (tools/pixel-art → assets/art), Skill: nyron-pixel-art
+pnpm art:skin                # Skin des Gründers neu von Mojang holen
 ```
 Gates einzeln: `cargo fmt --all --check` · `cargo clippy --workspace --all-targets -- -D warnings` ·
 `cargo test --workspace` · `pnpm lint` · `pnpm typecheck` · `pnpm test`.
 
 Verbotene-Begriffe-Suche (Begriffe aus Regel 3.3 einsetzen; Treffer in `NOTICE.md` und in Herkunftshinweisen
-übernommener Module sind erlaubt): `git grep -n -i -E "<begriff1>|<begriff2>|…" -- . ':!docs' ':!NOTICE.md'`
+übernommener Module sind erlaubt, ebenso der Gründername in der eigenen Pixel-Art laut ADR 0011): `git grep -n -i -E "<begriff1>|<begriff2>|…" -- . ':!docs' ':!NOTICE.md'`
 
 ## Ordner
 | Pfad | Inhalt |
@@ -56,6 +58,7 @@ Verbotene-Begriffe-Suche (Begriffe aus Regel 3.3 einsetzen; Treffer in `NOTICE.m
 | `apps/launcher/src-tauri` | Tauri-Schicht: AppState, AppError, Commands, Feature-Flags, Bindings, Tray |
 | `apps/launcher/src` | Frontend: `app/` (Router), `components/` (ui, layout, minecraft), `features/`, `pages/`, `i18n/`, `lib/ipc/` |
 | `assets/brand` | Original-Logos (Quelle der Wahrheit) |
+| `tools/pixel-art` | Pixel-Art-Generator (Szenen, Spielermodell-Renderer, Gründer-Skin) → `apps/launcher/src/assets/art` |
 | `docs/` | Brief, Roadmap, Status, Architektur, Design-System, Konventionen, Setup, User-Actions, ADRs |
 
 ## Session-Protokoll

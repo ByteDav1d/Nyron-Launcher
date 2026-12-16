@@ -81,6 +81,18 @@ Erweitert → „Komponenten-Galerie“ (Route `/dev/kit`, nur Dev-Build; im Rel
   Ränder), optional nur auf Spielen und/oder statt des Effekts.
 - Bewegung läuft nur bei Fokus, sichtbarem Fenster und Animationen „An“ (`useAmbientMotion`).
 
+## Pixel-Art (`features/art/`, ADR 0011)
+- Eigene Motive, gerendert mit `tools/pixel-art` (`pnpm art`, Anleitung im Skill `nyron-pixel-art`);
+  alle Figuren tragen den Skin des Gründers ByteDav1d.
+- Zwei Raster: Hintergrund 2 CSS-px pro Kunstpixel mit geordnetem Dithering, Figur 1 CSS-px mit
+  dunkler Kontur, Lichtsaum und Akzent-Randlicht. Farben aus `tools/pixel-art/lib/palette.ts`.
+- Ausgabe 2 × CSS-Größe, Anzeige exakt in CSS-Größe (300 px breit) mit `image-rendering: pixelated`,
+  1 px Rahmen `--nyr-primary-a40`. Kein Text im Bild: Titel in Silkscreen fett (15 px, Großbuchstaben,
+  Glow `--nyr-primary-glow`), Untertitel in Monocraft 10 px, darunter `--nyr-art-scrim` als Verlauf.
+  Bild und Beschriftung nennen niemanden (keine Credits, Signaturen oder Namensschilder).
+- Schneefall: 12 CSS-Flocken (2/4 px) über Saison-Motiven, `.motion-ambient` (steht bei „reduziert“,
+  bei „aus“ an fester Stelle).
+
 ## Screens (Phase 0)
 - **Rahmen:** Sidebar (Logo → Spielen, 5 Hauptpunkte, Zahnrad unten), Titelleiste, rechte Leiste
   (kontextueller Teil oben, Schnellbeitritt unten; in den Einstellungen ausgeblendet).
