@@ -12,15 +12,25 @@ import { type Showcase, type ShowcaseId, showcasesFor } from "./showcase";
 /** Where the caption sits on each picture (the art leaves that area calm). */
 const CAPTION_LAYOUT: Record<ShowcaseId, string> = {
   holiday: "inset-y-0 left-[84px] right-3 justify-center items-start text-left",
-  winter: "inset-y-0 right-0 w-[150px] justify-center items-end pr-3 text-right",
-  welcome: "inset-x-0 top-0 pt-2.5 items-center text-center",
+  welcome: "inset-y-0 left-0 w-[170px] justify-center items-start pl-3.5 pb-4 text-left",
 };
 
 /** Dark scrim behind the caption so it reads on every part of the picture. */
 const CAPTION_SCRIM: Record<ShowcaseId, string> = {
   holiday: "linear-gradient(90deg, transparent 0%, var(--nyr-art-scrim) 30%, transparent 100%)",
-  winter: "linear-gradient(270deg, var(--nyr-art-scrim) 0%, transparent 100%)",
-  welcome: "linear-gradient(180deg, var(--nyr-art-scrim) 0%, transparent 100%)",
+  welcome: "linear-gradient(90deg, var(--nyr-art-scrim) 0%, transparent 100%)",
+};
+
+/**
+ * Title size and subtitle face per picture. The welcome card greets with a big headline and a
+ * subtitle in the same pixel face, set in the accent colour.
+ */
+const CAPTION_STYLE: Record<ShowcaseId, { title: string; subtitle: string }> = {
+  holiday: { title: "text-[15px]", subtitle: "font-minecraft text-[10px] text-white/80" },
+  welcome: {
+    title: "text-[20px]",
+    subtitle: "font-smallcaps text-[10px] tracking-[0.12em] text-primary-light uppercase",
+  },
 };
 
 const FLAKES = 12;
@@ -76,10 +86,15 @@ function ArtCard({ showcase }: { showcase: Showcase }) {
         className={cn("pointer-events-none absolute flex flex-col gap-0.5", CAPTION_LAYOUT[id])}
         style={{ background: CAPTION_SCRIM[id] }}
       >
-        <span className="nyr-art-title font-smallcaps text-[15px] leading-none font-bold text-white uppercase">
+        <span
+          className={cn(
+            "nyr-art-title font-smallcaps leading-none font-bold text-white uppercase",
+            CAPTION_STYLE[id].title,
+          )}
+        >
           {t(`art.${id}.title`)}
         </span>
-        <span className="nyr-art-subtitle font-minecraft text-[10px] leading-tight text-white/80">
+        <span className={cn("nyr-art-subtitle leading-tight", CAPTION_STYLE[id].subtitle)}>
           {t(`art.${id}.subtitle`)}
         </span>
       </figcaption>

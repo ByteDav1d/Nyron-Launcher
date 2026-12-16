@@ -32,15 +32,10 @@
       "subtitle": "and a happy new year",
       "alt": "Pixel art: a player with a straw hat waving under a string of lights in the snow"
     },
-    "winter": {
-      "title": "Wintertime",
-      "subtitle": "Snow, lights and good games",
-      "alt": "Pixel art: a player waving in a snowy night forest next to a decorated pine"
-    },
     "welcome": {
-      "title": "Welcome to Nyron",
-      "subtitle": "Glad you're here",
-      "alt": "Pixel art: a player four times in different poses on a neon stage"
+      "title": "Welcome",
+      "subtitle": "to Nyron Client",
+      "alt": "Pixel art: a player stands on a hill under a violet evening sky and waves"
     }
   }
 }

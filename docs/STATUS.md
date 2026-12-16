@@ -365,3 +365,18 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   Objekt-URLs von `useTextureUrl` werden nie freigegeben, `ARCHITECTURE.md` veraltet (Stand
   Phase 0), nicht committetes `welcome-banner.png` + `tools/pixel-art/motifs/` (nur mit dem
   persönlichen Skill außerhalb des Repos renderbar, im Launcher nicht eingebunden).
+
+### 16.12.2026 – Session 10 (Willkommenskarte mit dem Gründer-Skin)
+- Gemacht: neue Szene `tools/pixel-art/scenes/welcome-wave.ts` → `assets/art/welcome-wave.png`
+  (300 × 150): der Gründer steht rechts auf einem Hügel und winkt (zwei kleine Winke-Bögen),
+  violetter Abendhimmel mit Sternen und Polarlicht nur in Lila/Pink, ruhige linke Hälfte. Text
+  kommt vom Launcher in der eigenen Pixelschrift: „Willkommen“ / „beim Nyron Client“
+  (EN: „Welcome“ / „to Nyron Client“), Titel 20 px. Nachtrag: Untertitel auf Wunsch des Nutzers
+  in derselben Pixelschrift wie der Titel (Großbuchstaben, gesperrt, helles Akzent-Lila).
+- Spielen-Seite: Die Willkommenskarte steht jetzt ganzjährig in der Leiste; vom 1.12. bis 6.1.
+  liegt der Feiertags-Streifen darüber. Winterwald und Vier-Posen-Bild sind dafür nicht mehr
+  eingebunden (Szenen und PNGs bleiben im Repo), `art.winter` aus der Übersetzung entfernt.
+- Geprüft: `pnpm lint`, `format:check`, `typecheck`, `test` (60) grün; Rendern ist
+  deterministisch (zweimal gerendert = byte-gleich); Browser-Vorschau bei 1280 × 800 und
+  1100 × 700: Bild exakt 300 × 150 px, Text endet bei 158 px vor der Figur, Konsole leer.
+  Im Tauri-Fenster noch nicht gesehen. Nicht committet (wartet auf die Freigabe der Optik).

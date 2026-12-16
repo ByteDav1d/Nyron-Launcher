@@ -1,14 +1,13 @@
 /*
  * Nyron's own pixel artwork on the play page (rendered by tools/pixel-art). Every figure in it
- * wears the founder's skin (ADR 0011). Which pictures show depends only on the date: the holiday
- * pair from 1 December to 6 January, the welcome card the rest of the year. No news, offers or
- * events are claimed (PROJECT_BRIEF 3.1).
+ * wears the founder's skin (ADR 0011). The welcome card shows all year; from 1 December to
+ * 6 January the holiday strip sits above it. No news, offers or events are claimed
+ * (PROJECT_BRIEF 3.1).
  */
-import founderPoses from "@/assets/art/founder-poses.png";
 import holidayStrip from "@/assets/art/holiday-strip.png";
-import winterForest from "@/assets/art/winter-forest.png";
+import welcomeWave from "@/assets/art/welcome-wave.png";
 
-export type ShowcaseId = "holiday" | "winter" | "welcome";
+export type ShowcaseId = "holiday" | "welcome";
 
 export interface Showcase {
   id: ShowcaseId;
@@ -22,8 +21,7 @@ export interface Showcase {
 
 const SHOWCASES: Record<ShowcaseId, Showcase> = {
   holiday: { id: "holiday", image: holidayStrip, width: 300, height: 60, snow: true },
-  winter: { id: "winter", image: winterForest, width: 300, height: 170, snow: true },
-  welcome: { id: "welcome", image: founderPoses, width: 300, height: 150, snow: false },
+  welcome: { id: "welcome", image: welcomeWave, width: 300, height: 150, snow: false },
 };
 
 /** Holiday season: 1 December up to and including 6 January (local time). */
@@ -34,5 +32,5 @@ export function isHolidaySeason(date: Date): boolean {
 }
 
 export function showcasesFor(date: Date): Showcase[] {
-  return isHolidaySeason(date) ? [SHOWCASES.holiday, SHOWCASES.winter] : [SHOWCASES.welcome];
+  return isHolidaySeason(date) ? [SHOWCASES.holiday, SHOWCASES.welcome] : [SHOWCASES.welcome];
 }

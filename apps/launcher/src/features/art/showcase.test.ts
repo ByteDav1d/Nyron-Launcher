@@ -14,8 +14,8 @@ describe("showcase season", () => {
     expect(isHolidaySeason(on(7, 15))).toBe(false);
   });
 
-  it("shows the holiday pair in season and the welcome card otherwise", () => {
-    expect(showcasesFor(on(12, 16)).map((s) => s.id)).toEqual(["holiday", "winter"]);
+  it("always shows the welcome card, with the holiday strip above it in season", () => {
+    expect(showcasesFor(on(12, 16)).map((s) => s.id)).toEqual(["holiday", "welcome"]);
     expect(showcasesFor(on(3, 2)).map((s) => s.id)).toEqual(["welcome"]);
   });
 

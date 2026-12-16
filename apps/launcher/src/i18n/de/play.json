@@ -32,15 +32,10 @@
       "subtitle": "und ein gutes neues Jahr",
       "alt": "Pixelbild: Eine Spielfigur mit Strohhut winkt unter einer Lichterkette im Schnee"
     },
-    "winter": {
-      "title": "Winterzeit",
-      "subtitle": "Schnee, Lichter und gute Runden",
-      "alt": "Pixelbild: Eine Spielfigur winkt im verschneiten Nachtwald neben einer geschmückten Tanne"
-    },
     "welcome": {
-      "title": "Willkommen bei Nyron",
-      "subtitle": "Schön, dass du da bist",
-      "alt": "Pixelbild: Eine Spielfigur viermal in verschiedenen Posen auf einer Neon-Bühne"
+      "title": "Willkommen",
+      "subtitle": "beim Nyron Client",
+      "alt": "Pixelbild: Eine Spielfigur steht auf einem Hügel unter dem violetten Abendhimmel und winkt"
     }
   }
 }

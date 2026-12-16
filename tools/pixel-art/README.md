@@ -32,9 +32,10 @@ Launchers: `pnpm --filter @nyron/launcher exec prettier --config .prettierrc.jso
 
 | Datei | Größe (CSS-px) | Zeigt | Im Launcher |
 |---|---|---|---|
-| `holiday-strip.png` | 300 × 60 | Lichterkette, Schneewehe, der Gründer winkt vom linken Rand | 1.12.–6.1., oben in der Leiste |
-| `winter-forest.png` | 300 × 170 | Gründer im verschneiten Nachtwald mit Polarlicht, geschmückte Tanne | 1.12.–6.1., darunter |
-| `founder-poses.png` | 300 × 150 | Gründer viermal (winken, springen, zeigen, jubeln) auf Neon-Bühne | restliches Jahr |
+| `welcome-wave.png` | 300 × 150 | Gründer winkt vom Hügel unter violettem Abendhimmel, links Platz für „Willkommen“ | ganzjährig |
+| `holiday-strip.png` | 300 × 60 | Lichterkette, Schneewehe, der Gründer winkt vom linken Rand | 1.12.–6.1., über der Willkommenskarte |
+| `winter-forest.png` | 300 × 170 | Gründer im verschneiten Nachtwald mit Polarlicht, geschmückte Tanne | zurzeit nicht eingebunden |
+| `founder-poses.png` | 300 × 150 | Gründer viermal (winken, springen, zeigen, jubeln) auf Neon-Bühne | zurzeit nicht eingebunden |
 
 Bilder werden in doppelter CSS-Größe ausgegeben und im Launcher exakt in CSS-Größe mit
 `image-rendering: pixelated` gezeigt – so bleiben die Pixel scharf. Beschriftungen stehen nicht im
