@@ -44,6 +44,7 @@ pnpm install
 pnpm dev            # Entwicklungsmodus
 pnpm check          # alle Qualitäts-Gates
 pnpm tauri build    # Release-Build + NSIS-Installer
+.\rebuild.bat       # dasselbe mit Menü: [1] nur Geändertes, [2] alles neu
 ```
 
 Der Installer liegt danach unter `target/release/bundle/nsis/`.

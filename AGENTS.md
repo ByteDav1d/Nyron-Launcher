@@ -32,6 +32,7 @@ Nutzer. Die vollständige Spezifikation steht in `docs/PROJECT_BRIEF.md` – bei
 pnpm install                 # Abhängigkeiten
 pnpm dev                     # App im Dev-Modus (Vite + Tauri)
 pnpm tauri build             # Release + NSIS-Installer (target/release/bundle/nsis)
+.\rebuild.bat                # Menü: [1] nur Geändertes neu bauen, [2] alles neu (cargo clean)
 pnpm bindings                # TypeScript-Bindings aus Rust neu erzeugen
 pnpm check                   # ALLE Gates: fmt, clippy, cargo test, lint, typecheck, vitest
 cargo deny check             # Lizenzen/Advisories

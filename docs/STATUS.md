@@ -290,3 +290,21 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Live-Probe mit der echten Client-ID: `http://localhost:53682` und `http://localhost:61234` werden
   angenommen (Microsoft-Anmeldeseite erscheint), `http://localhost:53682/callback` wird abgelehnt –
   bestätigt die Wahl „ohne Pfad“. Offen bleibt nur die Mojang-Freigabe.
+
+### 16.12.2026 – Session 7, Nachtrag (`rebuild.bat`)
+- Neues Skript `rebuild.bat` im Projektordner: Menü [1] schneller Build (`pnpm install` +
+  `pnpm tauri build`), [2] kompletter Neubau (vorher `cargo clean` und `apps\launcher\dist` löschen,
+  mit Sicherheitsfrage); `.\rebuild.bat 1|2` ohne Menü. Schließt auf Nachfrage einen laufenden
+  Nyron Client, warnt bei fehlender `NYRON_MSA_CLIENT_ID`.
+- Anlass: `cargo clean` scheiterte beim Nutzer mit „Zugriff verweigert (os error 5)“. Das Skript
+  listet in dem Fall die Programme, die Dateien aus `target\` geladen haben (z. B. `rustc`,
+  `build_script_main`, rust-analyzer), erkennt einen noch laufenden Build und beendet sie auf „S“.
+- Fehler im ersten Entwurf: Die Variable `RC` (Rückgabewert) wurde an den Build vererbt;
+  `embed-resource` liest `RC` als Pfad zum Ressourcen-Compiler → „Are you sure you have RC.EXE …“.
+  Alle Skript-Variablen heißen jetzt `REBUILD_*` (Kommentar im Skript erklärt warum).
+- Geprüft: Menü (1/2/Q, Sicherheitsfrage, unbekannte Eingabe), Sperr-Fall mit absichtlich
+  gesperrter Datei (erkannt, beendet, Löschen danach erfolgreich), RC-Fehler nachgestellt und
+  eingegrenzt (direktes `pnpm tauri build` und `cargo build` gehen, nur über das Skript nicht).
+  Kompletter Neubau über das korrigierte Skript beim Nutzer durchgelaufen (Installer 19:48).
+- Hinweis: Zwei Builds gleichzeitig im selben Ordner (z. B. Skript + `pnpm dev` oder zwei Fenster)
+  sperren sich gegenseitig bzw. löschen sich Dateien weg; das Skript zeigt das jetzt an.

@@ -43,6 +43,18 @@ Beispiel (PowerShell): `$env:NYRON_DATA_DIR = "$env:TEMP\nyron-test"; pnpm dev`
 (Installation pro Benutzer, ohne Admin-Rechte). Der Build ist **nicht signiert** – Windows
 SmartScreen warnt deshalb beim ersten Start (siehe `USER_ACTIONS.md`, Code-Signing).
 
+Bequemer per Doppelklick auf `rebuild.bat` im Projektordner (im Terminal: `.\rebuild.bat`):
+- **[1] Schneller Build:** `pnpm install` + `pnpm tauri build`, baut nur Geändertes neu (wenige Minuten).
+- **[2] Kompletter Neubau:** löscht vorher `target\` (`cargo clean`) und `apps\launcher\dist`,
+  danach wie [1] (10 Minuten oder mehr). Fragt vorher nach.
+- `.\rebuild.bat 1` bzw. `.\rebuild.bat 2` überspringt das Menü und die Sicherheitsfrage vor dem
+  Löschen; am Ende wartet es nicht auf einen Tastendruck.
+
+Das Skript schließt auf Nachfrage einen laufenden Nyron Client (sonst kann `NyronClient.exe` nicht
+ersetzt werden) und warnt, wenn `NYRON_MSA_CLIENT_ID` fehlt. Scheitert `cargo clean` mit „Zugriff
+verweigert (os error 5)“, zeigt es die Programme, die Dateien aus `target\` geladen haben (z. B.
+rust-analyzer, ein laufendes `pnpm dev`), und bietet an, sie zu beenden und es erneut zu versuchen.
+
 ## Hinweise
 - Dateien nicht mit PowerShell 5.1 `Set-Content` umschreiben (Encoding), siehe `CONVENTIONS.md`.
 - Bei der Arbeit in KI-Sandboxes kann `%APPDATA%` virtualisiert sein; dann `NYRON_DATA_DIR` setzen.
