@@ -61,7 +61,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 ## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: in Arbeit, wartet auf Mojang-Freigabe
 - [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)
 - [x] Browser-Anmeldung (Auth-Code + PKCE, Loopback auf `localhost`), Gerätecode als Ausweichweg –
-      braucht in Azure die Umleitungs-URI `http://localhost` (Mobile und Desktop), siehe USER_ACTIONS
+      Umleitungs-URI `http://localhost` (Mobile und Desktop) in Azure eingetragen und geprüft (16.12.2026)
 - [x] DPAPI-Speicherung (ADR 0010), Refresh mit Rotation, stiller Refresh beim Start, Mehrfachkonten,
       Kontomenü, Konto entfernen, Einstellungen → Konten
 - [x] Alle Fehlerfälle aus 10.1.4 mit Meldungen und Aktionen; `wiremock`-Tests aller Fehlerpfade

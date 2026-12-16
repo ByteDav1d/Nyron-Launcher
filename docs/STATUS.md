@@ -1,12 +1,12 @@
 # Status
 
-**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Anmeldung im Browser (PKCE) und per Gerätecode, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; echte Anmeldung wartet auf die Umleitungs-URI in Azure (USER_ACTIONS 4.5) und die Freigabe durch Mojang.
+**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Anmeldung im Browser (PKCE) und per Gerätecode, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; echte Anmeldung wartet nur noch auf die Freigabe durch Mojang (Umleitungs-URI in Azure seit 16.12.2026 eingetragen und geprüft).
 
 ## Was funktioniert
 - Microsoft-Anmeldung per Gerätecode bis zum Xbox-/XSTS-Schritt; der Minecraft-Schritt antwortet bis zur
   Mojang-Freigabe mit 403 und der Dialog sagt das. Konten werden verschlüsselt (DPAPI) gespeichert.
-- Anmeldung im Browser (Auth-Code + PKCE) gebaut und getestet; sie kommt ebenfalls bis zum
-  Minecraft-Schritt, sobald `http://localhost` in Azure eingetragen ist (USER_ACTIONS 4.5).
+- Anmeldung im Browser (Auth-Code + PKCE) gebaut und getestet; `http://localhost` ist in Azure
+  eingetragen und wird von Microsoft angenommen (16.12.2026). Sie kommt ebenso bis zum Minecraft-Schritt.
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
 - Spielen-Seite mit Gitter, neutraler Silhouette (ausgeloggt) bzw. echtem Skin; Login-Dialog (Browser oder Code).
 - Einstellungen Allgemein/Speicher/Erweitert/Über, DE/EN, Persistenz in `settings.json`.
@@ -283,3 +283,10 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   nicht geöffnet, Port-Fehler, Zeitlimit, Wechsel zum Code) und beide Rückkehrseiten angesehen.
 - Nicht geprüft: echte Anmeldung im Browser (braucht Umleitungs-URI in Azure und Mojang-Freigabe),
   Verhalten im echten Tauri-Fenster.
+
+### 16.12.2026 – Session 7, Nachtrag (Umleitungs-URI)
+- Nutzer hat in Azure unter „Authentication (Preview)“ die Plattform „Mobile und Desktopanwendungen“
+  mit `http://localhost` eingetragen (vorgeschlagene URIs nicht angekreuzt).
+- Live-Probe mit der echten Client-ID: `http://localhost:53682` und `http://localhost:61234` werden
+  angenommen (Microsoft-Anmeldeseite erscheint), `http://localhost:53682/callback` wird abgelehnt –
+  bestätigt die Wahl „ohne Pfad“. Offen bleibt nur die Mojang-Freigabe.

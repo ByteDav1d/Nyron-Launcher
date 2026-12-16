@@ -8,8 +8,9 @@ Geprüft am **15.12.2026** gegen
 [Device Code Flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)
 und [minecraft.wiki – Microsoft authentication](https://minecraft.wiki/w/Microsoft_authentication).
 Live geprüft: Gerätecode-Anfrage mit der echten Client-ID (Antwort 200, `expires_in` 900, `interval` 5);
-Anmeldeseite mit `redirect_uri=http://localhost:<Port>` → am 15.12.2026 noch „redirect_uri is not valid“,
-weil die Umleitungs-URI in Azure fehlt (siehe unten).
+Anmeldeseite mit `redirect_uri=http://localhost:<Port>`: am 15.12.2026 „redirect_uri is not valid“ (Eintrag
+fehlte), am 16.12.2026 nach dem Eintrag in Azure **angenommen** – mit zwei verschiedenen Ports.
+`http://localhost:<Port>/callback` wird abgelehnt (Pfad muss exakt passen).
 
 ## Voraussetzung
 - Eigene Azure-App, öffentlicher Client, **kein** Geheimnis, „Öffentliche Clientflows zulassen“ = Ja,

@@ -31,8 +31,8 @@ App-Icon. Optional: eine vereinfachte Kleinformat-Variante ohne Glow für 16–3
 
 ### ☐ 4. Microsoft-Anmeldung einrichten – Schritt für Schritt
 **Stand 15.12.2026:** 4.1–4.4 erledigt (Azure-Konto, App „Nyron Client“, Client-ID in `.env`,
-Antrag bei Mojang gestellt). Offen: **4.5 Umleitungs-URI eintragen** (2 Minuten, für „Im Browser
-anmelden“) und die Freigabe durch Mojang.
+Antrag bei Mojang gestellt) und am 16.12.2026 4.5 (Umleitungs-URI `http://localhost`, von Microsoft
+angenommen). Offen: Freigabe durch Mojang.
 
 Damit „Mit Microsoft anmelden“ funktioniert, braucht Nyron eine **eigene App bei Microsoft** und eine
 **Freigabe durch Mojang**. Ohne beides scheitert jede Anmeldung, egal wie gut der Code ist.
@@ -124,7 +124,7 @@ verify game ownership.
 Dann **„Absenden“**. Einmal reicht – mehrfaches Senden beschleunigt nichts, Mojang prüft wöchentlich.
 Ob die Freigabe da ist, siehst du daran, dass die Anmeldung im Launcher bis zum Ende durchläuft.
 
-#### 4.5 Umleitungs-URI für „Im Browser anmelden“
+#### 4.5 Umleitungs-URI für „Im Browser anmelden“ (erledigt am 16.12.2026)
 Ohne diesen Eintrag zeigt Microsoft bei „Im Browser anmelden“ den Fehler „The provided value for the
 input parameter 'redirect_uri' is not valid“ (am 15.12.2026 so geprüft). Die Anmeldung mit Code geht
 auch ohne.
