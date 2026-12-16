@@ -229,6 +229,9 @@ importers:
       skinview3d:
         specifier: ^3.4.2
         version: 3.4.2
+      three:
+        specifier: ~0.156.1
+        version: 0.156.1
       zustand:
         specifier: ^5.1.0
         version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
@@ -272,6 +275,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      '@types/three':
+        specifier: ~0.156.0
+        version: 0.156.0
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0))

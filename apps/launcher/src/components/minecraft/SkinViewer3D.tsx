@@ -1,10 +1,11 @@
 import { type CSSProperties, useEffect, useRef } from "react";
-import { IdleAnimation, NameTagObject, SkinViewer } from "skinview3d";
+import { IdleAnimation, SkinViewer } from "skinview3d";
 
 import { usePageVisible } from "@/features/ui/usePageVisible";
 import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
 
+import { NameTag } from "./nameTag";
 import { createSilhouetteTexture } from "./silhouetteTexture";
 
 export interface SkinViewer3DProps {
@@ -17,16 +18,21 @@ export interface SkinViewer3DProps {
   width: number;
   height: number;
   label: string;
-  /** Minecraft-style name tag above the head; `null` hides it. */
+  /** Name tag above the head that turns with the model; `null` hides it. */
   nameTag?: string | null;
+  /** Shows the Nyron logo left of the name (signed-in players). */
+  nameTagLogo?: boolean;
   /** Camera zoom (skinview3d); lower shows more space around the model. */
   zoom?: number;
   className?: string;
   style?: CSSProperties;
 }
 
-/** Name tag face: the launcher's mixed-case pixel font (see styles/fonts.css). */
-const NAME_TAG_FONT = '48px "Nyron Minecraft"';
+/** Turn of the model towards the viewer's left; the name tag shares it. */
+const MODEL_TURN = -0.38;
+
+/** Height of the name tag's centre in model units: the head ends at 16 (skinview3d's offset). */
+const NAME_TAG_Y = 20;
 
 /**
  * 3D player model (skinview3d). Rendering pauses while the window is hidden; the idle
@@ -40,6 +46,7 @@ export function SkinViewer3D({
   height,
   label,
   nameTag = null,
+  nameTagLogo = false,
   zoom = 0.82,
   className,
   style,
@@ -55,7 +62,9 @@ export function SkinViewer3D({
     const viewer = new SkinViewer({ canvas, width, height, zoom, fov: 40 });
     viewer.controls.enableZoom = false;
     viewer.controls.enablePan = false;
-    viewer.playerObject.rotation.y = -0.38;
+    // The wrapper holds model and name tag, so both turn together; skinview3d resets the
+    // model's own rotation whenever the animation changes.
+    viewer.playerWrapper.rotation.y = MODEL_TURN;
     viewer.globalLight.intensity = 2.4;
     viewer.cameraLight.intensity = 0.9;
     viewerRef.current = viewer;
@@ -67,12 +76,16 @@ export function SkinViewer3D({
 
   useEffect(() => {
     const viewer = viewerRef.current;
-    if (!viewer) return;
-    viewer.nameTag =
-      nameTag === null
-        ? null
-        : new NameTagObject(nameTag, { font: NAME_TAG_FONT, backgroundStyle: "rgba(0,0,0,0.5)" });
-  }, [nameTag, width, height, zoom]);
+    if (!viewer || nameTag === null) return;
+    // Hung on the wrapper (not skinview3d's camera-facing `nameTag`), so it turns with the model.
+    const tag = new NameTag(nameTag, nameTagLogo);
+    tag.position.y = NAME_TAG_Y;
+    viewer.playerWrapper.add(tag);
+    return () => {
+      viewer.playerWrapper.remove(tag);
+      tag.dispose();
+    };
+  }, [nameTag, nameTagLogo, width, height, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;

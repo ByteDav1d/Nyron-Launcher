@@ -308,3 +308,17 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   Kompletter Neubau über das korrigierte Skript beim Nutzer durchgelaufen (Installer 19:48).
 - Hinweis: Zwei Builds gleichzeitig im selben Ordner (z. B. Skript + `pnpm dev` oder zwei Fenster)
   sperren sich gegenseitig bzw. löschen sich Dateien weg; das Skript zeigt das jetzt an.
+
+### 16.12.2026 – Session 7, Nachtrag (Namensschild)
+- Namensschild über dem 3D-Modell dreht jetzt mit dem Spieler (Wunsch des Nutzers nach Referenz-
+  Screenshots): eigenes `NameTag` (`components/minecraft/nameTag.ts`) statt des Sprites von
+  skinview3d, das immer zur Kamera zeigt. Zwei Flächen Rücken an Rücken, daher auch von hinten
+  lesbar; hängt am `playerWrapper`, der auch die Grunddrehung trägt (vorher am Modell, das
+  skinview3d beim Animationswechsel zurücksetzt).
+- Angemeldet steht das Nyron-Logo vor dem Namen (statt des Symbols der Referenz), ausgeloggt nur
+  „ANMELDEN“. Farben aus Tokens (`--nyr-text-1`, neu `--nyr-name-tag-bg`), Schrift aus
+  `--nyr-font-body`, wird nach dem Laden von Schrift und Logo neu gemalt. Kein Servername o. Ä.
+- `three` (MIT, gleiche Version wie in skinview3d, keine zweite Kopie) als direkte Abhängigkeit.
+- Geprüft: alle Gates grün (160 Rust-Tests, Vitest 57 inkl. Layout-Test des Schilds); im
+  Browser-Pane ausgeloggt und mit simuliertem Konto angesehen und gedreht (vorn, seitlich, hinten),
+  keine Konsolenfehler. Im echten Tauri-Fenster mit echtem Konto noch nicht gesehen.

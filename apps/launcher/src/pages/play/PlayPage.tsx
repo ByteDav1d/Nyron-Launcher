@@ -37,6 +37,7 @@ function PlayerRig() {
         height={CANVAS_HEIGHT}
         zoom={0.74}
         nameTag={account?.name ?? t("nameTagSignedOut")}
+        nameTagLogo={account !== null}
         label={t("modelLabel")}
         style={{
           position: "absolute",

@@ -66,7 +66,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
       Kontomenü, Konto entfernen, Einstellungen → Konten
 - [x] Alle Fehlerfälle aus 10.1.4 mit Meldungen und Aktionen; `wiremock`-Tests aller Fehlerpfade
 - [x] Spielen-Seite eingeloggt: echter Name, 3D-Skin + Cape, Kopf in der Titelleiste (lokal gerendert,
-      Texturen gecacht)
+      Texturen gecacht); Namensschild dreht mit dem Modell, Nyron-Logo vor dem Namen
 - [ ] Token-Erneuerung vor dem Spielstart (Funktion `refresh_account` fertig, Anbindung mit Phase 2)
 - [ ] Abnahme: echtes Konto (nach Azure-Freigabe), Neustart behält Anmeldung, keine Tokens im Klartext
 

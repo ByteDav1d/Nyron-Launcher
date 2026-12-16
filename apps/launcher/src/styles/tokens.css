@@ -61,6 +61,9 @@
   --nyr-text-1: #f4eefb;
   --nyr-text-2: #bbadcf;
   --nyr-text-3: #8e7fa6;
+  /* Board behind the player's name tag in the 3D view: dark and see-through, so the name in
+     --nyr-text-1 reads on every background (components/minecraft/nameTag.ts). */
+  --nyr-name-tag-bg: rgb(0 0 0 / 0.6);
 
   /* ---- Status ---- */
   --nyr-success: #4ade80;
