@@ -350,3 +350,18 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   nicht mehr („und ein gutes neues Jahr“, „Schön, dass du da bist“; DE/EN), `FOUNDER_NAME` entfernt,
   ADR 0011 und Brief 3.3 entsprechend enger gefasst. Daneben ein persönlicher Claude-Skill
   `nyron-launcher-art` (außerhalb des Repos) für neue Launcher-Bilder, Icons und Embleme.
+
+### 16.12.2026 – Session 9 (Durchsicht der Codestruktur, Aufräumen)
+- Gemacht: kompletter Code des Launchers gelesen (Crates, Tauri-Schicht, Frontend, Styles,
+  Pixel-Art-Werkzeug, CI). Gefunden und behoben: `appearance_set_background` und
+  `appearance_background_path` fehlten in `build.rs` (COMMANDS) und `capabilities/default.json` –
+  der eigene Hintergrund wurde dadurch von Tauris Rechteprüfung blockiert.
+- Entfernt (unbenutzt): `src-tauri/src/commands/play.rs` (nie eingebunden; Entwurf der
+  Start-Pipeline steht in Commit `68bfc0b`, Grundlage für Phase 2), `components/layout/PixelIcons.tsx`,
+  `ChromeButton.tsx`, `QuickJoinPanel.tsx`, `components/ui/Meter.tsx`.
+- Geprüft: `pnpm check` (alle Gates) grün. Eigenen Hintergrund im echten Tauri-Fenster noch nicht
+  ausprobiert.
+- Offen aus der Durchsicht: Forge-Installer ohne Prüfsumme, Processor-Pfade ohne `safe_join`,
+  Objekt-URLs von `useTextureUrl` werden nie freigegeben, `ARCHITECTURE.md` veraltet (Stand
+  Phase 0), nicht committetes `welcome-banner.png` + `tools/pixel-art/motifs/` (nur mit dem
+  persönlichen Skill außerhalb des Repos renderbar, im Launcher nicht eingebunden).

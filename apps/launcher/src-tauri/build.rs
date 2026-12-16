@@ -22,6 +22,8 @@ const COMMANDS: &[&str] = &[
     "account_skin_texture",
     "accounts_list",
     "app_info",
+    "appearance_background_path",
+    "appearance_set_background",
     "content_categories",
     "content_search",
     "loader_versions",
