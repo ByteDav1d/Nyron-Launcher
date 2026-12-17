@@ -148,6 +148,12 @@ export class NameTag extends Group {
     for (const face of this.faces) face.scale.set(width, WORLD_HEIGHT, 1);
   }
 
+  /** Fades the tag; fully transparent it is not drawn at all. */
+  setOpacity(opacity: number): void {
+    this.material.opacity = opacity;
+    this.visible = opacity > 0.01;
+  }
+
   /** Frees the GPU resources; the tag must be removed from the scene first. */
   dispose(): void {
     this.disposed = true;

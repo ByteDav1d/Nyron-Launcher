@@ -463,3 +463,36 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Geprüft: `pnpm check` grün; CurseForge-Schlüssel live geprüft (alle Klassen-IDs, Dateien mit
   Loader-Filter); Vorschau ohne Konsolenfehler.
 - Nicht geprüft: echte Installation im Tauri-Fenster. Modpacks installieren noch nicht.
+
+### 17.12.2026 – Session 13 (Animationen für das Spielermodell)
+- Anlass: Das Modell auf der Spielen-Seite stand nur da. Der Nutzer hat mit Blockbench Animationen
+  gebaut (`assets/animations/Alle Animationen`); sie laufen jetzt im Launcher, am Modell hinter dem
+  Starten-/Anmelden-Knopf, weiter drehbar.
+- Ablauf (`components/minecraft/ambient/`, Zeitplan in `scheduler.ts`):
+  - **Atmen** (4 s, Schleife) läuft immer. Jeder Clip beginnt und endet auf dessen erstem Bild – ohne
+    Überblendung; ein Test prüft das für alle Dateien.
+  - **Winken** (1,5 s) einmal pro App-Sitzung, kurz nach dem Öffnen. **Umschauen** (12 s) die
+    „Seele“: erstmals nach 16–28 s, danach alle 30–60 s ruhige Zeit.
+  - **Vier lange Szenen** (Lesen im Lehnstuhl 24 s, Sonnenliege 30 s, Handyspiel 16 s, Liegestütze
+    21 s): frühestens nach 45 s, danach alle 70–110 s ruhige Zeit; aus einem gemischten Beutel, also
+    jede Szene einmal pro Runde (~8 Minuten), nie zweimal hintereinander. Mindestens 10 s Ruhe
+    zwischen zwei Clips. Die Zeit steht still, solange das Fenster verborgen ist.
+  - Clips starten nicht, solange der Nutzer das Modell dreht (und 2,5 s danach). Das Namensschild blendet
+    während der Szenen aus (es schwebt auf Stehhöhe); Liegestütze drehen das Modell zur Seite.
+  - Aus bei Bewegung ≠ „An“ (wie vorher das Atmen).
+- Technik: ein einziges `PlayerAnimation` für die ganze Lebensdauer (`AvatarAnimation`), Abtastung
+  ohne Allokation (2–4 µs pro Bild gemessen), Requisiten nur während ihrer Szene als je ein Mesh pro
+  Gruppe (Atlas aus dem Rig, `NearestFilter`), danach freigegeben. Jeder Clip ist ein eigener Chunk
+  (Liegestütze 129 kB, Rest 8–52 kB), geladen eine Schleife vor dem Start. Skin-Texturen werden
+  nie kopiert (Unterarme der Liegestütze teilen die Materialien des Skins).
+- Daten: `pnpm --filter @nyron/launcher animations` (Skript `scripts/import-animations.mjs`) kopiert
+  die Quelldateien mit ASCII-Namen und ohne Einrückung nach `src/assets/animations/`.
+- Geprüft: Lint, Typecheck, Prettier, Vitest (89, davon 18 neue: Abtastung, Datenprüfung aller Clips
+  inkl. Start/Ende = Idle und Requisiten-Tracks, Zeitplan über viele Zufallsläufe), Vite-Build. In der
+  Browser-Vorschau: alle fünf Szenen und Umschauen mit dem Gründer-Skin in einer Testseite (nicht
+  eingecheckt) angesehen; auf der echten Spielen-Seite lief Winken bei 3,7 s, danach Lesen mit
+  eingeblendetem Stuhl und ausgeblendetem Namensschild.
+- Nicht geprüft: Darstellung im Tauri-Fenster, Slim-Arme in den Szenen, Verhalten mit echtem Konto/Cape,
+  dauerhafte Last über Minuten. Nicht committet (wartet auf die Freigabe der Optik).
+- Offen: Der Knopf verdeckt unten Beine und Teile von Stuhl/Liege (gewollt, Modell steht dahinter);
+  `docs/ARCHITECTURE.md` kennt das Verzeichnis `ambient/` noch nicht.

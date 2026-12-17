@@ -1,10 +1,11 @@
 import { type CSSProperties, useEffect, useRef } from "react";
-import { IdleAnimation, SkinViewer } from "skinview3d";
+import { SkinViewer } from "skinview3d";
 
 import { usePageVisible } from "@/features/ui/usePageVisible";
 import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
 
+import { type Stage, createAvatarAnimation } from "./ambient";
 import { NameTag } from "./nameTag";
 import { createSilhouetteTexture } from "./silhouetteTexture";
 
@@ -34,9 +35,13 @@ const MODEL_TURN = -0.38;
 /** Height of the name tag's centre in model units: the head ends at 16 (skinview3d's offset). */
 const NAME_TAG_Y = 20;
 
+/** How long after letting go of the model no clip may start. */
+const SETTLE_MS = 2500;
+
 /**
- * 3D player model (skinview3d). Rendering pauses while the window is hidden; the idle
- * animation only runs with full motion. The WebGL context is released on unmount.
+ * 3D player model (skinview3d). Rendering pauses while the window is hidden; the animation
+ * (breathing, looking around, now and then a longer scene – see `ambient/`) only runs with
+ * full motion. The WebGL context is released on unmount.
  */
 export function SkinViewer3D({
   skinUrl,
@@ -53,6 +58,7 @@ export function SkinViewer3D({
 }: SkinViewer3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewerRef = useRef<SkinViewer | null>(null);
+  const tagRef = useRef<NameTag | null>(null);
   const visible = usePageVisible();
   const motion = useUiStore((state) => state.motion);
 
@@ -81,7 +87,9 @@ export function SkinViewer3D({
     const tag = new NameTag(nameTag, nameTagLogo);
     tag.position.y = NAME_TAG_Y;
     viewer.playerWrapper.add(tag);
+    tagRef.current = tag;
     return () => {
+      tagRef.current = null;
       viewer.playerWrapper.remove(tag);
       tag.dispose();
     };
@@ -107,8 +115,37 @@ export function SkinViewer3D({
 
   useEffect(() => {
     const viewer = viewerRef.current;
-    if (!viewer) return;
-    viewer.animation = motion === "full" ? new IdleAnimation() : null;
+    if (!viewer || motion !== "full") return;
+    // Clips never start under the user's hands: while the model is turned and shortly after.
+    let held = false;
+    let settleUntil = 0;
+    const onStart = () => {
+      held = true;
+    };
+    const onEnd = () => {
+      held = false;
+      settleUntil = performance.now() + SETTLE_MS;
+    };
+    viewer.controls.addEventListener("start", onStart);
+    viewer.controls.addEventListener("end", onEnd);
+    const stage: Stage = {
+      baseTurn: MODEL_TURN,
+      setTurn: (radians) => {
+        viewer.playerWrapper.rotation.y = radians;
+      },
+      setLabelOpacity: (opacity) => {
+        tagRef.current?.setOpacity(opacity);
+      },
+    };
+    const animation = createAvatarAnimation(() => held || performance.now() < settleUntil, stage);
+    viewer.animation = animation;
+    return () => {
+      viewer.controls.removeEventListener("start", onStart);
+      viewer.controls.removeEventListener("end", onEnd);
+      animation.dispose();
+      // The viewer is already gone when the whole component is torn down.
+      if (viewerRef.current === viewer) viewer.animation = null;
+    };
   }, [motion, width, height, zoom]);
 
   useEffect(() => {

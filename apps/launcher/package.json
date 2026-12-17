@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "icons": "node scripts/generate-icon-bundle.mjs && prettier --write src/lib/icon-bundle.ts"
+    "icons": "node scripts/generate-icon-bundle.mjs && prettier --write src/lib/icon-bundle.ts",
+    "animations": "node scripts/import-animations.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

@@ -65,6 +65,11 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Skill `byte-nyron-pixel-art` für neue Motive
 - [ ] Freigabe durch den Nutzer · Ansicht im Tauri-Fenster
 
+## Spielermodell-Animationen (Nutzerwunsch)  ·  Branch `phase/2-launch`  ·  Status: umgesetzt, wartet auf Freigabe
+- [x] Atmen, Winken, Umschauen und vier lange Szenen (Lesen, Sonnenliege, Handyspiel, Liegestütze) aus Blockbench
+- [x] Zeitplan über ~8 Minuten, Requisiten und Unterarme, drehbar, pausiert bei verborgenem Fenster
+- [ ] Freigabe durch den Nutzer · Ansicht im Tauri-Fenster
+
 ## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: Anmeldung funktioniert (Mojang-Freigabe erteilt, 17.12.2026), Abnahme offen
 - [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)
 - [x] Browser-Anmeldung (Auth-Code + PKCE, Loopback auf `localhost`), Gerätecode als Ausweichweg –

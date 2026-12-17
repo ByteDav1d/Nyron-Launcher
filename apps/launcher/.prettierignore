@@ -3,3 +3,4 @@ node_modules
 src-tauri
 src/lib/ipc/bindings.ts
 pnpm-lock.yaml
+src/assets/animations
