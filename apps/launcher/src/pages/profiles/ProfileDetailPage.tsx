@@ -439,27 +439,28 @@ export function ProfileDetailPage() {
         />
       </RailHeader>
 
-      <div className="custom-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
-        {isContentTab(tab) && (
-          <ContentList key={tab} profileId={entry.id} kind={CONTENT_TABS[tab].kind} />
-        )}
-        {tab === "worlds" && <WorldsList profileId={entry.id} />}
-        {tab === "screenshots" && <ScreenshotsGrid profileId={entry.id} />}
-        {tab === "logs" && <LogsView profileId={entry.id} />}
-        {tab === "settings" && <ProfileSettings key={entry.id} profile={entry} />}
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div className="custom-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
+          {isContentTab(tab) && (
+            <ContentList key={tab} profileId={entry.id} kind={CONTENT_TABS[tab].kind} />
+          )}
+          {tab === "worlds" && <WorldsList profileId={entry.id} />}
+          {tab === "screenshots" && <ScreenshotsGrid profileId={entry.id} />}
+          {tab === "logs" && <LogsView profileId={entry.id} />}
+          {tab === "settings" && <ProfileSettings key={entry.id} profile={entry} />}
+        </div>
+        <ProfileDropZone
+          profileId={entry.id}
+          onImported={(kinds) => {
+            const [only] = kinds;
+            if (kinds.length !== 1 || only === undefined) return;
+            const target = (Object.keys(CONTENT_TABS) as ContentTab[]).find(
+              (key) => CONTENT_TABS[key].kind === only,
+            );
+            if (target !== undefined && target !== tab) go(target);
+          }}
+        />
       </div>
-
-      <ProfileDropZone
-        profileId={entry.id}
-        onImported={(kinds) => {
-          const [only] = kinds;
-          if (kinds.length !== 1 || only === undefined) return;
-          const target = (Object.keys(CONTENT_TABS) as ContentTab[]).find(
-            (key) => CONTENT_TABS[key].kind === only,
-          );
-          if (target !== undefined && target !== tab) go(target);
-        }}
-      />
 
       <RailPanel>
         <ProfileRail profileId={entry.id} tab={tab} onChange={go} />

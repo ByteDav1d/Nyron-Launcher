@@ -271,37 +271,37 @@
     "switchToList": "Zur Listenansicht wechseln"
   },
   "drop": {
-    "title": "Loslassen zum Hinzufügen",
-    "invalidTitle": "Das kann Nyron nicht hinzufügen",
-    "checking": "Dateien werden geprüft …",
-    "hint": "Mods, Ressourcen-, Shader- und Datenpakete landen automatisch im richtigen Ordner dieses Profils.",
-    "kind": {
-      "mod_one": "{{count}} Mod",
-      "mod_other": "{{count}} Mods",
-      "resource_pack_one": "{{count}} Ressourcenpaket",
-      "resource_pack_other": "{{count}} Ressourcenpakete",
-      "shader_pack_one": "{{count}} Shaderpaket",
-      "shader_pack_other": "{{count}} Shaderpakete",
-      "data_pack_one": "{{count}} Datenpaket",
-      "data_pack_other": "{{count}} Datenpakete",
-      "unknown_one": "{{count}} unbekannte Datei",
-      "unknown_other": "{{count}} unbekannte Dateien"
+    "added": {
+      "mod_one": "Mod wurde erfolgreich hinzugefügt",
+      "mod_other": "{{count}} Mods wurden erfolgreich hinzugefügt",
+      "resource_pack_one": "Ressourcenpaket wurde erfolgreich hinzugefügt",
+      "resource_pack_other": "{{count}} Ressourcenpakete wurden erfolgreich hinzugefügt",
+      "shader_pack_one": "Shaderpaket wurde erfolgreich hinzugefügt",
+      "shader_pack_other": "{{count}} Shaderpakete wurden erfolgreich hinzugefügt",
+      "data_pack_one": "Datenpaket wurde erfolgreich hinzugefügt",
+      "data_pack_other": "{{count}} Datenpakete wurden erfolgreich hinzugefügt"
     },
-    "added_one": "{{count}} Datei hinzugefügt",
-    "added_other": "{{count}} Dateien hinzugefügt",
-    "skippedTitle": "Nicht alles wurde hinzugefügt",
-    "exists_one": "{{count}} Datei ist schon im Profil",
-    "exists_other": "{{count}} Dateien sind schon im Profil",
-    "unknown_one": "{{count}} Datei ist weder Mod noch Paket",
-    "unknown_other": "{{count}} Dateien sind weder Mod noch Paket",
-    "failed_one": "{{count}} Datei konnte nicht kopiert werden",
-    "failed_other": "{{count}} Dateien konnten nicht kopiert werden",
-    "noWorldTitle": "Keine Welt für Datenpakete",
-    "noWorld": "Datenpakete gehören zu einer Welt. Starte das Profil einmal, lege eine Welt an und ziehe sie dann erneut hierher.",
+    "notAdded": {
+      "mod_one": "Mod konnte nicht hinzugefügt werden",
+      "mod_other": "{{count}} Mods konnten nicht hinzugefügt werden",
+      "resource_pack_one": "Ressourcenpaket konnte nicht hinzugefügt werden",
+      "resource_pack_other": "{{count}} Ressourcenpakete konnten nicht hinzugefügt werden",
+      "shader_pack_one": "Shaderpaket konnte nicht hinzugefügt werden",
+      "shader_pack_other": "{{count}} Shaderpakete konnten nicht hinzugefügt werden",
+      "data_pack_one": "Datenpaket konnte nicht hinzugefügt werden",
+      "data_pack_other": "{{count}} Datenpakete konnten nicht hinzugefügt werden",
+      "file_one": "Datei konnte nicht hinzugefügt werden",
+      "file_other": "{{count}} Dateien konnten nicht hinzugefügt werden"
+    },
+    "reason": {
+      "exists": "Schon im Profil vorhanden",
+      "unknown": "Weder Mod noch Paket",
+      "needs_world": "Datenpakete brauchen eine Welt – starte das Profil einmal und lege eine an",
+      "failed": "Kopieren fehlgeschlagen"
+    },
     "chooseWorldTitle": "In welche Welt?",
     "chooseWorldText_one": "Datenpakete gehören zu einer Welt. Wähle aus, wohin das Datenpaket soll.",
-    "chooseWorldText_other": "Datenpakete gehören zu einer Welt. Wähle aus, wohin die {{count}} Datenpakete sollen.",
-    "failed": "Hinzufügen fehlgeschlagen"
+    "chooseWorldText_other": "Datenpakete gehören zu einer Welt. Wähle aus, wohin die {{count}} Datenpakete sollen."
   },
   "blocks": {
     "stone": "Stein",

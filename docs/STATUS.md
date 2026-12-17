@@ -399,10 +399,11 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   (`shaders/` → Shader, `pack.mcmeta` + nur `data/` → Datenpaket, `pack.mcmeta` → Ressourcenpaket);
   `content::import_files` sortiert ein, meldet pro Datei „schon vorhanden“, „unbekannt“, „braucht Welt“.
   Commands `profile_content_classify`, `profile_content_import` (max. 200 Dateien). Oberfläche
-  `pages/profiles/detail/ProfileDropZone.tsx`: Overlay mit laufendem Pixelrahmen, Lichtkegel und Gitter
-  unter dem Mauszeiger, aufsteigenden Pixeln, Chips mit erkannten Dateien (rot bei nichts
-  Brauchbarem), „Einsaug“-Animation beim Loslassen; Datenpakete gehen in die einzige Welt oder
-  per Auswahl-Dialog in eine von mehreren.
+  `pages/profiles/detail/ProfileDropZone.tsx`: Auf Wunsch des Nutzers kein Pop-up – beim Drüberziehen
+  bekommt nur das Inhaltsfeld einen laufenden Pixelrahmen (rot, wenn nichts Brauchbares dabei ist).
+  Danach je Art eine Erfolgs- bzw. Fehlermeldung („Mod wurde erfolgreich hinzugefügt“, „Mod konnte
+  nicht hinzugefügt werden“ + Grund und Dateiname, DE/EN). Datenpakete gehen in die einzige Welt
+  oder per Auswahl-Dialog in eine von mehreren.
 - Profilbilder: Statt des erzeugten Musters eigene 16 × 16-Block-Texturen aus
   `tools/pixel-art/blocks` (`pnpm art:blocks`, 15 Blöcke, nichts aus dem Spiel kopiert – die vom
   Nutzer genannte Textur-Webseite wurde wegen Regel 3.6 bewusst nicht genutzt). Ohne Auswahl wählt die
