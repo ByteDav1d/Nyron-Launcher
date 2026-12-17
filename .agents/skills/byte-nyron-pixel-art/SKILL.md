@@ -1,5 +1,5 @@
 ---
-name: nyron-pixel-art
+name: byte-nyron-pixel-art
 description: Erstellt neue Pixel-Art-Motive für den Nyron-Launcher (Banner, Karten, Saison- und Willkommensbilder) mit dem eigenen Generator in tools/pixel-art – die Figuren tragen immer den Skin des Gründers ByteDav1d. Verwenden, wenn der Nutzer neue Bilder, Banner, Grafiken, Saison-/Feiertagsmotive oder „gepixelte Sachen“ für Nyron möchte oder ein bestehendes Motiv ändern will.
 ---
 
@@ -37,8 +37,8 @@ immer dasselbe Bild (feste Seeds) – Änderungen sind dadurch im Diff nachvollz
 2. **Szene anlegen:** eine bestehende Szene in `tools/pixel-art/scenes/` kopieren
    (`winter-forest.ts` = Landschaft mit Figur, `founder-poses.ts` = Gruppe auf Bühne,
    `holiday-strip.ts` = schmaler Streifen) und in `scenes/index.ts` eintragen.
-3. **Rendern und anschauen** – zuerst in den Scratchpad, nicht ins Projekt:
-   `node tools/pixel-art/render.ts <name> --out <scratchpad>/art`, dann das PNG mit `Read`
+3. **Rendern und anschauen** – zuerst in einen temporären Ordner, nicht ins Projekt:
+   `node tools/pixel-art/render.ts <name> --out <temp>/art`, dann das PNG mit dem Bild-Werkzeug
    ansehen. Nach der Checkliste unten nachbessern, bis es stimmt (meist 3–5 Runden).
 4. **Final rendern:** `pnpm art <name>` schreibt nach `apps/launcher/src/assets/art/`.
 5. **Einbinden:** in `apps/launcher/src/features/art/showcase.ts` Bild, Größe, Schnee und das

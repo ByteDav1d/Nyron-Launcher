@@ -337,7 +337,7 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Spielen-Seite: `features/art/ArtShowcase` oben in der Leiste – 1.12.–6.1. Streifen + Winterkarte,
   sonst Willkommenskarte; Beschriftung über i18n (DE/EN), Alternativtexte, Schneefall als CSS
   (folgt `data-motion`), neues Token `--nyr-art-scrim`.
-- Skill `.claude/skills/nyron-pixel-art/SKILL.md`: Regeln, Ablauf, Stil-Checkliste, Baukasten,
+- Skill `.claude/skills/byte-nyron-pixel-art/SKILL.md`: Regeln, Ablauf, Stil-Checkliste, Baukasten,
   erprobte Posen und eine Prompt-Vorlage (auch in `tools/pixel-art/README.md`).
 - Geprüft: `pnpm typecheck`, `pnpm lint`, `pnpm test` (Vitest 60 inkl. Saison-Test), Prettier;
   Browser-Pane bei 1280 × 800 und 1100 × 700 (Bilder exakt 300 px, pixelgenau, keine
@@ -349,7 +349,7 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Nachtrag (Wunsch des Nutzers): keine Credits. Untertitel und Alternativtexte nennen den Gründer
   nicht mehr („und ein gutes neues Jahr“, „Schön, dass du da bist“; DE/EN), `FOUNDER_NAME` entfernt,
   ADR 0011 und Brief 3.3 entsprechend enger gefasst. Daneben ein persönlicher Claude-Skill
-  `nyron-launcher-art` (außerhalb des Repos) für neue Launcher-Bilder, Icons und Embleme.
+  `byte-nyron-launcher-art` (außerhalb des Repos) für neue Launcher-Bilder, Icons und Embleme.
 
 ### 16.12.2026 – Session 9 (Durchsicht der Codestruktur, Aufräumen)
 - Gemacht: kompletter Code des Launchers gelesen (Crates, Tauri-Schicht, Frontend, Styles,

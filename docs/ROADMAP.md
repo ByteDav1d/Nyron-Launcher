@@ -62,7 +62,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Generator `tools/pixel-art` (Spielermodell-Renderer, Hintergrund-Bausteine, Gründer-Skin von Mojang)
 - [x] Motive: Feiertags-Streifen, Winter-Nachtwald, Gründer-Posen auf Neon-Bühne
 - [x] Anzeige oben in der Leiste der Spielen-Seite (nach Datum), Beschriftung DE/EN, Schneefall
-- [x] Skill `nyron-pixel-art` für neue Motive
+- [x] Skill `byte-nyron-pixel-art` für neue Motive
 - [ ] Freigabe durch den Nutzer · Ansicht im Tauri-Fenster
 
 ## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: in Arbeit, wartet auf Mojang-Freigabe

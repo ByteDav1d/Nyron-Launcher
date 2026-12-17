@@ -82,7 +82,7 @@ Erweitert → „Komponenten-Galerie“ (Route `/dev/kit`, nur Dev-Build; im Rel
 - Bewegung läuft nur bei Fokus, sichtbarem Fenster und Animationen „An“ (`useAmbientMotion`).
 
 ## Pixel-Art (`features/art/`, ADR 0011)
-- Eigene Motive, gerendert mit `tools/pixel-art` (`pnpm art`, Anleitung im Skill `nyron-pixel-art`);
+- Eigene Motive, gerendert mit `tools/pixel-art` (`pnpm art`, Anleitung im Skill `byte-nyron-pixel-art`);
   alle Figuren tragen den Skin des Gründers ByteDav1d.
 - Zwei Raster: Hintergrund 2 CSS-px pro Kunstpixel mit geordnetem Dithering, Figur 1 CSS-px mit
   dunkler Kontur, Lichtsaum und Akzent-Randlicht. Farben aus `tools/pixel-art/lib/palette.ts`.

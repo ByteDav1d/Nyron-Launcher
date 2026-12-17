@@ -43,7 +43,7 @@ Bild, sondern kommen aus der Übersetzung (`play.art.*`).
 
 ## Neues Motiv
 
-Am einfachsten über den Skill `nyron-pixel-art` (`.claude/skills/nyron-pixel-art/SKILL.md`), z. B.
+Am einfachsten über den Skill `byte-nyron-pixel-art` (`.claude/skills/byte-nyron-pixel-art/SKILL.md`), z. B.
 mit diesem Prompt:
 
 > Mach mit dem Pixel-Art-Skill ein neues Motiv für die Spielen-Seite: **Anlass** (z. B. Frühling),

@@ -38,7 +38,7 @@ pnpm check                   # ALLE Gates: fmt, clippy, cargo test, lint, typech
 cargo deny check             # Lizenzen/Advisories
 cargo run -p nyron-cli -- paths            # Datenordner anzeigen
 cargo run -p nyron-cli -- settings show    # Einstellungen anzeigen
-pnpm art                     # Pixel-Art neu rendern (tools/pixel-art → assets/art), Skill: nyron-pixel-art
+pnpm art                     # Pixel-Art neu rendern (tools/pixel-art → assets/art), Skill: byte-nyron-pixel-art
 pnpm art:skin                # Skin des Gründers neu von Mojang holen
 ```
 Gates einzeln: `cargo fmt --all --check` · `cargo clippy --workspace --all-targets -- -D warnings` ·

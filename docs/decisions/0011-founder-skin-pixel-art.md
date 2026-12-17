@@ -14,7 +14,7 @@ der Referenz werden nicht nachgebaut (9.4), keine Mojang-Assets (3.6), erster St
 ## Entscheidung
 1. **Ausnahme von Regel 3.3 für „ByteDav1d“ und dessen Skin** – erlaubt in:
    - Nyrons eigener Pixel-Art (`tools/pixel-art/`, `apps/launcher/src/assets/art/`),
-   - dem Skill `.claude/skills/nyron-pixel-art/` und dieser Doku.
+   - dem Skill `.claude/skills/byte-nyron-pixel-art/` und dieser Doku.
    Alle anderen Begriffe der Verbotsliste (Name des Fremd-Launchers, Motiv-Titel der Referenz,
    Servernamen …) bleiben verboten.
 2. **Nicht erlaubt bleibt:** das Gründer-Konto als Vorgabe- oder Demo-Konto, der Gründer-Skin
