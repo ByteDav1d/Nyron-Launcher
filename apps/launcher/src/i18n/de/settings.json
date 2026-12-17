@@ -28,7 +28,6 @@
     "devKit": "Komponenten-Galerie",
     "about": "Über",
     "legal": "Rechtliche Hinweise",
-    "licenses": "Open-Source-Komponenten",
     "accountList": "Microsoft-Konten"
   },
   "general": {
@@ -161,9 +160,7 @@
     "unknown": "unbekannt",
     "legalTitle": "Rechtlicher Hinweis",
     "trademark": "„Minecraft“ ist eine Marke von Mojang Synergies AB.",
-    "privacy": "Nyron Client sendet ohne deine ausdrückliche Zustimmung keine Nutzungsdaten (keine Telemetrie).",
-    "licensesTitle": "Open-Source-Komponenten",
-    "licensesDescription": "Nyron Client baut unter anderem auf diesen Open-Source-Projekten auf:"
+    "privacy": "Nyron Client sendet ohne deine ausdrückliche Zustimmung keine Nutzungsdaten (keine Telemetrie)."
   },
   "accounts": {
     "empty": "Noch kein Konto angemeldet.",

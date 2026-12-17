@@ -425,3 +425,9 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Nachtrag Anmeldeseite: kleine runde Ecken (6 px) an Karte und Symbolfeld, Ecken-Quadrate und
   gestrichelte Linie entfernt, Haken/Kreuz als schattierte Pixel-Textur (Kontur, Licht-, Schattenkante),
   ruhigere Hintergrundanimation; Logo und Glanz über dem Schriftzug unverändert.
+- Nachtrag: Einstellungen → Über zeigt auf Wunsch des Nutzers keine Liste der verwendeten
+  Open-Source-Komponenten mehr (Tauri, Tokio, Pixel Icons …): Abschnitt, `pages/settings/licenses.ts`
+  und Texte entfernt, `PROJECT_BRIEF` (Seite „Über“) angepasst. Lizenz- und Namensnennungen bleiben in
+  `NOTICE.md`; der Installer liefert jetzt `LICENSE`, `NOTICE.md` und die OFL-Texte der Schriften im
+  Unterordner `licenses` des Installationsordners mit (`bundle.resources`, im Build geprüft; ein
+  kompletter NSIS-Lauf steht noch aus).

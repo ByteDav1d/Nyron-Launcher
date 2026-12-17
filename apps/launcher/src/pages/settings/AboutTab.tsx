@@ -6,7 +6,6 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useAppInfo } from "@/features/app/queries";
 import { formatDateTime } from "@/lib/format";
 
-import { OSS_COMPONENTS } from "./licenses";
 import { SettingsSection } from "./SettingRow";
 
 function InfoRow({ label, value }: { label: string; value: string }) {
@@ -73,25 +72,6 @@ export function AboutTab() {
           <p className="font-minecraft text-xs text-white/50">{t("settings:about.trademark")}</p>
           <p className="font-minecraft text-xs text-white/50">{t("settings:about.privacy")}</p>
         </div>
-      </SettingsSection>
-
-      <SettingsSection
-        id="licenses"
-        title={t("settings:sub.licenses")}
-        icon="solar:code-square-bold"
-        description={t("settings:about.licensesDescription")}
-      >
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-6 py-2">
-          {OSS_COMPONENTS.map((component) => (
-            <li
-              key={component.name}
-              className="flex justify-between gap-2 border-b border-white/5 py-1.5 font-minecraft text-sm"
-            >
-              <span className="text-white">{component.name}</span>
-              <span className="text-white/45">{component.license}</span>
-            </li>
-          ))}
-        </ul>
       </SettingsSection>
     </div>
   );

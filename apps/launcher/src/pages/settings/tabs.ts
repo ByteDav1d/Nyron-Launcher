@@ -24,7 +24,6 @@ export type SettingsSectionId =
   | "devKit"
   | "about"
   | "legal"
-  | "licenses"
   | "accountList";
 
 export interface SettingsTabDef {
@@ -64,7 +63,7 @@ export const SETTINGS_TABS: readonly SettingsTabDef[] = [
     icon: "solar:tuning-bold",
     sections: import.meta.env.DEV ? (["logs", "devKit"] as const) : (["logs"] as const),
   },
-  { id: "about", icon: "solar:document-text-bold", sections: ["about", "legal", "licenses"] },
+  { id: "about", icon: "solar:document-text-bold", sections: ["about", "legal"] },
 ];
 
 /** Tabs whose content the settings search covers. */

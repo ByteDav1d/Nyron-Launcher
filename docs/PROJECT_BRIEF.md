@@ -885,7 +885,7 @@ Linke Unternavigation im Hauptbereich, rechts der Inhalt. Rechte Leiste: Schnell
 | Speicher | Datenordner anzeigen/öffnen, Cache-Größe + „Cache leeren“, (Phase 9) Datenordner verschieben |
 | Inhalte | CurseForge-Status (konfiguriert ja/nein), bevorzugter Anbieter |
 | Erweitert | Launcher-Logs öffnen, Debug-Logging, Diagnosepaket exportieren (ZIP aus Logs + Systeminfo, **ohne Tokens**) |
-| Über | Logo, Version, Build-Datum, Lizenzen der Open-Source-Komponenten, Disclaimer (3.6), Links |
+| Über | Logo, Version, Build-Datum, Disclaimer (3.6), Links. Keine Liste der verwendeten Bibliotheken in der Oberfläche (Entscheidung des Nutzers, 17.12.2026); Lizenz- und Namensnennungen stehen in `NOTICE.md` |
 
 ### 9.11 Overlays und Dialoge
 
