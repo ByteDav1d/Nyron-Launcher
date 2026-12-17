@@ -505,3 +505,32 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   (kein neuer WebGL-Kontext beim Verändern des Fensters). Geprüft bei 1024 × 768 und 1100 × 700
   (Liegestütze, Sonnenliege, Lehnstuhl vollständig sichtbar); im Tauri-Fenster und bei 1912 × 1012
   noch nicht gesehen. Der `drop-shadow`-Filter liegt nun auf der großen Leinwand (GPU-Last etwas höher).
+
+### 17.12.2026 – Session 14 (Nachthimmel als Hintergrund)
+- Anlass: Der Hintergrund hinter dem Modell wirkte leer (fast nur dunkle Fläche). Der Nutzer wollte
+  dezente, schöne Hintergrundanimationen, ohne den Launcher zu überfüllen.
+- Neu, in drei Schichten (Gitter und Partikel zeigen sie, Schlicht und Aus nicht; ein eigenes Bild mit
+  „Effekt ausblenden“ blendet sie wie bisher aus):
+  1. **Polarlicht** (`AuroraGlow`, rein CSS): drei sehr große, weiche Akzent-Lichtflächen, die in
+     58–83 s langsam wandern und atmen. Nur `transform`/`opacity`, je eine eigene Compositor-Ebene,
+     kein Blur-Filter, kein Skript pro Bild. Farben aus den Akzent-Tokens, also auch bei anderem Akzent.
+  2. **Sternenfeld** (`StarField`, ein Canvas): Pixel-Sterne in drei Tiefen (dunkel/klein/langsam bis
+     hell/2 px/schneller, die hellsten mit vier Strahlen), Funkeln in vier Stufen, Drift nach links
+     (1,5–5 px/s), ab und zu (alle 22–52 s) eine Sternschnuppe mit Schweif. Anzahl nach Fensterfläche und
+     Qualität (45/85/130 je Megapixel, 12–220), 10/15/20 Bilder pro Sekunde. Logik rein in
+     `features/background/effects.ts` (getestet).
+  3. **Lichtkreis unter dem Modell** (`StageGlow`, nur Spielen-Seite, rein CSS): weiches Leuchten am
+     Fußpunkt plus zwei Ringe, die sich ausbreiten und verblassen; damit steht die Figur irgendwo.
+- Pausieren/Bewegung: alles hängt an `useAmbientMotion` (Fenster ohne Fokus oder versteckt → Animation
+  steht, Stern-Canvas zeichnet nur noch ein Standbild); bei Bewegung „Reduziert“ stehen die CSS-Lichter
+  still (`.motion-ambient`), bei „Aus“ ohnehin.
+- Einstellungen: keine neue Auswahl, kein Rust-Eintrag. Der Nachthimmel gehört zu **Gitter** (Standard)
+  und **Partikel**; die Qualitätsstufe gilt jetzt für beide (vorher nur Partikel). Texte in
+  `settings:appearance.effect.*` und `…quality.*` (DE/EN) angepasst.
+- Geprüft: Lint, Typecheck, Prettier, Vitest (96, davon 7 neue für Sterne, Sternschnuppe und `lighten`).
+  Browser-Vorschau mit Testseite (nicht eingecheckt) bei 1100 × 700 und 1912 × 1012: Gitter, Partikel,
+  Schlicht und Aus; Sterne, Strahlen und Sternschnuppe gezeichnet, Polarlicht bewegt sich, Pause bei
+  fehlendem Fokus greift, auf der Profile-Seite liegt der Himmel hinter dem Inhalt.
+- Nicht geprüft: Tauri-Fenster (WebView2), Dauerlast über Minuten, GPU-Last auf schwacher Hardware,
+  Lesbarkeit von Text über hellen Sternen bei hohem Kontrast-Modus.
+- Nicht committet (wartet auf die Freigabe der Optik).

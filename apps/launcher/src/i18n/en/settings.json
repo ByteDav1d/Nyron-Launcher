@@ -94,7 +94,7 @@
     },
     "effect": {
       "label": "Background effect",
-      "description": "Grid: retro grid on “Play”. Particles: rising pixels across the window. Plain: flat surface without gradient.",
+      "description": "Grid: night sky with stars and a soft polar glow; on “Play” also the retro grid and a pool of light under the figure. Particles: night sky with rising pixels. Plain: flat surface without gradient.",
       "grid": "Grid",
       "particles": "Particles",
       "plain": "Plain",
@@ -102,11 +102,11 @@
     },
     "quality": {
       "label": "Effect quality",
-      "description": "More particles, stronger and faster – costs a little more performance.",
+      "description": "More stars and particles, stronger and faster – costs a little more performance. Applies to grid and particles.",
       "low": "Low",
       "medium": "Medium",
       "high": "High",
-      "onlyParticles": "Applies to the particle effect."
+      "onlyParticles": "Applies to grid and particles."
     },
     "background": {
       "label": "Own background image",

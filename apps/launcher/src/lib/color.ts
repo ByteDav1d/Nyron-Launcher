@@ -26,3 +26,13 @@ export function launcherBaseColor(accentHex: string, alpha = 1): string {
   const channel = (value: number) => Math.min(Math.floor(value * 0.1), MAX_BASE_CHANNEL);
   return `rgba(${String(channel(r))}, ${String(channel(g))}, ${String(channel(b))}, ${String(alpha)})`;
 }
+
+/** `#RRGGBB` mixed towards white by `amount` (0 = unchanged, 1 = white). */
+export function lighten(hex: string, amount: number): string {
+  const { r, g, b } = hexToRgb(hex);
+  const channel = (value: number) =>
+    Math.round(value + (255 - value) * Math.min(1, Math.max(0, amount)))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${channel(r)}${channel(g)}${channel(b)}`;
+}

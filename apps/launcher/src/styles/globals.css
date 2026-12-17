@@ -591,3 +591,153 @@ html[data-motion="reduced"] .motion-ambient {
       100% 16px;
   }
 }
+
+/* Night sky behind every page: three slowly drifting accent lights (components/background/
+   AuroraGlow). Only `transform` and `opacity` move, so each light stays one composited layer.
+   They pause with `data-running="false"` (window unfocused or hidden) and stand still in
+   "reduced" motion (.motion-ambient). */
+.nyr-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.nyr-aurora-light {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.nyr-aurora[data-running="false"] .nyr-aurora-light {
+  animation-play-state: paused;
+}
+.nyr-aurora-light[data-light="1"] {
+  width: 62vmax;
+  height: 62vmax;
+  left: -16vmax;
+  top: -30vmax;
+  background: radial-gradient(
+    closest-side,
+    var(--nyr-primary-a40),
+    var(--nyr-primary-a15) 50%,
+    transparent
+  );
+  animation-name: nyr-aurora-1;
+  animation-duration: 58s;
+}
+.nyr-aurora-light[data-light="2"] {
+  width: 52vmax;
+  height: 52vmax;
+  right: -20vmax;
+  top: 8%;
+  background: radial-gradient(
+    closest-side,
+    var(--nyr-primary-light-a25),
+    var(--nyr-primary-a10) 55%,
+    transparent
+  );
+  animation-name: nyr-aurora-2;
+  animation-duration: 71s;
+}
+.nyr-aurora-light[data-light="3"] {
+  width: 70vmax;
+  height: 70vmax;
+  left: 18%;
+  bottom: -46vmax;
+  background: radial-gradient(
+    closest-side,
+    var(--nyr-primary-a40),
+    var(--nyr-primary-a15) 45%,
+    transparent
+  );
+  animation-name: nyr-aurora-3;
+  animation-duration: 83s;
+}
+@keyframes nyr-aurora-1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(14vmax, 10vmax, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+@keyframes nyr-aurora-2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(-12vmax, 14vmax, 0) scale(0.92);
+    opacity: 0.5;
+  }
+}
+@keyframes nyr-aurora-3 {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate3d(-16vmax, -6vmax, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Light under the player model on the play page (components/background/StageGlow): a breathing
+   pool and two rings that spread and fade, offset by half a period. */
+.nyr-stage-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  width: 720px;
+  height: 210px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.nyr-stage-pool {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    closest-side,
+    var(--nyr-primary-a70),
+    var(--nyr-primary-a30) 50%,
+    transparent
+  );
+  animation: nyr-stage-breathe 5s ease-in-out infinite alternate;
+}
+.nyr-stage-ring {
+  position: absolute;
+  inset: 16% 12%;
+  border: 1px solid var(--nyr-primary-a60);
+  border-radius: 50%;
+  opacity: 0;
+  animation: nyr-stage-ring 7s ease-out infinite;
+}
+.nyr-stage-glow[data-running="false"] > * {
+  animation-play-state: paused;
+}
+@keyframes nyr-stage-breathe {
+  from {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@keyframes nyr-stage-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  15% {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}

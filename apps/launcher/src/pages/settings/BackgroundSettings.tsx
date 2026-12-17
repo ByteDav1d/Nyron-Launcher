@@ -58,7 +58,9 @@ export function BackgroundEffectRows({ appearance, onChange }: BackgroundSetting
         <SegmentedControl
           label={t("settings:appearance.quality.label")}
           value={appearance.effect_quality}
-          disabled={appearance.background_effect !== "particles"}
+          disabled={
+            appearance.background_effect !== "particles" && appearance.background_effect !== "grid"
+          }
           options={QUALITIES.map((value) => ({
             value,
             label: t(`settings:appearance.quality.${value}`),
