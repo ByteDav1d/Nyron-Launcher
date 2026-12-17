@@ -34,3 +34,6 @@ No names, logos, artwork or other brand assets of that project are used in Nyron
 
 Icons are bundled at build time through Iconify (`@iconify/react`, MIT); nothing is fetched at
 runtime.
+
+The browser page after the Microsoft sign-in embeds the latin subsets of Silkscreen and Monocraft
+(`apps/launcher/src-tauri/assets/fonts/`, license texts next to the files).

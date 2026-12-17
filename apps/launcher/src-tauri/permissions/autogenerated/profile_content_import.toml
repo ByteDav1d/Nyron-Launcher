@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-content-import"
+description = "Enables the profile_content_import command without any pre-configured scope."
+commands.allow = ["profile_content_import"]
+
+[[permission]]
+identifier = "deny-profile-content-import"
+description = "Denies the profile_content_import command without any pre-configured scope."
+commands.deny = ["profile_content_import"]

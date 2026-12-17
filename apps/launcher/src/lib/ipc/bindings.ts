@@ -215,6 +215,11 @@ shared_game_dir: boolean,
  */
 custom_icon: boolean, 
 /**
+ * Block texture shown as icon (see `apps/launcher/src/assets/blocks`); `None` picks one from
+ * the id. Ignored while `custom_icon` is set.
+ */
+icon_block: string | null, 
+/**
  * Maximum heap in MiB; `None` uses the recommendation.
  */
 memory_mb: number | null, java: JavaSetting, 
@@ -244,6 +249,11 @@ shared_game_dir: boolean,
  */
 custom_icon: boolean, 
 /**
+ * Block texture shown as icon (see `apps/launcher/src/assets/blocks`); `None` picks one from
+ * the id. Ignored while `custom_icon` is set.
+ */
+icon_block: string | null, 
+/**
  * Maximum heap in MiB; `None` uses the recommendation.
  */
 memory_mb: number | null, java: JavaSetting, 
@@ -261,6 +271,10 @@ export type ProfilePatch = { name?: string, minecraft_version?: string, loader?:
  * `Some(None)` removes the group.
  */
 group_id?: string | null, shared_game_dir?: boolean, 
+/**
+ * `Some(None)` returns to the block picked from the id.
+ */
+icon_block?: string | null, 
 /**
  * `Some(None)` returns to the recommendation.
  */
@@ -286,6 +300,12 @@ name: string, version: string | null, description: string | null, enabled: boole
  * World folder for data packs.
  */
 world: string | null, };
+export type ImportSkip = "unknown" | "exists" | "needs_world" | "failed";
+export type ImportedFile = { file_name: string, kind: ContentKind | null, 
+/**
+ * `None` when the file was added.
+ */
+skipped: ImportSkip | null, };
 export type World = { folder: string, last_played: string | null, size: number, icon: string | null, datapack_count: number, };
 export type Screenshot = { file_name: string, path: string, taken_at: string | null, size: number, };
 export type LogKind = "log" | "crash_report";

@@ -301,7 +301,7 @@ async fn respond(stream: &mut TcpStream, status: &str, body: &str) -> io::Result
          Content-Length: {}\r\n\
          Cache-Control: no-store\r\n\
          Connection: close\r\n\
-         Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'\r\n\
+         Content-Security-Policy: default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'\r\n\
          Referrer-Policy: no-referrer\r\n\
          X-Content-Type-Options: nosniff\r\n\
          X-Frame-Options: DENY\r\n\r\n",

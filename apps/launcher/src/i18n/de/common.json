@@ -86,15 +86,8 @@
     "release": "{{service}} ist in diesem Build nicht verfügbar."
   },
   "railWidgets": {
-    "previous": "Vorheriges Widget",
-    "next": "Nächstes Widget",
     "noProfile": "Noch kein Profil gespielt",
-    "continue": "Weiterspielen",
-    "clock": "Uhr",
-    "notes": "Notizen",
-    "notesPlaceholder": "Koordinaten, Seeds, To-dos...",
-    "calculator": "Rechner",
-    "stacks": "{{stacks}} Stacks + {{rest}} · {{shulkers}} Shulker-Kisten"
+    "continue": "Weiterspielen"
   },
   "welcome": {
     "hero": {
@@ -123,6 +116,7 @@
     "signOut": "Abmelden",
     "signOutNamed": "{{name}} abmelden",
     "signOutTitle": "{{name}} abmelden?",
-    "signOutDescription": "Das Konto und seine Anmeldedaten werden von diesem PC entfernt. Profile und Welten bleiben erhalten; du kannst dich jederzeit wieder anmelden."
+    "signOutDescription": "Das Konto und seine Anmeldedaten werden von diesem PC entfernt. Profile und Welten bleiben erhalten; du kannst dich jederzeit wieder anmelden.",
+    "sortHint": "Halten und ziehen zum Sortieren"
   }
 }

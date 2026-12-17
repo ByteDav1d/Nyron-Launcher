@@ -157,9 +157,9 @@
       "data_pack": "No data packs"
     },
     "emptyText": {
-      "mod": "Add .jar files or drop them into the mods folder.",
-      "resource_pack": "Add .zip files or drop them into the “resourcepacks” folder.",
-      "shader_pack": "Shaders need a shader mod (e.g. for Fabric). Add .zip files.",
+      "mod": "Drag .jar files here, add them or put them into the mods folder.",
+      "resource_pack": "Drag .zip files here or add them – every profile has its own “resourcepacks” folder.",
+      "shader_pack": "Shaders need a shader mod (e.g. for Fabric). Drag .zip files here or add them.",
       "data_pack": "Data packs belong to a world. Pick the world when adding."
     },
     "dataPackNoWorld": "Data packs belong to a world – start the profile and create a world first.",
@@ -232,7 +232,8 @@
     "discard": "Discard",
     "save": "Save",
     "saved": "Saved",
-    "saveFailed": "Saving failed"
+    "saveFailed": "Saving failed",
+    "block": "Block as profile picture"
   },
   "guide": {
     "step1": {
@@ -268,5 +269,55 @@
     "switchToGrid": "Switch to grid view",
     "switchToCompact": "Switch to compact view",
     "switchToList": "Switch to list view"
+  },
+  "drop": {
+    "title": "Drop to add",
+    "invalidTitle": "Nyron can’t add these",
+    "checking": "Checking files …",
+    "hint": "Mods, resource, shader and data packs go straight into the right folder of this profile.",
+    "kind": {
+      "mod_one": "{{count}} mod",
+      "mod_other": "{{count}} mods",
+      "resource_pack_one": "{{count}} resource pack",
+      "resource_pack_other": "{{count}} resource packs",
+      "shader_pack_one": "{{count}} shader pack",
+      "shader_pack_other": "{{count}} shader packs",
+      "data_pack_one": "{{count}} data pack",
+      "data_pack_other": "{{count}} data packs",
+      "unknown_one": "{{count}} unknown file",
+      "unknown_other": "{{count}} unknown files"
+    },
+    "added_one": "{{count}} file added",
+    "added_other": "{{count}} files added",
+    "skippedTitle": "Not everything was added",
+    "exists_one": "{{count}} file is already in the profile",
+    "exists_other": "{{count}} files are already in the profile",
+    "unknown_one": "{{count}} file is neither a mod nor a pack",
+    "unknown_other": "{{count}} files are neither mods nor packs",
+    "failed_one": "{{count}} file could not be copied",
+    "failed_other": "{{count}} files could not be copied",
+    "noWorldTitle": "No world for data packs",
+    "noWorld": "Data packs belong to a world. Start the profile once, create a world and drop them here again.",
+    "chooseWorldTitle": "Which world?",
+    "chooseWorldText_one": "Data packs belong to a world. Choose where the data pack should go.",
+    "chooseWorldText_other": "Data packs belong to a world. Choose where the {{count}} data packs should go.",
+    "failed": "Adding failed"
+  },
+  "blocks": {
+    "stone": "Stone",
+    "cobble": "Cobble",
+    "planks": "Planks",
+    "log": "Log",
+    "dirt": "Dirt",
+    "grass": "Grass",
+    "sand": "Sand",
+    "snow": "Snow",
+    "bricks": "Bricks",
+    "iron_block": "Iron block",
+    "obsidian": "Obsidian",
+    "amethyst": "Amethyst",
+    "diamond_ore": "Diamond ore",
+    "gold_ore": "Gold ore",
+    "emerald_ore": "Emerald ore"
   }
 }

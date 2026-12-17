@@ -38,7 +38,7 @@ function ProfileIconFrame({
     >
       <ProfileIcon
         id={profile.id}
-        loader={profile.loader.kind}
+        block={profile.icon_block}
         iconPath={profile.icon_path}
         size={80}
         className="h-full w-full rounded-none border-0"

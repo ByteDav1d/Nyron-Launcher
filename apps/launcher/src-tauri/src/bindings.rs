@@ -29,7 +29,9 @@ use nyron_auth::{
     Account, AccountStatus, AccountsSnapshot, CapeInfo, LoginStep, SkinInfo, SkinVariant,
 };
 use nyron_loaders::LoaderVersion;
-use nyron_profiles::content::{ContentFile, ContentKind, LogFile, LogKind, Screenshot, World};
+use nyron_profiles::content::{
+    ContentFile, ContentKind, ImportSkip, ImportedFile, LogFile, LogKind, Screenshot, World,
+};
 use nyron_profiles::groups::Group;
 use nyron_profiles::model::{
     JavaSetting, Loader, LoaderKind, NewProfile, Profile, ProfilePatch, Resolution,
@@ -102,6 +104,8 @@ pub fn render() -> String {
     out.push_str(&decl::<ProfileFolder>(&cfg));
     out.push_str(&decl::<ContentKind>(&cfg));
     out.push_str(&decl::<ContentFile>(&cfg));
+    out.push_str(&decl::<ImportSkip>(&cfg));
+    out.push_str(&decl::<ImportedFile>(&cfg));
     out.push_str(&decl::<World>(&cfg));
     out.push_str(&decl::<Screenshot>(&cfg));
     out.push_str(&decl::<LogKind>(&cfg));

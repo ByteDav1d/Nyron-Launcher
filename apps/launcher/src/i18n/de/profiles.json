@@ -157,9 +157,9 @@
       "data_pack": "Keine Datenpakete"
     },
     "emptyText": {
-      "mod": "Füge .jar-Dateien hinzu oder lege sie in den Mods-Ordner.",
-      "resource_pack": "Füge .zip-Dateien hinzu oder lege sie in den Ordner „resourcepacks“.",
-      "shader_pack": "Shader brauchen einen Shader-Mod (z. B. für Fabric). Füge .zip-Dateien hinzu.",
+      "mod": "Ziehe .jar-Dateien hierher, füge sie hinzu oder lege sie in den Mods-Ordner.",
+      "resource_pack": "Ziehe .zip-Dateien hierher oder füge sie hinzu – jedes Profil hat seinen eigenen Ordner „resourcepacks“.",
+      "shader_pack": "Shader brauchen einen Shader-Mod (z. B. für Fabric). Ziehe .zip-Dateien hierher oder füge sie hinzu.",
       "data_pack": "Datenpakete gehören zu einer Welt. Wähle beim Hinzufügen die Welt aus."
     },
     "dataPackNoWorld": "Datenpakete gehören zu einer Welt – starte das Profil und erstelle zuerst eine Welt.",
@@ -232,7 +232,8 @@
     "discard": "Verwerfen",
     "save": "Speichern",
     "saved": "Gespeichert",
-    "saveFailed": "Speichern fehlgeschlagen"
+    "saveFailed": "Speichern fehlgeschlagen",
+    "block": "Block als Profilbild"
   },
   "guide": {
     "step1": {
@@ -268,5 +269,55 @@
     "switchToGrid": "Zur Gitteransicht wechseln",
     "switchToCompact": "Zur kompakten Ansicht wechseln",
     "switchToList": "Zur Listenansicht wechseln"
+  },
+  "drop": {
+    "title": "Loslassen zum Hinzufügen",
+    "invalidTitle": "Das kann Nyron nicht hinzufügen",
+    "checking": "Dateien werden geprüft …",
+    "hint": "Mods, Ressourcen-, Shader- und Datenpakete landen automatisch im richtigen Ordner dieses Profils.",
+    "kind": {
+      "mod_one": "{{count}} Mod",
+      "mod_other": "{{count}} Mods",
+      "resource_pack_one": "{{count}} Ressourcenpaket",
+      "resource_pack_other": "{{count}} Ressourcenpakete",
+      "shader_pack_one": "{{count}} Shaderpaket",
+      "shader_pack_other": "{{count}} Shaderpakete",
+      "data_pack_one": "{{count}} Datenpaket",
+      "data_pack_other": "{{count}} Datenpakete",
+      "unknown_one": "{{count}} unbekannte Datei",
+      "unknown_other": "{{count}} unbekannte Dateien"
+    },
+    "added_one": "{{count}} Datei hinzugefügt",
+    "added_other": "{{count}} Dateien hinzugefügt",
+    "skippedTitle": "Nicht alles wurde hinzugefügt",
+    "exists_one": "{{count}} Datei ist schon im Profil",
+    "exists_other": "{{count}} Dateien sind schon im Profil",
+    "unknown_one": "{{count}} Datei ist weder Mod noch Paket",
+    "unknown_other": "{{count}} Dateien sind weder Mod noch Paket",
+    "failed_one": "{{count}} Datei konnte nicht kopiert werden",
+    "failed_other": "{{count}} Dateien konnten nicht kopiert werden",
+    "noWorldTitle": "Keine Welt für Datenpakete",
+    "noWorld": "Datenpakete gehören zu einer Welt. Starte das Profil einmal, lege eine Welt an und ziehe sie dann erneut hierher.",
+    "chooseWorldTitle": "In welche Welt?",
+    "chooseWorldText_one": "Datenpakete gehören zu einer Welt. Wähle aus, wohin das Datenpaket soll.",
+    "chooseWorldText_other": "Datenpakete gehören zu einer Welt. Wähle aus, wohin die {{count}} Datenpakete sollen.",
+    "failed": "Hinzufügen fehlgeschlagen"
+  },
+  "blocks": {
+    "stone": "Stein",
+    "cobble": "Bruchstein",
+    "planks": "Holzbretter",
+    "log": "Baumstamm",
+    "dirt": "Erde",
+    "grass": "Gras",
+    "sand": "Sand",
+    "snow": "Schnee",
+    "bricks": "Ziegel",
+    "iron_block": "Eisenblock",
+    "obsidian": "Obsidian",
+    "amethyst": "Amethyst",
+    "diamond_ore": "Diamanterz",
+    "gold_ore": "Golderz",
+    "emerald_ore": "Smaragderz"
   }
 }

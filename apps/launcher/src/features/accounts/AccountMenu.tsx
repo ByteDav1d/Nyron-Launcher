@@ -1,7 +1,7 @@
 /*
  * Account control of the title bar (PROJECT_BRIEF 9.11 "Kontomenü"): signed out it opens the
  * login dialog; signed in it shows head and name and opens a menu to switch accounts, add one
- * or sign out (with confirmation).
+ * or sign out (with confirmation). Press and hold an account to drag it into another position.
  */
 import { type ComponentPropsWithRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,6 +21,7 @@ import { useThemeStore } from "@/features/theme/theme-store";
 import { useUiStore } from "@/features/ui/ui-store";
 import { errorMessage } from "@/lib/errors";
 import type { Account } from "@/lib/ipc/bindings";
+import { useDragReorder } from "@/lib/useDragReorder";
 
 import { PlayerHead } from "./PlayerHead";
 import { activeAccount, useAccountMutations, useAccounts } from "./queries";
@@ -83,11 +84,21 @@ function AccountButton({ account, ...rest }: AccountButtonProps) {
 export function AccountMenu({ disabled = false }: { disabled?: boolean }) {
   const { t } = useTranslation();
   const { data: snapshot } = useAccounts();
-  const { setActive, remove } = useAccountMutations();
+  const { setActive, remove, reorder } = useAccountMutations();
   const setLoginOpen = useUiStore((state) => state.setLoginOpen);
   const [toRemove, setToRemove] = useState<Account | null>(null);
   const accounts = snapshot?.accounts ?? [];
   const active = activeAccount(snapshot);
+  const sorting = useDragReorder(
+    accounts.map((account) => account.uuid),
+    (uuids) => {
+      reorder.mutate(uuids, {
+        onError: (error) => {
+          toast.error(errorMessage(error));
+        },
+      });
+    },
+  );
 
   if (accounts.length === 0) {
     return (
@@ -121,13 +132,27 @@ export function AccountMenu({ disabled = false }: { disabled?: boolean }) {
           <AccountButton account={active} />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-64">
-          <DropdownMenuLabel>{t("accounts.title")}</DropdownMenuLabel>
+          <DropdownMenuLabel>
+            <span className="flex items-baseline justify-between gap-3">
+              {t("accounts.title")}
+              {accounts.length > 1 && (
+                <span className="font-minecraft text-[10px] text-white/35 normal-case">
+                  {t("accounts.sortHint")}
+                </span>
+              )}
+            </span>
+          </DropdownMenuLabel>
           {accounts.map((account) => (
             <DropdownMenuItem
               key={account.uuid}
               selected={account.uuid === active?.uuid}
               icon={<PlayerHead account={account} size={20} />}
-              onSelect={() => {
+              {...sorting.itemProps(account.uuid)}
+              onSelect={(event) => {
+                if (sorting.consumeClick()) {
+                  event.preventDefault();
+                  return;
+                }
                 choose(account);
               }}
             >

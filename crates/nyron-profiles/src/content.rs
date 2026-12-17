@@ -335,6 +335,134 @@ pub fn add_local_file(
     Ok(file_name)
 }
 
+/// Upper bound of archive entries looked at when telling packs apart.
+const MAX_CLASSIFY_ENTRIES: usize = 20_000;
+
+/// What a file dropped onto a profile is: `.jar` is a mod; a `.zip` is judged by its layout
+/// (`shaders/` → shader pack, `pack.mcmeta` with `data/` only → data pack, `pack.mcmeta` →
+/// resource pack). `None` for everything else.
+pub fn classify(source: &Path) -> Option<ContentKind> {
+    if !source.is_file() {
+        return None;
+    }
+    let extension = source.extension()?.to_string_lossy().to_lowercase();
+    match extension.as_str() {
+        "jar" => Some(ContentKind::Mod),
+        "zip" => classify_zip(source),
+        _ => None,
+    }
+}
+
+fn classify_zip(source: &Path) -> Option<ContentKind> {
+    let file = std::fs::File::open(source).ok()?;
+    let archive = zip::ZipArchive::new(file).ok()?;
+    let (mut shaders, mut mcmeta, mut data, mut assets) = (false, false, false, false);
+    for name in archive.file_names().take(MAX_CLASSIFY_ENTRIES).flatten() {
+        let name = name.to_lowercase();
+        shaders |= name.starts_with("shaders/");
+        mcmeta |= name == "pack.mcmeta";
+        data |= name.starts_with("data/");
+        assets |= name.starts_with("assets/");
+    }
+    if shaders {
+        Some(ContentKind::ShaderPack)
+    } else if mcmeta && data && !assets {
+        Some(ContentKind::DataPack)
+    } else if mcmeta {
+        Some(ContentKind::ResourcePack)
+    } else {
+        None
+    }
+}
+
+/// Why a dropped file was not added.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+#[serde(rename_all = "snake_case")]
+pub enum ImportSkip {
+    /// Neither a mod nor a pack.
+    Unknown,
+    /// A file with this name is already installed.
+    Exists,
+    /// A data pack, but the profile has several worlds (or none) to put it in.
+    NeedsWorld,
+    /// Copying failed.
+    Failed,
+}
+
+/// Outcome for one dropped file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct ImportedFile {
+    pub file_name: String,
+    pub kind: Option<ContentKind>,
+    /// `None` when the file was added.
+    pub skipped: Option<ImportSkip>,
+}
+
+/// Adds dropped files wherever they belong (see [`classify`]). Data packs go into `world`, or
+/// into the only world of the profile if `world` is `None`. Every file gets its own result.
+pub fn import_files(
+    game_dir: &Path,
+    sources: &[PathBuf],
+    world: Option<&str>,
+) -> Vec<ImportedFile> {
+    let worlds = list_world_folders(game_dir).unwrap_or_default();
+    let only_world = match worlds.as_slice() {
+        [single] => Some(single.as_str()),
+        _ => None,
+    };
+    sources
+        .iter()
+        .map(|source| {
+            let file_name = source
+                .file_name()
+                .map(|name| name.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            let kind = classify(source);
+            let skipped = match kind {
+                None => Some(ImportSkip::Unknown),
+                Some(kind) => {
+                    let world = if kind == ContentKind::DataPack {
+                        world.or(only_world)
+                    } else {
+                        None
+                    };
+                    import_one(game_dir, kind, world, source, &file_name).err()
+                }
+            };
+            ImportedFile {
+                file_name,
+                kind,
+                skipped,
+            }
+        })
+        .collect()
+}
+
+fn import_one(
+    game_dir: &Path,
+    kind: ContentKind,
+    world: Option<&str>,
+    source: &Path,
+    file_name: &str,
+) -> Result<(), ImportSkip> {
+    if kind == ContentKind::DataPack && world.is_none() {
+        return Err(ImportSkip::NeedsWorld);
+    }
+    let dir = content_dir(game_dir, kind, world).map_err(|_| ImportSkip::Failed)?;
+    let exists = |name: &str| child(&dir, name).is_ok_and(|path| path.exists());
+    if exists(file_name) || exists(&format!("{file_name}{DISABLED_SUFFIX}")) {
+        return Err(ImportSkip::Exists);
+    }
+    add_local_file(game_dir, kind, world, source)
+        .map(|_| ())
+        .map_err(|err| {
+            tracing::warn!("could not add a dropped file: {err}");
+            ImportSkip::Failed
+        })
+}
+
 /// A singleplayer world.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
@@ -571,6 +699,104 @@ mod tests {
             .unwrap();
         zip.write_all(contents.as_bytes()).unwrap();
         zip.finish().unwrap();
+    }
+
+    fn zip(path: &Path, entries: &[&str]) {
+        let file = std::fs::File::create(path).unwrap();
+        let mut zip = zip::ZipWriter::new(file);
+        for entry in entries {
+            zip.start_file(*entry, zip::write::SimpleFileOptions::default())
+                .unwrap();
+            zip.write_all(b"{}").unwrap();
+        }
+        zip.finish().unwrap();
+    }
+
+    #[test]
+    fn dropped_files_are_told_apart() {
+        let dir = tempfile::tempdir().unwrap();
+        let at = |name: &str| dir.path().join(name);
+        jar(&at("sodium.jar"), "fabric.mod.json", "{}");
+        zip(
+            &at("shaders.zip"),
+            &["shaders/final.fsh", "shaders/lang/en_us.lang"],
+        );
+        zip(
+            &at("textures.zip"),
+            &["pack.mcmeta", "assets/minecraft/x.png"],
+        );
+        zip(
+            &at("datapack.zip"),
+            &["pack.mcmeta", "data/demo/function/a.mcfunction"],
+        );
+        zip(&at("random.zip"), &["readme.txt"]);
+        std::fs::write(at("notes.txt"), "hi").unwrap();
+
+        assert_eq!(classify(&at("sodium.jar")), Some(ContentKind::Mod));
+        assert_eq!(classify(&at("shaders.zip")), Some(ContentKind::ShaderPack));
+        assert_eq!(
+            classify(&at("textures.zip")),
+            Some(ContentKind::ResourcePack)
+        );
+        assert_eq!(classify(&at("datapack.zip")), Some(ContentKind::DataPack));
+        assert_eq!(classify(&at("random.zip")), None);
+        assert_eq!(classify(&at("notes.txt")), None);
+        assert_eq!(classify(&at("missing.jar")), None);
+    }
+
+    #[test]
+    fn dropped_files_land_in_their_folders() {
+        let source = tempfile::tempdir().unwrap();
+        let at = |name: &str| source.path().join(name);
+        jar(&at("sodium.jar"), "fabric.mod.json", "{}");
+        zip(
+            &at("textures.zip"),
+            &["pack.mcmeta", "assets/minecraft/x.png"],
+        );
+        zip(
+            &at("datapack.zip"),
+            &["pack.mcmeta", "data/demo/function/a.mcfunction"],
+        );
+        std::fs::write(at("notes.txt"), "hi").unwrap();
+        let game = tempfile::tempdir().unwrap();
+        let files = [
+            at("sodium.jar"),
+            at("textures.zip"),
+            at("datapack.zip"),
+            at("notes.txt"),
+        ];
+
+        let skips = |results: &[ImportedFile]| -> Vec<Option<ImportSkip>> {
+            results.iter().map(|r| r.skipped).collect()
+        };
+        let first = import_files(game.path(), &files, None);
+        assert_eq!(
+            skips(&first),
+            vec![
+                None,
+                None,
+                Some(ImportSkip::NeedsWorld),
+                Some(ImportSkip::Unknown)
+            ]
+        );
+        assert!(game.path().join("mods/sodium.jar").is_file());
+        assert!(game.path().join("resourcepacks/textures.zip").is_file());
+
+        // with exactly one world the data pack goes there; known files are not copied twice
+        let world = game.path().join("saves/Survival");
+        std::fs::create_dir_all(&world).unwrap();
+        std::fs::write(world.join("level.dat"), "").unwrap();
+        let second = import_files(game.path(), &files, None);
+        assert_eq!(
+            skips(&second),
+            vec![
+                Some(ImportSkip::Exists),
+                Some(ImportSkip::Exists),
+                None,
+                Some(ImportSkip::Unknown)
+            ]
+        );
+        assert!(world.join("datapacks/datapack.zip").is_file());
     }
 
     #[test]

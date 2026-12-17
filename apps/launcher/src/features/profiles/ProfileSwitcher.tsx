@@ -53,7 +53,7 @@ export function ProfileSwitcher({ trigger }: { trigger: ReactNode }) {
           >
             <ProfileIcon
               id={profile.id}
-              loader={profile.loader.kind}
+              block={profile.icon_block}
               iconPath={profile.icon_path}
               size={28}
             />

@@ -1,10 +1,11 @@
 # Status
 
-**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Anmeldung im Browser (PKCE) und per Gerätecode, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; echte Anmeldung wartet nur noch auf die Freigabe durch Mojang (Umleitungs-URI in Azure seit 16.12.2026 eingetragen und geprüft).
+**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Anmeldung im Browser (PKCE) und per Gerätecode, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; Mojang hat die App freigegeben, die echte Anmeldung funktioniert laut Nutzer (17.12.2026). Offen: Abnahme der Phase.
 
 ## Was funktioniert
-- Microsoft-Anmeldung per Gerätecode bis zum Xbox-/XSTS-Schritt; der Minecraft-Schritt antwortet bis zur
-  Mojang-Freigabe mit 403 und der Dialog sagt das. Konten werden verschlüsselt (DPAPI) gespeichert.
+- Microsoft-Anmeldung im Browser und per Gerätecode bis zum Minecraft-Profil (Mojang-Freigabe erteilt,
+  vom Nutzer am 17.12.2026 bestätigt). Konten werden verschlüsselt (DPAPI) gespeichert und lassen
+  sich per Gedrückthalten und Ziehen sortieren.
 - Anmeldung im Browser (Auth-Code + PKCE) gebaut und getestet; `http://localhost` ist in Azure
   eingetragen und wird von Microsoft angenommen (16.12.2026). Sie kommt ebenso bis zum Minecraft-Schritt.
 - App startet (`pnpm dev`), ausgeloggter Erststart, alle Seiten mit ehrlichen Leerzuständen.
@@ -380,3 +381,39 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   deterministisch (zweimal gerendert = byte-gleich); Browser-Vorschau bei 1280 × 800 und
   1100 × 700: Bild exakt 300 × 150 px, Text endet bei 158 px vor der Figur, Konsole leer.
   Im Tauri-Fenster noch nicht gesehen. Nicht committet (wartet auf die Freigabe der Optik).
+
+### 17.12.2026 – Session 11 (Konten sortieren, Dateien ins Profil ziehen, Profilbilder, Anmeldeseite)
+- Nutzer meldet: Mojang hat die App freigegeben, die Anmeldung funktioniert.
+- Konten sortieren: Eintrag gedrückt halten (220 ms) und nach oben/unten ziehen – im Kontomenü und
+  unter Einstellungen → Konten, ohne Griffe oder Knöpfe; Alt + Pfeiltaste per Tastatur, Esc bricht ab.
+  Hook `lib/useDragReorder.ts` (mit Tests), Command `account_reorder` → `AccountStore::reorder`
+  (nur vollständige Reihenfolgen, aktives Konto bleibt aktiv, Test).
+- Leiste der Spielen-Seite: Rechner, Notizen und Uhr entfernt, nur noch „Weiterspielen“
+  (`features/rail/calculator.ts` gelöscht, Icon-Bundle neu erzeugt).
+- Profilordner: Jedes Profil hatte schon seinen eigenen Spielordner
+  (`%APPDATA%\NyronClient\profiles\<ID>\minecraft`); `mods`, `resourcepacks`, `shaderpacks`,
+  `saves`, `screenshots`, `config` werden jetzt beim Anlegen, Ändern, Duplizieren und Öffnen sofort
+  angelegt (`ProfileStore::ensure_game_dirs`).
+- Dateien ins Profil ziehen: `dragDropEnabled` in `tauri.conf.json` an (die App nutzt kein HTML5-
+  Drag-and-Drop). `content::classify` erkennt `.jar` als Mod und schaut in `.zip`-Dateien
+  (`shaders/` → Shader, `pack.mcmeta` + nur `data/` → Datenpaket, `pack.mcmeta` → Ressourcenpaket);
+  `content::import_files` sortiert ein, meldet pro Datei „schon vorhanden“, „unbekannt“, „braucht Welt“.
+  Commands `profile_content_classify`, `profile_content_import` (max. 200 Dateien). Oberfläche
+  `pages/profiles/detail/ProfileDropZone.tsx`: Overlay mit laufendem Pixelrahmen, Lichtkegel und Gitter
+  unter dem Mauszeiger, aufsteigenden Pixeln, Chips mit erkannten Dateien (rot bei nichts
+  Brauchbarem), „Einsaug“-Animation beim Loslassen; Datenpakete gehen in die einzige Welt oder
+  per Auswahl-Dialog in eine von mehreren.
+- Profilbilder: Statt des erzeugten Musters eigene 16 × 16-Block-Texturen aus
+  `tools/pixel-art/blocks` (`pnpm art:blocks`, 15 Blöcke, nichts aus dem Spiel kopiert – die vom
+  Nutzer genannte Textur-Webseite wurde wegen Regel 3.6 bewusst nicht genutzt). Ohne Auswahl wählt die
+  ID den Block; in den Profil-Einstellungen gibt es eine Block-Auswahl (`Profile.icon_block`,
+  Patch mit Prüfung `[a-z_]`). Ein eigenes PNG hat weiter Vorrang.
+- Anmeldeseite im Browser (`src-tauri/src/sign_in_page.rs`): Logo und Schriftzug „NYRON / CLIENT“
+  oben statt der Fußzeile, Titel in Silkscreen, Text in Monocraft (Schriften als data:-URI eingebettet,
+  Lizenztexte in `src-tauri/assets/fonts/`, CSP um `font-src data:` ergänzt), nur CSS-Animationen:
+  Karte steigt auf, Haken zeichnet sich Pixel für Pixel, Ring und Puls, Glanz über dem Schriftzug,
+  aufsteigende Pixel, wanderndes Gitter, Hover hebt die Karte; Fehlerseite rot mit Schütteln;
+  `prefers-reduced-motion` schaltet alles ab. Weiterhin keine Skripte, nichts von außen geladen (Test).
+- Geprüft: `pnpm check` (alle Gates) grün; Anmeldeseiten (Erfolg/Fehler) und Zieh-Overlay in der
+  Browser-Vorschau angesehen. Im Tauri-Fenster noch nicht gesehen: echtes Ziehen aus dem Explorer,
+  Sortieren mit echten Konten, Block-Auswahl. Nicht committet (wartet auf die Freigabe der Optik).

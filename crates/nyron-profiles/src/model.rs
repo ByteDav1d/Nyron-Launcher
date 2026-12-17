@@ -108,6 +108,10 @@ pub struct Profile {
     /// `true` when the user picked an own image (`icon.png` next to `profile.json`).
     #[serde(default)]
     pub custom_icon: bool,
+    /// Block texture shown as icon (see `apps/launcher/src/assets/blocks`); `None` picks one from
+    /// the id. Ignored while `custom_icon` is set.
+    #[serde(default)]
+    pub icon_block: Option<String>,
     /// Maximum heap in MiB; `None` uses the recommendation.
     #[serde(default)]
     pub memory_mb: Option<u32>,
@@ -159,6 +163,9 @@ pub struct ProfilePatch {
     #[serde(default, deserialize_with = "double_option")]
     pub group_id: Option<Option<Uuid>>,
     pub shared_game_dir: Option<bool>,
+    /// `Some(None)` returns to the block picked from the id.
+    #[serde(default, deserialize_with = "double_option")]
+    pub icon_block: Option<Option<String>>,
     /// `Some(None)` returns to the recommendation.
     #[serde(default, deserialize_with = "double_option")]
     pub memory_mb: Option<Option<u32>>,
@@ -177,6 +184,16 @@ where
     D: serde::Deserializer<'de>,
 {
     Option::<T>::deserialize(deserializer).map(Some)
+}
+
+/// Longest block name accepted for `icon_block`.
+const MAX_BLOCK_NAME_LEN: usize = 32;
+
+/// Block names are plain ids (`[a-z_]`); the launcher only shows blocks it knows.
+pub fn valid_block_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() <= MAX_BLOCK_NAME_LEN
+        && name.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
 }
 
 /// Trims a name and checks length and characters.

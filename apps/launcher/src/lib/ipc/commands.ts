@@ -16,6 +16,7 @@ import type {
   ContentSearchRequest,
   ContentFile,
   ContentKind,
+  ImportedFile,
   ContentSearchResult,
   ErrorCode,
   Group,
@@ -145,6 +146,10 @@ export const commands = {
     call<null>("profile_content_remove", { id, kind, world, fileName }),
   profileContentAddFiles: (id: string, kind: ContentKind, world: string | null, paths: string[]) =>
     call<string[]>("profile_content_add_files", { id, kind, world, paths }),
+  profileContentClassify: (paths: string[]) =>
+    call<(ContentKind | null)[]>("profile_content_classify", { paths }),
+  profileContentImport: (id: string, paths: string[], world: string | null) =>
+    call<ImportedFile[]>("profile_content_import", { id, paths, world }),
   profileWorlds: (id: string) => call<World[]>("profile_worlds", { id }),
   profileScreenshots: (id: string) => call<Screenshot[]>("profile_screenshots", { id }),
   profileScreenshotOpen: (id: string, fileName: string) =>
@@ -164,6 +169,7 @@ export const commands = {
   accountLoginCancel: () => call<null>("account_login_cancel"),
   accountSetActive: (uuid: string) => call<AccountsSnapshot>("account_set_active", { uuid }),
   accountRemove: (uuid: string) => call<AccountsSnapshot>("account_remove", { uuid }),
+  accountReorder: (uuids: string[]) => call<AccountsSnapshot>("account_reorder", { uuids }),
   /** PNG bytes of a skin or cape texture (cached by the backend). */
   accountSkinTexture: (url: string) => call<ArrayBuffer>("account_skin_texture", { url }),
 };

@@ -32,6 +32,7 @@ import { commands, toAppError } from "@/lib/ipc/commands";
 import { ChangeVersionDialog } from "./detail/ChangeVersionDialog";
 import { ContentList } from "./detail/ContentList";
 import { LogsView } from "./detail/LogsView";
+import { ProfileDropZone } from "./detail/ProfileDropZone";
 import { ProfileSettings } from "./detail/ProfileSettings";
 import { ScreenshotsGrid } from "./detail/ScreenshotsGrid";
 import { WorldsList } from "./detail/WorldsList";
@@ -272,7 +273,7 @@ function ProfileHero({
           <div className="relative shrink-0">
             <ProfileIcon
               id={profile.id}
-              loader={profile.loader.kind}
+              block={profile.icon_block}
               iconPath={profile.icon_path}
               size={64}
               className="h-16 w-16 rounded-lg ring-1 ring-white/10"
@@ -447,6 +448,18 @@ export function ProfileDetailPage() {
         {tab === "logs" && <LogsView profileId={entry.id} />}
         {tab === "settings" && <ProfileSettings key={entry.id} profile={entry} />}
       </div>
+
+      <ProfileDropZone
+        profileId={entry.id}
+        onImported={(kinds) => {
+          const [only] = kinds;
+          if (kinds.length !== 1 || only === undefined) return;
+          const target = (Object.keys(CONTENT_TABS) as ContentTab[]).find(
+            (key) => CONTENT_TABS[key].kind === only,
+          );
+          if (target !== undefined && target !== tab) go(target);
+        }}
+      />
 
       <RailPanel>
         <ProfileRail profileId={entry.id} tab={tab} onChange={go} />

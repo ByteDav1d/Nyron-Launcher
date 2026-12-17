@@ -65,7 +65,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Skill `byte-nyron-pixel-art` für neue Motive
 - [ ] Freigabe durch den Nutzer · Ansicht im Tauri-Fenster
 
-## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: in Arbeit, wartet auf Mojang-Freigabe
+## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: Anmeldung funktioniert (Mojang-Freigabe erteilt, 17.12.2026), Abnahme offen
 - [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)
 - [x] Browser-Anmeldung (Auth-Code + PKCE, Loopback auf `localhost`), Gerätecode als Ausweichweg –
       Umleitungs-URI `http://localhost` (Mobile und Desktop) in Azure eingetragen und geprüft (16.12.2026)
@@ -74,6 +74,11 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Alle Fehlerfälle aus 10.1.4 mit Meldungen und Aktionen; `wiremock`-Tests aller Fehlerpfade
 - [x] Spielen-Seite eingeloggt: echter Name, 3D-Skin + Cape, Kopf in der Titelleiste (lokal gerendert,
       Texturen gecacht); Namensschild dreht mit dem Modell, Nyron-Logo vor dem Namen
+- [x] Konten per Gedrückthalten und Ziehen sortieren (Kontomenü und Einstellungen → Konten);
+      Anmeldeseite im Browser mit Launcher-Schriften und CSS-Animationen
+- [x] Zusatz (Nutzerwunsch): Dateien ins Profil ziehen (Mods, Ressourcen-, Shader-, Datenpakete werden
+      erkannt und einsortiert), Unterordner pro Profil sofort angelegt, eigene Block-Texturen als
+      Profilbilder, Leiste nur noch „Weiterspielen“ (Rechner, Notizen, Uhr entfernt)
 - [ ] Token-Erneuerung vor dem Spielstart (Funktion `refresh_account` fertig, Anbindung mit Phase 2)
 - [ ] Abnahme: echtes Konto (nach Azure-Freigabe), Neustart behält Anmeldung, keine Tokens im Klartext
 

@@ -151,6 +151,12 @@ export function useContentMutations(id: string) {
         commands.profileContentAddFiles(id, args.kind, args.world, args.paths),
       onSuccess: invalidate,
     }),
+    /** Dropped files of any kind; the backend sorts them into their folders. */
+    importFiles: useMutation({
+      mutationFn: (args: { paths: string[]; world: string | null }) =>
+        commands.profileContentImport(id, args.paths, args.world),
+      onSuccess: invalidate,
+    }),
   };
 }
 

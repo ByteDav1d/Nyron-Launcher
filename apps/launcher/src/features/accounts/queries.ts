@@ -55,6 +55,14 @@ export function useAccountEvents() {
   }, [client]);
 }
 
+/** `snapshot` with its accounts in the order of `uuids` (unknown ids are skipped). */
+export function reordered(snapshot: AccountsSnapshot, uuids: readonly string[]): AccountsSnapshot {
+  const accounts = uuids
+    .map((uuid) => snapshot.accounts.find((account) => account.uuid === uuid))
+    .filter((account): account is Account => account !== undefined);
+  return accounts.length === snapshot.accounts.length ? { ...snapshot, accounts } : snapshot;
+}
+
 export function useAccountMutations() {
   const client = useQueryClient();
   const store = (snapshot: AccountsSnapshot) => {
@@ -63,6 +71,19 @@ export function useAccountMutations() {
   return {
     setActive: useMutation({ mutationFn: commands.accountSetActive, onSuccess: store }),
     remove: useMutation({ mutationFn: commands.accountRemove, onSuccess: store }),
+    // Shows the new order at once (no jump back after the drop); restores it on failure.
+    reorder: useMutation({
+      mutationFn: commands.accountReorder,
+      onMutate: (uuids: string[]) => {
+        const previous = client.getQueryData<AccountsSnapshot>(queryKeys.accounts);
+        if (previous !== undefined) store(reordered(previous, uuids));
+        return { previous };
+      },
+      onError: (_error, _uuids, context) => {
+        if (context?.previous !== undefined) store(context.previous);
+      },
+      onSuccess: store,
+    }),
   };
 }
 

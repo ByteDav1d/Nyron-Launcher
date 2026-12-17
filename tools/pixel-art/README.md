@@ -9,6 +9,7 @@ pnpm art                                   # alle Szenen nach apps/launcher/src/
 pnpm art winter-forest                     # nur eine Szene
 pnpm art winter-forest --out C:\temp\art   # woanders hin (zum Ausprobieren)
 pnpm art:skin                              # Skin des Gründers neu von Mojang holen
+pnpm art:blocks                            # Block-Texturen für Profilbilder
 ```
 
 Die Typprüfung läuft mit `pnpm typecheck` mit. Formatieren mit der Prettier-Konfiguration des
@@ -27,6 +28,7 @@ Launchers: `pnpm --filter @nyron/launcher exec prettier --config .prettierrc.jso
 | `lib/compose.ts` | Ebenen mit unterschiedlichem Pixelraster zusammensetzen |
 | `lib/palette.ts` | Farbpalette (Nyron-Lila, keine blaue Farbwelt) |
 | `lib/png.ts`, `lib/raster.ts` | PNG-Codec und RGBA-Puffer |
+| `blocks/blocks.ts`, `render-blocks.ts` | eigene 16 × 16-Block-Texturen für Profilbilder |
 
 ## Motive
 
@@ -40,6 +42,18 @@ Launchers: `pnpm --filter @nyron/launcher exec prettier --config .prettierrc.jso
 Bilder werden in doppelter CSS-Größe ausgegeben und im Launcher exakt in CSS-Größe mit
 `image-rendering: pixelated` gezeigt – so bleiben die Pixel scharf. Beschriftungen stehen nicht im
 Bild, sondern kommen aus der Übersetzung (`play.art.*`).
+
+## Block-Texturen (Profilbilder)
+
+`pnpm art:blocks` schreibt 15 Blöcke als 16 × 16-PNG nach `apps/launcher/src/assets/blocks/`
+(Stein, Bruchstein, Holzbretter, Baumstamm, Erde, Gras, Sand, Schnee, Ziegel, Eisenblock,
+Obsidian, Amethyst, Diamant-, Gold- und Smaragderz). Jede Textur entsteht hier aus Rauschen,
+Zellen und Streifen mit festem Seed – **keine Spieltextur wird kopiert oder abgepaust** (Regel
+3.6). Nur ganze Blöcke, keine Türen, Knöpfe oder Gegenstände. Ein neuer Block bekommt einen
+Eintrag in `BLOCKS` (Name `[a-z_]`), einen Platz in `ORDER` von
+`apps/launcher/src/features/profiles/blocks.ts` und Namen unter `profiles.blocks.*` (DE/EN).
+Vorschaubogen zum Ansehen: `node tools/pixel-art/render-blocks.ts --out <ordner>` (schreibt
+zusätzlich `sheet.png` in 8-facher Größe).
 
 ## Neues Motiv
 

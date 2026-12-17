@@ -189,6 +189,25 @@ impl AccountStore {
         })
     }
 
+    /// Puts the accounts in the order of `uuids` (the user dragged them). `uuids` must name
+    /// every account exactly once; anything else is rejected and nothing changes.
+    pub fn reorder(&self, uuids: &[String]) -> Result<AccountsSnapshot, AuthError> {
+        self.change(|inner| {
+            let accounts = &mut inner.snapshot.accounts;
+            let complete = uuids.len() == accounts.len()
+                && accounts.iter().all(|a| uuids.contains(&a.uuid))
+                && uuids
+                    .iter()
+                    .enumerate()
+                    .all(|(i, u)| !uuids[..i].contains(u));
+            if !complete {
+                return Err(AuthError::UnknownAccount);
+            }
+            accounts.sort_by_key(|a| uuids.iter().position(|u| *u == a.uuid));
+            Ok(())
+        })
+    }
+
     /// Removes an account with its tokens (sign out). The next account becomes active.
     pub fn remove(&self, uuid: &str) -> Result<AccountsSnapshot, AuthError> {
         self.change(|inner| {
@@ -484,6 +503,40 @@ mod tests {
         assert_eq!(
             open_store(dir.path()).snapshot(),
             AccountsSnapshot::default()
+        );
+    }
+
+    #[test]
+    fn reorder_keeps_the_dragged_order() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = open_store(dir.path());
+        store.add(signed_in("a1", "Alpha", "one")).unwrap();
+        store.add(signed_in("b2", "Beta", "two")).unwrap();
+        store.add(signed_in("c3", "Gamma", "three")).unwrap();
+        let order = |snapshot: &AccountsSnapshot| -> Vec<String> {
+            snapshot.accounts.iter().map(|a| a.uuid.clone()).collect()
+        };
+
+        let wanted = vec!["c3".to_owned(), "a1".to_owned(), "b2".to_owned()];
+        let after = store.reorder(&wanted).unwrap();
+        assert_eq!(order(&after), wanted);
+        assert_eq!(after.active.as_deref(), Some("c3"), "active account stays");
+        assert_eq!(order(&open_store(dir.path()).snapshot()), wanted);
+
+        for bad in [
+            vec!["c3".to_owned(), "a1".to_owned()],
+            vec!["c3".to_owned(), "a1".to_owned(), "a1".to_owned()],
+            vec!["c3".to_owned(), "a1".to_owned(), "zz".to_owned()],
+        ] {
+            assert!(matches!(
+                store.reorder(&bad),
+                Err(AuthError::UnknownAccount)
+            ));
+        }
+        assert_eq!(
+            order(&store.snapshot()),
+            wanted,
+            "rejected orders change nothing"
         );
     }
 

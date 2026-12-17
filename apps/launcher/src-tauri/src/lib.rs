@@ -94,6 +94,20 @@ fn prepare() -> (DataDirs, Option<LogGuard>, SettingsStore) {
     (dirs, log_guard, settings)
 }
 
+/// Closing the main window hides it to the tray when the settings ask for that.
+fn on_window_event(window: &tauri::Window, event: &WindowEvent) {
+    if window.label() != MAIN_WINDOW {
+        return;
+    }
+    if let WindowEvent::CloseRequested { api, .. } = event {
+        let state = window.state::<AppState>();
+        if state.settings.get().close_behavior == CloseBehavior::MinimizeToTray {
+            api.prevent_close();
+            tray::hide_to_tray(window.app_handle());
+        }
+    }
+}
+
 /// Starts the launcher.
 pub fn run() {
     let (dirs, log_guard, settings) = prepare();
@@ -141,24 +155,14 @@ pub fn run() {
             tauri::async_runtime::spawn(commands::accounts::refresh_all(app.handle().clone()));
             Ok(())
         })
-        .on_window_event(|window, event| {
-            if window.label() != MAIN_WINDOW {
-                return;
-            }
-            if let WindowEvent::CloseRequested { api, .. } = event {
-                let state = window.state::<AppState>();
-                if state.settings.get().close_behavior == CloseBehavior::MinimizeToTray {
-                    api.prevent_close();
-                    tray::hide_to_tray(window.app_handle());
-                }
-            }
-        })
+        .on_window_event(on_window_event)
         .invoke_handler(tauri::generate_handler![
             commands::accounts::account_browser_login_start,
             commands::accounts::account_login_cancel,
             commands::accounts::account_login_finish,
             commands::accounts::account_login_start,
             commands::accounts::account_remove,
+            commands::accounts::account_reorder,
             commands::accounts::account_set_active,
             commands::accounts::account_skin_texture,
             commands::accounts::accounts_list,
@@ -169,6 +173,8 @@ pub fn run() {
             commands::loaders::loader_versions,
             commands::profiles::profile_content,
             commands::profiles::profile_content_add_files,
+            commands::profiles::profile_content_classify,
+            commands::profiles::profile_content_import,
             commands::profiles::profile_content_remove,
             commands::profiles::profile_content_toggle,
             commands::profiles::profile_create,

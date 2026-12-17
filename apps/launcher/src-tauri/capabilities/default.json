@@ -27,6 +27,8 @@
     "allow-system-open-url",
     "allow-profile-content",
     "allow-profile-content-add-files",
+    "allow-profile-content-classify",
+    "allow-profile-content-import",
     "allow-profile-content-remove",
     "allow-profile-content-toggle",
     "allow-profile-create",
@@ -55,6 +57,7 @@
     "allow-account-login-cancel",
     "allow-account-set-active",
     "allow-account-remove",
+    "allow-account-reorder",
     "allow-account-skin-texture"
   ]
 }

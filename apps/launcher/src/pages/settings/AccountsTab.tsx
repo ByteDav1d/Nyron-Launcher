@@ -1,4 +1,7 @@
-/** Settings → Accounts (PROJECT_BRIEF 9.10): list, active account, sign out, sign out all. */
+/**
+ * Settings → Accounts (PROJECT_BRIEF 9.10): list, active account, sign out, sign out all. Press
+ * and hold an account to drag it into another position.
+ */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -13,6 +16,7 @@ import { useAccountMutations, useAccounts } from "@/features/accounts/queries";
 import { useUiStore } from "@/features/ui/ui-store";
 import { errorMessage } from "@/lib/errors";
 import type { Account } from "@/lib/ipc/bindings";
+import { useDragReorder } from "@/lib/useDragReorder";
 
 import { SettingsSection } from "./SettingRow";
 
@@ -22,11 +26,21 @@ type Removal = { kind: "one"; account: Account } | { kind: "all" };
 export function AccountsTab() {
   const { t } = useTranslation(["settings", "common"]);
   const { data: snapshot } = useAccounts();
-  const { setActive, remove } = useAccountMutations();
+  const { setActive, remove, reorder } = useAccountMutations();
   const setLoginOpen = useUiStore((state) => state.setLoginOpen);
   const [removal, setRemoval] = useState<Removal | null>(null);
   const [busy, setBusy] = useState(false);
   const accounts = snapshot?.accounts ?? [];
+  const sorting = useDragReorder(
+    accounts.map((account) => account.uuid),
+    (uuids) => {
+      reorder.mutate(uuids, {
+        onError: (error) => {
+          toast.error(errorMessage(error));
+        },
+      });
+    },
+  );
 
   const confirmRemoval = async () => {
     if (removal === null) return;
@@ -49,16 +63,21 @@ export function AccountsTab() {
         title={t("settings:sub.accountList")}
         icon="solar:user-circle-bold"
         keywords={["account", "konto", "microsoft", "abmelden", "sign out"]}
+        description={accounts.length > 1 ? t("common:accounts.sortHint") : undefined}
       >
         {accounts.length === 0 ? (
           <EmptyState compact title={t("settings:accounts.empty")} />
         ) : (
-          <ul className="divide-y divide-white/10">
+          <ul className="flex flex-col">
             {accounts.map((account) => {
               const isActive = account.uuid === snapshot?.active;
               const reauth = account.status === "reauth_required";
               return (
-                <li key={account.uuid} className="flex items-center gap-3 py-3">
+                <li
+                  key={account.uuid}
+                  className="flex items-center gap-3 border-b border-white/10 px-2 py-3 select-none last:border-b-0"
+                  {...sorting.itemProps(account.uuid)}
+                >
                   <PlayerHead account={account} size={32} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-minecraft text-sm text-white">{account.name}</p>

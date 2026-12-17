@@ -14,6 +14,7 @@ import { Slider } from "@/components/ui/Slider";
 import { TextField } from "@/components/ui/TextField";
 import { toast } from "@/components/ui/toast-store";
 import { memoryBounds } from "@/features/profiles/create/DetailsStep";
+import { BLOCK_NAMES, blockFor, blockUrl } from "@/features/profiles/blocks";
 import { loaderLabel } from "@/features/profiles/loaders";
 import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 import { useProfileUi } from "@/features/profiles/profile-store";
@@ -137,6 +138,16 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
       });
   };
 
+  const current = profile.custom_icon ? null : blockFor(profile.id, profile.icon_block);
+  const pickBlock = (name: string) => {
+    const reset = profile.custom_icon
+      ? commands.profileSetIcon(profile.id, null)
+      : Promise.resolve();
+    reset
+      .then(() => update.mutateAsync({ icon_block: name }))
+      .catch(fail(t("profiles:settings.iconFailed")));
+  };
+
   const pickJava = async () => {
     const path = await open({
       multiple: false,
@@ -156,7 +167,7 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
         <div className="flex items-end gap-4">
           <ProfileIcon
             id={profile.id}
-            loader={profile.loader.kind}
+            block={profile.icon_block}
             iconPath={profile.icon_path}
             size={64}
           />
@@ -183,6 +194,42 @@ export function ProfileSettings({ profile }: { profile: ProfileEntry }) {
                 {t("profiles:settings.iconReset")}
               </Button>
             )}
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <span className="font-minecraft text-sm text-white/70">
+            {t("profiles:settings.block")}
+          </span>
+          <div
+            role="radiogroup"
+            aria-label={t("profiles:settings.block")}
+            className="flex flex-wrap gap-1.5"
+          >
+            {BLOCK_NAMES.map((name) => (
+              <button
+                key={name}
+                type="button"
+                role="radio"
+                aria-checked={current === name}
+                title={t(`profiles:blocks.${name}`, { defaultValue: name })}
+                aria-label={t(`profiles:blocks.${name}`, { defaultValue: name })}
+                onClick={() => {
+                  pickBlock(name);
+                }}
+                className={cn(
+                  "size-9 overflow-hidden rounded-sm border-2 border-white/10 transition-[transform,border-color,box-shadow] duration-150",
+                  "hover:-translate-y-0.5 hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  current === name && "border-primary shadow-[0_0_12px_var(--nyr-primary-glow)]",
+                )}
+              >
+                <img
+                  src={blockUrl(name)}
+                  alt=""
+                  className="size-full [image-rendering:pixelated]"
+                  draggable={false}
+                />
+              </button>
+            ))}
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">

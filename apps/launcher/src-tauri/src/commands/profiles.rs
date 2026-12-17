@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use nyron_core::event::{emit, names};
 use nyron_core::fs::ensure_dir;
 use nyron_profiles::content::{
-    self, ContentFile, ContentKind, LogFile, LogKind, Screenshot, World,
+    self, ContentFile, ContentKind, ImportedFile, LogFile, LogKind, Screenshot, World,
 };
 use nyron_profiles::groups::Group;
 use nyron_profiles::model::{NewProfile, ProfilePatch};
@@ -23,6 +23,8 @@ use crate::state::AppState;
 
 /// Longest log text sent to the UI (the tail of bigger files).
 const MAX_LOG_BYTES: u64 = 2 * 1024 * 1024;
+/// Most files accepted in one drop or file dialog pick.
+const MAX_DROPPED_FILES: usize = 200;
 
 /// A profile plus the paths the UI needs.
 #[derive(Debug, Clone, Serialize, TS)]
@@ -102,7 +104,13 @@ pub async fn profiles_list(state: State<'_, AppState>) -> Result<Vec<ProfileEntr
 pub async fn profile_get(state: State<'_, AppState>, id: String) -> Result<ProfileEntry, AppError> {
     let id = parse_id(&id)?;
     let store = state.profiles.clone();
-    blocking(move || Ok(entry(&store, store.get(id)?))).await
+    blocking(move || {
+        let profile = store.get(id)?;
+        // Profiles from older versions get their folder tree the first time they are opened.
+        store.ensure_game_dirs(&profile)?;
+        Ok(entry(&store, profile))
+    })
+    .await
 }
 
 /// Creates a profile. `group_name` (free text in the wizard) is found or created first.
@@ -365,6 +373,42 @@ pub async fn profile_content_add_files(
                 )?)
             })
             .collect()
+    })
+    .await
+}
+
+/// What each dropped file is (`null` = neither mod nor pack). Used for the preview while files
+/// are dragged over a profile.
+#[tauri::command]
+pub async fn profile_content_classify(
+    paths: Vec<String>,
+) -> Result<Vec<Option<ContentKind>>, AppError> {
+    if paths.len() > MAX_DROPPED_FILES {
+        return Err(AppError::new(ErrorCode::InvalidInput, "too many files"));
+    }
+    blocking(move || {
+        Ok(paths
+            .iter()
+            .map(|path| content::classify(&PathBuf::from(path)))
+            .collect())
+    })
+    .await
+}
+
+/// Adds dropped files to the folders they belong in; one result per file.
+#[tauri::command]
+pub async fn profile_content_import(
+    state: State<'_, AppState>,
+    id: String,
+    paths: Vec<String>,
+    world: Option<String>,
+) -> Result<Vec<ImportedFile>, AppError> {
+    if paths.len() > MAX_DROPPED_FILES {
+        return Err(AppError::new(ErrorCode::InvalidInput, "too many files"));
+    }
+    with_game_dir(&state, &id, move |game| {
+        let sources: Vec<PathBuf> = paths.iter().map(PathBuf::from).collect();
+        Ok(content::import_files(&game, &sources, world.as_deref()))
     })
     .await
 }

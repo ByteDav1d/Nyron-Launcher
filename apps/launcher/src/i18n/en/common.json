@@ -86,15 +86,8 @@
     "release": "{{service}} is not available in this build."
   },
   "railWidgets": {
-    "previous": "Previous widget",
-    "next": "Next widget",
     "noProfile": "No profile played yet",
-    "continue": "Continue playing",
-    "clock": "Clock",
-    "notes": "Notes",
-    "notesPlaceholder": "Coordinates, seeds, to-dos...",
-    "calculator": "Calculator",
-    "stacks": "{{stacks}} stacks + {{rest}} · {{shulkers}} shulker boxes"
+    "continue": "Continue playing"
   },
   "welcome": {
     "hero": {
@@ -123,6 +116,7 @@
     "signOut": "Sign out",
     "signOutNamed": "Sign out {{name}}",
     "signOutTitle": "Sign out {{name}}?",
-    "signOutDescription": "The account and its sign-in data are removed from this PC. Profiles and worlds stay; you can sign in again at any time."
+    "signOutDescription": "The account and its sign-in data are removed from this PC. Profiles and worlds stay; you can sign in again at any time.",
+    "sortHint": "Hold and drag to sort"
   }
 }

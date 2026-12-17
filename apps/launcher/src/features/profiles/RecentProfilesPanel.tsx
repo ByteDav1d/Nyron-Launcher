@@ -35,7 +35,7 @@ export function RecentProfilesPanel() {
               >
                 <ProfileIcon
                   id={profile.id}
-                  loader={profile.loader.kind}
+                  block={profile.icon_block}
                   iconPath={profile.icon_path}
                   size={32}
                 />

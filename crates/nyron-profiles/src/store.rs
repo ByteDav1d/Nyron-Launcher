@@ -12,9 +12,20 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::ProfileError;
+
+/// Sub-folders every game folder starts with (names as Minecraft and the loaders expect them).
+const GAME_FOLDERS: [&str; 6] = [
+    "mods",
+    "resourcepacks",
+    "shaderpacks",
+    "saves",
+    "screenshots",
+    "config",
+];
 use crate::groups::{self, Group};
 use crate::model::{
-    NewProfile, PROFILE_SCHEMA_VERSION, Profile, ProfilePatch, clean_name, validate_fields,
+    NewProfile, PROFILE_SCHEMA_VERSION, Profile, ProfilePatch, clean_name, valid_block_name,
+    validate_fields,
 };
 
 /// Largest accepted profile image.
@@ -132,6 +143,7 @@ impl ProfileStore {
             group_id: new.group_id,
             shared_game_dir: new.shared_game_dir && new.group_id.is_some(),
             custom_icon: false,
+            icon_block: None,
             memory_mb: new.memory_mb,
             java: crate::model::JavaSetting::Auto,
             jvm_args: String::new(),
@@ -140,9 +152,20 @@ impl ProfileStore {
             last_played_at: None,
             play_time_secs: 0,
         };
-        ensure_dir(&self.game_dir(&profile))?;
+        self.ensure_game_dirs(&profile)?;
         self.write(&profile)?;
         Ok(profile)
+    }
+
+    /// Creates the profile's game folder with its usual sub-folders (`mods`, `resourcepacks`,
+    /// `shaderpacks`, `saves`, `screenshots`, `config`), so every profile has its own visible
+    /// tree in the data folder before the game runs for the first time.
+    pub fn ensure_game_dirs(&self, profile: &Profile) -> Result<(), ProfileError> {
+        let game_dir = self.game_dir(profile);
+        for folder in GAME_FOLDERS {
+            ensure_dir(&game_dir.join(folder))?;
+        }
+        Ok(())
     }
 
     /// Applies a partial update.
@@ -179,6 +202,12 @@ impl ProfileStore {
         if let Some(resolution) = patch.resolution {
             profile.resolution = resolution;
         }
+        if let Some(block) = patch.icon_block {
+            if block.as_deref().is_some_and(|b| !valid_block_name(b)) {
+                return Err(ProfileError::Invalid("unknown block".into()));
+            }
+            profile.icon_block = block;
+        }
         validate_fields(
             &profile.minecraft_version,
             &profile.loader,
@@ -187,7 +216,7 @@ impl ProfileStore {
             profile.resolution,
         )
         .map_err(ProfileError::Invalid)?;
-        ensure_dir(&self.game_dir(&profile))?;
+        self.ensure_game_dirs(&profile)?;
         self.write(&profile)?;
         Ok(profile)
     }
@@ -208,6 +237,7 @@ impl ProfileStore {
             if !copy.shared_game_dir {
                 copy_dir(&self.game_dir(&source), &self.game_dir(&copy))?;
             }
+            self.ensure_game_dirs(&copy)?;
             if source.custom_icon && self.icon_path(id).exists() {
                 std::fs::copy(self.icon_path(id), self.icon_path(copy.id))
                     .map_err(|err| CoreError::io(self.icon_path(copy.id), err))?;
@@ -366,6 +396,18 @@ mod tests {
         assert_eq!(profile.name, "Fabric 26.4");
         assert!(!profile.shared_game_dir, "no group → no shared folder");
         assert!(store.game_dir(&profile).is_dir());
+        for folder in [
+            "mods",
+            "resourcepacks",
+            "shaderpacks",
+            "saves",
+            "screenshots",
+        ] {
+            assert!(
+                store.game_dir(&profile).join(folder).is_dir(),
+                "{folder} exists from the start"
+            );
+        }
         assert_eq!(store.list().unwrap(), vec![profile.clone()]);
 
         let updated = store
@@ -375,10 +417,17 @@ mod tests {
                     name: Some("PvP".into()),
                     memory_mb: Some(None),
                     jvm_args: Some(" -XX:+UseZGC ".into()),
+                    icon_block: Some(Some("diamond_ore".into())),
                     ..ProfilePatch::default()
                 },
             )
             .unwrap();
+        assert_eq!(updated.icon_block.as_deref(), Some("diamond_ore"));
+        let bad_block = ProfilePatch {
+            icon_block: Some(Some("../stone".into())),
+            ..ProfilePatch::default()
+        };
+        assert!(store.update(profile.id, bad_block).is_err());
         assert_eq!(updated.name, "PvP");
         assert_eq!(updated.memory_mb, None);
         assert_eq!(updated.jvm_args, "-XX:+UseZGC");

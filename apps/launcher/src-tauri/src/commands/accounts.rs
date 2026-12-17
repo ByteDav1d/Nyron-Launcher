@@ -190,6 +190,17 @@ pub fn account_set_active(
     Ok(snapshot)
 }
 
+/// Stores the order the user dragged the accounts into (every account exactly once).
+#[tauri::command]
+pub fn account_reorder(
+    state: State<'_, AppState>,
+    uuids: Vec<String>,
+) -> Result<AccountsSnapshot, AppError> {
+    let snapshot = state.accounts.reorder(&uuids)?;
+    changed(&state, &snapshot);
+    Ok(snapshot)
+}
+
 /// Signs out: removes the account and its tokens from this PC.
 #[tauri::command]
 pub fn account_remove(
