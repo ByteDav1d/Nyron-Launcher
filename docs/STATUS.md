@@ -418,3 +418,10 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Geprüft: `pnpm check` (alle Gates) grün; Anmeldeseiten (Erfolg/Fehler) und Zieh-Overlay in der
   Browser-Vorschau angesehen. Im Tauri-Fenster noch nicht gesehen: echtes Ziehen aus dem Explorer,
   Sortieren mit echten Konten, Block-Auswahl. Nicht committet (wartet auf die Freigabe der Optik).
+- Nachtrag (Rückmeldung des Nutzers): Sortieren der Konten repariert. Wer ein Konto drückte und
+  sofort zog, brach das Halten ab, und beim Loslassen wurde das Konto darunter ausgewählt. Jetzt
+  startet das Ziehen auch sofort bei einer Bewegung nach oben/unten (seitwärts bricht ab); DOM-Tests
+  mit echtem Menü (`useDragReorder.dom.test.tsx`) und im Browser mit echter Maus geprüft.
+- Nachtrag Anmeldeseite: kleine runde Ecken (6 px) an Karte und Symbolfeld, Ecken-Quadrate und
+  gestrichelte Linie entfernt, Haken/Kreuz als schattierte Pixel-Textur (Kontur, Licht-, Schattenkante),
+  ruhigere Hintergrundanimation; Logo und Glanz über dem Schriftzug unverändert.

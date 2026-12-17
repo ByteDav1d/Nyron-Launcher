@@ -1,6 +1,7 @@
 /*
- * Press-and-hold reordering of a vertical list: hold an entry briefly, it lifts, then drag it up
- * or down; the other entries slide aside. No handles or buttons. Alt + arrow keys move the focused
+ * Reordering of a vertical list without handles or buttons: press an entry and either hold it
+ * briefly or move straight up or down – it lifts and follows the pointer, the other entries slide
+ * aside. A sideways move cancels (a normal click or hover). Alt + arrow keys move the focused
  * entry for keyboard users.
  */
 import {
@@ -14,8 +15,8 @@ import {
 
 /** How long a press has to rest before it turns into a drag. */
 const HOLD_MS = 220;
-/** Moving further than this before the hold ends cancels it (a normal click or hover). */
-const SLOP_PX = 6;
+/** A press turns into a drag once it moved this far up or down (sideways: cancels). */
+const SLOP_PX = 5;
 
 export interface Slot {
   top: number;
@@ -212,12 +213,18 @@ export function useDragReorder(
         const pressed = press.current;
         if (pressed === null || pressed.pointerId !== event.pointerId) return;
         pressed.lastY = event.clientY;
-        const current = dragRef.current;
-        if (current === null) {
-          const moved = Math.hypot(event.clientX - pressed.startX, event.clientY - pressed.startY);
-          if (moved > SLOP_PX) clearPress();
-          return;
+        if (dragRef.current === null) {
+          const dx = Math.abs(event.clientX - pressed.startX);
+          const dy = Math.abs(event.clientY - pressed.startY);
+          if (dy > SLOP_PX && dy >= dx) {
+            window.clearTimeout(pressed.timer);
+            lift();
+          } else if (dx > SLOP_PX) {
+            clearPress();
+          }
         }
+        const current = dragRef.current;
+        if (current === null) return;
         event.preventDefault();
         const dy = event.clientY - pressed.startY;
         setDrag({ ...current, dy, to: targetIndex(current.slots, current.from, dy) });

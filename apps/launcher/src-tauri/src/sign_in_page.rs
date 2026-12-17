@@ -31,17 +31,35 @@ const DANGER: &str = "#F26363";
 /// Rising pixels in the background.
 const PARTICLES: usize = 18;
 
+/// The check mark as a small pixel texture: `o` outline, `+` lit top edge, `#` body,
+/// `-` shaded bottom edge.
 const CHECK: &[&str] = &[
-    "........#",
-    ".......##",
-    "#.....##.",
-    "##...##..",
-    ".##.##...",
-    "..###....",
-    "...#.....",
+    ".............o..",
+    "............o+o.",
+    "...........o+#o.",
+    "..........o+#-o.",
+    ".........o+#-o..",
+    "..o.....o+#-o...",
+    ".o+o...o+#-o....",
+    ".o#+o.o+#-o.....",
+    ".o-#+o+#-o......",
+    "..o-#+#-o.......",
+    "...o-#-o........",
+    "....o-o.........",
+    ".....o..........",
 ];
 const CROSS: &[&str] = &[
-    "#.....#", "##...##", ".##.##.", "..###..", ".##.##.", "##...##", "#.....#",
+    "..oo......oo..",
+    ".o++o....o++o.",
+    "..o-+o..o+-o..",
+    "...o-+oo+-o...",
+    "....o-++-o....",
+    ".....o##o.....",
+    "....o+--+o....",
+    "...o+-oo-+o...",
+    "..o+-o..o-+o..",
+    ".o+-o....o-+o.",
+    "..oo......oo..",
 ];
 
 /// Everything that does not depend on accent, texts or language. Colours mirror `tokens.css`.
@@ -50,28 +68,28 @@ const STYLE: &str = r#"
 html, body { height: 100%; margin: 0; }
 body {
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
   padding: 24px; background: #07060a; color: #f4eefb;
   font: 13px/1.7 "Nyron Minecraft", "Segoe UI", system-ui, sans-serif;
 }
 .glow {
   position: fixed; inset: -20% -10% auto; height: 80%; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 65%);
-  animation: breathe 6s ease-in-out infinite;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 65%);
+  animation: breathe 7s ease-in-out infinite;
 }
 .grid {
-  position: fixed; inset: 0; pointer-events: none; opacity: .55;
+  position: fixed; inset: 0; pointer-events: none; opacity: .4;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px);
   background-size: 32px 32px;
   -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 70%);
   mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 70%);
-  animation: grid 8s linear infinite;
+  animation: grid 10s linear infinite;
 }
 .px {
   position: fixed; bottom: -12px; pointer-events: none; opacity: 0;
-  background: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+  background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent);
   animation: float linear infinite;
 }
 .brand {
@@ -96,65 +114,62 @@ body {
   color: color-mix(in srgb, var(--accent) 80%, #fff);
 }
 main {
-  position: relative; width: min(460px, 100%); padding: 34px 32px 30px; text-align: center;
-  background: color-mix(in srgb, var(--accent) 9%, #0c0b10);
-  border: 2px solid color-mix(in srgb, var(--accent) 40%, #100e16);
-  border-bottom: 5px solid color-mix(in srgb, var(--accent) 75%, #100e16);
-  box-shadow: 0 10px 0 rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.6), 0 24px 60px -20px color-mix(in srgb, var(--accent) 45%, transparent);
+  position: relative; width: min(440px, 100%); padding: 30px 32px 28px; text-align: center;
+  border-radius: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, #131019), #0c0a10);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, #1a1622);
+  border-bottom: 3px solid color-mix(in srgb, var(--accent) 60%, #1a1622);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 20px 50px -26px color-mix(in srgb, var(--accent) 60%, transparent);
   animation: rise .6s cubic-bezier(.2,.8,.2,1) .1s both;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 main:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 65%, #100e16);
-  box-shadow: 0 13px 0 rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.6), 0 30px 70px -18px color-mix(in srgb, var(--accent) 60%, transparent);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, #1a1622);
+  border-bottom-color: color-mix(in srgb, var(--accent) 80%, #1a1622);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 26px 60px -24px color-mix(in srgb, var(--accent) 70%, transparent);
 }
-main::before, main::after {
-  content: ""; position: absolute; width: 6px; height: 6px; background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-}
-main::before { top: -4px; left: -4px; }
-main::after { right: -4px; bottom: -7px; }
 .mark {
-  position: relative; display: inline-grid; place-items: center; width: 60px; height: 60px; margin-bottom: 18px;
-  color: var(--mark); border: 2px solid var(--mark); border-bottom-width: 4px;
-  background: color-mix(in srgb, var(--mark) 14%, transparent);
-  animation: pop .5s cubic-bezier(.3,1.6,.5,1) .3s both, pulse 2.6s ease-in-out 1.2s infinite;
+  position: relative; display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 20px;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--mark) 22%, #120f18), #0b0910 75%);
+  border: 1px solid color-mix(in srgb, var(--mark) 40%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--mark) 55%, #000);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  animation: pop .5s cubic-bezier(.3,1.5,.5,1) .3s both, pulse 3s ease-in-out 1.4s infinite;
 }
 .mark::after {
-  content: ""; position: absolute; inset: -6px; border: 2px solid var(--mark); opacity: 0;
-  animation: ripple .9s ease-out .9s both;
+  content: ""; position: absolute; inset: -7px; border-radius: 9px; border: 1px solid var(--mark); opacity: 0;
+  animation: ripple .9s ease-out 1s both;
 }
-.fail .mark { animation: pop .4s ease-out .3s both, shake .45s ease-in-out .75s both; }
-main:hover .mark svg { animation: hop .6s ease-in-out; }
-.mark svg { width: 30px; height: auto; overflow: visible; }
-.mark rect { transform-box: fill-box; transform-origin: center; animation: pixel .22s steps(3) both; }
+.fail .mark { animation: pop .4s ease-out .3s both, shake .45s ease-in-out .9s both; }
+.mark svg { width: 48px; height: auto; overflow: visible; filter: drop-shadow(0 2px 0 rgba(0,0,0,.45)); }
+main:hover .mark svg { animation: hop .5s ease-in-out; }
+.mark rect { transform-box: fill-box; transform-origin: center; animation: pixel .2s steps(2) both; }
+.mark .o { fill: color-mix(in srgb, var(--mark) 22%, #050308); }
+.mark .l { fill: color-mix(in srgb, var(--mark) 45%, #fff); }
+.mark .f { fill: var(--mark); }
+.mark .s { fill: color-mix(in srgb, var(--mark) 62%, #000); }
 h1 {
-  margin: 0 0 10px; font: 400 23px/1.35 "Nyron SmallCaps", monospace; letter-spacing: .03em;
+  margin: 0 0 10px; font: 400 22px/1.35 "Nyron SmallCaps", monospace; letter-spacing: .03em;
   text-transform: uppercase; text-shadow: 0 2px 0 rgba(0,0,0,.6);
-  animation: fade .5s ease-out .45s both;
+  animation: fade .5s ease-out .5s both;
 }
-p { margin: 0 auto; max-width: 36ch; color: #bbadcf; animation: fade .5s ease-out .6s both; }
-.rule {
-  height: 4px; margin: 24px auto 0; width: 120px; opacity: .8;
-  background: linear-gradient(90deg, var(--mark) 50%, transparent 0) 0 0 / 8px 4px repeat-x;
-  animation: march 1s linear infinite, fade .5s ease-out .8s both;
-}
-@keyframes breathe { 50% { opacity: .65; transform: scale(1.06); } }
+p { margin: 0 auto; max-width: 34ch; color: #b7aac9; animation: fade .5s ease-out .65s both; }
+@keyframes breathe { 50% { opacity: .7; } }
 @keyframes grid { to { background-position: 0 32px, 32px 0; } }
-@keyframes float { 0% { opacity: 0; transform: translateY(0); } 12% { opacity: .9; } 100% { opacity: 0; transform: translateY(-105vh); } }
+@keyframes float { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .7; } 100% { opacity: 0; transform: translateY(-100vh); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
-@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
 @keyframes bob { 50% { transform: translateY(-4px); } }
 @keyframes shine { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
-@keyframes pop { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.1); } }
-@keyframes pulse { 50% { box-shadow: 0 0 22px color-mix(in srgb, var(--mark) 55%, transparent); } }
-@keyframes ripple { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.06); } }
+@keyframes pulse { 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 24px -4px color-mix(in srgb, var(--mark) 60%, transparent); } }
+@keyframes ripple { 0% { opacity: .8; transform: scale(.92); } 100% { opacity: 0; transform: scale(1.35); } }
 @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
-@keyframes hop { 40% { transform: translateY(-4px); } }
+@keyframes hop { 40% { transform: translateY(-3px); } }
 @keyframes pixel { from { opacity: 0; transform: scale(0); } }
-@keyframes march { to { background-position: 8px 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -295,7 +310,6 @@ fn page(
 <div class="mark">{icon}</div>
 <h1>{title}</h1>
 <p>{message}</p>
-<div class="rule" aria-hidden="true"></div>
 </main>
 </body>
 </html>
@@ -303,31 +317,38 @@ fn page(
     )
 }
 
-/// A pixel-art icon (`#` = pixel) as crisp SVG in `currentColor`. The pixels appear one after
-/// another from left to right, so the mark "draws" itself.
+/// A pixel-art icon as crisp SVG; every character but `.` is a pixel whose tone (`o + # -`) picks
+/// its colour class. The pixels appear one after another from left to right, so the mark "draws"
+/// itself.
 fn pixel_icon(rows: &[&str]) -> String {
-    let mut pixels: Vec<(usize, usize)> = rows
+    let mut pixels: Vec<(usize, usize, char)> = rows
         .iter()
         .enumerate()
         .flat_map(|(y, row)| {
             row.chars()
                 .enumerate()
-                .filter(|(_, cell)| *cell == '#')
-                .map(move |(x, _)| (x, y))
+                .filter(|(_, cell)| *cell != '.')
+                .map(move |(x, cell)| (x, y, cell))
         })
         .collect();
-    pixels.sort_by_key(|&(x, y)| (x, y));
+    pixels.sort_by_key(|&(x, y, _)| (x, y));
     let mut rects = String::new();
-    for (index, (x, y)) in pixels.iter().enumerate() {
-        let delay = 550 + index * 35;
+    for (x, y, cell) in pixels {
+        let class = match cell {
+            'o' => "o",
+            '+' => "l",
+            '-' => "s",
+            _ => "f",
+        };
+        let delay = 600 + x * 45;
         let _ = write!(
             rects,
-            r#"<rect x="{x}" y="{y}" width="1" height="1" style="animation-delay:{delay}ms"/>"#
+            r#"<rect class="{class}" x="{x}" y="{y}" width="1" height="1" style="animation-delay:{delay}ms"/>"#
         );
     }
     let width = rows.iter().map(|row| row.len()).max().unwrap_or(0);
     format!(
-        r#"<svg viewBox="0 0 {width} {height}" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor">{rects}</g></svg>"#,
+        r#"<svg viewBox="0 0 {width} {height}" shape-rendering="crispEdges" aria-hidden="true">{rects}</svg>"#,
         height = rows.len()
     )
 }
