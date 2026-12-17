@@ -27,6 +27,10 @@ const COMMANDS: &[&str] = &[
     "appearance_set_background",
     "content_categories",
     "content_search",
+    "instance_kill",
+    "instance_log",
+    "instances_clear",
+    "instances_list",
     "loader_versions",
     "minecraft_versions",
     "profile_content",
@@ -43,6 +47,9 @@ const COMMANDS: &[&str] = &[
     "profile_group_delete",
     "profile_group_rename",
     "profile_groups",
+    "profile_install",
+    "profile_install_status",
+    "profile_launch",
     "profile_log_read",
     "profile_logs",
     "profile_open_folder",
@@ -57,6 +64,8 @@ const COMMANDS: &[&str] = &[
     "system_open_path",
     "system_info",
     "system_open_url",
+    "task_cancel",
+    "tasks_list",
 ];
 
 fn main() {

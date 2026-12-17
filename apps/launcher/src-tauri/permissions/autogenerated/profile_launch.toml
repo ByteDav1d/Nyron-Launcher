@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-launch"
+description = "Enables the profile_launch command without any pre-configured scope."
+commands.allow = ["profile_launch"]
+
+[[permission]]
+identifier = "deny-profile-launch"
+description = "Denies the profile_launch command without any pre-configured scope."
+commands.deny = ["profile_launch"]

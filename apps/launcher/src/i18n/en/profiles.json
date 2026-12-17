@@ -101,7 +101,10 @@
     "deleteText": "The profile and its game folder (mods, worlds, screenshots) go to the recycle bin. You can restore them from there.",
     "deleteSharedText": "The profile goes to the recycle bin. The group's shared folder stays because other profiles may use it.",
     "deleted": "Profile deleted",
-    "deleteFailed": "Deleting failed"
+    "deleteFailed": "Deleting failed",
+    "repair": "Repair game files",
+    "repairStarted": "Repair started",
+    "repairFailed": "Repair could not start"
   },
   "detail": {
     "notFoundTitle": "Profile not found",

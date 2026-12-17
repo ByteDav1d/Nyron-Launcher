@@ -11,10 +11,10 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
 import { ROUTES } from "@/app/routes";
-import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
 import { Popover } from "@/components/ui/Popover";
+import { InstancesPopover } from "@/features/launch/InstancesPopover";
 import { AccountMenu } from "@/features/accounts/AccountMenu";
 import { useAppVersion } from "@/features/app/queries";
 import { useThemeStore } from "@/features/theme/theme-store";
@@ -148,25 +148,7 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
             <EmptyState compact title={t("notifications.empty")} />
           </Popover>
 
-          <Popover
-            title={t("instances.title")}
-            trigger={
-              <Button
-                variant="flat"
-                size="sm"
-                className="h-10"
-                icon={<Icon icon="solar:monitor-bold" className="h-4 w-4" />}
-              >
-                {t("titlebar.instancesNone")}
-              </Button>
-            }
-          >
-            <EmptyState
-              compact
-              title={t("titlebar.instancesNone")}
-              description={t("instances.empty")}
-            />
-          </Popover>
+          <InstancesPopover />
 
           <AccountMenu />
         </div>

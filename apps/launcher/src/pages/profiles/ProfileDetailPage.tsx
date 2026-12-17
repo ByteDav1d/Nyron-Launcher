@@ -18,6 +18,7 @@ import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { toast } from "@/components/ui/toast-store";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { usePlayAction } from "@/features/launch/useProfilePlay";
 import { LOADER_COLOR, loaderLabel } from "@/features/profiles/loaders";
 import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 import { ProfileMenu } from "@/features/profiles/ProfileMenu";
@@ -342,15 +343,7 @@ function ProfileHero({
 
           <div className="flex shrink-0 items-center gap-2">
             <Gated feature="launch">
-              <Button
-                variant="3d"
-                size="lg"
-                heightClassName="h-12"
-                className="w-[150px]"
-                icon={<Icon icon="solar:play-bold" width={24} height={24} />}
-              >
-                {t("profiles:row.play")}
-              </Button>
+              <DetailPlayButton profile={profile} />
             </Gated>
             <Tooltip content={t("profiles:row.settings")}>
               <button
@@ -466,5 +459,27 @@ export function ProfileDetailPage() {
         <ProfileRail profileId={entry.id} tab={tab} onChange={go} />
       </RailPanel>
     </div>
+  );
+}
+
+function DetailPlayButton({ profile }: { profile: ProfileEntry }) {
+  const action = usePlayAction(profile);
+  const button = (
+    <Button
+      variant="3d"
+      size="lg"
+      heightClassName="h-12"
+      className="w-[150px]"
+      disabled={action.disabled}
+      onClick={action.onClick}
+      icon={<Icon icon="solar:play-bold" width={24} height={24} />}
+    >
+      {action.label}
+    </Button>
+  );
+  return action.tooltip === undefined ? (
+    button
+  ) : (
+    <Tooltip content={action.tooltip}>{button}</Tooltip>
   );
 }

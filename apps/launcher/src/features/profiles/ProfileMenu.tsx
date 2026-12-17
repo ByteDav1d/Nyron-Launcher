@@ -22,7 +22,7 @@ import { commands } from "@/lib/ipc/commands";
 import { useProfileUi } from "./profile-store";
 import { useDeleteProfile, useDuplicateProfile } from "./queries";
 
-/** "…" menu of a profile: open folder, duplicate, export (phase 4), delete. */
+/** "…" menu of a profile: open folder, duplicate, repair, export (phase 4), delete. */
 export function ProfileMenu({
   profile,
   afterDelete,
@@ -80,6 +80,19 @@ export function ProfileMenu({
             }}
           >
             {t("profiles:actions.duplicate")}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            icon={<Icon icon="solar:shield-check-bold" width={16} height={16} />}
+            onSelect={() => {
+              commands
+                .profileInstall(profile.id, true)
+                .then(() => {
+                  toast.info(t("profiles:actions.repairStarted"), profile.name);
+                })
+                .catch(fail(t("profiles:actions.repairFailed")));
+            }}
+          >
+            {t("profiles:actions.repair")}
           </DropdownMenuItem>
           {exportVisibility !== "hidden" && (
             <DropdownMenuItem

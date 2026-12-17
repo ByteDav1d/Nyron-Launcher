@@ -16,6 +16,10 @@ export const queryKeys = {
   loaderVersions: (loader: LoaderKind, minecraftVersion: string) =>
     ["loaders", loader, minecraftVersion] as const,
   /** Prefix of everything that belongs to profiles (invalidated on `profiles://changed`). */
+  tasks: ["game", "tasks"] as const,
+  instances: ["game", "instances"] as const,
+  instanceLog: (id: string) => ["game", "instance-log", id] as const,
+  installStatus: (profileId: string) => ["game", "install-status", profileId] as const,
   profilesRoot: ["profiles"] as const,
   profiles: ["profiles", "list"] as const,
   profileGroups: ["profiles", "groups"] as const,

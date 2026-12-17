@@ -68,7 +68,7 @@ fn begin_login(state: &AppState, pending: PendingLogin) {
     slot.cancel = Some(CancellationToken::new());
 }
 
-fn changed(state: &AppState, snapshot: &AccountsSnapshot) {
+pub(crate) fn changed(state: &AppState, snapshot: &AccountsSnapshot) {
     emit(state.events.as_ref(), names::ACCOUNTS_CHANGED, snapshot);
 }
 

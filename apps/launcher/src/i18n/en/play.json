@@ -37,5 +37,9 @@
       "subtitle": "to Nyron Client",
       "alt": "Pixel art: a player stands on a hill under a violet evening sky and waves"
     }
+  },
+  "instances": {
+    "crashed": "{{profile}} crashed",
+    "crashedHint": "Exit code {{code}}. The output is in the console under “Instances”."
   }
 }

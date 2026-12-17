@@ -328,6 +328,22 @@ stable: boolean,
  */
 recommended: boolean, };
 
+// ---- Game (install, instances) ----
+export type InstallStatus = { 
+/**
+ * `false` when the profile's loader cannot be installed (e.g. missing loader version).
+ */
+supported: boolean, installed: boolean, };
+export type InstanceState = "running" | "exited" | "crashed";
+export type InstanceInfo = { id: string, profile_id: string, profile_name: string, version: string, pid: number | null, started_at: string, state: InstanceState, exit_code: number | null, };
+export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal" | "plain";
+export type LogLine = { level: LogLevel, 
+/**
+ * Milliseconds since the Unix epoch (from log4j), if known.
+ */
+time_ms: number | null, thread: string | null, text: string, };
+export type InstanceLogBatch = { instance_id: string, lines: Array<LogLine>, };
+
 // ---- Content (Modrinth) ----
 export type ContentType = "mod" | "modpack" | "resourcepack" | "shader" | "datapack";
 export type ContentSort = "relevance" | "downloads" | "follows" | "newest" | "updated";
@@ -349,7 +365,7 @@ export type ContentSearchResult = { hits: Array<ContentHit>, offset: number, lim
 export type ContentCategory = { name: string, content_type: string, header: string, };
 
 // ---- Errors ----
-export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInTimedOut" | "BrowserSignInFailed" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited";
+export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInTimedOut" | "BrowserSignInFailed" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited" | "NotSignedIn" | "AlreadyRunning" | "Unsupported";
 export type AppError = { code: ErrorCode, message: string, details: string | null, retryable: boolean, };
 
 // ---- Event names (nyron_core::event::names) ----
@@ -371,8 +387,8 @@ export const FEATURES = {
   accounts: { enabled: true, phase: 1 },
   browser_sign_in: { enabled: true, phase: 1 },
   profiles: { enabled: true, phase: 2 },
-  launch: { enabled: false, phase: 2 },
-  instances: { enabled: false, phase: 2 },
+  launch: { enabled: true, phase: 2 },
+  instances: { enabled: true, phase: 2 },
   launch_behavior: { enabled: false, phase: 2 },
   game_defaults: { enabled: false, phase: 2 },
   downloads_settings: { enabled: false, phase: 2 },

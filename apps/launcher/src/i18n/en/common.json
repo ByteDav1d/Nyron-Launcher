@@ -54,7 +54,18 @@
   },
   "instances": {
     "title": "Running instances",
-    "empty": "No game is running right now."
+    "empty": "No game is running right now.",
+    "running": "Running",
+    "exited": "Ended",
+    "crashed": "Crashed",
+    "console": "Console",
+    "stop": "Stop",
+    "stopConfirm": "Really stop the game? Unsaved progress is lost.",
+    "clear": "Remove ended",
+    "count_one": "{{count}} instance",
+    "count_other": "{{count}} instances",
+    "logEmpty": "No output yet.",
+    "follow": "Auto-scroll"
   },
   "nav": {
     "label": "Main navigation",
@@ -118,5 +129,19 @@
     "signOutTitle": "Sign out {{name}}?",
     "signOutDescription": "The account and its sign-in data are removed from this PC. Profiles and worlds stay; you can sign in again at any time.",
     "sortHint": "Hold and drag to sort"
+  },
+  "tasks": {
+    "title": {
+      "install": "Installing {{name}}",
+      "repair": "Repairing {{name}}"
+    },
+    "stage": {
+      "metadata": "Version data",
+      "java": "Java",
+      "files": "Game files",
+      "processors": "Setting up loader",
+      "natives": "Native libraries"
+    },
+    "cancel": "Cancel"
   }
 }

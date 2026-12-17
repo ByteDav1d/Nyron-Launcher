@@ -24,7 +24,8 @@ base64.workspace = true
 nyron-content.workspace = true
 nyron-auth = { workspace = true, features = ["ts"] }
 nyron-core = { workspace = true, features = ["ts"] }
-nyron-game.workspace = true
+nyron-game = { workspace = true, features = ["ts"] }
+nyron-java.workspace = true
 nyron-loaders = { workspace = true, features = ["ts"] }
 nyron-profiles = { workspace = true, features = ["ts"] }
 reqwest.workspace = true
@@ -46,6 +47,7 @@ uuid.workspace = true
 
 [dev-dependencies]
 pretty_assertions.workspace = true
+tempfile.workspace = true
 
 [lints]
 workspace = true

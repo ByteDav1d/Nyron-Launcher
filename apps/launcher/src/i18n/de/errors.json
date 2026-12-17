@@ -23,5 +23,8 @@
   "XboxCountryUnavailable": "Xbox Live ist in deinem Land nicht verfügbar.",
   "XboxAgeVerification": "Für dieses Konto ist eine Altersbestätigung nötig.",
   "XboxChildAccount": "Kinderkonten müssen zuerst einer Microsoft-Familie hinzugefügt werden.",
-  "RateLimited": "Zu viele Anfragen. Bitte warte kurz und versuche es erneut."
+  "RateLimited": "Zu viele Anfragen. Bitte warte kurz und versuche es erneut.",
+  "NotSignedIn": "Melde dich zuerst mit einem Microsoft-Konto an.",
+  "AlreadyRunning": "Dieses Profil läuft bereits.",
+  "Unsupported": "Dieser Mod-Loader kann noch nicht installiert werden."
 }

@@ -3,7 +3,6 @@
  * plus an arrow segment that opens the profile choice.
  * Adapted from the NoRisk Client launcher (src/components/launcher/MainLaunchButton.tsx,
  * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
- * Signed in with a profile, the start itself is still gated until phase 2 (launch).
  */
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,7 +11,6 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { IconButton } from "@/components/ui/IconButton";
 import { Tooltip } from "@/components/ui/Tooltip";
-import { useActiveAccount } from "@/features/accounts/queries";
 import { useProfileUi } from "@/features/profiles/profile-store";
 import { ProfileSwitcher } from "@/features/profiles/ProfileSwitcher";
 import { useSelectedProfile } from "@/features/profiles/useSelectedProfile";
@@ -20,11 +18,8 @@ import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
 import { featurePhase, featureVisibility, type FeatureKey } from "@/lib/features";
 
-import {
-  derivePlayButtonState,
-  isPlayButtonActionable,
-  type PlayButtonState,
-} from "./playButtonState";
+import { isPlayButtonActionable, type PlayButtonState } from "./playButtonState";
+import { useProfilePlay } from "./useProfilePlay";
 
 function labelKey(state: PlayButtonState) {
   switch (state.kind) {
@@ -69,19 +64,8 @@ export function PlayButton() {
   const setLoginOpen = useUiStore((s) => s.setLoginOpen);
   const setCreateOpen = useProfileUi((s) => s.setCreateOpen);
   const selected = useSelectedProfile();
-  const account = useActiveAccount();
-  const state = derivePlayButtonState({
-    signedIn: account?.status === "ready",
-    profile:
-      selected === null
-        ? null
-        : { name: selected.name, version: selected.minecraft_version, installed: false },
-    installProgress: null,
-    instance: null,
-    errorKey: null,
-  });
+  const { state, account, installed, start, errorText } = useProfilePlay(selected);
 
-  // Starting the game arrives with phase 2: until then "Play" stays visible but disabled.
   const gatedBy: FeatureKey | null =
     state.kind === "sign_in" && featureVisibility("accounts") !== "enabled"
       ? "accounts"
@@ -90,7 +74,16 @@ export function PlayButton() {
         : null;
   const actionable = isPlayButtonActionable(state) && gatedBy === null;
   const detail =
-    selected?.name ?? (state.kind === "sign_in" ? t("detail.signIn") : t("detail.noProfile"));
+    errorText !== undefined
+      ? errorText
+      : selected === null
+        ? state.kind === "sign_in"
+          ? t("detail.signIn")
+          : t("detail.noProfile")
+        : t(installed === false ? "subtitle.downloadRequired" : "subtitle.ready", {
+            profile: selected.name,
+            version: selected.minecraft_version,
+          });
   const destructive = state.kind === "running";
 
   return (
@@ -109,6 +102,7 @@ export function PlayButton() {
                   setLoginOpen(true, account?.status === "reauth_required" ? account.name : null);
                 }
                 if (state.kind === "create_profile") setCreateOpen(true);
+                if (state.kind === "play" || state.kind === "error") start();
               }}
               className="w-80 flex-1"
               heightClassName="h-20"

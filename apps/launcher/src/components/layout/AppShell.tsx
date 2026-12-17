@@ -11,6 +11,7 @@ import { useRouteHandle } from "@/app/route-handle";
 import { Backdrop, PlayBackdrop } from "@/components/background/Backdrop";
 import { LoginDialog } from "@/features/accounts/LoginDialog";
 import { useAccountEvents } from "@/features/accounts/queries";
+import { useGameEvents } from "@/features/launch/queries";
 import { useBackdrop } from "@/features/background/useBackdrop";
 import { useGlobalShortcuts } from "@/features/navigation/useGlobalShortcuts";
 import { useNavHistory } from "@/features/navigation/useNavHistory";
@@ -62,6 +63,7 @@ export function AppShell() {
   useSettingsEffects();
   useProfileEvents();
   useAccountEvents();
+  useGameEvents();
   useGlobalShortcuts(history.goBack, history.goForward);
 
   useEffect(() => {

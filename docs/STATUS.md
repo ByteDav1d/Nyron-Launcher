@@ -1,6 +1,6 @@
 # Status
 
-**Aktuelle Phase:** Phase 1 – Konten auf Branch `phase/1-accounts` · Anmeldung im Browser (PKCE) und per Gerätecode, Konten-Speicher (DPAPI), Kontomenü und Fehlerfälle umgesetzt; Mojang hat die App freigegeben, die echte Anmeldung funktioniert laut Nutzer (17.12.2026). Offen: Abnahme der Phase.
+**Aktuelle Phase:** Phase 2 – Profile und Vanilla-Spielstart auf Branch `phase/2-launch` · Installation, Java von Mojang, Start mit dem aktiven Konto, Instanzen und Live-Konsole verdrahtet (17.12.2026). Offen: Abnahme mit echten Starts. Phase 1 wartet weiter auf ihre Abnahme.
 
 ## Was funktioniert
 - Microsoft-Anmeldung im Browser und per Gerätecode bis zum Minecraft-Profil (Mojang-Freigabe erteilt,
@@ -25,7 +25,8 @@
 - Release-Installer-Lauf dieser Session: Ergebnis siehe Session-Log.
 
 ## Offene VERIFY-Punkte
-- CurseForge-Konsole gegen aktuelle Oberfläche prüfen (`USER_ACTIONS.md`). Azure-/Mojang-Anleitung am
+- CurseForge: Organisationsschlüssel liegt vor (17.12.2026); offen ist nur, ob er im veröffentlichten
+  Launcher mitgeliefert werden darf (`USER_ACTIONS.md` Punkt 5). Azure-/Mojang-Anleitung am
   15.12.2026 neu geschrieben und gegen Microsoft Learn, Azure-Seite und Mojang-Formular geprüft.
 - CI-Action-Versionen (`actions/checkout@v4` u. a.) beim ersten Remote-Lauf prüfen.
 - Hinweis bei wiederhergestellten Einstellungen: Benachrichtigung erst ab Phase 6.
@@ -431,3 +432,18 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   `NOTICE.md`; der Installer liefert jetzt `LICENSE`, `NOTICE.md` und die OFL-Texte der Schriften im
   Unterordner `licenses` des Installationsordners mit (`bundle.resources`, im Build geprüft; ein
   kompletter NSIS-Lauf steht noch aus).
+
+### 17.12.2026 – Session 12 (Phase 2: Spielstart)
+- Gemacht: `commands/play.rs` (aus dem früheren Entwurf) eingebunden – `profile_install`,
+  `profile_install_status`, `profile_launch`, `tasks_list`, `task_cancel`, `instances_list`,
+  `instance_log`, `instance_kill`, `instances_clear`. Vor jedem Start wird das aktive Konto
+  geprüft und das Minecraft-Token bei Bedarf erneuert (`refresh_account`); ein abgelehntes Konto
+  wird als „erneut anmelden“ markiert. Kein Start ohne Konto (Regel 3.6). Neue Fehlercodes
+  `NotSignedIn`, `AlreadyRunning`, `Unsupported`.
+- Oberfläche: Spielen-Knopf, Profilliste und Profildetails starten wirklich (Fortschritt beim
+  Installieren, „Startet …“, „Läuft“, Fehler mit Grund); Instanzen-Popover in der Titelleiste mit
+  Konsole (Live-Log), Beenden mit Rückfrage und „Beendete entfernen“; Absturz-Toast; „Spieldateien
+  reparieren“ im Profilmenü. Feature-Flags `launch` und `instances` eingeschaltet.
+- Geprüft: `pnpm check` grün (71 Web-Tests), Vorschau rendert ohne Konsolenfehler.
+- Nicht geprüft: echter Spielstart im Tauri-Fenster (braucht dein Konto) – Abnahmeliste der Roadmap.
+- CurseForge: Nutzer hat einen Organisationsschlüssel in der Konsole; Einbau erst in Phase 8.

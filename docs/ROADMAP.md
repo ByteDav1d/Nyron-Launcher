@@ -79,13 +79,13 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Zusatz (Nutzerwunsch): Dateien ins Profil ziehen (Mods, Ressourcen-, Shader-, Datenpakete werden
       erkannt und einsortiert), Unterordner pro Profil sofort angelegt, eigene Block-Texturen als
       Profilbilder, Leiste nur noch „Weiterspielen“ (Rechner, Notizen, Uhr entfernt)
-- [ ] Token-Erneuerung vor dem Spielstart (Funktion `refresh_account` fertig, Anbindung mit Phase 2)
+- [x] Token-Erneuerung vor dem Spielstart (`launch_auth` in `commands/play.rs`)
 - [ ] Abnahme: echtes Konto (nach Azure-Freigabe), Neustart behält Anmeldung, keine Tokens im Klartext
 
 ## Phase 2 – Profile und Vanilla-Spielstart
 - [ ] ~~Versionsmanifest + Cache~~ (in Phase 0 vorgezogen), Profil-CRUD inkl. Gruppen, Profil-Dialog, Profilliste, Profildetails
-- [ ] Installations-Pipeline, Download-Engine, Task-Zentrale, Java-Runtimes von Mojang
-- [ ] Argumentaufbau, Start, Live-Konsole, Instanzen-Popover, Spielzeit, Absturzerkennung, Reparieren
+- [x] Installations-Pipeline, Download-Engine, Task-Zentrale, Java-Runtimes von Mojang
+- [x] Argumentaufbau, Start, Live-Konsole, Instanzen-Popover, Spielzeit, Absturzerkennung, Reparieren
 - [ ] Abnahme: 26.4, 1.21.11, 1.20.1, 1.16.5, 1.12.2, 1.8.9 und eine Beta starten; `--dry-run`-Snapshots
 
 ## Phase 3 – Fabric und Quilt

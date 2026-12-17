@@ -58,6 +58,15 @@
     "allow-account-set-active",
     "allow-account-remove",
     "allow-account-reorder",
-    "allow-account-skin-texture"
+    "allow-account-skin-texture",
+    "allow-instance-kill",
+    "allow-instance-log",
+    "allow-instances-clear",
+    "allow-instances-list",
+    "allow-profile-install",
+    "allow-profile-install-status",
+    "allow-profile-launch",
+    "allow-task-cancel",
+    "allow-tasks-list"
   ]
 }

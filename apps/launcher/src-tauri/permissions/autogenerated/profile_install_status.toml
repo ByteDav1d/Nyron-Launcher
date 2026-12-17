@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profile-install-status"
+description = "Enables the profile_install_status command without any pre-configured scope."
+commands.allow = ["profile_install_status"]
+
+[[permission]]
+identifier = "deny-profile-install-status"
+description = "Denies the profile_install_status command without any pre-configured scope."
+commands.deny = ["profile_install_status"]

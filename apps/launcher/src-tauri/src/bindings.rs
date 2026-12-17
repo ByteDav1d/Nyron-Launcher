@@ -20,6 +20,7 @@ use crate::commands::content::{
     ContentType,
 };
 use crate::commands::game::{MinecraftVersion, MinecraftVersionKind, MinecraftVersions};
+use crate::commands::play::InstallStatus;
 use crate::commands::profiles::{ProfileEntry, ProfileFolder, ProfilesChanged};
 use crate::commands::system::{OpenTarget, SystemInfo};
 use crate::error::{AppError, ErrorCode};
@@ -28,6 +29,7 @@ use crate::sign_in_page::SignInPageTexts;
 use nyron_auth::{
     Account, AccountStatus, AccountsSnapshot, CapeInfo, LoginStep, SkinInfo, SkinVariant,
 };
+use nyron_game::process::{InstanceInfo, InstanceLogBatch, InstanceState, LogLevel, LogLine};
 use nyron_loaders::LoaderVersion;
 use nyron_profiles::content::{
     ContentFile, ContentKind, ImportSkip, ImportedFile, LogFile, LogKind, Screenshot, World,
@@ -111,6 +113,14 @@ pub fn render() -> String {
     out.push_str(&decl::<LogKind>(&cfg));
     out.push_str(&decl::<LogFile>(&cfg));
     out.push_str(&decl::<LoaderVersion>(&cfg));
+
+    out.push_str("\n// ---- Game (install, instances) ----\n");
+    out.push_str(&decl::<InstallStatus>(&cfg));
+    out.push_str(&decl::<InstanceState>(&cfg));
+    out.push_str(&decl::<InstanceInfo>(&cfg));
+    out.push_str(&decl::<LogLevel>(&cfg));
+    out.push_str(&decl::<LogLine>(&cfg));
+    out.push_str(&decl::<InstanceLogBatch>(&cfg));
 
     out.push_str("\n// ---- Content (Modrinth) ----\n");
     out.push_str(&decl::<ContentType>(&cfg));

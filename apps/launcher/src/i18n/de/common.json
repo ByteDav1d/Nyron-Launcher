@@ -54,7 +54,18 @@
   },
   "instances": {
     "title": "Laufende Instanzen",
-    "empty": "Gerade läuft kein Spiel."
+    "empty": "Gerade läuft kein Spiel.",
+    "running": "Läuft",
+    "exited": "Beendet",
+    "crashed": "Abgestürzt",
+    "console": "Konsole",
+    "stop": "Beenden",
+    "stopConfirm": "Spiel wirklich beenden? Nicht gespeicherter Fortschritt geht verloren.",
+    "clear": "Beendete entfernen",
+    "count_one": "{{count}} Instanz",
+    "count_other": "{{count}} Instanzen",
+    "logEmpty": "Noch keine Ausgabe.",
+    "follow": "Automatisch scrollen"
   },
   "nav": {
     "label": "Hauptnavigation",
@@ -118,5 +129,19 @@
     "signOutTitle": "{{name}} abmelden?",
     "signOutDescription": "Das Konto und seine Anmeldedaten werden von diesem PC entfernt. Profile und Welten bleiben erhalten; du kannst dich jederzeit wieder anmelden.",
     "sortHint": "Halten und ziehen zum Sortieren"
+  },
+  "tasks": {
+    "title": {
+      "install": "{{name}} wird installiert",
+      "repair": "{{name}} wird repariert"
+    },
+    "stage": {
+      "metadata": "Versionsdaten",
+      "java": "Java",
+      "files": "Spieldateien",
+      "processors": "Loader einrichten",
+      "natives": "Native Bibliotheken"
+    },
+    "cancel": "Abbrechen"
   }
 }

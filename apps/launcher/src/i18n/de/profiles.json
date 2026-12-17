@@ -101,7 +101,10 @@
     "deleteText": "Das Profil und sein Spielordner (Mods, Welten, Screenshots) wandern in den Papierkorb. Von dort kannst du sie wiederherstellen.",
     "deleteSharedText": "Das Profil wird in den Papierkorb verschoben. Der gemeinsame Ordner der Gruppe bleibt erhalten, weil andere Profile ihn nutzen können.",
     "deleted": "Profil gelöscht",
-    "deleteFailed": "Löschen fehlgeschlagen"
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "repair": "Spieldateien reparieren",
+    "repairStarted": "Reparatur gestartet",
+    "repairFailed": "Reparatur konnte nicht starten"
   },
   "detail": {
     "notFoundTitle": "Profil nicht gefunden",

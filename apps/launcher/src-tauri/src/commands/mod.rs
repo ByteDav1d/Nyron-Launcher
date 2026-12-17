@@ -11,6 +11,7 @@ pub mod app;
 pub mod content;
 pub mod game;
 pub mod loaders;
+pub mod play;
 pub mod profiles;
 pub mod settings;
 pub mod system;

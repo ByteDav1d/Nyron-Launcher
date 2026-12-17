@@ -12,6 +12,7 @@ use nyron_core::paths::DataDirs;
 use nyron_core::settings::SettingsStore;
 use nyron_core::task::TaskManager;
 use nyron_game::manifest::LoadedManifest;
+use nyron_game::process::InstanceManager;
 use nyron_loaders::LoaderVersion;
 use nyron_loaders::meta::{LoaderFamily, LoaderMeta};
 use tokio::sync::Mutex;
@@ -30,12 +31,12 @@ pub struct AppState {
     pub dirs: DataDirs,
     pub settings: SettingsStore,
     pub events: Arc<dyn EventSink>,
-    /// Task infrastructure; first used by installations in Phase 2.
-    #[expect(
-        dead_code,
-        reason = "consumed by installation commands from Phase 2 on"
-    )]
+    /// Installations and repairs shown in the UI.
     pub tasks: TaskManager,
+    /// Running (and recently ended) games.
+    pub instances: InstanceManager,
+    /// One lock per version id, so two profiles never install the same files at once.
+    install_locks: std::sync::Mutex<HashMap<String, Arc<Mutex<()>>>>,
     /// Shared HTTP client (User-Agent, timeouts).
     pub http: reqwest::Client,
     /// Modrinth client; `None` without a configured contact (`NYRON_CONTACT`).
@@ -115,6 +116,7 @@ impl AppState {
         log_guard: Option<LogGuard>,
     ) -> Self {
         let tasks = TaskManager::new(Arc::clone(&events));
+        let instances = InstanceManager::new(Arc::clone(&events));
         let modrinth = contact_configured.then(|| ModrinthClient::new(http.clone()));
         let profiles = nyron_profiles::ProfileStore::new(dirs.clone());
         let loader_meta = LoaderMeta::new(http.clone());
@@ -131,6 +133,8 @@ impl AppState {
             settings,
             events,
             tasks,
+            instances,
+            install_locks: std::sync::Mutex::default(),
             http,
             modrinth,
             caches: Caches::default(),
@@ -141,5 +145,16 @@ impl AppState {
             login: std::sync::Mutex::default(),
             _log_guard: log_guard,
         }
+    }
+}
+
+impl AppState {
+    /// The lock that serialises installs of one version id.
+    pub fn install_lock(&self, key: &str) -> Arc<Mutex<()>> {
+        let mut locks = self
+            .install_locks
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Arc::clone(locks.entry(key.to_owned()).or_default())
     }
 }

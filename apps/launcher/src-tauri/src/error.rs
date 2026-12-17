@@ -60,6 +60,12 @@ pub enum ErrorCode {
     XboxChildAccount,
     /// A service rate-limited us; `details` holds the seconds to wait when known.
     RateLimited,
+    /// No Microsoft account is signed in (needed to start the game).
+    NotSignedIn,
+    /// The profile's game is already running.
+    AlreadyRunning,
+    /// This profile's loader cannot be installed (yet).
+    Unsupported,
 }
 
 /// Serializable error returned by every command.

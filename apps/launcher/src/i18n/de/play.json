@@ -37,5 +37,9 @@
       "subtitle": "beim Nyron Client",
       "alt": "Pixelbild: Eine Spielfigur steht auf einem Hügel unter dem violetten Abendhimmel und winkt"
     }
+  },
+  "instances": {
+    "crashed": "{{profile}} ist abgestürzt",
+    "crashedHint": "Exit-Code {{code}}. Die Ausgabe steht in der Konsole unter „Instanzen“."
   }
 }

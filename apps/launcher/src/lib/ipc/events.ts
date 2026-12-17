@@ -4,9 +4,12 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import {
   type AccountsSnapshot,
   EVENTS,
+  type InstanceInfo,
+  type InstanceLogBatch,
   type LoginStep,
   type ProfilesChanged,
   type Settings,
+  type TaskInfo,
 } from "./bindings";
 
 interface EventPayloads {
@@ -14,6 +17,9 @@ interface EventPayloads {
   [EVENTS.PROFILES_CHANGED]: ProfilesChanged;
   [EVENTS.ACCOUNTS_CHANGED]: AccountsSnapshot;
   [EVENTS.ACCOUNTS_LOGIN_STEP]: LoginStep;
+  [EVENTS.TASK_UPDATED]: TaskInfo;
+  [EVENTS.INSTANCES_CHANGED]: InstanceInfo[];
+  [EVENTS.INSTANCE_LOG]: InstanceLogBatch;
 }
 
 export type SubscribableEvent = keyof EventPayloads;

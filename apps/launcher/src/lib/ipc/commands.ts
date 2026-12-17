@@ -17,6 +17,10 @@ import type {
   ContentFile,
   ContentKind,
   ImportedFile,
+  InstallStatus,
+  InstanceInfo,
+  LogLine,
+  TaskInfo,
   ContentSearchResult,
   ErrorCode,
   Group,
@@ -63,6 +67,9 @@ const ERROR_CODES: readonly ErrorCode[] = [
   "XboxAgeVerification",
   "XboxChildAccount",
   "RateLimited",
+  "NotSignedIn",
+  "AlreadyRunning",
+  "Unsupported",
 ];
 
 function isErrorCode(value: unknown): value is ErrorCode {
@@ -157,6 +164,19 @@ export const commands = {
   profileLogs: (id: string) => call<LogFile[]>("profile_logs", { id }),
   profileLogRead: (id: string, kind: LogKind, fileName: string) =>
     call<string>("profile_log_read", { id, kind, fileName }),
+
+  profileInstallStatus: (id: string) => call<InstallStatus>("profile_install_status", { id }),
+  /** Starts installing (or repairing) in the background; progress arrives as task events. */
+  profileInstall: (id: string, repair: boolean) => call<null>("profile_install", { id, repair }),
+  /** Installs if needed, then starts the game with the active account. */
+  profileLaunch: (id: string, server: string | null = null) =>
+    call<InstanceInfo>("profile_launch", { id, server }),
+  tasksList: () => call<TaskInfo[]>("tasks_list"),
+  taskCancel: (id: string) => call<boolean>("task_cancel", { id }),
+  instancesList: () => call<InstanceInfo[]>("instances_list"),
+  instanceLog: (id: string) => call<LogLine[]>("instance_log", { id }),
+  instanceKill: (id: string) => call<boolean>("instance_kill", { id }),
+  instancesClear: () => call<null>("instances_clear"),
 
   accountsList: () => call<AccountsSnapshot>("accounts_list"),
   /** Opens Microsoft's sign-in page in the system browser (primary sign-in). */

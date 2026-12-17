@@ -10,13 +10,14 @@ import { useNavigate } from "react-router";
 import { ROUTES } from "@/app/routes";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Icon } from "@/components/ui/Icon";
+import { usePlayAction } from "@/features/launch/useProfilePlay";
 import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 import { ProfileMenu } from "@/features/profiles/ProfileMenu";
 import { LOADER_NAME } from "@/features/profiles/loaders";
 import { useProfileUi } from "@/features/profiles/profile-store";
 import { useThemeStore } from "@/features/theme/theme-store";
 import type { ProfileEntry } from "@/lib/ipc/bindings";
-import { featurePhase, featureVisibility } from "@/lib/features";
+import { featureVisibility } from "@/lib/features";
 import { formatRelativeTime } from "@/lib/format";
 
 export type ProfileLayout = "list" | "grid" | "compact";
@@ -77,6 +78,21 @@ function MetaLine({ profile }: { profile: ProfileEntry }) {
   );
 }
 
+function RowPlayButton({ profile, size }: { profile: ProfileEntry; size?: "sm" }) {
+  const action = usePlayAction(profile);
+  return (
+    <ActionButton
+      icon="solar:play-bold"
+      label={action.label}
+      variant="primary"
+      size={size}
+      disabled={action.disabled}
+      tooltip={action.tooltip}
+      onClick={action.onClick}
+    />
+  );
+}
+
 export function ProfileRow({
   profile,
   layout = "list",
@@ -88,10 +104,6 @@ export function ProfileRow({
   const navigate = useNavigate();
   const selectProfile = useProfileUi((s) => s.selectProfile);
   const launchVisibility = featureVisibility("launch");
-  const launchEnabled = launchVisibility === "enabled";
-  const launchHint = launchEnabled
-    ? undefined
-    : t("common:feature.unavailable", { phase: featurePhase("launch") });
   const open = (tab?: string) => {
     selectProfile(profile.id);
     const base = ROUTES.profileDetail(profile.id);
@@ -148,16 +160,7 @@ export function ProfileRow({
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {launchVisibility !== "hidden" && (
-            <ActionButton
-              icon="solar:play-bold"
-              label={t("profiles:row.play")}
-              variant="primary"
-              size="sm"
-              disabled={!launchEnabled}
-              tooltip={launchHint}
-            />
-          )}
+          {launchVisibility !== "hidden" && <RowPlayButton profile={profile} size="sm" />}
           <ActionButton
             icon="solar:box-bold"
             label={t("profiles:row.content")}
@@ -200,15 +203,7 @@ export function ProfileRow({
       </div>
 
       <div className="flex items-center gap-3">
-        {launchVisibility !== "hidden" && (
-          <ActionButton
-            icon="solar:play-bold"
-            label={t("profiles:row.play")}
-            variant="primary"
-            disabled={!launchEnabled}
-            tooltip={launchHint}
-          />
-        )}
+        {launchVisibility !== "hidden" && <RowPlayButton profile={profile} />}
         <ActionButton
           icon="solar:box-bold"
           label={t("profiles:row.content")}
