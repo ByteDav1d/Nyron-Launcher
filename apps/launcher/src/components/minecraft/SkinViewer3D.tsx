@@ -25,6 +25,11 @@ export interface SkinViewer3DProps {
   nameTagLogo?: boolean;
   /** Camera zoom (skinview3d); lower shows more space around the model. */
   zoom?: number;
+  /**
+   * Canvas height `zoom` was tuned for. A taller canvas shows more space around the model
+   * instead of enlarging it; the model keeps its size on screen. Defaults to `height`.
+   */
+  referenceHeight?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -53,6 +58,7 @@ export function SkinViewer3D({
   nameTag = null,
   nameTagLogo = false,
   zoom = 0.82,
+  referenceHeight,
   className,
   style,
 }: SkinViewer3DProps) {
@@ -61,11 +67,13 @@ export function SkinViewer3D({
   const tagRef = useRef<NameTag | null>(null);
   const visible = usePageVisible();
   const motion = useUiStore((state) => state.motion);
+  // The viewer is created once with the first size; later sizes go through `setSize` below.
+  const firstSize = useRef({ width, height });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const viewer = new SkinViewer({ canvas, width, height, zoom, fov: 40 });
+    const viewer = new SkinViewer({ canvas, ...firstSize.current, zoom, fov: 40 });
     viewer.controls.enableZoom = false;
     viewer.controls.enablePan = false;
     // The wrapper holds model and name tag, so both turn together; skinview3d resets the
@@ -78,7 +86,16 @@ export function SkinViewer3D({
       viewerRef.current = null;
       viewer.dispose();
     };
-  }, [width, height, zoom]);
+  }, [zoom]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    viewer.setSize(width, height);
+    // Same camera position and perspective, wider frame: the model keeps its size on screen.
+    viewer.camera.zoom = (referenceHeight ?? height) / height;
+    viewer.camera.updateProjectionMatrix();
+  }, [width, height, referenceHeight, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -93,7 +110,7 @@ export function SkinViewer3D({
       viewer.playerWrapper.remove(tag);
       tag.dispose();
     };
-  }, [nameTag, nameTagLogo, width, height, zoom]);
+  }, [nameTag, nameTagLogo, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -104,14 +121,14 @@ export function SkinViewer3D({
       const model = slim === null ? "auto-detect" : slim ? "slim" : "default";
       void viewer.loadSkin(skinUrl, { model });
     }
-  }, [skinUrl, slim, width, height, zoom]);
+  }, [skinUrl, slim, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer) return;
     if (capeUrl === null) viewer.loadCape(null);
     else void viewer.loadCape(capeUrl);
-  }, [capeUrl, width, height, zoom]);
+  }, [capeUrl, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -146,12 +163,12 @@ export function SkinViewer3D({
       // The viewer is already gone when the whole component is torn down.
       if (viewerRef.current === viewer) viewer.animation = null;
     };
-  }, [motion, width, height, zoom]);
+  }, [motion, zoom]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
     if (viewer) viewer.renderPaused = !visible;
-  }, [visible, width, height, zoom]);
+  }, [visible, zoom]);
 
   return (
     <canvas

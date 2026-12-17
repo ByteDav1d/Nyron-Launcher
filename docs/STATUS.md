@@ -496,3 +496,12 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   dauerhafte Last über Minuten. Nicht committet (wartet auf die Freigabe der Optik).
 - Offen: Der Knopf verdeckt unten Beine und Teile von Stuhl/Liege (gewollt, Modell steht dahinter);
   `docs/ARCHITECTURE.md` kennt das Verzeichnis `ambient/` noch nicht.
+- Nachtrag (Rückmeldung des Nutzers): Die Leinwand des Modells (420 × 540 px) schnitt Szenen ab (Kopf der
+  Liegestütze, Schirm der Sonnenliege). Jetzt füllt sie die ganze Seite links der Leiste
+  (`PlayerStage` in `PlayPage.tsx`, Größe per `useElementSize`) und ist wie der Fußabdruck des Modells
+  zentriert – es steht an derselben Stelle und ist gleich groß (`camera.zoom = 540 / Höhe`, gleiche
+  Kameraposition und Perspektive). Der Knopf liegt weiter über dem Modell; Ziehen funktioniert überall
+  auf der Fläche. `SkinViewer3D` erzeugt den Viewer nur noch einmal und ändert die Größe per `setSize`
+  (kein neuer WebGL-Kontext beim Verändern des Fensters). Geprüft bei 1024 × 768 und 1100 × 700
+  (Liegestütze, Sonnenliege, Lehnstuhl vollständig sichtbar); im Tauri-Fenster und bei 1912 × 1012
+  noch nicht gesehen. Der `drop-shadow`-Filter liegt nun auf der großen Leinwand (GPU-Last etwas höher).
