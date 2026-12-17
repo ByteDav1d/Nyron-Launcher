@@ -9,6 +9,7 @@
 pub mod accounts;
 pub mod app;
 pub mod content;
+pub mod content_install;
 pub mod game;
 pub mod loaders;
 pub mod play;

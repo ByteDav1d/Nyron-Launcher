@@ -1,10 +1,12 @@
-//! Read-only Modrinth browsing (installation follows in Phase 4).
+//! Content search on Modrinth and `CurseForge` (installing: `content_install.rs`).
 //!
-//! Requests need a User-Agent with contact (`PROJECT_BRIEF` 3.7): without `NYRON_CONTACT` the
-//! commands fail with [`ErrorCode::NotConfigured`]. Results are cached (see `state.rs`).
+//! Modrinth needs a User-Agent with contact (`PROJECT_BRIEF` 3.7), `CurseForge` an API key:
+//! without `NYRON_CONTACT` / `NYRON_CURSEFORGE_API_KEY` the commands fail with
+//! [`ErrorCode::NotConfigured`]. Results are cached (see `state.rs`).
 
 use std::sync::Arc;
 
+use nyron_content::curseforge::{self, Class, CurseForgeClient, SortField};
 use nyron_content::modrinth::{
     Category, ModrinthClient, ProjectType, SearchHit, SearchIndex, SearchQuery, SearchResponse,
 };
@@ -13,7 +15,8 @@ use tauri::State;
 use ts_rs::TS;
 
 use crate::error::{AppError, ErrorCode};
-use crate::state::AppState;
+use crate::state::{AppState, SEARCH_TTL};
+use std::time::Instant;
 
 /// Kind of content.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -38,6 +41,35 @@ impl From<ContentType> for ProjectType {
     }
 }
 
+impl From<ContentType> for Class {
+    fn from(value: ContentType) -> Self {
+        match value {
+            ContentType::Mod => Self::Mod,
+            ContentType::Modpack => Self::Modpack,
+            ContentType::Resourcepack => Self::ResourcePack,
+            ContentType::Shader => Self::Shader,
+            ContentType::Datapack => Self::DataPack,
+        }
+    }
+}
+
+/// Where content comes from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+pub enum ContentProvider {
+    Modrinth,
+    Curseforge,
+}
+
+impl ContentProvider {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Modrinth => "modrinth",
+            Self::Curseforge => "curseforge",
+        }
+    }
+}
+
 /// Sort order of the content search.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -47,6 +79,17 @@ pub enum ContentSort {
     Follows,
     Newest,
     Updated,
+}
+
+impl From<ContentSort> for SortField {
+    fn from(value: ContentSort) -> Self {
+        match value {
+            ContentSort::Relevance | ContentSort::Follows => Self::Popularity,
+            ContentSort::Downloads => Self::TotalDownloads,
+            ContentSort::Newest => Self::ReleasedDate,
+            ContentSort::Updated => Self::LastUpdated,
+        }
+    }
 }
 
 impl From<ContentSort> for SearchIndex {
@@ -64,6 +107,7 @@ impl From<ContentSort> for SearchIndex {
 /// A search request from the UI.
 #[derive(Debug, Clone, Deserialize, TS)]
 pub struct ContentSearchRequest {
+    pub provider: ContentProvider,
     pub query: String,
     pub content_type: ContentType,
     pub sort: ContentSort,
@@ -80,6 +124,21 @@ const MAX_QUERY_LEN: usize = 200;
 const MAX_OFFSET: u32 = 10_000;
 
 impl ContentSearchRequest {
+    fn into_curseforge(self) -> Result<curseforge::SearchQuery, AppError> {
+        let content_type = self.content_type;
+        let sort = self.sort;
+        let query = self.into_query()?;
+        Ok(curseforge::SearchQuery {
+            query: query.query,
+            class: content_type.into(),
+            sort: sort.into(),
+            index: query.offset,
+            page_size: query.limit,
+            game_version: query.game_version,
+            loader: query.loader,
+        })
+    }
+
     fn into_query(self) -> Result<SearchQuery, AppError> {
         if self.query.chars().count() > MAX_QUERY_LEN || self.offset > MAX_OFFSET {
             return Err(AppError::new(
@@ -120,6 +179,7 @@ impl ContentSearchRequest {
 /// A project in the results.
 #[derive(Debug, Clone, Serialize, TS)]
 pub struct ContentHit {
+    pub provider: ContentProvider,
     pub id: String,
     pub slug: String,
     pub content_type: String,
@@ -136,13 +196,16 @@ pub struct ContentHit {
     pub updated: String,
     pub client_side: Option<String>,
     pub server_side: Option<String>,
-    /// Project page on modrinth.com.
+    /// Project page on modrinth.com or curseforge.com.
     pub page_url: String,
+    /// `false` when the author allows downloads only on the website (`CurseForge`).
+    pub downloadable: bool,
 }
 
 impl From<&SearchHit> for ContentHit {
     fn from(hit: &SearchHit) -> Self {
         Self {
+            provider: ContentProvider::Modrinth,
             id: hit.project_id.clone(),
             slug: hit.slug.clone(),
             content_type: hit.project_type.clone(),
@@ -161,7 +224,69 @@ impl From<&SearchHit> for ContentHit {
             client_side: hit.client_side.clone(),
             server_side: hit.server_side.clone(),
             page_url: page_url(&hit.project_type, &hit.slug),
+            downloadable: true,
         }
+    }
+}
+
+fn curseforge_hit(project: &curseforge::Mod, content_type: ContentType) -> ContentHit {
+    let slug: String = project
+        .slug
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
+        .collect();
+    let section = match content_type {
+        ContentType::Mod => "mc-mods",
+        ContentType::Modpack => "modpacks",
+        ContentType::Resourcepack => "texture-packs",
+        ContentType::Shader => "shaders",
+        ContentType::Datapack => "data-packs",
+    };
+    let page_url = project
+        .links
+        .website_url
+        .clone()
+        .filter(|url| url.starts_with("https://www.curseforge.com/"))
+        .unwrap_or_else(|| format!("https://www.curseforge.com/minecraft/{section}/{slug}"));
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "download counts are whole, non-negative numbers far below u64::MAX"
+    )]
+    let downloads = project.download_count.max(0.0) as u64;
+    ContentHit {
+        provider: ContentProvider::Curseforge,
+        id: project.id.to_string(),
+        slug,
+        content_type: format!("{content_type:?}").to_lowercase(),
+        title: project.name.clone(),
+        author: project
+            .authors
+            .first()
+            .map(|a| a.name.clone())
+            .unwrap_or_default(),
+        description: project.summary.clone(),
+        categories: project
+            .categories
+            .iter()
+            .map(|c| c.name.to_lowercase())
+            .collect(),
+        newest_game_version: project
+            .latest_files_indexes
+            .first()
+            .map(|index| index.game_version.clone()),
+        downloads,
+        follows: 0,
+        icon_url: project
+            .logo
+            .as_ref()
+            .and_then(|logo| logo.thumbnail_url.clone())
+            .filter(|url| url.starts_with("https://")),
+        updated: project.date_modified.clone(),
+        client_side: None,
+        server_side: None,
+        page_url,
+        downloadable: project.allow_mod_distribution != Some(false),
     }
 }
 
@@ -205,7 +330,16 @@ pub struct ContentCategory {
     pub header: String,
 }
 
-fn client(state: &AppState) -> Result<&ModrinthClient, AppError> {
+pub fn curseforge_client(state: &AppState) -> Result<&CurseForgeClient, AppError> {
+    state.curseforge.as_ref().ok_or_else(|| {
+        AppError::new(
+            ErrorCode::NotConfigured,
+            "NYRON_CURSEFORGE_API_KEY is not configured",
+        )
+    })
+}
+
+pub fn client(state: &AppState) -> Result<&ModrinthClient, AppError> {
     state.modrinth.as_ref().ok_or_else(|| {
         AppError::new(
             ErrorCode::NotConfigured,
@@ -219,6 +353,9 @@ pub async fn content_search(
     state: State<'_, AppState>,
     request: ContentSearchRequest,
 ) -> Result<ContentSearchResult, AppError> {
+    if request.provider == ContentProvider::Curseforge {
+        return search_curseforge(&state, request).await;
+    }
     let modrinth = client(&state)?;
     let query = request.into_query()?;
     if let Some(page) = state.caches.search_get(&query).await {
@@ -228,6 +365,47 @@ pub async fn content_search(
     let result = ContentSearchResult::from(page.as_ref());
     state.caches.search_put(query, page).await;
     Ok(result)
+}
+
+async fn search_curseforge(
+    state: &AppState,
+    request: ContentSearchRequest,
+) -> Result<ContentSearchResult, AppError> {
+    let client = curseforge_client(state)?;
+    let content_type = request.content_type;
+    let query = request.into_curseforge()?;
+    let cached = {
+        let cache = state.caches.curseforge_search.lock().await;
+        cache
+            .get(&query)
+            .filter(|(at, _)| at.elapsed() < SEARCH_TTL)
+            .map(|(_, page)| Arc::clone(page))
+    };
+    let page = if let Some(page) = cached {
+        page
+    } else {
+        let page = Arc::new(client.search(&query).await?);
+        let mut cache = state.caches.curseforge_search.lock().await;
+        if cache.len() >= 64 {
+            cache.clear();
+        }
+        cache.insert(query, (Instant::now(), Arc::clone(&page)));
+        page
+    };
+    let total = page
+        .pagination
+        .total_count
+        .min(u64::from(curseforge::MAX_RESULT_WINDOW));
+    Ok(ContentSearchResult {
+        hits: page
+            .mods
+            .iter()
+            .map(|project| curseforge_hit(project, content_type))
+            .collect(),
+        offset: page.pagination.index,
+        limit: page.pagination.page_size,
+        total_hits: u32::try_from(total).unwrap_or(curseforge::MAX_RESULT_WINDOW),
+    })
 }
 
 #[tauri::command]
@@ -259,6 +437,7 @@ mod tests {
 
     fn request() -> ContentSearchRequest {
         ContentSearchRequest {
+            provider: ContentProvider::Modrinth,
             query: "sodium".into(),
             content_type: ContentType::Mod,
             sort: ContentSort::Relevance,

@@ -16,7 +16,8 @@ import { useContentCategories } from "@/features/content/queries";
 import { useThemeStore } from "@/features/theme/theme-store";
 import { releasesOf, useMinecraftVersions } from "@/features/game/queries";
 import { cn } from "@/lib/cn";
-import { isFeatureEnabled } from "@/lib/features";
+import { useProfiles } from "@/features/profiles/queries";
+import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 
 import { categoryLabel } from "./ContentCard";
 
@@ -154,10 +155,52 @@ function CategoryFilter() {
   );
 }
 
-/** Filter column of the content browser (real Mojang versions and Modrinth tags). */
+/** Profiles to install into; picking one sets its version and loader as filters. */
+function TargetProfileFilter() {
+  const { t } = useTranslation("content");
+  const profiles = useProfiles();
+  const targetId = useContentFilters((s) => s.targetProfileId);
+  const setTarget = useContentFilters((s) => s.setTarget);
+  const list = profiles.data ?? [];
+  return (
+    <Collapsible title={t("filters.targetProfile")} defaultOpen>
+      {profiles.isPending ? (
+        <Skeleton className="h-16 w-full" />
+      ) : list.length === 0 ? (
+        <p className="px-1 font-minecraft text-xs text-white/50">{t("target.noProfiles")}</p>
+      ) : (
+        <div className="custom-scrollbar flex max-h-56 flex-col overflow-y-auto pr-1">
+          {list.map((profile) => (
+            <Chip
+              key={profile.id}
+              active={targetId === profile.id}
+              onClick={() => {
+                setTarget(targetId === profile.id ? null : profile);
+              }}
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <ProfileIcon
+                  id={profile.id}
+                  block={profile.icon_block}
+                  iconPath={profile.icon_path}
+                  size={18}
+                />
+                <span className="truncate">{profile.name}</span>
+                <span className="shrink-0 text-white/40">{profile.minecraft_version}</span>
+              </span>
+            </Chip>
+          ))}
+        </div>
+      )}
+    </Collapsible>
+  );
+}
+
+/** Filter column of the content browser (real Mojang versions and provider tags). */
 export function ContentAside() {
   const { t } = useTranslation("content");
   const contentType = useContentFilters((s) => s.contentType);
+  const provider = useContentFilters((s) => s.provider);
   const activeCount = useContentFilters(
     (s) => (s.gameVersion === null ? 0 : 1) + (s.loader === null ? 0 : 1) + s.categories.length,
   );
@@ -183,10 +226,10 @@ export function ContentAside() {
       }
       bodyClassName="flex flex-col gap-2"
     >
-      <Collapsible title={t("filters.targetProfile")} disabled={!isFeatureEnabled("content")} />
+      <TargetProfileFilter />
       <GameVersionFilter />
       {supportsLoaders(contentType) && <LoaderFilter />}
-      <CategoryFilter />
+      {provider === "modrinth" && <CategoryFilter />}
     </Panel>
   );
 }

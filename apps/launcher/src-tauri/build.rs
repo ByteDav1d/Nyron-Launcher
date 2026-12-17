@@ -7,8 +7,13 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-/// Variables forwarded into the binary. Secrets (`CurseForge` key) join from Phase 8 on.
-const FORWARDED: &[&str] = &["NYRON_CONTACT", "NYRON_MSA_CLIENT_ID"];
+/// Variables forwarded into the binary. The `CurseForge` key is a secret: it is only compiled in
+/// and never logged or sent to the UI (`PROJECT_BRIEF` 3.5).
+const FORWARDED: &[&str] = &[
+    "NYRON_CONTACT",
+    "NYRON_MSA_CLIENT_ID",
+    "NYRON_CURSEFORGE_API_KEY",
+];
 
 /// App commands callable from the frontend. Each gets an `allow-<name>` permission that
 /// `capabilities/default.json` must grant explicitly.
@@ -26,6 +31,8 @@ const COMMANDS: &[&str] = &[
     "appearance_background_path",
     "appearance_set_background",
     "content_categories",
+    "content_install",
+    "content_installed",
     "content_search",
     "instance_kill",
     "instance_log",

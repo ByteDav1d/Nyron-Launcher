@@ -5,6 +5,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use nyron_auth::{AccountStore, AuthClient, BrowserLogin, DeviceCode, DpapiStore};
+use nyron_content::curseforge::{self, CurseForgeClient};
 use nyron_content::modrinth::{Category, ModrinthClient, SearchQuery, SearchResponse};
 use nyron_core::event::EventSink;
 use nyron_core::logging::LogGuard;
@@ -41,6 +42,8 @@ pub struct AppState {
     pub http: reqwest::Client,
     /// Modrinth client; `None` without a configured contact (`NYRON_CONTACT`).
     pub modrinth: Option<ModrinthClient>,
+    /// `CurseForge` client; `None` without an API key (`NYRON_CURSEFORGE_API_KEY`).
+    pub curseforge: Option<CurseForgeClient>,
     pub caches: Caches,
     pub profiles: nyron_profiles::ProfileStore,
     pub loader_meta: LoaderMeta,
@@ -79,6 +82,9 @@ pub struct Caches {
     pub manifest: Mutex<Option<(Instant, Arc<LoadedManifest>)>>,
     pub search: Mutex<HashMap<SearchQuery, (Instant, Arc<SearchResponse>)>>,
     pub categories: Mutex<Option<Arc<Vec<Category>>>>,
+    /// `CurseForge` search pages (same lifetime as Modrinth pages).
+    pub curseforge_search:
+        Mutex<HashMap<curseforge::SearchQuery, (Instant, Arc<curseforge::SearchPage>)>>,
     /// Loader version lists per (loader, Minecraft version).
     pub loaders: Mutex<LoaderCache>,
 }
@@ -118,6 +124,7 @@ impl AppState {
         let tasks = TaskManager::new(Arc::clone(&events));
         let instances = InstanceManager::new(Arc::clone(&events));
         let modrinth = contact_configured.then(|| ModrinthClient::new(http.clone()));
+        let curseforge = CurseForgeClient::new(http.clone(), env!("NYRON_CURSEFORGE_API_KEY"));
         let profiles = nyron_profiles::ProfileStore::new(dirs.clone());
         let loader_meta = LoaderMeta::new(http.clone());
         let accounts = AccountStore::load(&dirs, Arc::new(DpapiStore));
@@ -137,6 +144,7 @@ impl AppState {
             install_locks: std::sync::Mutex::default(),
             http,
             modrinth,
+            curseforge,
             caches: Caches::default(),
             profiles,
             loader_meta,

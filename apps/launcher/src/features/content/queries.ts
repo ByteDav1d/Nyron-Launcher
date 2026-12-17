@@ -1,12 +1,12 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 
-import type { ContentSearchRequest } from "@/lib/ipc/bindings";
+import type { ContentInstallRequest, ContentSearchRequest } from "@/lib/ipc/bindings";
 import { commands } from "@/lib/ipc/commands";
 import { queryKeys } from "@/lib/query-keys";
 
 export const PAGE_SIZE = 20;
 
-/** Paged Modrinth search; Rust caches each page for 5 minutes. */
+/** Paged search on Modrinth or CurseForge; Rust caches each page for 5 minutes. */
 export function useContentSearch(request: Omit<ContentSearchRequest, "offset" | "limit">) {
   const base = { ...request, limit: PAGE_SIZE };
   return useInfiniteQuery({
@@ -30,5 +30,21 @@ export function useContentCategories() {
     queryKey: queryKeys.contentCategories,
     queryFn: commands.contentCategories,
     staleTime: Infinity,
+  });
+}
+
+/** What a profile got from Modrinth or CurseForge (for "installed" marks). */
+export function useContentInstalled(profileId: string | null) {
+  return useQuery({
+    queryKey: queryKeys.contentInstalled(profileId ?? ""),
+    queryFn: () => commands.contentInstalled(profileId ?? ""),
+    enabled: profileId !== null,
+  });
+}
+
+/** Installs one project; the backend reports `profiles://changed` afterwards. */
+export function useInstallContent() {
+  return useMutation({
+    mutationFn: (request: ContentInstallRequest) => commands.contentInstall(request),
   });
 }

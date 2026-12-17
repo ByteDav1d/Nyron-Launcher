@@ -179,7 +179,8 @@
     "addFailed": "Hinzufügen fehlgeschlagen",
     "removed": "In den Papierkorb verschoben",
     "removeFailed": "Entfernen fehlgeschlagen",
-    "toggleFailed": "Umschalten fehlgeschlagen"
+    "toggleFailed": "Umschalten fehlgeschlagen",
+    "fromFile": "Aus Datei"
   },
   "worlds": {
     "count_one": "{{count}} Welt",

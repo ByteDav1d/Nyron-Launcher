@@ -13,6 +13,8 @@ export const queryKeys = {
   contentSearch: (request: Omit<ContentSearchRequest, "offset">) =>
     ["content", "search", request] as const,
   contentCategories: ["content", "categories"] as const,
+  /** Below `profilesRoot`, so `profiles://changed` refreshes it. */
+  contentInstalled: (profileId: string) => ["profiles", "content-installed", profileId] as const,
   loaderVersions: (loader: LoaderKind, minecraftVersion: string) =>
     ["loaders", loader, minecraftVersion] as const,
   /** Prefix of everything that belongs to profiles (invalidated on `profiles://changed`). */

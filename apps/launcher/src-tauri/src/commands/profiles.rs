@@ -77,7 +77,7 @@ pub(crate) async fn blocking<T: Send + 'static>(
         .map_err(|err| AppError::new(ErrorCode::Internal, err.to_string()))?
 }
 
-fn changed(state: &AppState, id: Option<Uuid>) {
+pub(crate) fn changed(state: &AppState, id: Option<Uuid>) {
     emit(
         state.events.as_ref(),
         names::PROFILES_CHANGED,

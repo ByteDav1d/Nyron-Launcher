@@ -133,7 +133,8 @@
   "tasks": {
     "title": {
       "install": "{{name}} wird installiert",
-      "repair": "{{name}} wird repariert"
+      "repair": "{{name}} wird repariert",
+      "content": "{{name}} wird installiert"
     },
     "stage": {
       "metadata": "Versionsdaten",

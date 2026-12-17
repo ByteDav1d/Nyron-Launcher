@@ -447,3 +447,19 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Geprüft: `pnpm check` grün (71 Web-Tests), Vorschau rendert ohne Konsolenfehler.
 - Nicht geprüft: echter Spielstart im Tauri-Fenster (braucht dein Konto) – Abnahmeliste der Roadmap.
 - CurseForge: Nutzer hat einen Organisationsschlüssel in der Konsole; Einbau erst in Phase 8.
+
+### 17.12.2026 – Session 12, Nachtrag (Mods installieren, CurseForge)
+- Anlass: Der CurseForge-Knopf war absichtlich gesperrt (Phase 8) und der Schlüssel wurde noch nicht
+  gelesen; „Installieren“ fehlte (Phase 4). Beides auf Wunsch des Nutzers vorgezogen.
+- Gemacht: `nyron-content` mit `curseforge` (Suche, Dateien, Schlüssel nur im Header) und
+  `resolve` (passende Datei für Spielversion + Loader, erforderliche Abhängigkeiten, gesperrte
+  Downloads); Modrinth-Versionen. `nyron-profiles::installed` (`.nyron-content.json`).
+  Commands `content_install`, `content_installed`; Suche mit Anbieter. `build.rs` reicht
+  `NYRON_CURSEFORGE_API_KEY` durch. Neue Fehlercodes `NoCompatibleVersion`,
+  `DistributionBlocked`, `NeedsModLoader`, `NeedsWorld`. Flags `content`, `curseforge` an.
+- Oberfläche: Anbieter-Umschalter funktioniert, Zielprofil in der Filterspalte (setzt Version und
+  Loader), Hinweisleiste, „Installieren“/„Installiert“/„Auf der Website“; im Profil öffnet
+  „Mods hinzufügen“ (usw.) die Inhalte-Seite mit Zielprofil, „Aus Datei“ bleibt daneben.
+- Geprüft: `pnpm check` grün; CurseForge-Schlüssel live geprüft (alle Klassen-IDs, Dateien mit
+  Loader-Filter); Vorschau ohne Konsolenfehler.
+- Nicht geprüft: echte Installation im Tauri-Fenster. Modpacks installieren noch nicht.

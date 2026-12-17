@@ -57,12 +57,30 @@
     "open": "View on Modrinth",
     "loadMore": "Load more",
     "empty": "No results",
-    "emptyHint": "Change the search term or the filters."
+    "emptyHint": "Change the search term or the filters.",
+    "installed": "Installed",
+    "installing": "Installing …",
+    "onWebsite": "On the website",
+    "openCurseforge": "View on CurseForge",
+    "chooseProfile": "Choose a target profile on the right",
+    "modpackLater": "Modpacks will be installed as their own profile later"
   },
   "loaders": {
     "fabric": "Fabric",
     "quilt": "Quilt",
     "neoforge": "NeoForge",
     "forge": "Forge"
+  },
+  "target": {
+    "none": "No target profile – choose a profile on the right to install content.",
+    "into": "Installing into {{profile}} · {{version}} · {{loader}}",
+    "clear": "Remove target profile",
+    "noProfiles": "No profiles yet"
+  },
+  "install": {
+    "done": "{{name}} is installed in {{profile}}",
+    "dependencies_one": "Plus {{count}} required dependency",
+    "dependencies_other": "Plus {{count}} required dependencies",
+    "failed": "{{name}} could not be installed"
   }
 }

@@ -66,6 +66,14 @@ pub enum ErrorCode {
     AlreadyRunning,
     /// This profile's loader cannot be installed (yet).
     Unsupported,
+    /// The project has no file for the profile's Minecraft version and loader.
+    NoCompatibleVersion,
+    /// The author allows downloads only on the website; `details` holds the page URL.
+    DistributionBlocked,
+    /// Mods need a profile with a mod loader.
+    NeedsModLoader,
+    /// A data pack needs a world; `details` lists none or several.
+    NeedsWorld,
 }
 
 /// Serializable error returned by every command.

@@ -2,16 +2,20 @@
  * One search result row.
  * Adapted from the NoRisk Client launcher (src/components/modrinth/v2/ModrinthProjectCardV2.tsx
  * and ui/TagBadge.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
- * Installing arrives with phase 4; the install action stays gated until then.
+ * "Install" writes the file matching the target profile (and its dependencies) into it.
  */
 import { useTranslation } from "react-i18next";
 
 import { ActionButton } from "@/components/ui/ActionButton";
-import { Gated } from "@/components/ui/Gated";
 import { Icon } from "@/components/ui/Icon";
+import { toast } from "@/components/ui/toast-store";
+import { useContentFilters } from "@/features/content/content-store";
+import { useContentInstalled, useInstallContent } from "@/features/content/queries";
+import { useProfiles } from "@/features/profiles/queries";
 import { useThemeStore } from "@/features/theme/theme-store";
+import { errorMessage } from "@/lib/errors";
 import type { ContentHit } from "@/lib/ipc/bindings";
-import { commands } from "@/lib/ipc/commands";
+import { commands, toAppError } from "@/lib/ipc/commands";
 import { formatNumber } from "@/lib/format";
 
 /** Modrinth category slug → readable label ("game-mechanics" → "Game mechanics"). */
@@ -31,6 +35,96 @@ function TagBadge({ children }: { children: string }) {
     >
       {children}
     </span>
+  );
+}
+
+/** Install into the target profile, or why that is not possible. */
+function InstallButton({ hit }: { hit: ContentHit }) {
+  const { t } = useTranslation(["content", "errors"]);
+  const contentType = useContentFilters((s) => s.contentType);
+  const targetId = useContentFilters((s) => s.targetProfileId);
+  const profiles = useProfiles();
+  const target = profiles.data?.find((profile) => profile.id === targetId) ?? null;
+  const installed = useContentInstalled(target?.id ?? null);
+  const install = useInstallContent();
+
+  if (!hit.downloadable) {
+    return (
+      <ActionButton
+        label={t("content:results.onWebsite")}
+        icon="solar:square-arrow-right-up-bold"
+        size="sm"
+        tooltip={t("errors:DistributionBlocked")}
+        onClick={() => void commands.openUrl(hit.page_url)}
+      />
+    );
+  }
+  const isInstalled =
+    installed.data?.some(
+      (entry) => entry.provider === hit.provider && entry.project_id === hit.id,
+    ) ?? false;
+  const reason =
+    contentType === "modpack"
+      ? t("content:results.modpackLater")
+      : target === null
+        ? t("content:results.chooseProfile")
+        : contentType === "mod" && target.loader.kind === "vanilla"
+          ? t("errors:NeedsModLoader")
+          : undefined;
+
+  return (
+    <ActionButton
+      label={
+        isInstalled
+          ? t("content:results.installed")
+          : install.isPending
+            ? t("content:results.installing")
+            : t("content:results.install")
+      }
+      icon={isInstalled ? "solar:check-circle-bold" : "solar:download-minimalistic-bold"}
+      variant="primary"
+      size="sm"
+      disabled={reason !== undefined || isInstalled || install.isPending}
+      tooltip={reason}
+      onClick={() => {
+        if (target === null) return;
+        install.mutate(
+          {
+            profile_id: target.id,
+            provider: hit.provider,
+            project_id: hit.id,
+            content_type: contentType,
+            title: hit.title,
+            world: null,
+          },
+          {
+            onSuccess: (result) => {
+              toast.success(
+                t("content:install.done", { name: hit.title, profile: target.name }),
+                result.dependencies > 0
+                  ? t("content:install.dependencies", { count: result.dependencies })
+                  : undefined,
+              );
+            },
+            onError: (error) => {
+              const appError = toAppError(error);
+              if (appError.code === "Cancelled") return;
+              const page = appError.details;
+              toast.error(
+                t("content:install.failed", { name: hit.title }),
+                errorMessage(error),
+                appError.code === "DistributionBlocked" && page !== null
+                  ? {
+                      label: t("content:results.onWebsite"),
+                      onClick: () => void commands.openUrl(page),
+                    }
+                  : undefined,
+              );
+            },
+          },
+        );
+      }}
+    />
   );
 }
 
@@ -86,19 +180,12 @@ export function ContentCard({ hit }: { hit: ContentHit }) {
       </div>
 
       <div className="flex items-center gap-1 self-end">
-        <Gated feature="content">
-          <ActionButton
-            label={t("results.install")}
-            icon="solar:download-minimalistic-bold"
-            variant="primary"
-            size="sm"
-          />
-        </Gated>
+        <InstallButton hit={hit} />
         <ActionButton
           icon="solar:square-arrow-right-up-bold"
           variant="icon-only"
           size="sm"
-          tooltip={t("results.open")}
+          tooltip={t(hit.provider === "curseforge" ? "results.openCurseforge" : "results.open")}
           onClick={() => void commands.openUrl(hit.page_url)}
         />
       </div>

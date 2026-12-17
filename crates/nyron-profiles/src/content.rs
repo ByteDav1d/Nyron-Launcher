@@ -255,7 +255,8 @@ fn child(dir: &Path, file_name: &str) -> Result<PathBuf, ProfileError> {
     Ok(safe_join(dir, file_name)?)
 }
 
-fn content_dir(
+/// Folder of one content kind (data packs: inside the world).
+pub fn content_dir(
     game_dir: &Path,
     kind: ContentKind,
     world: Option<&str>,
@@ -309,6 +310,19 @@ pub fn remove_content(
         return Err(ProfileError::NotFound);
     }
     trash::delete(&path).map_err(|err| ProfileError::Trash(err.to_string()))
+}
+
+/// Path of a file inside a content folder; `file_name` must be a plain name of the right type.
+pub fn content_file_path(
+    game_dir: &Path,
+    kind: ContentKind,
+    world: Option<&str>,
+    file_name: &str,
+) -> Result<PathBuf, ProfileError> {
+    if !kind.accepts(file_name, false) {
+        return Err(ProfileError::Invalid("unsupported file type".into()));
+    }
+    child(&content_dir(game_dir, kind, world)?, file_name)
 }
 
 /// Copies a local file (picked by the user) into the content folder.

@@ -26,5 +26,9 @@
   "RateLimited": "Zu viele Anfragen. Bitte warte kurz und versuche es erneut.",
   "NotSignedIn": "Melde dich zuerst mit einem Microsoft-Konto an.",
   "AlreadyRunning": "Dieses Profil läuft bereits.",
-  "Unsupported": "Dieser Mod-Loader kann noch nicht installiert werden."
+  "Unsupported": "Dieser Mod-Loader kann noch nicht installiert werden.",
+  "NoCompatibleVersion": "Für die Minecraft-Version und den Loader dieses Profils gibt es keine passende Datei.",
+  "DistributionBlocked": "Der Autor erlaubt den Download nur auf der Website.",
+  "NeedsModLoader": "Mods brauchen ein Profil mit Mod-Loader (Fabric, Quilt, NeoForge oder Forge).",
+  "NeedsWorld": "Datenpakete gehören in eine Welt. Füge sie im Profil unter „Datenpakete“ einer Welt hinzu."
 }

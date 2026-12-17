@@ -2,26 +2,29 @@
  * Content browser: content type tabs, search bar with sort, provider toggle and result rows.
  * Layout adapted from the NoRisk Client launcher (src/components/tabs/ModrinthTabV2.tsx and
  * modrinth/v2/ModrinthSearchControlsV2.tsx, GPL-3.0,
- * https://github.com/NoRiskClient/noriskclient-launcher). Real Modrinth search (read-only);
- * installing follows in phase 4.
+ * https://github.com/NoRiskClient/noriskclient-launcher). Real search on Modrinth or CurseForge;
+ * "Install" writes into the target profile (`/content?profile=<id>&type=mod` preselects it).
  */
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 
 import { RailPanel } from "@/components/layout/Rail";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Icon } from "@/components/ui/Icon";
 import { NotConfiguredNotice } from "@/components/ui/NotConfiguredNotice";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { SearchWithFilters, type SortOption } from "@/components/ui/SearchWithFilters";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
-import { Tooltip } from "@/components/ui/Tooltip";
 import { useContentFilters } from "@/features/content/content-store";
 import { useContentSearch } from "@/features/content/queries";
+import { useProfiles } from "@/features/profiles/queries";
+import { loaderLabel } from "@/features/profiles/loaders";
 import { cn } from "@/lib/cn";
-import { featurePhase, featureVisibility, isFeatureEnabled } from "@/lib/features";
-import type { ContentSort, ContentType } from "@/lib/ipc/bindings";
+import { featureVisibility } from "@/lib/features";
+import type { ContentProvider, ContentSort, ContentType } from "@/lib/ipc/bindings";
 import { toAppError } from "@/lib/ipc/commands";
 import { ContentAside } from "@/pages/content/ContentAside";
 
@@ -63,10 +66,17 @@ function ResultSkeleton() {
   );
 }
 
-/** Provider choice (reference platform buttons); CurseForge stays gated until its phase. */
+/** Provider choice (reference platform buttons in the providers' own colours). */
 function ProviderToggle() {
   const { t } = useTranslation(["content", "common"]);
-  const curseforge = featureVisibility("curseforge");
+  const provider = useContentFilters((s) => s.provider);
+  const setProvider = useContentFilters((s) => s.setProvider);
+  const providers: { key: ContentProvider; active: string }[] = [
+    { key: "modrinth", active: "border-green-300/30 bg-green-400/40" },
+    ...(featureVisibility("curseforge") === "enabled"
+      ? [{ key: "curseforge" as const, active: "border-orange-300/30 bg-orange-500/40" }]
+      : []),
+  ];
   const base =
     "flex min-h-[2.5rem] items-center gap-1.5 rounded-md border px-2 py-1 font-smallcaps text-base transition-all duration-200";
   return (
@@ -75,42 +85,94 @@ function ProviderToggle() {
       aria-label={t("content:provider.label")}
       className="flex items-center gap-1 rounded-lg border border-white/10 p-0.5"
     >
-      <button
-        type="button"
-        aria-pressed="true"
-        className={cn(base, "border-green-300/30 bg-green-400/40 text-white")}
-      >
-        {t("content:provider.modrinth")}
-      </button>
-      {curseforge !== "hidden" && (
-        <Tooltip
-          content={
-            isFeatureEnabled("curseforge")
-              ? t("content:provider.curseforge")
-              : t("common:feature.unavailable", { phase: featurePhase("curseforge") })
-          }
+      {providers.map((entry) => (
+        <button
+          key={entry.key}
+          type="button"
+          aria-pressed={provider === entry.key}
+          onClick={() => {
+            setProvider(entry.key);
+          }}
+          className={cn(
+            base,
+            provider === entry.key
+              ? cn(entry.active, "text-white")
+              : "border-transparent bg-black/30 text-white/60 hover:text-white",
+          )}
         >
-          <span tabIndex={0} className="flex cursor-not-allowed">
-            <button
-              type="button"
-              aria-pressed="false"
-              disabled
-              className={cn(base, "border-transparent bg-black/30 text-white/70 opacity-50")}
-            >
-              {t("content:provider.curseforge")}
-            </button>
+          {t(`content:provider.${entry.key}`)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Which profile "Install" writes to (or a hint to pick one in the filter column). */
+function TargetBanner() {
+  const { t } = useTranslation("content");
+  const targetId = useContentFilters((s) => s.targetProfileId);
+  const setTarget = useContentFilters((s) => s.setTarget);
+  const profiles = useProfiles();
+  const target = profiles.data?.find((profile) => profile.id === targetId) ?? null;
+  return (
+    <div className="mb-3 flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 font-minecraft text-xs text-white/80">
+      <Icon icon="solar:box-bold" className="h-4 w-4 shrink-0 text-primary" />
+      {target === null ? (
+        <span>{t("target.none")}</span>
+      ) : (
+        <>
+          <span className="min-w-0 flex-1 truncate">
+            {t("target.into", {
+              profile: target.name,
+              version: target.minecraft_version,
+              loader: loaderLabel(target),
+            })}
           </span>
-        </Tooltip>
+          <button
+            type="button"
+            className="text-white/50 hover:text-white"
+            aria-label={t("target.clear")}
+            title={t("target.clear")}
+            onClick={() => {
+              setTarget(null);
+            }}
+          >
+            <Icon icon="solar:close-circle-bold" className="h-4 w-4" />
+          </button>
+        </>
       )}
     </div>
   );
 }
 
+/** `?profile=<id>&type=<content type>` from "Add mods" in a profile. */
+function useTargetFromUrl() {
+  const [params, setParams] = useSearchParams();
+  const profiles = useProfiles();
+  const setTarget = useContentFilters((s) => s.setTarget);
+  const setContentType = useContentFilters((s) => s.setContentType);
+  const profileId = params.get("profile");
+  const type = params.get("type");
+  useEffect(() => {
+    if (profileId === null && type === null) return;
+    const tab = TABS.find((entry) => entry.type === type);
+    if (tab !== undefined) setContentType(tab.type);
+    if (profileId !== null) {
+      if (profiles.data === undefined) return;
+      const profile = profiles.data.find((entry) => entry.id === profileId);
+      if (profile !== undefined) setTarget(profile);
+    }
+    setParams({}, { replace: true });
+  }, [profileId, type, profiles.data, setTarget, setContentType, setParams]);
+}
+
 function ContentPageContent() {
   const { t } = useTranslation(["content", "common"]);
+  useTargetFromUrl();
   const filters = useContentFilters();
   const [query, setQuery] = useState(filters.query);
   const search = useContentSearch({
+    provider: filters.provider,
     query: filters.query,
     content_type: filters.contentType,
     sort: filters.sort,
@@ -178,7 +240,13 @@ function ContentPageContent() {
       </div>
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pr-1">
-        {notConfigured && <NotConfiguredNotice service="Modrinth" variable="NYRON_CONTACT" />}
+        <TargetBanner />
+        {notConfigured &&
+          (filters.provider === "curseforge" ? (
+            <NotConfiguredNotice service="CurseForge" variable="NYRON_CURSEFORGE_API_KEY" />
+          ) : (
+            <NotConfiguredNotice service="Modrinth" variable="NYRON_CONTACT" />
+          ))}
         {search.isError && !notConfigured && (
           <QueryErrorState error={search.error} onRetry={() => void search.refetch()} />
         )}

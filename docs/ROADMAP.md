@@ -93,7 +93,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] Abnahme: Fabric/Quilt für aktuelle 26.x und 1.20.1 starten; Fabric API aus `mods/` lädt
 
 ## Phase 4 – Modrinth
-- [ ] Inhalte-Seite komplett (Suche/Filter lesend bereits in Phase 0), Installation mit Abhängigkeiten, Inhaltsindex, Profil-Tab „Inhalte“
+- [x] Inhalte-Seite komplett (Suche/Filter lesend bereits in Phase 0), Installation mit Abhängigkeiten, Inhaltsindex, Profil-Tab „Inhalte“ (17.12.2026 vorgezogen; Modpacks noch nicht)
 - [ ] Hash-Identifikation, Update-Prüfung, `.mrpack`-Import/-Export
 - [ ] Abnahme: Sodium + Iris + Shaderpack; Modpack-Import; Updates erkannt; Rate-Limits beachtet
 
@@ -110,7 +110,8 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] Fortschrittsanzeige der Stufe „Prozessoren“ im Frontend, Start mit echtem Konto (Phase 1)
 
 ## Phase 8 – CurseForge
-- [ ] Anbieter-Umschalter, Suche, Installation, Fingerprints, gesperrte Downloads, Modpack-Import
+- [x] Anbieter-Umschalter, Suche, Installation, gesperrte Downloads (17.12.2026 vorgezogen)
+- [ ] Fingerprints, Modpack-Import
 
 ## Phase 9 – Release 1.0
 - [ ] Signierter Auto-Updater, Installer-Feinschliff, Code-Signing, Datenordner verschieben,

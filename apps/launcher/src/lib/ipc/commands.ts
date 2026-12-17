@@ -13,6 +13,9 @@ import type {
   AppError,
   AppInfo,
   ContentCategory,
+  ContentInstallRequest,
+  ContentInstallResult,
+  InstalledContent,
   ContentSearchRequest,
   ContentFile,
   ContentKind,
@@ -70,6 +73,10 @@ const ERROR_CODES: readonly ErrorCode[] = [
   "NotSignedIn",
   "AlreadyRunning",
   "Unsupported",
+  "NoCompatibleVersion",
+  "DistributionBlocked",
+  "NeedsModLoader",
+  "NeedsWorld",
 ];
 
 function isErrorCode(value: unknown): value is ErrorCode {
@@ -119,6 +126,11 @@ export const commands = {
   contentSearch: (request: ContentSearchRequest) =>
     call<ContentSearchResult>("content_search", { request }),
   contentCategories: () => call<ContentCategory[]>("content_categories"),
+  /** Installs a project with its required dependencies into a profile. */
+  contentInstall: (request: ContentInstallRequest) =>
+    call<ContentInstallResult>("content_install", { request }),
+  contentInstalled: (profileId: string) =>
+    call<InstalledContent[]>("content_installed", { profileId }),
   loaderVersions: (loader: LoaderKind, minecraftVersion: string) =>
     call<LoaderVersion[]>("loader_versions", { loader, minecraftVersion }),
 

@@ -18,6 +18,8 @@
     "allow-appearance-background-path",
     "allow-appearance-set-background",
     "allow-content-categories",
+    "allow-content-install",
+    "allow-content-installed",
     "allow-content-search",
     "allow-minecraft-versions",
     "allow-settings-get",

@@ -1,7 +1,8 @@
 # Modrinth – API v2 (lesend)
 
 **Geprüft am 14.12.2026** (Live-Abruf `/tag/category`: 126 Einträge; `/search` mit Facette
-`project_type:modpack`). Installation, Abhängigkeiten und Updates folgen in Phase 4.
+`project_type:modpack`). Installation mit Abhängigkeiten seit 17.12.2026 (siehe unten); Updates und
+`.mrpack` folgen in Phase 4.
 
 ## Grundlagen
 - Basis: `https://api.modrinth.com/v2`
@@ -39,3 +40,14 @@ Kategorien von `mod`.
 ## Stolperfallen
 - `versions` im Treffer ist aufsteigend sortiert – die neueste Version ist das letzte Element.
 - Loader (`fabric`, `quilt`, …) sind Kategorien und werden als `categories:<loader>` gefiltert.
+
+## Installation (17.12.2026)
+- `GET /project/{id}/version?loaders=["fabric"]&game_versions=["1.21.1"]` – Werte als JSON-Arrays.
+  Quilt-Profile fragen `["quilt","fabric"]` (Quilt lädt Fabric-Mods). Ressourcenpakete tragen den
+  Pseudo-Loader `minecraft`, Datenpakete `datapack`, Shader `iris`/`optifine` (dort kein Filter).
+- Auswahl (`nyron_content::resolve`): exakte Spielversion, bester Loader, Release vor Beta vor Alpha,
+  dann neueste. Datei = `primary`, sonst erste; SHA-1 aus `hashes.sha1`.
+- Abhängigkeiten: `dependency_type == "required"`; nur `version_id` → `GET /version/{id}` für die
+  Projekt-ID. Höchstens 32 Projekte je Installation.
+- Installiertes steht in `<Spielordner>/.nyron-content.json` (Anbieter, Projekt, Version, Datei);
+  erneutes Installieren ersetzt die alte Datei (Papierkorb).

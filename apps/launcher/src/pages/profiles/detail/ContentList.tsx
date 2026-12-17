@@ -2,7 +2,9 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
+import { ROUTES } from "@/app/routes";
 import { Button } from "@/components/ui/Button";
 import {
   DropdownMenu,
@@ -23,7 +25,7 @@ import {
   useProfileWorlds,
 } from "@/features/profiles/queries";
 import { errorMessage } from "@/lib/errors";
-import type { ContentFile, ContentKind, ProfileFolder } from "@/lib/ipc/bindings";
+import type { ContentFile, ContentKind, ContentType, ProfileFolder } from "@/lib/ipc/bindings";
 import { commands } from "@/lib/ipc/commands";
 import { cn } from "@/lib/cn";
 import { formatBytes } from "@/lib/format";
@@ -102,7 +104,16 @@ function ContentRow({
 }
 
 /** Installed mods / packs of one kind with enable, remove and "add files". */
+/** Tab of the content browser for each kind. */
+const BROWSE_TYPE: Record<ContentKind, ContentType> = {
+  mod: "mod",
+  resource_pack: "resourcepack",
+  shader_pack: "shader",
+  data_pack: "datapack",
+};
+
 export function ContentList({ profileId, kind }: { profileId: string; kind: ContentKind }) {
+  const navigate = useNavigate();
   const { t } = useTranslation(["profiles", "errors"]);
   const content = useProfileContent(profileId, kind);
   const mutations = useContentMutations(profileId);
@@ -171,11 +182,11 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
         </Button>
         {kind !== "data_pack" ? (
           <Button
-            icon={<Icon icon="solar:add-circle-bold" width={15} height={15} />}
+            icon={<Icon icon="solar:file-download-bold" width={15} height={15} />}
             loading={mutations.add.isPending}
             onClick={() => void addFiles(null)}
           >
-            {t(`profiles:content.add.${kind}`)}
+            {t("profiles:content.fromFile")}
           </Button>
         ) : (
           <DropdownMenu>
@@ -185,7 +196,7 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
                 loading={mutations.add.isPending}
                 disabled={!canAdd}
               >
-                {t("profiles:content.add.data_pack")}
+                {t("profiles:content.fromFile")}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -203,6 +214,15 @@ export function ContentList({ profileId, kind }: { profileId: string; kind: Cont
             </DropdownMenuContent>
           </DropdownMenu>
         )}
+        <Button
+          variant="3d"
+          icon={<Icon icon="solar:add-circle-bold" width={15} height={15} />}
+          onClick={() => {
+            void navigate(`${ROUTES.content}?profile=${profileId}&type=${BROWSE_TYPE[kind]}`);
+          }}
+        >
+          {t(`profiles:content.add.${kind}`)}
+        </Button>
       </div>
 
       {content.isPending ? (

@@ -7,6 +7,7 @@
 
 pub mod content;
 pub mod groups;
+pub mod installed;
 pub mod model;
 pub mod store;
 

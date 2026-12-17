@@ -81,7 +81,7 @@ fn installed_version(
     Ok(java_ready.then_some(version))
 }
 
-async fn load_profile(state: &AppState, id: &str) -> Result<Profile, AppError> {
+pub(crate) async fn load_profile(state: &AppState, id: &str) -> Result<Profile, AppError> {
     let id = parse_id(id)?;
     let store = state.profiles.clone();
     blocking(move || Ok(store.get(id)?)).await

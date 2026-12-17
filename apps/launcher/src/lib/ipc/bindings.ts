@@ -345,10 +345,11 @@ time_ms: number | null, thread: string | null, text: string, };
 export type InstanceLogBatch = { instance_id: string, lines: Array<LogLine>, };
 
 // ---- Content (Modrinth) ----
+export type ContentProvider = "modrinth" | "curseforge";
 export type ContentType = "mod" | "modpack" | "resourcepack" | "shader" | "datapack";
 export type ContentSort = "relevance" | "downloads" | "follows" | "newest" | "updated";
-export type ContentSearchRequest = { query: string, content_type: ContentType, sort: ContentSort, offset: number, limit: number, game_version: string | null, loader: string | null, categories: Array<string>, };
-export type ContentHit = { id: string, slug: string, content_type: string, title: string, author: string, description: string, categories: Array<string>, 
+export type ContentSearchRequest = { provider: ContentProvider, query: string, content_type: ContentType, sort: ContentSort, offset: number, limit: number, game_version: string | null, loader: string | null, categories: Array<string>, };
+export type ContentHit = { provider: ContentProvider, id: string, slug: string, content_type: string, title: string, author: string, description: string, categories: Array<string>, 
 /**
  * Newest supported Minecraft version, if any.
  */
@@ -358,14 +359,41 @@ newest_game_version: string | null, downloads: number, follows: number, icon_url
  */
 updated: string, client_side: string | null, server_side: string | null, 
 /**
- * Project page on modrinth.com.
+ * Project page on modrinth.com or curseforge.com.
  */
-page_url: string, };
+page_url: string, 
+/**
+ * `false` when the author allows downloads only on the website (`CurseForge`).
+ */
+downloadable: boolean, };
 export type ContentSearchResult = { hits: Array<ContentHit>, offset: number, limit: number, total_hits: number, };
 export type ContentCategory = { name: string, content_type: string, header: string, };
+export type ContentInstallRequest = { profile_id: string, provider: ContentProvider, project_id: string, content_type: ContentType, 
+/**
+ * Shown in the task list.
+ */
+title: string, 
+/**
+ * World folder for data packs; `None` picks the only world.
+ */
+world: string | null, };
+export type ContentInstallResult = { 
+/**
+ * File names written (the project first, then its dependencies).
+ */
+files: Array<string>, 
+/**
+ * How many of them are dependencies.
+ */
+dependencies: number, };
+export type InstalledContent = { 
+/**
+ * `modrinth` or `curseforge`.
+ */
+provider: string, project_id: string, version_id: string, kind: ContentKind, world: string | null, file_name: string, };
 
 // ---- Errors ----
-export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInTimedOut" | "BrowserSignInFailed" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited" | "NotSignedIn" | "AlreadyRunning" | "Unsupported";
+export type ErrorCode = "Internal" | "Io" | "InvalidInput" | "InvalidSettings" | "NotAllowed" | "OpenFailed" | "Network" | "NotConfigured" | "NotFound" | "Cancelled" | "NotApproved" | "SignInDeclined" | "SignInExpired" | "SignInTimedOut" | "BrowserSignInFailed" | "SignInFailed" | "ReauthRequired" | "NotOwned" | "NoMinecraftProfile" | "XboxBanned" | "XboxNoProfile" | "XboxCountryUnavailable" | "XboxAgeVerification" | "XboxChildAccount" | "RateLimited" | "NotSignedIn" | "AlreadyRunning" | "Unsupported" | "NoCompatibleVersion" | "DistributionBlocked" | "NeedsModLoader" | "NeedsWorld";
 export type AppError = { code: ErrorCode, message: string, details: string | null, retryable: boolean, };
 
 // ---- Event names (nyron_core::event::names) ----
@@ -393,13 +421,13 @@ export const FEATURES = {
   game_defaults: { enabled: false, phase: 2 },
   downloads_settings: { enabled: false, phase: 2 },
   profile_import: { enabled: false, phase: 4 },
-  content: { enabled: false, phase: 4 },
+  content: { enabled: true, phase: 4 },
   skins: { enabled: false, phase: 5 },
   capes: { enabled: false, phase: 5 },
   servers: { enabled: false, phase: 6 },
   screenshots: { enabled: false, phase: 6 },
   notifications: { enabled: false, phase: 6 },
-  curseforge: { enabled: false, phase: 8 },
+  curseforge: { enabled: true, phase: 8 },
   cache_management: { enabled: false, phase: 9 },
   diagnostics_export: { enabled: false, phase: 9 },
   tray: { enabled: true, phase: 0 },

@@ -26,5 +26,9 @@
   "RateLimited": "Too many requests. Please wait a moment and try again.",
   "NotSignedIn": "Sign in with a Microsoft account first.",
   "AlreadyRunning": "This profile is already running.",
-  "Unsupported": "This mod loader cannot be installed yet."
+  "Unsupported": "This mod loader cannot be installed yet.",
+  "NoCompatibleVersion": "There is no file for this profile's Minecraft version and loader.",
+  "DistributionBlocked": "The author allows downloads only on the website.",
+  "NeedsModLoader": "Mods need a profile with a mod loader (Fabric, Quilt, NeoForge or Forge).",
+  "NeedsWorld": "Data packs belong to a world. Add them to a world in the profile under “Data packs”."
 }

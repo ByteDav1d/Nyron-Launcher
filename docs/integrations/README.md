@@ -13,7 +13,7 @@ Geplante Dateien (werden mit der jeweiligen Phase angelegt):
 | `modrinth.md` | 4 |
 | `server-list-ping.md` | 6 |
 | `neoforge.md`, `forge.md` | 7 |
-| `curseforge.md` | 8 |
+| `curseforge.md` | 8 – angelegt (Suche, Installation vorgezogen) |
 
 Vorgezogen (nur lesend): `mojang-meta.md` (Versionsliste) und `modrinth.md` (Suche, Kategorien).
 

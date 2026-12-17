@@ -16,9 +16,10 @@ use ts_rs::{Config, TS};
 use crate::commands::accounts::{BrowserLoginInfo, DeviceCodeInfo};
 use crate::commands::app::AppInfo;
 use crate::commands::content::{
-    ContentCategory, ContentHit, ContentSearchRequest, ContentSearchResult, ContentSort,
-    ContentType,
+    ContentCategory, ContentHit, ContentProvider, ContentSearchRequest, ContentSearchResult,
+    ContentSort, ContentType,
 };
+use crate::commands::content_install::{ContentInstallRequest, ContentInstallResult};
 use crate::commands::game::{MinecraftVersion, MinecraftVersionKind, MinecraftVersions};
 use crate::commands::play::InstallStatus;
 use crate::commands::profiles::{ProfileEntry, ProfileFolder, ProfilesChanged};
@@ -35,6 +36,7 @@ use nyron_profiles::content::{
     ContentFile, ContentKind, ImportSkip, ImportedFile, LogFile, LogKind, Screenshot, World,
 };
 use nyron_profiles::groups::Group;
+use nyron_profiles::installed::InstalledContent;
 use nyron_profiles::model::{
     JavaSetting, Loader, LoaderKind, NewProfile, Profile, ProfilePatch, Resolution,
 };
@@ -123,12 +125,16 @@ pub fn render() -> String {
     out.push_str(&decl::<InstanceLogBatch>(&cfg));
 
     out.push_str("\n// ---- Content (Modrinth) ----\n");
+    out.push_str(&decl::<ContentProvider>(&cfg));
     out.push_str(&decl::<ContentType>(&cfg));
     out.push_str(&decl::<ContentSort>(&cfg));
     out.push_str(&decl::<ContentSearchRequest>(&cfg));
     out.push_str(&decl::<ContentHit>(&cfg));
     out.push_str(&decl::<ContentSearchResult>(&cfg));
     out.push_str(&decl::<ContentCategory>(&cfg));
+    out.push_str(&decl::<ContentInstallRequest>(&cfg));
+    out.push_str(&decl::<ContentInstallResult>(&cfg));
+    out.push_str(&decl::<InstalledContent>(&cfg));
 
     out.push_str("\n// ---- Errors ----\n");
     out.push_str(&decl::<ErrorCode>(&cfg));

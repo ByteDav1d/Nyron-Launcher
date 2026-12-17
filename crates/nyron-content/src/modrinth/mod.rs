@@ -8,5 +8,6 @@ mod model;
 
 pub use client::{API_BASE, ModrinthClient};
 pub use model::{
-    Category, MAX_LIMIT, ProjectType, SearchHit, SearchIndex, SearchQuery, SearchResponse,
+    Category, Dependency, FileHashes, MAX_LIMIT, ProjectType, SearchHit, SearchIndex, SearchQuery,
+    SearchResponse, Version, VersionFile,
 };

@@ -30,6 +30,8 @@ describe("feature flags", () => {
     expect(enabled.sort()).toEqual([
       "accounts",
       "browser_sign_in",
+      "content",
+      "curseforge",
       "instances",
       "launch",
       "profiles",

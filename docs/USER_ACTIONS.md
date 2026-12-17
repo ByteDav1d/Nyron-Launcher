@@ -152,8 +152,8 @@ zufälligen Port. Einzelheiten: `docs/integrations/microsoft-auth.md`.
 ## Phase 8 – CurseForge
 
 ### ☐ 5. CurseForge-API-Key — VERIFY
-Organisationsschlüssel liegt in der Konsole vor (17.12.2026). In `.env` eintragen; offen bleibt die
-schriftliche Rückfrage bei CurseForge („Contact us“). Klären, ob der Key im veröffentlichten Launcher
+Organisationsschlüssel liegt vor und steht in `.env` (17.12.2026, live geprüft). Offen bleibt die
+schriftliche Rückfrage bei CurseForge („Contact us“), ob er im veröffentlichten Launcher stecken darf. Klären, ob der Key im veröffentlichten Launcher
 mitgeliefert werden darf (Key-Strategie, `PROJECT_BRIEF.md` 10.6.2). Eintrag in `.env`:
 `NYRON_CURSEFORGE_API_KEY=…` (wird nie eingecheckt).
 

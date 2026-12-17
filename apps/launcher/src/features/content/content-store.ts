@@ -1,15 +1,20 @@
 import { create } from "zustand";
 
-import type { ContentSort, ContentType } from "@/lib/ipc/bindings";
+import type { ContentProvider, ContentSort, ContentType, ProfileEntry } from "@/lib/ipc/bindings";
 
 /** Filter state of the content browser, shared by the page and its filter column. */
 interface ContentFilters {
+  provider: ContentProvider;
+  /** Profile that "Install" writes to; its version and loader become the filters. */
+  targetProfileId: string | null;
   contentType: ContentType;
   query: string;
   sort: ContentSort;
   gameVersion: string | null;
   loader: string | null;
   categories: string[];
+  setProvider: (provider: ContentProvider) => void;
+  setTarget: (profile: ProfileEntry | null) => void;
   setContentType: (contentType: ContentType) => void;
   setQuery: (query: string) => void;
   setSort: (sort: ContentSort) => void;
@@ -20,14 +25,34 @@ interface ContentFilters {
 }
 
 export const useContentFilters = create<ContentFilters>((set) => ({
+  provider: "modrinth",
+  targetProfileId: null,
   contentType: "modpack",
   query: "",
   sort: "relevance",
   gameVersion: null,
   loader: null,
   categories: [],
-  // Categories and loaders differ per content type, so switching the type clears them.
-  setContentType: (contentType) => set({ contentType, loader: null, categories: [] }),
+  // Category tags differ per provider.
+  setProvider: (provider) => set({ provider, categories: [] }),
+  setTarget: (profile) =>
+    set(
+      profile === null
+        ? { targetProfileId: null }
+        : {
+            targetProfileId: profile.id,
+            gameVersion: profile.minecraft_version,
+            loader: profile.loader.kind === "vanilla" ? null : profile.loader.kind,
+          },
+    ),
+  // Categories differ per content type, so switching the type clears them. The loader of a
+  // target profile stays.
+  setContentType: (contentType) =>
+    set((state) => ({
+      contentType,
+      categories: [],
+      loader: state.targetProfileId === null ? null : state.loader,
+    })),
   setQuery: (query) => set({ query }),
   setSort: (sort) => set({ sort }),
   setGameVersion: (gameVersion) => set({ gameVersion }),

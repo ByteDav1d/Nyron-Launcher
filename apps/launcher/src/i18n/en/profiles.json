@@ -179,7 +179,8 @@
     "addFailed": "Adding failed",
     "removed": "Moved to the recycle bin",
     "removeFailed": "Removing failed",
-    "toggleFailed": "Switching failed"
+    "toggleFailed": "Switching failed",
+    "fromFile": "From file"
   },
   "worlds": {
     "count_one": "{{count}} world",
