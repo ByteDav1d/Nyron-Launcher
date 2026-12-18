@@ -148,14 +148,16 @@ rem ---------------------------------------------------------------- subroutines
 rem Closes a running Nyron Client (it locks NyronClient.exe) and checks the
 rem Microsoft client ID. Exit code 1 when the user keeps the launcher open.
 :prepare
-tasklist /fi "imagename eq NyronClient.exe" /nh 2>nul | find /i "NyronClient.exe" >nul
-if errorlevel 1 goto prepare_env
+rem Only a launcher that runs from this folder's target\ blocks the build. An installed copy
+rem (e.g. in %LOCALAPPDATA%) is a different file and stays untouched.
+powershell -NoProfile -Command "$t = (Join-Path (Get-Location) 'target') + '\'; if (@(Get-Process NyronClient -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($t, 'OrdinalIgnoreCase') }).Count -gt 0) { exit 10 }"
+if not errorlevel 10 goto prepare_env
 echo.
-echo   Nyron Client is still running. It has to be closed, otherwise the build
-echo   cannot replace NyronClient.exe.
+echo   Nyron Client is still running from the target folder. It has to be closed,
+echo   otherwise the build cannot replace NyronClient.exe.
 choice /c YN /m "Close Nyron Client now"
 if errorlevel 2 exit /b 1
-taskkill /im NyronClient.exe /f >nul 2>&1
+powershell -NoProfile -Command "$t = (Join-Path (Get-Location) 'target') + '\'; Get-Process NyronClient -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($t, 'OrdinalIgnoreCase') } | Stop-Process -Force"
 ping -n 3 127.0.0.1 >nul
 :prepare_env
 if defined NYRON_MSA_CLIENT_ID exit /b 0

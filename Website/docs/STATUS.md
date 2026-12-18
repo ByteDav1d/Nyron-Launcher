@@ -72,6 +72,14 @@ Mit Testversionen ansehen: in `config/config.local.php` unter `releases` den Ein
 
 ## Verlauf
 
+- 2026-12-18: `build-release.bat` und `tools/package.ps1` bauen die Upload-ZIP nach `release/` (Menü: 1
+  Erstinstallation mit erzeugter `config.local.php`, 2 Update ohne Konfiguration und `storage/`); Allowlist,
+  Prüfungen und Ablauf in `docs/integrations/auslieferung.md`. Getestet: beide Pakete gebaut, Inhalt gelesen
+  (keine README-, AGENTS-, Beispiel-, Test-, Doku- oder Dev-Dateien), Erstinstallation entpackt und mit dem
+  PHP-Server gestartet: Setup-Prüfung 503 wie vorgesehen, mit `enabled=false` alle öffentlichen Seiten 200,
+  unbekannte Adresse, `/dev/komponenten`, `/config/config.php`, `/app/bootstrap.php`, `/storage/.htaccess` 404.
+  Nicht geprüft: Upload auf den echten Webspace (Apache/`.htaccess`).
+
 - 2026-12-18: Projekt umgezogen nach `C:\Users\david\Desktop\Projects\NyronClient\Website\` und Teil des
   gemeinsamen Repositorys mit dem Launcher (`../Client/`); das leere eigene Git-Repo ist entfernt. Portables PHP
   in `.tools/php85` (ignoriert), Vorschau `nyron-website` in `../.claude/launch.json`, neue `AGENTS.md`,

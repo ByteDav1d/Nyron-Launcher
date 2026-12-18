@@ -27,6 +27,7 @@ nebenan in `../Client/` und wird von hier aus nur gelesen.
 | `config/` | `config.php` (eingecheckt), `config.local.php` (nur lokal/Server, Vorlage `.example`) |
 | `resources/media/` | Bilder und Animationen, ausgeliefert nur über `/m/…` (siehe `docs/integrations/medien.md`) |
 | `storage/` | Logs, Sessions, Rate-Limit, `releases/releases.json` – nicht in Git |
+| `build-release.bat`, `tools/package.ps1` | baut die Upload-ZIP (`release/`, Details `docs/integrations/auslieferung.md`) |
 | `tools/` | Node-Skripte: `anim-assets.mjs` (Animationen aus `../Client/assets/animations`), `build-icons.mjs`, `colors.mjs`, `release-entry.mjs` |
 | `tests/fixtures/` | Testdaten (z. B. `releases.json`) |
 | `.tools/php85/` | portables PHP für den lokalen Server (nicht in Git) |
@@ -40,6 +41,8 @@ nebenan in `../Client/` und wird von hier aus nur gelesen.
 Get-ChildItem -Recurse -Filter *.php | Where-Object FullName -notmatch "\\.tools\\" | ForEach-Object { .\.tools\php85\php.exe -l $_.FullName }
 # Animationen aus dem Launcher übernehmen
 node tools/anim-assets.mjs ../Client/assets/animations
+# Upload-ZIP bauen (Menü: Erstinstallation oder Update), Ergebnis in release/
+.\build-release.bat
 ```
 
 ## Session-Protokoll

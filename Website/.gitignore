@@ -27,3 +27,6 @@ desktop.ini
 
 # Local PHP runtime for the development server (Website/.tools/php85)
 /.tools/
+
+# Upload packages built by build-release.bat
+/release/
