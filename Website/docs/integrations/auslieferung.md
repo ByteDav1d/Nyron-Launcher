@@ -7,7 +7,7 @@ dahinter eine andere Adresse (`https://…`); Standard ist `app.url` aus `config
 
 | Modus | Inhalt | Wann |
 |---|---|---|
-| 1 Erstinstallation | alle Laufzeitdateien + erzeugte `config/config.local.php` (`env` prod, richtige Adresse, Setup-Prüfung an) + leere Ordner `storage/logs`, `sessions`, `cache`, `releases` | erste Lieferung auf einen leeren Webspace |
+| 1 Erstinstallation | alle Laufzeitdateien + erzeugte `config/config.local.php` (`env` prod, richtige Adresse, Setup-Prüfung aus) + leere Ordner `storage/logs`, `sessions`, `cache`, `releases` | erste Lieferung auf einen leeren Webspace |
 | 2 Update | dieselben Dateien **ohne** `config.local.php` und ohne `storage/`-Inhalte | jede weitere Lieferung, überschreibt nichts Eigenes |
 
 ## Was im Paket ist (Allowlist in `tools/package.ps1`)
@@ -33,8 +33,8 @@ Nie im Paket: `docs/`, `tests/`, `tools/`, `assets-src/`, `.tools/`, `.git`, REA
 
 1. Per FTPS in den Ordner der Domain auf dem KeyHelp-Webspace (der Projektordner, nicht `public/`; die
    Root-`.htaccess` leitet nach `public/`). Dotfiles im FTP-Programm sichtbar machen.
-2. Erstinstallation: Seite öffnen, Setup-Prüfung lesen, dann in `config/config.local.php`
-   `'setup' => ['enabled' => false]` setzen. `storage/releases/releases.json` und die Installer-Datei in
+2. Erstinstallation: Seite öffnen, sie läuft sofort. Die Setup-Prüfung ist aus; zur Diagnose in
+   `config/config.local.php` `'setup' => ['enabled' => true]` setzen. `storage/releases/releases.json` und die Installer-Datei in
    `public/downloads/` lädt man getrennt hoch (siehe `releases.md`).
 3. Sperrprüfung nach dem ersten Upload: `/.git/HEAD`, `/config/config.php`, `/app/bootstrap.php`,
    `/storage/.htaccess` müssen 403 oder 404 liefern, `/gibt-es-nicht` die Fehlerseite.
