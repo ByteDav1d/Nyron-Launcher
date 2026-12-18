@@ -1,51 +1,32 @@
 /*
- * First wizard page: own profile or bring something along.
- * Adapted from the NoRisk Client launcher (src/components/profiles/ProfileSourceChooser.tsx,
- * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
+ * First page of the profile wizard: the large "own profile" choice, and below it the ways to bring
+ * an existing profile along (modpack, file, other launcher).
  */
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Gated } from "@/components/ui/Gated";
 import { Icon } from "@/components/ui/Icon";
-import { useTheme } from "@/features/theme/theme";
 import { featureVisibility } from "@/lib/features";
 
-const IMPORT_SOURCES = [
-  { id: "fromModpack", icon: "solar:box-bold" },
-  { id: "fromFile", icon: "solar:file-bold" },
-  { id: "fromLauncher", icon: "solar:layers-bold" },
+const SOURCES = [
+  { key: "fromModpack", icon: "solar:box-bold" },
+  { key: "fromFile", icon: "solar:file-bold" },
+  { key: "fromLauncher", icon: "solar:layers-bold" },
 ] as const;
 
-function SourceRow({
-  icon,
-  title,
-  text,
-  disabled,
-}: {
+const SOURCE_ROW =
+  "group flex w-full items-center gap-4 rounded-lg border px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.02)] enabled:hover:border-(--accent-a66) enabled:hover:bg-(--accent-a12)";
+
+interface SourceProps {
   icon: string;
   title: string;
   text: string;
   disabled?: boolean;
-}) {
-  const accent = useTheme((theme) => theme.accent.base);
-  const [hovered, setHovered] = useState(false);
+}
+
+function Source({ icon, title, text, disabled }: SourceProps) {
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      onMouseEnter={() => {
-        setHovered(true);
-      }}
-      onMouseLeave={() => {
-        setHovered(false);
-      }}
-      className="group flex w-full items-center gap-4 rounded-lg border px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-      style={{
-        borderColor: hovered && disabled !== true ? `${accent}66` : "rgba(255,255,255,0.1)",
-        backgroundColor: hovered && disabled !== true ? `${accent}12` : "rgba(255,255,255,0.02)",
-      }}
-    >
+    <button type="button" disabled={disabled} className={SOURCE_ROW}>
       <Icon
         icon={icon}
         className="h-5 w-5 shrink-0 text-white/35 transition-colors group-hover:text-white"
@@ -58,48 +39,41 @@ function SourceRow({
   );
 }
 
+function OwnProfile({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation("profiles");
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-5 rounded-lg border-2 border-(--accent-a80) bg-(--accent-a12) px-6 py-5 text-left transition-colors hover:bg-(--accent-a1f)"
+    >
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-(--accent-a26)">
+        <Icon icon="solar:widget-add-bold" className="h-7 w-7" style={{ color: "var(--accent)" }} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-minecraft text-xl text-white normal-case">
+          {t("create.custom.title")}
+        </span>
+        <span className="mt-1 block font-minecraft text-sm leading-relaxed text-white/55">
+          {t("create.custom.text")}
+        </span>
+      </span>
+      <Icon
+        icon="solar:arrow-right-bold"
+        className="h-5 w-5 shrink-0"
+        style={{ color: "var(--accent)" }}
+      />
+    </button>
+  );
+}
+
 export function StartStep({ onCustom }: { onCustom: () => void }) {
   const { t } = useTranslation("profiles");
-  const accent = useTheme((theme) => theme.accent.base);
-  const [hovered, setHovered] = useState(false);
-  const importsVisible = featureVisibility("profile_import") !== "hidden";
-
+  const showImports = featureVisibility("profile_import") !== "hidden";
   return (
     <div className="space-y-4 px-2 pt-1 pb-2">
-      <button
-        type="button"
-        onClick={onCustom}
-        onMouseEnter={() => {
-          setHovered(true);
-        }}
-        onMouseLeave={() => {
-          setHovered(false);
-        }}
-        className="flex w-full items-center gap-5 rounded-lg border-2 px-6 py-5 text-left transition-colors"
-        style={{ borderColor: `${accent}80`, backgroundColor: `${accent}${hovered ? "1f" : "12"}` }}
-      >
-        <span
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accent}26` }}
-        >
-          <Icon icon="solar:widget-add-bold" className="h-7 w-7" style={{ color: accent }} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-minecraft text-xl text-white normal-case">
-            {t("create.custom.title")}
-          </span>
-          <span className="mt-1 block font-minecraft text-sm leading-relaxed text-white/55">
-            {t("create.custom.text")}
-          </span>
-        </span>
-        <Icon
-          icon="solar:arrow-right-bold"
-          className="h-5 w-5 shrink-0"
-          style={{ color: accent }}
-        />
-      </button>
-
-      {importsVisible && (
+      <OwnProfile onClick={onCustom} />
+      {showImports && (
         <>
           <div className="flex items-center gap-3">
             <div className="h-px flex-1 bg-white/10" />
@@ -109,12 +83,12 @@ export function StartStep({ onCustom }: { onCustom: () => void }) {
             <div className="h-px flex-1 bg-white/10" />
           </div>
           <div className="space-y-2">
-            {IMPORT_SOURCES.map((source) => (
-              <Gated key={source.id} feature="profile_import" block>
-                <SourceRow
-                  icon={source.icon}
-                  title={t(`create.${source.id}.title`)}
-                  text={t(`create.${source.id}.text`)}
+            {SOURCES.map(({ key, icon }) => (
+              <Gated key={key} feature="profile_import" block>
+                <Source
+                  icon={icon}
+                  title={t(`create.${key}.title`)}
+                  text={t(`create.${key}.text`)}
                 />
               </Gated>
             ))}

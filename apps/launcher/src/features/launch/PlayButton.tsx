@@ -1,8 +1,7 @@
 /*
- * Hero launch control: raised split button with the action and the selected profile below it,
- * plus an arrow segment that opens the profile choice.
- * Adapted from the NoRisk Client launcher (src/components/launcher/MainLaunchButton.tsx,
- * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
+ * Big launch control on the play page: a raised button that names the next step (sign in,
+ * create a profile, play, …) with the chosen profile underneath, and an arrow beside it that
+ * opens the profile choice.
  */
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,38 +15,30 @@ import { ProfileSwitcher } from "@/features/profiles/ProfileSwitcher";
 import { useSelectedProfile } from "@/features/profiles/useSelectedProfile";
 import { useUiStore } from "@/features/ui/ui-store";
 import { cn } from "@/lib/cn";
-import { featurePhase, featureVisibility, type FeatureKey } from "@/lib/features";
+import { type FeatureKey, featurePhase, featureVisibility } from "@/lib/features";
 
 import { isPlayButtonActionable, type PlayButtonState } from "./playButtonState";
 import { useProfilePlay } from "./useProfilePlay";
 
-function labelKey(state: PlayButtonState) {
-  switch (state.kind) {
-    case "sign_in":
-      return "button.signInShort" as const;
-    case "create_profile":
-      return "button.createProfile" as const;
-    case "play":
-      return "button.play" as const;
-    case "preparing":
-      return "button.preparing" as const;
-    case "launching":
-      return "button.launching" as const;
-    case "running":
-      return "button.running" as const;
-    case "error":
-      return "button.retry" as const;
-  }
+const CAPTION = {
+  sign_in: "button.signInShort",
+  create_profile: "button.createProfile",
+  play: "button.play",
+  preparing: "button.preparing",
+  launching: "button.launching",
+  running: "button.running",
+  error: "button.retry",
+} as const satisfies Record<PlayButtonState["kind"], string>;
+
+/** Feature that is switched off in this build and blocks the current step, if any. */
+function blockedBy(state: PlayButtonState): FeatureKey | null {
+  if (state.kind === "sign_in" && featureVisibility("accounts") !== "enabled") return "accounts";
+  if (state.kind === "play" && featureVisibility("launch") !== "enabled") return "launch";
+  return null;
 }
 
-/** Tooltip "not available yet (phase X)" around the disabled control. */
-function MaybeUnavailable({
-  feature,
-  children,
-}: {
-  feature: FeatureKey | null;
-  children: ReactNode;
-}) {
+/** Wraps a disabled control in the "not available yet (phase X)" tooltip. */
+function Unavailable({ feature, children }: { feature: FeatureKey | null; children: ReactNode }) {
   const { t } = useTranslation();
   if (feature === null) return children;
   return (
@@ -61,63 +52,66 @@ function MaybeUnavailable({
 
 export function PlayButton() {
   const { t } = useTranslation("play");
-  const setLoginOpen = useUiStore((s) => s.setLoginOpen);
-  const setCreateOpen = useProfileUi((s) => s.setCreateOpen);
-  const selected = useSelectedProfile();
-  const { state, account, installed, start, errorText } = useProfilePlay(selected);
+  const openLogin = useUiStore((ui) => ui.setLoginOpen);
+  const openCreate = useProfileUi((ui) => ui.setCreateOpen);
+  const profile = useSelectedProfile();
+  const { state, account, installed, start, errorText } = useProfilePlay(profile);
 
-  const gatedBy: FeatureKey | null =
-    state.kind === "sign_in" && featureVisibility("accounts") !== "enabled"
-      ? "accounts"
-      : state.kind === "play" && featureVisibility("launch") !== "enabled"
-        ? "launch"
-        : null;
-  const actionable = isPlayButtonActionable(state) && gatedBy === null;
-  const detail =
-    errorText !== undefined
-      ? errorText
-      : selected === null
-        ? state.kind === "sign_in"
-          ? t("detail.signIn")
-          : t("detail.noProfile")
-        : t(installed === false ? "subtitle.downloadRequired" : "subtitle.ready", {
-            profile: selected.name,
-            version: selected.minecraft_version,
-          });
-  const destructive = state.kind === "running";
+  const blocker = blockedBy(state);
+  const enabled = blocker === null && isPlayButtonActionable(state);
+  const tone = state.kind === "running" ? "danger" : "accent";
+  const percent = state.kind === "preparing" ? state.percent : 0;
+
+  let detail: string;
+  if (errorText !== undefined) detail = errorText;
+  else if (profile !== null)
+    detail = t(installed === false ? "subtitle.downloadRequired" : "subtitle.ready", {
+      profile: profile.name,
+      version: profile.minecraft_version,
+    });
+  else detail = state.kind === "sign_in" ? t("detail.signIn") : t("detail.noProfile");
+
+  const press = () => {
+    switch (state.kind) {
+      case "sign_in":
+        openLogin(true, account?.status === "reauth_required" ? account.name : null);
+        break;
+      case "create_profile":
+        openCreate(true);
+        break;
+      case "play":
+      case "error":
+        start();
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <div className="relative flex flex-col justify-center" style={{ maxWidth: 400 }}>
       <div className="flex flex-col gap-3">
         <div className="launch-split relative flex items-center">
-          <MaybeUnavailable feature={gatedBy}>
+          <Unavailable feature={blocker}>
             <Button
               variant="3d"
-              tone={destructive ? "danger" : "accent"}
+              tone={tone}
               size="xl"
-              disabled={!actionable}
+              disabled={!enabled}
               aria-label={state.kind === "sign_in" ? t("button.signIn") : undefined}
-              onClick={() => {
-                if (state.kind === "sign_in") {
-                  setLoginOpen(true, account?.status === "reauth_required" ? account.name : null);
-                }
-                if (state.kind === "create_profile") setCreateOpen(true);
-                if (state.kind === "play" || state.kind === "error") start();
-              }}
+              onClick={press}
               className="w-80 flex-1"
               heightClassName="h-20"
               contentClassName="min-w-0 max-w-full"
             >
               <div className="flex w-full min-w-0 -translate-y-[5px] flex-col items-center justify-center leading-none">
-                <span className="text-center text-3xl">
-                  {t(labelKey(state), { percent: state.kind === "preparing" ? state.percent : 0 })}
-                </span>
+                <span className="text-center text-3xl">{t(CAPTION[state.kind], { percent })}</span>
                 <span
+                  title={detail}
                   className={cn(
                     "block max-w-full overflow-hidden text-center font-minecraft text-xs tracking-normal text-ellipsis whitespace-nowrap normal-case",
                     state.kind === "error" ? "text-red-400" : "opacity-85",
                   )}
-                  title={detail}
                 >
                   {detail}
                 </span>
@@ -130,12 +124,12 @@ export function PlayButton() {
                 />
               )}
             </Button>
-          </MaybeUnavailable>
+          </Unavailable>
           <ProfileSwitcher
             trigger={
               <IconButton
                 variant="3d"
-                tone={destructive ? "danger" : "accent"}
+                tone={tone}
                 size="xl"
                 heightClassName="h-20"
                 label={t("button.selectProfile")}

@@ -1,8 +1,3 @@
-/*
- * Stand-in for pages that have nothing to show until someone signs in.
- * Adapted from the NoRisk Client launcher (src/components/account/SignedOutState.tsx, GPL-3.0,
- * https://github.com/NoRiskClient/noriskclient-launcher).
- */
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/Button";
@@ -18,27 +13,22 @@ export interface SignedOutStateProps {
   description: string;
 }
 
+/** Placeholder for pages that need an account: says why and offers the sign-in. */
 export function SignedOutState({ icon, title, description }: SignedOutStateProps) {
   const { t } = useTranslation("play");
-  const setLoginOpen = useUiStore((s) => s.setLoginOpen);
-  return (
-    <EmptyState
-      icon={icon}
-      title={title}
-      description={description}
-      action={
-        <Gated feature="accounts">
-          <Button
-            size="md"
-            icon={<Icon icon="solar:login-3-bold" className="h-5 w-5" />}
-            onClick={() => {
-              setLoginOpen(true);
-            }}
-          >
-            {t("button.signIn")}
-          </Button>
-        </Gated>
-      }
-    />
+  const openLogin = useUiStore((ui) => ui.setLoginOpen);
+  const signIn = (
+    <Gated feature="accounts">
+      <Button
+        size="md"
+        icon={<Icon icon="solar:login-3-bold" className="h-5 w-5" />}
+        onClick={() => {
+          openLogin(true);
+        }}
+      >
+        {t("button.signIn")}
+      </Button>
+    </Gated>
   );
+  return <EmptyState icon={icon} title={title} description={description} action={signIn} />;
 }

@@ -1,40 +1,47 @@
 /*
- * Search inside the settings dialog.
- * Adapted from the NoRisk Client launcher (src/components/ui/settings/SettingsSearchContext.tsx
- * and settings-shell-model.ts, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
+ * Search inside the settings dialog: the field's text, a calmed-down query for filtering, and a
+ * context so every section can ask whether it matches.
  */
 import { createContext, useContext, useEffect, useState } from "react";
 
-const SEARCH_DEBOUNCE_MS = 150;
+/** Typing pause before the filter follows the field. */
+const SETTLE_MS = 150;
 
 export const SettingsSearchContext = createContext("");
 
-/** Current (debounced, lower-case) query; empty when not searching. */
+/** Current query (settled, trimmed, lower-case); empty while not searching. */
 export function useSettingsSearch(): string {
   return useContext(SettingsSearchContext);
 }
 
+/** Case-insensitive "contains"; an empty query matches everything. */
 export function fuzzyMatch(haystack: string, query: string): boolean {
-  if (!query) return true;
-  return haystack.toLowerCase().includes(query.toLowerCase());
+  return query === "" || haystack.toLowerCase().includes(query.toLowerCase());
 }
 
 export interface SettingsSearch {
+  /** Text in the field. */
   value: string;
   setValue: (value: string) => void;
+  /** Query used for filtering. */
   query: string;
+}
+
+function useSettled(value: string, delayMs: number): string {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSettled(value);
+    }, delayMs);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [value, delayMs]);
+  return settled;
 }
 
 export function useSettingsSearchState(): SettingsSearch {
   const [value, setValue] = useState("");
-  const [debounced, setDebounced] = useState("");
-  useEffect(() => {
-    const id = setTimeout(() => {
-      setDebounced(value);
-    }, SEARCH_DEBOUNCE_MS);
-    return () => {
-      clearTimeout(id);
-    };
-  }, [value]);
-  return { value, setValue, query: debounced.trim().toLowerCase() };
+  const settled = useSettled(value, SETTLE_MS);
+  return { value, setValue, query: settled.trim().toLowerCase() };
 }

@@ -86,9 +86,20 @@ Stufe 4 – Seiten und Dialoge:
 `features/welcome/WelcomeScreen`, `pages/content/ContentCard`, `pages/content/ContentPage`,
 `pages/play/PlayPage`, `pages/profiles/ProfileDetailPage`, `pages/profiles/ProfileRow`,
 `pages/profiles/ProfilesPage`, `pages/settings/AppearanceTab`, `pages/settings/GeneralTab`,
-`pages/settings/SettingRow`, `pages/settings/SettingsModal`, `pages/settings/settings-search.ts` – offen.
-Mitzuprüfen (kein Herkunftshinweis, aber im Zuge der Übernahme entstanden): `pages/settings/tabs.ts`,
-`AboutTab`, `AdvancedTab`, `StorageTab`, `features/settings/settings-modal-store.ts`.
+`pages/settings/SettingRow`, `pages/settings/SettingsModal`, `pages/settings/settings-search.ts` – neu
+(18.12.2026), Stufe 4 ist fertig. Geprüft und unverändert gelassen, weil nur Nyrons eigener Inhalt auf den neuen
+Bausteinen: `pages/settings/tabs.ts`, `AboutTab`, `AdvancedTab`, `StorageTab`;
+`features/settings/settings-modal-store.ts` nur im Kommentar angepasst. Akzentwerte, die die Seiten bisher
+aus dem Theme-Zustand berechnet haben, kommen jetzt aus den Theme-Variablen; Hover-Effekte, die über
+React-Zustand liefen (Anmeldeknopf der Willkommensseite, „Eigenes Profil“, Import-Zeilen), sind CSS.
+Nebenbei behoben: Die Suche in den Einstellungen findet jetzt auch die Zeile „Eckenrundung“.
+
+Prüfung Stufe 4: alle 16 Ansichten, der Rundgang mit der Testseite (26 Schritte) und die 13 Hover-Punkte
+gleich; die drei neuen CSS-Hover-Effekte zusätzlich gegen die Werte des alten Codes nachgemessen.
 
 Stufe 5 – Stylesheets und Texte: `styles/reference.css`, der übernommene Teil von `styles/globals.css`,
-Oberflächentexte in `i18n/*/*.json`, soweit sie aus der Referenz stammen – offen.
+Oberflächentexte in `i18n/*/*.json`, soweit sie aus der Referenz stammen; Kommentare, die die Referenz
+nennen (`lib/motion.ts`, `components/ui/Panel.tsx`, `panel-context.ts`, `SearchInput.tsx`,
+`features/appearance/accent.ts`, `features/profiles/loaders.ts`, `ProfileSwitcher.tsx`,
+`create/VersionStep.tsx`, `pages/content/ContentAside.tsx`, `pages/profiles/ProfilesAside.tsx`,
+`pages/library/SkinsPage.tsx`, `CapesPage.tsx`) – offen.

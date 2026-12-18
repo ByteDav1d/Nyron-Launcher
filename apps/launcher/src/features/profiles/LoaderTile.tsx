@@ -1,21 +1,18 @@
 /*
- * Loader tile of the profile wizard.
- * Layout adapted from the NoRisk Client launcher (src/components/profiles/wizard-v2/
- * ProfileWizardV2Step2.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher);
- * the reference's loader artwork is replaced by Nyron's own pixel motifs.
+ * Loader choice in the profile wizard: a tile with the loader's name over Nyron's own repeating
+ * pixel motif in the loader colour. The chosen tile gets an accent frame.
  */
-import { Icon } from "@/components/ui/Icon";
 import { useId } from "react";
 
+import { Icon } from "@/components/ui/Icon";
 import type { LoaderKind } from "@/lib/ipc/bindings";
-import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { LOADER_COLOR, LOADER_NAME } from "./loaders";
 
 /**
- * Own pixel motif per loader (abstract shapes, no third-party logos or game textures).
- * Rows of 8 pixels, most significant bit = left column.
+ * Own 8 × 8 motif per loader (abstract shapes, no third-party logos or game textures). One number
+ * per row, the highest bit is the left column.
  */
 const MOTIF: Record<LoaderKind, readonly number[]> = {
   vanilla: [
@@ -35,9 +32,43 @@ const MOTIF: Record<LoaderKind, readonly number[]> = {
   ],
 };
 
-const COLUMNS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
-/** Rendered size of one motif repetition in px (4 px per pixel). */
-const TILE = 32;
+/** One motif repetition is 32 px wide, so every motif pixel is 4 × 4 px. */
+const REPEAT = 32;
+const SIDE = 8;
+
+/** Coordinates of the set pixels of a motif. */
+function setPixels(rows: readonly number[]): [number, number][] {
+  const pixels: [number, number][] = [];
+  rows.forEach((bits, y) => {
+    for (let x = 0; x < SIDE; x += 1) if ((bits >> (SIDE - 1 - x)) & 1) pixels.push([x, y]);
+  });
+  return pixels;
+}
+
+function Motif({ kind }: { kind: LoaderKind }) {
+  const pattern = `loader-motif-${useId().replace(/:/g, "")}`;
+  return (
+    <svg aria-hidden shapeRendering="crispEdges" className="absolute inset-0 size-full opacity-60">
+      <defs>
+        <pattern id={pattern} width={REPEAT} height={REPEAT} patternUnits="userSpaceOnUse">
+          <g transform={`scale(${String(REPEAT / SIDE)})`}>
+            {setPixels(MOTIF[kind]).map(([x, y]) => (
+              <rect
+                key={`${String(x)}-${String(y)}`}
+                x={x}
+                y={y}
+                width={1}
+                height={1}
+                fill={LOADER_COLOR[kind]}
+              />
+            ))}
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${pattern})`} />
+    </svg>
+  );
+}
 
 export interface LoaderTileProps {
   kind: LoaderKind;
@@ -50,59 +81,29 @@ export interface LoaderTileProps {
 }
 
 export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }: LoaderTileProps) {
-  const color = LOADER_COLOR[kind];
-  const accent = useTheme((theme) => theme.accent.base);
-  const patternId = `loader-motif-${useId().replace(/:/g, "")}`;
+  const off = disabled === true;
+  const chosen = selected && !off;
+  let frame = "cursor-pointer border-transparent hover:bg-black/30";
+  if (off) frame = "cursor-not-allowed border-transparent opacity-50";
+  else if (selected) frame = "cursor-pointer";
+  let shade = "bg-black/60";
+  if (off) shade = "bg-black/80";
+  else if (selected) shade = "bg-black/40";
+
   return (
     <button
       type="button"
       disabled={disabled}
       aria-pressed={selected}
       onClick={onSelect}
+      style={chosen ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
       className={cn(
         "group relative h-28 overflow-hidden rounded-lg border-2 p-4 text-left transition-all duration-200",
-        disabled === true
-          ? "cursor-not-allowed border-transparent opacity-50"
-          : selected
-            ? "cursor-pointer"
-            : "cursor-pointer border-transparent hover:bg-black/30",
+        frame,
       )}
-      style={selected && disabled !== true ? { borderColor: accent, color: accent } : undefined}
     >
-      <svg
-        shapeRendering="crispEdges"
-        className="absolute inset-0 size-full opacity-60"
-        aria-hidden
-      >
-        <defs>
-          <pattern id={patternId} width={TILE} height={TILE} patternUnits="userSpaceOnUse">
-            <g transform={`scale(${String(TILE / 8)})`}>
-              {MOTIF[kind].flatMap((row, y) =>
-                COLUMNS.map((x) =>
-                  ((row >> (7 - x)) & 1) === 1 ? (
-                    <rect
-                      key={`${String(x)}-${String(y)}`}
-                      x={x}
-                      y={y}
-                      width={1}
-                      height={1}
-                      fill={color}
-                    />
-                  ) : null,
-                ),
-              )}
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-      </svg>
-      <span
-        aria-hidden
-        className={cn(
-          "absolute inset-0 transition-all duration-200",
-          disabled === true ? "bg-black/80" : selected ? "bg-black/40" : "bg-black/60",
-        )}
-      />
+      <Motif kind={kind} />
+      <span aria-hidden className={cn("absolute inset-0 transition-all duration-200", shade)} />
       <span className="relative z-10 flex h-full flex-col items-center justify-center text-center">
         <span className="font-smallcaps text-xl text-white drop-shadow-lg">
           {LOADER_NAME[kind]}
@@ -111,11 +112,11 @@ export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }
           <span className="mt-1 font-smallcaps text-base text-white/70">{note}</span>
         )}
       </span>
-      {popular === true && disabled !== true && (
+      {popular === true && !off && (
         <Icon
           icon="solar:star-bold"
-          className="absolute top-2 right-2 z-20 h-4 w-4 text-yellow-400 drop-shadow-lg"
           aria-hidden
+          className="absolute top-2 right-2 z-20 h-4 w-4 text-yellow-400 drop-shadow-lg"
         />
       )}
     </button>

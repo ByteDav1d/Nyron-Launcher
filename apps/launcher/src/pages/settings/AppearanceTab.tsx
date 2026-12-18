@@ -1,7 +1,5 @@
 /*
- * Settings → Background: effect, quality and own background image.
- * Layout adapted from the NoRisk Client launcher (src/components/tabs/settings/AppearanceTab.tsx,
- * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
+ * Settings → Background: the animated effect behind the pages and an own background picture.
  */
 import { useTranslation } from "react-i18next";
 
@@ -14,28 +12,28 @@ import { SettingsSection } from "./SettingRow";
 export function AppearanceTab({ settings }: { settings: Settings }) {
   const { t } = useTranslation(["settings"]);
   const { patch } = usePatchSettings();
-  const appearance = settings.appearance;
-  const update = (change: Partial<Appearance>) => {
-    patch({ appearance: { ...appearance, ...change } });
+  const { appearance } = settings;
+  const change = (part: Partial<Appearance>) => {
+    patch({ appearance: { ...appearance, ...part } });
   };
 
   return (
     <div className="space-y-6">
       <SettingsSection
         id="background"
-        title={t("settings:sub.background")}
         icon="solar:stars-bold"
+        title={t("settings:sub.background")}
         keywords={["background", "hintergrund", "effect", "effekt", "grid", "particles"]}
       >
-        <BackgroundEffectRows appearance={appearance} onChange={update} />
+        <BackgroundEffectRows appearance={appearance} onChange={change} />
       </SettingsSection>
       <SettingsSection
         id="customBackground"
-        title={t("settings:sub.customBackground")}
         icon="solar:gallery-bold"
+        title={t("settings:sub.customBackground")}
         keywords={["image", "bild", "wallpaper", "background", "hintergrund"]}
       >
-        <CustomBackgroundRows appearance={appearance} onChange={update} />
+        <CustomBackgroundRows appearance={appearance} onChange={change} />
       </SettingsSection>
     </div>
   );

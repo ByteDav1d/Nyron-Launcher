@@ -1,8 +1,7 @@
 /*
- * One search result row.
- * Adapted from the NoRisk Client launcher (src/components/modrinth/v2/ModrinthProjectCardV2.tsx
- * and ui/TagBadge.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
- * "Install" writes the file matching the target profile (and its dependencies) into it.
+ * One search result on the mods page: picture, title and author, short description, up to three
+ * categories, the download count, and buttons to install it into the target profile or open its
+ * page. Installing writes the file that fits the profile, plus required dependencies.
  */
 import { useTranslation } from "react-i18next";
 
@@ -12,41 +11,59 @@ import { toast } from "@/components/ui/toast-store";
 import { useContentFilters } from "@/features/content/content-store";
 import { useContentInstalled, useInstallContent } from "@/features/content/queries";
 import { useProfiles } from "@/features/profiles/queries";
-import { useTheme } from "@/features/theme/theme";
 import { errorMessage } from "@/lib/errors";
-import type { ContentHit } from "@/lib/ipc/bindings";
-import { commands, toAppError } from "@/lib/ipc/commands";
 import { formatNumber } from "@/lib/format";
+import type { ContentHit, ContentType, ProfileEntry } from "@/lib/ipc/bindings";
+import { commands, toAppError } from "@/lib/ipc/commands";
 
 /** Modrinth category slug → readable label ("game-mechanics" → "Game mechanics"). */
 export function categoryLabel(slug: string): string {
-  const text = slug.replace(/[-_]/g, " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  const words = slug.replace(/[-_]/g, " ");
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
 }
 
-const MAX_CHIPS = 3;
+const CHIP_LIMIT = 3;
 
-function TagBadge({ children }: { children: string }) {
-  const accent = useTheme((theme) => theme.accent.base);
+function Chip({ text }: { text: string }) {
   return (
     <span
+      style={{ backgroundColor: "var(--accent-a20)", borderColor: "var(--accent-a40)" }}
       className="inline-flex min-h-[12px] items-center rounded-sm border px-1.5 py-0.5 font-minecraft text-[0.75em] text-white"
-      style={{ backgroundColor: `${accent}20`, borderColor: `${accent}40` }}
     >
-      {children}
+      {text}
     </span>
   );
 }
 
-/** Install into the target profile, or why that is not possible. */
+function OpenPageButton({ url, label }: { url: string; label: string }) {
+  return (
+    <ActionButton
+      icon="solar:square-arrow-right-up-bold"
+      variant="icon-only"
+      size="sm"
+      tooltip={label}
+      onClick={() => void commands.openUrl(url)}
+    />
+  );
+}
+
+/** Why the hit cannot go into the target profile right now (undefined: it can). */
+function useBlockReason(type: ContentType, target: ProfileEntry | null): string | undefined {
+  const { t } = useTranslation(["content", "errors"]);
+  if (type === "modpack") return t("content:results.modpackLater");
+  if (target === null) return t("content:results.chooseProfile");
+  if (type === "mod" && target.loader.kind === "vanilla") return t("errors:NeedsModLoader");
+  return undefined;
+}
+
 function InstallButton({ hit }: { hit: ContentHit }) {
   const { t } = useTranslation(["content", "errors"]);
-  const contentType = useContentFilters((s) => s.contentType);
-  const targetId = useContentFilters((s) => s.targetProfileId);
-  const profiles = useProfiles();
-  const target = profiles.data?.find((profile) => profile.id === targetId) ?? null;
-  const installed = useContentInstalled(target?.id ?? null);
+  const type = useContentFilters((filters) => filters.contentType);
+  const targetId = useContentFilters((filters) => filters.targetProfileId);
+  const target = useProfiles().data?.find((profile) => profile.id === targetId) ?? null;
+  const present = useContentInstalled(target?.id ?? null).data ?? [];
   const install = useInstallContent();
+  const reason = useBlockReason(type, target);
 
   if (!hit.downloadable) {
     return (
@@ -59,70 +76,57 @@ function InstallButton({ hit }: { hit: ContentHit }) {
       />
     );
   }
-  const isInstalled =
-    installed.data?.some(
-      (entry) => entry.provider === hit.provider && entry.project_id === hit.id,
-    ) ?? false;
-  const reason =
-    contentType === "modpack"
-      ? t("content:results.modpackLater")
-      : target === null
-        ? t("content:results.chooseProfile")
-        : contentType === "mod" && target.loader.kind === "vanilla"
-          ? t("errors:NeedsModLoader")
-          : undefined;
+
+  const done = present.some(
+    (entry) => entry.provider === hit.provider && entry.project_id === hit.id,
+  );
+  let caption = t("content:results.install");
+  if (done) caption = t("content:results.installed");
+  else if (install.isPending) caption = t("content:results.installing");
+
+  const run = (profile: ProfileEntry) => {
+    const request = {
+      profile_id: profile.id,
+      provider: hit.provider,
+      project_id: hit.id,
+      content_type: type,
+      title: hit.title,
+      world: null,
+    };
+    install.mutate(request, {
+      onSuccess: ({ dependencies }) => {
+        toast.success(
+          t("content:install.done", { name: hit.title, profile: profile.name }),
+          dependencies > 0 ? t("content:install.dependencies", { count: dependencies }) : undefined,
+        );
+      },
+      onError: (error) => {
+        const problem = toAppError(error);
+        if (problem.code === "Cancelled") return;
+        const page = problem.details;
+        const openPage =
+          problem.code === "DistributionBlocked" && page !== null
+            ? { label: t("content:results.onWebsite"), onClick: () => void commands.openUrl(page) }
+            : undefined;
+        toast.error(
+          t("content:install.failed", { name: hit.title }),
+          errorMessage(error),
+          openPage,
+        );
+      },
+    });
+  };
 
   return (
     <ActionButton
-      label={
-        isInstalled
-          ? t("content:results.installed")
-          : install.isPending
-            ? t("content:results.installing")
-            : t("content:results.install")
-      }
-      icon={isInstalled ? "solar:check-circle-bold" : "solar:download-minimalistic-bold"}
+      label={caption}
+      icon={done ? "solar:check-circle-bold" : "solar:download-minimalistic-bold"}
       variant="primary"
       size="sm"
-      disabled={reason !== undefined || isInstalled || install.isPending}
+      disabled={reason !== undefined || done || install.isPending}
       tooltip={reason}
       onClick={() => {
-        if (target === null) return;
-        install.mutate(
-          {
-            profile_id: target.id,
-            provider: hit.provider,
-            project_id: hit.id,
-            content_type: contentType,
-            title: hit.title,
-            world: null,
-          },
-          {
-            onSuccess: (result) => {
-              toast.success(
-                t("content:install.done", { name: hit.title, profile: target.name }),
-                result.dependencies > 0
-                  ? t("content:install.dependencies", { count: result.dependencies })
-                  : undefined,
-              );
-            },
-            onError: (error) => {
-              const appError = toAppError(error);
-              if (appError.code === "Cancelled") return;
-              const page = appError.details;
-              toast.error(
-                t("content:install.failed", { name: hit.title }),
-                errorMessage(error),
-                appError.code === "DistributionBlocked" && page !== null
-                  ? {
-                      label: t("content:results.onWebsite"),
-                      onClick: () => void commands.openUrl(page),
-                    }
-                  : undefined,
-              );
-            },
-          },
-        );
+        if (target !== null) run(target);
       }}
     />
   );
@@ -130,20 +134,17 @@ function InstallButton({ hit }: { hit: ContentHit }) {
 
 export function ContentCard({ hit }: { hit: ContentHit }) {
   const { t, i18n } = useTranslation("content");
-  const accent = useTheme((theme) => theme.accent.base);
+  const downloads = formatNumber(hit.downloads, i18n.language);
   return (
     <li className="relative flex items-center gap-4 rounded-lg border border-white/10 bg-black/20 p-3 transition-all duration-200 hover:border-white/20">
       <div className="absolute top-3 right-3 flex items-center gap-0.5 font-minecraft text-xs text-white/50">
-        <Icon icon="solar:download-minimalistic-bold" className="h-3 w-3" aria-hidden="true" />
-        <span aria-hidden="true">{formatNumber(hit.downloads, i18n.language)}</span>
-        <span className="sr-only">
-          {t("results.downloads", { value: formatNumber(hit.downloads, i18n.language) })}
-        </span>
+        <Icon icon="solar:download-minimalistic-bold" aria-hidden="true" className="h-3 w-3" />
+        <span aria-hidden="true">{downloads}</span>
+        <span className="sr-only">{t("results.downloads", { value: downloads })}</span>
       </div>
-
       <div
+        style={{ borderColor: "var(--accent-a30)", backgroundColor: "var(--accent-a10)" }}
         className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border"
-        style={{ borderColor: `${accent}30`, backgroundColor: `${accent}10` }}
       >
         {hit.icon_url === null ? (
           <div className="flex h-full w-full items-center justify-center bg-gray-700/50">
@@ -159,7 +160,6 @@ export function ContentCard({ hit }: { hit: ContentHit }) {
           />
         )}
       </div>
-
       <div className="min-w-0 flex-1">
         <div className="mb-1 flex flex-row items-baseline gap-1.5 pr-28">
           <h3 className="overflow-hidden font-minecraft text-lg text-ellipsis whitespace-nowrap text-white normal-case">
@@ -173,20 +173,16 @@ export function ContentCard({ hit }: { hit: ContentHit }) {
           {hit.description}
         </p>
         <div className="flex items-center gap-1 font-minecraft text-sm">
-          {hit.categories.slice(0, MAX_CHIPS).map((category) => (
-            <TagBadge key={category}>{category.replace(/-/g, " ")}</TagBadge>
+          {hit.categories.slice(0, CHIP_LIMIT).map((category) => (
+            <Chip key={category} text={category.replace(/-/g, " ")} />
           ))}
         </div>
       </div>
-
       <div className="flex items-center gap-1 self-end">
         <InstallButton hit={hit} />
-        <ActionButton
-          icon="solar:square-arrow-right-up-bold"
-          variant="icon-only"
-          size="sm"
-          tooltip={t(hit.provider === "curseforge" ? "results.openCurseforge" : "results.open")}
-          onClick={() => void commands.openUrl(hit.page_url)}
+        <OpenPageButton
+          url={hit.page_url}
+          label={t(hit.provider === "curseforge" ? "results.openCurseforge" : "results.open")}
         />
       </div>
     </li>

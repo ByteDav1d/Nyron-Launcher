@@ -10,7 +10,7 @@ interface SettingsModalState {
   closeSettings: () => void;
 }
 
-/** Settings are a dialog over the current page (reference layout), not a route. */
+/** Settings are a dialog over the current page, not a route of their own. */
 export const useSettingsModal = create<SettingsModalState>()((set) => ({
   open: false,
   tab: "general",

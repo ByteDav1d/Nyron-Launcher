@@ -1,10 +1,7 @@
 /*
- * Play tab: player model with its name tag and the launch control over its legs.
- * Adapted from the NoRisk Client launcher (src/components/tabs/PlayTab.tsx,
- * launcher/PlayerActionsDisplay.tsx and launcher/PlayerRig.tsx, GPL-3.0,
- * https://github.com/NoRiskClient/noriskclient-launcher). Signed out, the model is the neutral
- * silhouette (no Mojang skin) and the name tag asks to sign in; signed in, it wears the
- * account's own skin and cape under its real name.
+ * Play page: the player model stands in the middle with the launch control at its feet; the rail
+ * shows the play page's side panel. Signed out, the model is a neutral silhouette (no Mojang skin)
+ * and the name tag asks to sign in; signed in, it wears the account's own skin and cape.
  */
 import { useTranslation } from "react-i18next";
 
@@ -15,60 +12,57 @@ import { PlayButton } from "@/features/launch/PlayButton";
 import { useElementSize } from "@/lib/useElementSize";
 import { PlayAside } from "@/pages/play/PlayAside";
 
-/** Footprint of the model in the layout; the launch control sits at its feet. */
-const RIG_WIDTH = 225;
-const RIG_HEIGHT = 450;
-/** Canvas height the camera framing (`MODEL_ZOOM`) was tuned for: the model's size on screen. */
-const FRAME_HEIGHT = 540;
-const MODEL_ZOOM = 0.74;
-const RIG_SHADOW = "drop-shadow(5px 10px 5px rgba(0,0,0,0.75))";
+/** Space the model takes in the layout (px); the launch control sits at the bottom of it. */
+const FOOTPRINT = { width: 225, height: 450 } as const;
+/** Camera framing: zoom tuned for a canvas of this height, which fixes the model's screen size. */
+const CAMERA = { zoom: 0.74, referenceHeight: 540 } as const;
+const MODEL_SHADOW = "drop-shadow(5px 10px 5px rgba(0,0,0,0.75))";
 
 /**
- * The 3D model on a canvas that fills the whole page, so scenes with props (chair, lounger,
- * parasol) and the push-ups are never cut off at a canvas edge. The canvas is centred like the
- * model's footprint, so the model stands exactly where the layout puts it.
+ * Canvas over the whole page, so props of the idle scenes are never cut off at an edge. The model
+ * is centred like its footprint and therefore stands where the layout expects it.
  */
-function PlayerStage() {
+function Model() {
   const { t } = useTranslation("play");
   const account = useActiveAccount();
   const skin = activeSkin(account);
-  const cape = account?.capes.find((c) => c.active) ?? null;
-  const { data: skinUrl } = useTextureUrl(skin?.url ?? null);
-  const { data: capeUrl } = useTextureUrl(cape?.url ?? null);
-  const [ref, size] = useElementSize<HTMLDivElement>();
+  const cape = account?.capes.find((entry) => entry.active) ?? null;
+  const skinTexture = useTextureUrl(skin?.url ?? null).data ?? null;
+  const capeTexture = useTextureUrl(cape?.url ?? null).data ?? null;
+  const [box, size] = useElementSize<HTMLDivElement>();
+  const signedIn = account !== null;
+  const drawable = size !== null && size.width > 0 && size.height > 0;
+
   return (
-    <div ref={ref} className="absolute inset-0 z-[15]">
-      {size !== null && size.width > 0 && size.height > 0 && (
+    <div ref={box} className="absolute inset-0 z-[15]">
+      {drawable && (
         <SkinViewer3D
-          skinUrl={account === null ? null : (skinUrl ?? null)}
+          skinUrl={signedIn ? skinTexture : null}
           slim={skin === null ? null : skin.variant === "slim"}
-          capeUrl={account === null ? null : (capeUrl ?? null)}
+          capeUrl={signedIn ? capeTexture : null}
           width={size.width}
           height={size.height}
-          zoom={MODEL_ZOOM}
-          referenceHeight={FRAME_HEIGHT}
+          zoom={CAMERA.zoom}
+          referenceHeight={CAMERA.referenceHeight}
           nameTag={account?.name ?? t("nameTagSignedOut")}
-          nameTagLogo={account !== null}
+          nameTagLogo={signedIn}
           label={t("modelLabel")}
-          style={{ maxWidth: "none", filter: RIG_SHADOW }}
+          style={{ maxWidth: "none", filter: MODEL_SHADOW }}
         />
       )}
     </div>
   );
 }
 
-function PlayPageContent() {
+/** Layer above the canvas that lets the pointer through, except on the launch control. */
+function LaunchLayer() {
   return (
-    <div className="relative h-full">
-      <PlayerStage />
-      {/* Above the canvas but transparent to the mouse, so the model can be turned anywhere. */}
-      <div className="pointer-events-none absolute inset-0 z-[16] flex flex-col items-center justify-center p-8">
-        <div className="relative flex w-full max-w-[500px] flex-col items-center">
-          <div className="shrink-0" style={{ width: RIG_WIDTH, height: RIG_HEIGHT }} />
-          <div className="pointer-events-auto absolute inset-x-0 bottom-2 flex justify-center px-4">
-            <div className="max-w-xs sm:max-w-sm">
-              <PlayButton />
-            </div>
+    <div className="pointer-events-none absolute inset-0 z-[16] flex flex-col items-center justify-center p-8">
+      <div className="relative flex w-full max-w-[500px] flex-col items-center">
+        <div className="shrink-0" style={FOOTPRINT} />
+        <div className="pointer-events-auto absolute inset-x-0 bottom-2 flex justify-center px-4">
+          <div className="max-w-xs sm:max-w-sm">
+            <PlayButton />
           </div>
         </div>
       </div>
@@ -76,11 +70,13 @@ function PlayPageContent() {
   );
 }
 
-/** Route component: page plus its contextual rail content. */
 export function PlayPage() {
   return (
     <>
-      <PlayPageContent />
+      <div className="relative h-full">
+        <Model />
+        <LaunchLayer />
+      </div>
       <RailPanel>
         <PlayAside />
       </RailPanel>
