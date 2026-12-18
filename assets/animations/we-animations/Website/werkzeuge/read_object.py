@@ -1,0 +1,88 @@
+"""Validate serialized GLB chunks and the matching free-format project."""
+import io,struct,json,base64,importlib.util
+import numpy as np
+from PIL import Image
+from objects import DIR,TITLES,LENGTH,PIVOTS,motion
+def check(title):
+    data=(DIR/(title+'.glb')).read_bytes()
+    assert len(data)<=250000
+    magic,version,length,j,tag=struct.unpack_from('<4sIII4s',data)
+    assert (magic,version,length,tag)==(b'glTF',2,len(data),b'JSON') and j%4==0
+    doc=json.loads(data[20:20+j])
+    size,tag=struct.unpack_from('<I4s',data,20+j)
+    binary=data[28+j:]
+    assert tag==b'BIN\0' and size==len(binary)==doc['buffers'][0]['byteLength'] and size%4==0
+    assert doc['asset']['version']=='2.0' and doc['samplers']==[dict(magFilter=9728,minFilter=9728)]
+    assert len(doc['images'])==len(doc['textures'])==len(doc['materials'])==1
+    mat=doc['materials'][0]['pbrMetallicRoughness']
+    assert mat['metallicFactor']==0 and mat['roughnessFactor']==1
+    def view(i):
+        v=doc['bufferViews'][i]
+        a=v['byteOffset'];b=a+v['byteLength']
+        assert 0<=a<b<=size and a%4==0
+        return binary[a:b]
+    def array(i):
+        a=doc['accessors'][i]
+        arr=np.frombuffer(view(a['bufferView']),{5126:'<f4',5123:'<u2'}[a['componentType']]).reshape(a['count'],-1)
+        assert np.isfinite(arr).all()
+        if 'min' in a:assert np.allclose(arr.min(0),a['min']) and np.allclose(arr.max(0),a['max'])
+        return arr
+    png=view(doc['images'][0]['bufferView'])
+    im=Image.open(io.BytesIO(png))
+    assert im.size==(128,128) and im.format=='PNG'
+    im.verify()
+    bb=json.loads((DIR/(title+'.bbmodel')).read_bytes())
+    assert bb['meta']['model_format']=='free' and bb['meta']['format_version']=='5.0'
+    assert len(bb['textures'])==1 and base64.b64decode(bb['textures'][0]['source'].split(',')[1])==png
+    assert [n['name'] for n in doc['nodes']]==list(PIVOTS)
+    ids=[g['uuid'] for g in bb['groups']+bb['elements']+bb['textures']+bb['animations']]
+    elements={e['uuid']:e for e in bb['elements']}
+    root=bb['outliner'][0]
+    groups=[root]+[x for x in root['children'] if isinstance(x,dict)]
+    count=0
+    for node,g,group in zip(doc['nodes'],bb['groups'],groups,strict=True):
+        assert group['uuid']==g['uuid'] and node['name']==g['name']
+        assert np.allclose(np.array(node['translation'])*16,g['origin'])
+        p=doc['meshes'][node['mesh']]['primitives'][0]
+        xyz,n,uv=[array(p['attributes'][key]) for key in ('POSITION','NORMAL','TEXCOORD_0')]
+        idx=array(p['indices']).reshape(-1,3)
+        assert idx.max()<len(xyz) and uv.min()>=0 and uv.max()<=1
+        a,b,c=xyz[idx].transpose(1,0,2)
+        assert (np.sum(np.cross(b-a,c-a)*n[idx[:,0]],axis=1)>0).all()
+        for key,verts in zip([x for x in group['children'] if isinstance(x,str)],xyz.reshape(-1,24,3),strict=True):
+            pts=verts*16+g['origin']
+            assert np.allclose(pts.min(0),elements[key]['from'],atol=1e-5)
+            assert np.allclose(pts.max(0),elements[key]['to'],atol=1e-5)
+            count+=1
+    assert len(elements)==count
+    for anim,ba,name in zip(doc['animations'],bb['animations'],LENGTH,strict=True):
+        assert anim['name']==ba['name']==name and ba['loop']=='loop' and ba['snapping']==24
+        assert len(anim['channels'])==len(ba['animators'])==len(motion(name,0))
+        for ch in anim['channels']:
+            target=ch['target']
+            g=bb['groups'][target['node']]
+            sampler=anim['samplers'][ch['sampler']]
+            xs=array(sampler['input']).ravel()
+            values=array(sampler['output'])
+            assert np.allclose(xs,np.arange(LENGTH[name]+1)/24,atol=2e-6,rtol=0) and sampler['interpolation']=='LINEAR'
+            keys=ba['animators'][g['uuid']]['keyframes']
+            for f,(v,key) in enumerate(zip(values,keys,strict=True)):
+                ids.append(key['uuid'])
+                path,vec=motion(name,f)[g['name']]
+                assert path==target['path'] and abs(key['time']-f/24)<1e-7
+                actual=[float(key['data_points'][0][k]) for k in 'xyz']
+                if path=='rotation':
+                    theta=np.radians(sum(vec))/2
+                    assert np.allclose(actual,np.array(vec)*[-1,-1,1])
+                    assert np.allclose(v,[0,np.sin(theta) if name=='turn' else 0,np.sin(theta) if name=='float' else 0,np.cos(theta)],atol=1e-6)
+                else:
+                    assert np.allclose(actual,vec) and np.allclose(v*16,np.array(g['origin'])+vec,atol=1e-5)
+            assert np.allclose(values[0],values[-1]*(-1 if name=='turn' else 1),atol=1e-6)
+    assert len(ids)==len(set(ids))
+    if importlib.util.find_spec('trimesh'):
+        import trimesh
+        assert trimesh.load(str(DIR/(title+'.glb')),force='scene').geometry
+    if importlib.util.find_spec('pygltflib'):
+        from pygltflib import GLTF2
+        assert len(GLTF2().load(str(DIR/(title+'.glb'))).animations)==2
+    return count,len(data),len(ids)

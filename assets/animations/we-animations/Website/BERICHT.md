@@ -1,8 +1,30 @@
-# Nyron · Website-Animationen · Paket 3
+# Nyron · Website-Animationen · Paket 4
 
 ## Gebaut
 
-Neu sind die Werkbank für die Wartungsseite, das Paket für den Versionsverlauf und der Papierflieger für die Kontaktseite. Die vier bisherigen Website-Szenen sind enthalten. Die Projekte zeigen die neutrale Silhouette der Vorlagen. Der Player kann den Skin zur Laufzeit setzen.
+### Schwebende Insel und Wintervariante
+
+Die Bühne der Startseite hat eine freie Mitte bei Y = 0. Die 48 × 32 Pixel große Plattform verjüngt sich bis Y = −40. Über den Felsen stehen ein Baum, Blüten und eine Laterne. Drei Kristalle schweben zwischen den Wurzeln. Beide Fassungen enthalten ausschließlich die Insel.
+
+- [Objekte/Schwebende Insel.glb](Objekte/Schwebende%20Insel.glb)
+- [Objekte/Schwebende Insel.bbmodel](Objekte/Schwebende%20Insel.bbmodel)
+- [Standbilder/Schwebende Insel.png](Standbilder/Schwebende%20Insel.png)
+- [Vorschau/Schwebende Insel - float.mp4](Vorschau/Schwebende%20Insel%20-%20float.mp4)
+- [Vorschau/Schwebende Insel - float - Kontaktbogen.png](Vorschau/Schwebende%20Insel%20-%20float%20-%20Kontaktbogen.png)
+- [Vorschau/Schwebende Insel - turn.mp4](Vorschau/Schwebende%20Insel%20-%20turn.mp4)
+- [Vorschau/Schwebende Insel - turn - Kontaktbogen.png](Vorschau/Schwebende%20Insel%20-%20turn%20-%20Kontaktbogen.png)
+
+- [Objekte/Schwebende Insel - Winter.glb](Objekte/Schwebende%20Insel%20-%20Winter.glb)
+- [Objekte/Schwebende Insel - Winter.bbmodel](Objekte/Schwebende%20Insel%20-%20Winter.bbmodel)
+- [Standbilder/Schwebende Insel - Winter.png](Standbilder/Schwebende%20Insel%20-%20Winter.png)
+- [Vorschau/Schwebende Insel - Winter - float.mp4](Vorschau/Schwebende%20Insel%20-%20Winter%20-%20float.mp4)
+- [Vorschau/Schwebende Insel - Winter - float - Kontaktbogen.png](Vorschau/Schwebende%20Insel%20-%20Winter%20-%20float%20-%20Kontaktbogen.png)
+- [Vorschau/Schwebende Insel - Winter - turn.mp4](Vorschau/Schwebende%20Insel%20-%20Winter%20-%20turn.mp4)
+- [Vorschau/Schwebende Insel - Winter - turn - Kontaktbogen.png](Vorschau/Schwebende%20Insel%20-%20Winter%20-%20turn%20-%20Kontaktbogen.png)
+
+### Bisherige Figurenclips
+
+In Paket 3 erschienen die Werkbank für die Wartungsseite, das Paket für den Versionsverlauf und der Papierflieger für die Kontaktseite. Die vier bisherigen Website-Szenen sind enthalten. Die Projekte zeigen die neutrale Silhouette der Vorlagen. Der Player kann den Skin zur Laufzeit setzen.
 
 ### Werkbank-Hämmern
 
@@ -100,9 +122,24 @@ Beim Klick ins Suchfeld auf der Hilfeseite hebt die Figur eine Lupe mit Holzgrif
 - [Vorschau/Suchen mit Lupe - Kontaktbogen.png](Vorschau/Suchen%20mit%20Lupe%20-%20Kontaktbogen.png)
 - [Standbilder/Suchen mit Lupe.png](Standbilder/Suchen%20mit%20Lupe.png)
 
-Der [Website-Katalog](Website-Animationen.json) enthält 14 Einträge. Sieben verweisen auf den Bestand, sieben auf die Website-Clips. Objekte und Partikel folgen in späteren Paketen. Die Skripte und ihre [Anleitung](werkzeuge/Anleitung.md) liegen in `werkzeuge/`.
+Der [Website-Katalog](Website-Animationen.json) enthält 14 Einträge. Sieben verweisen auf den Bestand, sieben auf die Website-Clips. Die Objektliste enthält beide Inselmodelle. Weitere Objekte und Partikel folgen. Die Skripte und ihre [Anleitung](werkzeuge/Anleitung.md) liegen in `werkzeuge/`.
 
 ## Geprüft
+
+### Inselmodelle
+
+| Datei | Quader | GLB in Byte | Eindeutige UUIDs im Projekt |
+|---|---:|---:|---:|
+| Schwebende Insel.glb | 230 | 233224 | 1924 |
+| Schwebende Insel - Winter.glb | 235 | 237436 | 1929 |
+
+Die ersten 84 Quader der Plattform und die Kristalle haben in beiden Varianten identische Maße und Positionen. Beide GLB-Dateien liegen unter 250.000 Byte. Der Lesetest prüft GLB 2.0, beide Chunks, Puffergrenzen, Dreiecke und Normalen, alle Quadergrenzen und die gemeinsame 128 × 128-PNG je Variante. Der Sampler nutzt 9728 für beide Filter. Metallanteil 0, Rauheit 1. Die freien Blockbench-Projekte verwenden Format 5.0. Der Maßstab beträgt 16 Modellpixel pro glTF-Einheit.
+
+Beim ursprünglichen Paket-4-Test lud Blender 5.3.1 beide GLB-Dateien mit je fünf Meshes, einer 128 × 128-Textur und beiden Animationen. Three.js spielte beide Spurenfolgen mit simuliertem Bilddecoder ab.
+
+Die Schleife `float` enthält fünf Spuren mit je 145 Schlüsseln über 6 s. Die Insel bewegt sich um ±1 Pixel, die drei Kristalle zusätzlich phasenversetzt um ±0,5 Pixel und die Baumkrone um ±3°. `turn` dreht die Insel in 40 s um 360° auf der Y-Achse mit 961 Schlüsseln. Die Abtastung beträgt 24 Hz, die Interpolation ist linear. Der Lesetest vergleicht jeden Schlüssel mit der berechneten Bewegung. Anfang und Ende stimmen räumlich bis 0,000001 überein. Dabei beschreiben entgegengesetzte Quaternionen dieselbe Drehung.
+
+Alle vier stummen H.264-Videos wurden dekodiert. Sie enthalten je 144 bzw. 960 Bilder bei 480 × 480 Pixeln und 24 Bildern/s. Je Animation gibt es einen Kontaktbogen mit acht Phasen. Jede Variante hat ein transparentes Standbild mit 600 × 600 Pixeln.
 
 ### Vorlagen und Umrechnung
 
@@ -171,13 +208,15 @@ Die Schlagfläche erreicht bei Bild 14 und 36 den Punkt X = 0, Y = 16,36 und Z =
 
 Sieben Paare stummer Vorschauen mit breiten Armen zeigen die Front und eine Drehung um 20°. Die H.264-Videos wurden vollständig dekodiert. Bei 480 × 480 Pixeln und 24 Bildern/s sind das pro Ansicht 48 Bilder für den Jubel, 72 für das Zeigen, 216 für die Karte, 192 für die Lupe, 96 für die Werkbank, 240 für das Paket und 144 für den Papierflieger. Alle sieben Kontaktbögen enthalten je acht gleichmäßig ausgewählte Bilder. Die sieben Standbilder sind 600 × 600 Pixel groß und haben transparente Hintergründe. Die Skripte prüfen die relativen Pfade aller Katalogeinträge im Projekt.
 
-Die erste GLB-Datei ist für Paket 4 vorgesehen. Die GLB-Prüfungen entfallen hier.
+Die Anleitung für die Insel steht in [Insel.md](werkzeuge/Insel.md).
 
 ## Nicht geprüft
 
-Die neuen Projekte wurden nicht in Blockbench geöffnet. Die Vorschauen stammen aus dem eigenen Python-Renderer. Die Wiedergabe in der Website, echte Klicks, der Kontowechsel sowie persönliche Skins und Kleidung wurden nicht im Browser geprüft.
+Die Projekte wurden nicht in Blockbench geöffnet. Die Winterumschaltung und die Position der separat eingebundenen Figur wurden nicht auf einer Website getestet. Die Vorschauen stammen aus dem eigenen Python-Renderer. Die Wiedergabe in der Website, echte Klicks, der Kontowechsel sowie persönliche Skins und Kleidung wurden nicht im Browser geprüft.
 
 ## Annahmen
+
+- Die Wintervariante gilt vom 1. Dezember bis einschließlich 6. Januar. Ihre Schneedecke endet auf Y = 0. Beide Varianten haben denselben Standpunkt. Für die spätere Integration sollte die Figur der Bewegung der Inselwurzel folgen. Die Laterne verwendet helle Texturfarben ohne dynamische Lichtquelle.
 
 - Das Zahnrad bleibt auf der Werkbank gelagert. Die linke Hand dreht es an. Die Klappen drehen sich um ihre eigenen Scharniere. Handgebunden sind bei den neuen Clips der Hammer, die beiden Blatthälften und der Flieger bis zum Loslassen. Die Wischbewegung und das Abschirmen der Augen führen die Hand bewusst dicht an die Stirn.
 - Das Blatt geht durch gegenläufige Skalierung in einen separaten Flieger über. Die kleinen Funken und Lichtpunkte sind animierte Quader. Sie funktionieren auch ohne das spätere Partikelsystem.
@@ -190,4 +229,4 @@ Die neuen Projekte wurden nicht in Blockbench geöffnet. Die Vorschauen stammen 
 
 ## Offene Fragen
 
-Keine für Paket 3. Paket 4 beginnt erst nach „weiter“.
+Keine für Paket 4. Paket 5 beginnt erst nach „weiter“.

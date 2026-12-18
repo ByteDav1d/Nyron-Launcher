@@ -286,6 +286,53 @@
       "existing": false
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "id": "island",
+      "title": "Schwebende Insel",
+      "page": "home",
+      "file": "Objekte/Schwebende Insel.glb",
+      "model": "Objekte/Schwebende Insel.bbmodel",
+      "animations": [
+        "float",
+        "turn"
+      ],
+      "poster": "Standbilder/Schwebende Insel.png",
+      "previews": {
+        "float": "Vorschau/Schwebende Insel - float.mp4",
+        "turn": "Vorschau/Schwebende Insel - turn.mp4"
+      },
+      "contactSheets": {
+        "float": "Vorschau/Schwebende Insel - float - Kontaktbogen.png",
+        "turn": "Vorschau/Schwebende Insel - turn - Kontaktbogen.png"
+      },
+      "winterVariant": "islandWinter"
+    },
+    {
+      "id": "islandWinter",
+      "title": "Schwebende Insel - Winter",
+      "page": "home",
+      "file": "Objekte/Schwebende Insel - Winter.glb",
+      "model": "Objekte/Schwebende Insel - Winter.bbmodel",
+      "animations": [
+        "float",
+        "turn"
+      ],
+      "poster": "Standbilder/Schwebende Insel - Winter.png",
+      "previews": {
+        "float": "Vorschau/Schwebende Insel - Winter - float.mp4",
+        "turn": "Vorschau/Schwebende Insel - Winter - turn.mp4"
+      },
+      "contactSheets": {
+        "float": "Vorschau/Schwebende Insel - Winter - float - Kontaktbogen.png",
+        "turn": "Vorschau/Schwebende Insel - Winter - turn - Kontaktbogen.png"
+      },
+      "variantOf": "island",
+      "season": {
+        "start": "12-01",
+        "end": "01-06"
+      }
+    }
+  ],
   "particles": null
 }

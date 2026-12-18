@@ -540,3 +540,9 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Werkbank-Hämmern (4 s, Schleife), Paket auspacken (10 s) und Papierflieger (6 s) ergänzen die vier bisherigen Website-Clips. Die [Dateien und Prüfergebnisse](../assets/animations/we-animations/Website/BERICHT.md) liegen neben dem Katalog. Sieben bestehende Launcher-Clips sind relativ verknüpft.
 - Für beide Armbreiten stimmen die Exportwerte und Übergänge exakt. Bei 240 Hz ergaben 201.740 Paarprüfungen der sieben Website-Clips keine Durchdringung der geprüften Körperteile. Die drei neuen Szenen wurden zusätzlich im Player unter Node mit ersetztem Texturlader geprüft.
 - Offen bleiben die Sichtprüfung in Blockbench und die spätere Website-Einbindung. Die schwebende Insel mit Wintervariante folgt nach Freigabe.
+
+### 18.12.2026 – Website-Animationen, Paket 4
+
+- [Schwebende Insel](../assets/animations/we-animations/Website/BERICHT.md) mit Wintervariante, jeweils als Blockbench-Projekt und GLB mit 6 s Schweben und 40 s Drehung. Die Spielerfigur bleibt separat.
+- GLB-Lesetest, Blender-Import, Three.js-Wiedergabe mit simuliertem Bilddecoder, Vorschauen, `pnpm check` und `cargo deny check` bestanden. Beide Dateien bleiben unter 250 KB.
+- Offen bleiben die Sichtprüfung in Blockbench und die saisonale Umschaltung auf der Website. Paket 5 mit Funktionssymbolen folgt nach Freigabe.
