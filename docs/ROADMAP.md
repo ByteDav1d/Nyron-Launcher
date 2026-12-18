@@ -117,8 +117,8 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [ ] Hinweis bei wiederhergestellten (beschädigten) Einstellungen als Benachrichtigung
 
 ## Phase 7 – NeoForge und Forge
-- [x] Installer-Prozessoren, Versionen, Tests (vorgezogen 15.12.2026, Code teilweise aus GPL-Launcher
-      übernommen, ADR 0005; Backend + CLI, echte Installationen geprüft)
+- [x] Installer-Prozessoren, Versionen, Tests (vorgezogen 15.12.2026; am 18.12.2026 nach ADR 0012 neu
+      geschrieben, Backend + CLI, echte Installationen geprüft)
 - [ ] Fortschrittsanzeige der Stufe „Prozessoren“ im Frontend, Start mit echtem Konto (Phase 1)
 
 ## Phase 8 – CurseForge
@@ -127,4 +127,7 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 
 ## Phase 9 – Release 1.0
 - [ ] Signierter Auto-Updater, Installer-Feinschliff, Code-Signing, Datenordner verschieben,
-      Java-Erkennung, Diagnose-Export, generierte vollständige Lizenzliste, Performance- und A11y-Audit
+      Java-Erkennung, Diagnose-Export, generierte vollständige Lizenzliste (Lizenztexte aller Rust- und
+      npm-Abhängigkeiten im Ordner `licenses` des Installers, ADR 0012), Performance- und A11y-Audit
+- [ ] Lizenztext (`LICENSE`, ADR 0012) und beibehaltenes Aussehen vor dem ersten öffentlichen Release
+      anwaltlich prüfen lassen

@@ -558,3 +558,25 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Alle sechs Pakete sind erstellt. Die [Offline-Vorschau](../assets/animations/we-animations/Website/Vorschau.html) enthält 14 Figurenclips, neun Objekte und vier Partikelarten. Lade-Würfel, Blicksteuerung und Sprite-Streifen ergänzen den [Katalog](../assets/animations/we-animations/Website/Website-Animationen.json).
 - Geprüft wurden der lokale Aufruf in Chrome, alle Szenen an mehreren Zeitpunkten, die Blicksteuerung bei 24, 60 und 144 Hz, der Würfel in Blender und Three.js, Paketaufbau, `pnpm check` und `cargo deny check`.
 - Die sieben vorhandenen Clips bleiben im Katalog über den Launcher-Bestand referenziert. Die produktive Einbindung und die Sichtprüfung in Blockbench stehen noch aus.
+
+### 18.12.2026 – Session 15 (eigene Lizenz, ADR 0012 Weg B)
+
+- Nutzerwunsch: Nyron frei herunterladbar, aber nicht verändern, verkaufen oder unter anderem Namen
+  herausbringen. Mit dem übernommenen GPL-Code ging das nicht; der Nutzer wählte Weg B mit gleichem Aussehen.
+- Alle übernommenen Teile in fünf Stufen neu geschrieben und einzeln committet: Forge/NeoForge-Lader
+  (`5ff08e6`), UI-Kit (`60b68cd`), Fensterrahmen, Seitenleiste, Titelleiste (`97d1710`), Seiten und Dialoge
+  (`f80c686`), Stylesheets und Texte (`b15ccd7`, `reference.css` ersetzt durch eigenes `foundation.css`).
+- Gleiches Aussehen belegt: 16 Ansichten, Kit-Zustände, 26 Schritte einer Klick-Tour und 13 Hover-Punkte
+  pixelgleich gegen einen Vorher-Stand (eigene Testseite mit Testdaten, nicht eingecheckt); Scrollleisten
+  gemessen gleich.
+- Lizenz umgestellt (`cfee568`): eigene Lizenzbedingungen in `LICENSE` (deutsch verbindlich, englische
+  Übersetzung, Rechteinhaber Clear-Media UG), `NOTICE.md` nur noch Dritte, `Cargo.toml`
+  `LicenseRef-Nyron-Freeware`, Installer-Zustimmungsseite mit Kurzfassung, Copyright im Installer,
+  Willkommensseite „Kostenlos nutzbar“ statt „Open Source (GPL-3.0)“, `docs/design-kit/reference-source/`
+  gelöscht, AGENTS Regel 8, PROJECT_BRIEF 1.8, README, Design-Kit und USER_ACTIONS angepasst, ADR 0005 und
+  0009 abgelöst. Icon-Bundle neu erzeugt (zwei benutzte Icons fehlten darin).
+- Website: Lizenzseite und Nutzungsbedingungen erklären die neue Lizenz, `/lizenzen/lizenz.txt` liefert
+  `LICENSE` wörtlich (lokal geprüft), GPL-Text entfernt.
+- Gates: `pnpm check` und `cargo deny check` grün, Begriffs-Suche außerhalb von `docs/` ohne Treffer.
+- Offen (Nutzer): Rechteinhaber bestätigen, Anwalt prüfen lassen (Lizenz, Aussehen), Git-Historie vor einer
+  Veröffentlichung des Quelltexts bereinigen; vollständige Lizenzliste der Bibliotheken bis Phase 9.
