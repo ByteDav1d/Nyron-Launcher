@@ -1,0 +1,2 @@
+# Private data. Never delivered, even if the root .htaccess is missing.
+Require all denied

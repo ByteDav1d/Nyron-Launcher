@@ -1,0 +1,23 @@
+# Installer files (PROMPT 13.2, Weg B). Only .exe files are served, always as a download, never executed here.
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .phar .cgi .pl .py
+RemoveType .php .phtml .phar
+
+<FilesMatch ".*">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^nyron-client-[0-9A-Za-z.+-]+-setup\.exe$">
+    Require all granted
+</FilesMatch>
+
+<IfModule mod_mime.c>
+    AddType application/vnd.microsoft.portable-executable .exe
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Disposition "attachment"
+    Header set Cross-Origin-Resource-Policy "same-site"
+    # A published file never changes: a new build gets a new version number and file name.
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

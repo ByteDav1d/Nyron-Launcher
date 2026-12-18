@@ -1,0 +1,320 @@
+/*
+ * Design tokens. Values come from the launcher (apps/launcher/src/styles/tokens.css and components.css);
+ * the origin of every value is listed in docs/DESIGN.md. --nyr-primary is the only source colour.
+ */
+:root {
+  /* ---- Accent: the only source colour ---- */
+  --nyr-primary: #c45ff0;
+  --nyr-primary-light: color-mix(in srgb, var(--nyr-primary) 80%, white);
+  --nyr-primary-dark: color-mix(in srgb, var(--nyr-primary) 80%, black);
+  --nyr-on-primary: #14091f;
+
+  --nyr-primary-a05: color-mix(in srgb, var(--nyr-primary) 5%, transparent);
+  --nyr-primary-a10: color-mix(in srgb, var(--nyr-primary) 10%, transparent);
+  --nyr-primary-a15: color-mix(in srgb, var(--nyr-primary) 15%, transparent);
+  --nyr-primary-a20: color-mix(in srgb, var(--nyr-primary) 20%, transparent);
+  --nyr-primary-a25: color-mix(in srgb, var(--nyr-primary) 25%, transparent);
+  --nyr-primary-a30: color-mix(in srgb, var(--nyr-primary) 30%, transparent);
+  --nyr-primary-a40: color-mix(in srgb, var(--nyr-primary) 40%, transparent);
+  --nyr-primary-a50: color-mix(in srgb, var(--nyr-primary) 50%, transparent);
+  --nyr-primary-a60: color-mix(in srgb, var(--nyr-primary) 60%, transparent);
+  --nyr-primary-a70: color-mix(in srgb, var(--nyr-primary) 70%, transparent);
+  --nyr-primary-a80: color-mix(in srgb, var(--nyr-primary) 80%, transparent);
+  --nyr-primary-light-a25: color-mix(in srgb, var(--nyr-primary-light) 25%, transparent);
+  --nyr-primary-glow: color-mix(in srgb, var(--nyr-primary) 45%, transparent);
+
+  /* ---- Surfaces: near-black tinted by the accent ---- */
+  --nyr-neutral: #07060a;
+  --nyr-base: color-mix(in srgb, var(--nyr-primary) 10%, black);
+  --nyr-bg-0: color-mix(in srgb, var(--nyr-primary) 3%, var(--nyr-neutral));
+  --nyr-bg-1: color-mix(in srgb, var(--nyr-primary) 6%, var(--nyr-neutral));
+  --nyr-bg-2: color-mix(in srgb, var(--nyr-primary) 10%, var(--nyr-neutral));
+  --nyr-bg-3: color-mix(in srgb, var(--nyr-primary) 15%, var(--nyr-neutral));
+  --nyr-chrome: color-mix(in srgb, var(--nyr-primary) 9%, var(--nyr-neutral));
+  --nyr-overlay: rgb(0 0 0 / 0.7);
+  --nyr-glass-solid: color-mix(in srgb, var(--nyr-primary) 14%, #0c0b10);
+  --nyr-glass-tint: rgb(8 6 12 / 0.82);
+  --nyr-glass-bg: color-mix(in srgb, var(--nyr-primary) 12%, var(--nyr-glass-tint));
+  --nyr-surface: linear-gradient(to bottom right, var(--nyr-base), rgb(0 0 0 / 0.9));
+  --nyr-hero-fade: color-mix(in srgb, var(--nyr-bg-0) 92%, transparent);
+  --nyr-art-scrim: color-mix(in srgb, var(--nyr-neutral) 70%, transparent);
+
+  /* ---- Borders ---- */
+  --nyr-border: color-mix(in srgb, var(--nyr-primary) 22%, #100e16);
+  --nyr-border-strong: color-mix(in srgb, var(--nyr-primary) 34%, #100e16);
+  --nyr-hairline: rgb(255 255 255 / 0.1);
+  --nyr-hairline-strong: rgb(255 255 255 / 0.2);
+  --nyr-white-a10: rgb(255 255 255 / 0.1);
+  --nyr-white-a12: rgb(255 255 255 / 0.12);
+  --nyr-white-a56: rgb(255 255 255 / 0.56);
+  --nyr-white-a60: rgb(255 255 255 / 0.6);
+  --nyr-white-a75: rgb(255 255 255 / 0.75);
+
+  /* ---- Text ---- */
+  --nyr-text-1: #f4eefb;
+  --nyr-text-2: #bbadcf;
+  --nyr-text-3: #8e7fa6;
+
+  /* ---- Status ---- */
+  --nyr-success: #4ade80;
+  --nyr-success-text: #dcfce7;
+  --nyr-warning: #fbbf24;
+  --nyr-warning-text: #fff7e0;
+  --nyr-danger: #f26363;
+  --nyr-danger-dark: #c93c3c;
+  --nyr-danger-text: #ffe4e4;
+  --nyr-gray: #6b7280;
+  --nyr-gray-light: #9ca3af;
+  --nyr-gray-dark: #4b5563;
+  --nyr-gray-text: #f3f4f6;
+
+  /* ---- Neutral head silhouette (launcher silhouetteTexture.ts, front face) ---- */
+  --nyr-silhouette: #3a2856;
+
+  /* ---- Typography ---- */
+  --nyr-font-display: "Nyron SmallCaps", "JetBrains Mono Variable", monospace;
+  --nyr-font-body: "Nyron Minecraft", "JetBrains Mono Variable", monospace;
+  --nyr-font-mono: "JetBrains Mono Variable", Consolas, monospace;
+  --nyr-text-shadow: 0 2px 6px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0);
+  --nyr-text-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0);
+
+  /* ---- Shape ---- */
+  --nyr-radius: 0px;
+
+  /* ---- 3D haptics ---- */
+  --nyr-shadow-3d: 0 4px 0 rgb(0 0 0 / 0.3), 0 6px 10px rgb(0 0 0 / 0.35);
+  --nyr-shadow-3d-hover: 0 6px 0 rgb(0 0 0 / 0.25), 0 8px 12px rgb(0 0 0 / 0.4);
+  --nyr-shadow-3d-press: 0 2px 0 rgb(0 0 0 / 0.3), 0 3px 6px rgb(0 0 0 / 0.3);
+  --nyr-shadow-3d-lg: 0 8px 0 rgb(0 0 0 / 0.3), 0 10px 15px rgb(0 0 0 / 0.35);
+  --nyr-shadow-tile: 0 6px 0 rgb(0 0 0 / 0.25), 0 8px 15px rgb(0 0 0 / 0.3);
+  --nyr-shadow-tile-hover: 0 8px 0 rgb(0 0 0 / 0.2), 0 10px 20px rgb(0 0 0 / 0.25);
+  --nyr-shadow-tile-press: 0 3px 0 rgb(0 0 0 / 0.15), 0 4px 8px rgb(0 0 0 / 0.2);
+  --nyr-inner-3d: inset 0 1px 0 var(--nyr-primary-light-a25), inset 0 0 0 1px var(--nyr-primary-a10);
+  --nyr-sheen: radial-gradient(circle, rgb(255 255 255 / 0.3), transparent 70%);
+  --nyr-shadow-panel: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+
+  /* ---- Glow and launcher frame ---- */
+  --nyr-glow: 0 0 0 1px var(--nyr-primary), 0 0 18px var(--nyr-primary-glow);
+  --nyr-frame-shadow: 0 0 15px var(--nyr-primary-a20), inset 0 0 10px var(--nyr-primary-a10);
+  --nyr-edge-glow: var(--nyr-primary-a70);
+  --nyr-blur: 16px;
+  --nyr-blur-sm: 12px;
+  --nyr-blur-toast: 8px;
+
+  /* ---- Motion ---- */
+  --nyr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nyr-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --nyr-ease-out-strong: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --nyr-ease-rise: cubic-bezier(0.22, 1, 0.36, 1);
+  --nyr-ease-toast-in: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --nyr-dur-hover: 120ms;
+  --nyr-dur-fade: 180ms;
+  --nyr-dur-press: 200ms;
+  --nyr-dur-panel: 240ms;
+  --nyr-dur-toast-out: 250ms;
+  --nyr-dur-toast-in: 400ms;
+  --nyr-dur-rise: 550ms;
+  --nyr-dur-sweep: 650ms;
+  --nyr-dur-grid: 10s;
+
+  /* ---- Layers ---- */
+  --nyr-z-header: 10;
+  --nyr-z-dropdown: 50;
+  --nyr-z-drawer: 60;
+  --nyr-z-modal: 100;
+  --nyr-z-toast: 200;
+  --nyr-z-tooltip: 300;
+  --nyr-z-skip: 400;
+
+  /* ---- Website layout (new, not in the launcher) ---- */
+  --nyr-header-height: 72px;
+  --nyr-container: 1200px;
+  --nyr-gutter: clamp(16px, 4vw, 32px);
+  --nyr-space-1: 4px;
+  --nyr-space-2: 8px;
+  --nyr-space-3: 12px;
+  --nyr-space-4: 16px;
+  --nyr-space-5: 24px;
+  --nyr-space-6: 32px;
+  --nyr-space-7: 48px;
+  --nyr-space-8: 64px;
+  --nyr-space-9: 96px;
+  --nyr-space-10: 128px;
+  --nyr-measure: 68ch;
+  --nyr-measure-legal: 72ch;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --nyr-header-height: 64px;
+  }
+}
+
+/*
+ * Tones (launcher components.css): every component reads --t, --t-light, --t-dark, --t-text and the
+ * transparency steps below. Components never mix colours themselves.
+ */
+:root,
+[data-tone="accent"] {
+  --t: var(--nyr-primary);
+  --t-light: var(--nyr-primary-light);
+  --t-dark: var(--nyr-primary-dark);
+  --t-text: var(--nyr-text-1);
+}
+
+[data-tone="neutral"] {
+  --t: var(--nyr-gray);
+  --t-light: var(--nyr-gray-light);
+  --t-dark: var(--nyr-gray-dark);
+  --t-text: var(--nyr-gray-text);
+}
+
+[data-tone="success"] {
+  --t: var(--nyr-success);
+  --t-light: color-mix(in srgb, var(--nyr-success) 75%, white);
+  --t-dark: color-mix(in srgb, var(--nyr-success) 65%, black);
+  --t-text: var(--nyr-success-text);
+}
+
+[data-tone="warning"] {
+  --t: var(--nyr-warning);
+  --t-light: color-mix(in srgb, var(--nyr-warning) 75%, white);
+  --t-dark: color-mix(in srgb, var(--nyr-warning) 75%, black);
+  --t-text: var(--nyr-warning-text);
+}
+
+[data-tone="danger"] {
+  --t: var(--nyr-danger);
+  --t-light: color-mix(in srgb, var(--nyr-danger) 75%, white);
+  --t-dark: var(--nyr-danger-dark);
+  --t-text: var(--nyr-danger-text);
+}
+
+:root,
+[data-tone] {
+  --t-a12: color-mix(in srgb, var(--t) 12%, transparent);
+  --t-a15: color-mix(in srgb, var(--t) 15%, transparent);
+  --t-a19: color-mix(in srgb, var(--t) 19%, transparent);
+  --t-a20: color-mix(in srgb, var(--t) 20%, transparent);
+  --t-a25: color-mix(in srgb, var(--t) 25%, transparent);
+  --t-a31: color-mix(in srgb, var(--t) 31%, transparent);
+  --t-a50: color-mix(in srgb, var(--t) 50%, transparent);
+  --t-a56: color-mix(in srgb, var(--t) 56%, transparent);
+  --t-light-a25: color-mix(in srgb, var(--t-light) 25%, transparent);
+  --t-light-a50: color-mix(in srgb, var(--t-light) 50%, transparent);
+  --t-glass: color-mix(in srgb, var(--t) 20%, var(--nyr-glass-tint));
+}
+
+/*
+ * Browsers without color-mix(): fixed values computed for #C45FF0 by tools/colors.mjs.
+ * Only tokens are replaced here; components stay untouched.
+ */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --nyr-primary-light: #d07ff3;
+    --nyr-primary-dark: #9d4cc0;
+    --nyr-primary-a05: rgb(196 95 240 / 0.05);
+    --nyr-primary-a10: rgb(196 95 240 / 0.1);
+    --nyr-primary-a15: rgb(196 95 240 / 0.15);
+    --nyr-primary-a20: rgb(196 95 240 / 0.2);
+    --nyr-primary-a25: rgb(196 95 240 / 0.25);
+    --nyr-primary-a30: rgb(196 95 240 / 0.3);
+    --nyr-primary-a40: rgb(196 95 240 / 0.4);
+    --nyr-primary-a50: rgb(196 95 240 / 0.5);
+    --nyr-primary-a60: rgb(196 95 240 / 0.6);
+    --nyr-primary-a70: rgb(196 95 240 / 0.7);
+    --nyr-primary-a80: rgb(196 95 240 / 0.8);
+    --nyr-primary-light-a25: rgb(208 127 243 / 0.25);
+    --nyr-primary-glow: rgb(196 95 240 / 0.45);
+    --nyr-base: #140a18;
+    --nyr-bg-0: #0d0911;
+    --nyr-bg-1: #120b18;
+    --nyr-bg-2: #1a0f21;
+    --nyr-bg-3: #23132d;
+    --nyr-chrome: #180e1f;
+    --nyr-glass-solid: #26172f;
+    --nyr-glass-bg: rgb(35 19 45 / 0.842);
+    --nyr-hero-fade: rgb(13 9 17 / 0.92);
+    --nyr-art-scrim: rgb(7 6 10 / 0.7);
+    --nyr-border: #382046;
+    --nyr-border-strong: #4d2a60;
+  }
+
+  :root,
+  [data-tone="accent"] {
+    --t-light: #d07ff3;
+    --t-dark: #9d4cc0;
+    --t-a12: rgb(196 95 240 / 0.12);
+    --t-a15: rgb(196 95 240 / 0.15);
+    --t-a19: rgb(196 95 240 / 0.19);
+    --t-a20: rgb(196 95 240 / 0.2);
+    --t-a25: rgb(196 95 240 / 0.25);
+    --t-a31: rgb(196 95 240 / 0.31);
+    --t-a50: rgb(196 95 240 / 0.5);
+    --t-a56: rgb(196 95 240 / 0.56);
+    --t-light-a25: rgb(208 127 243 / 0.25);
+    --t-light-a50: rgb(208 127 243 / 0.5);
+    --t-glass: rgb(52 27 65 / 0.856);
+  }
+
+  [data-tone="neutral"] {
+    --t-a12: rgb(107 114 128 / 0.12);
+    --t-a15: rgb(107 114 128 / 0.15);
+    --t-a19: rgb(107 114 128 / 0.19);
+    --t-a20: rgb(107 114 128 / 0.2);
+    --t-a25: rgb(107 114 128 / 0.25);
+    --t-a31: rgb(107 114 128 / 0.31);
+    --t-a50: rgb(107 114 128 / 0.5);
+    --t-a56: rgb(107 114 128 / 0.56);
+    --t-light-a25: rgb(156 163 175 / 0.25);
+    --t-light-a50: rgb(156 163 175 / 0.5);
+    --t-glass: rgb(31 31 39 / 0.856);
+  }
+
+  [data-tone="success"] {
+    --t-light: #77e6a0;
+    --t-dark: #309053;
+    --t-a12: rgb(74 222 128 / 0.12);
+    --t-a15: rgb(74 222 128 / 0.15);
+    --t-a19: rgb(74 222 128 / 0.19);
+    --t-a20: rgb(74 222 128 / 0.2);
+    --t-a25: rgb(74 222 128 / 0.25);
+    --t-a31: rgb(74 222 128 / 0.31);
+    --t-a50: rgb(74 222 128 / 0.5);
+    --t-a56: rgb(74 222 128 / 0.56);
+    --t-light-a25: rgb(119 230 160 / 0.25);
+    --t-light-a50: rgb(119 230 160 / 0.5);
+    --t-glass: rgb(23 56 39 / 0.856);
+  }
+
+  [data-tone="warning"] {
+    --t-light: #fccf5b;
+    --t-dark: #bc8f1b;
+    --t-a12: rgb(251 191 36 / 0.12);
+    --t-a15: rgb(251 191 36 / 0.15);
+    --t-a19: rgb(251 191 36 / 0.19);
+    --t-a20: rgb(251 191 36 / 0.2);
+    --t-a25: rgb(251 191 36 / 0.25);
+    --t-a31: rgb(251 191 36 / 0.31);
+    --t-a50: rgb(251 191 36 / 0.5);
+    --t-a56: rgb(251 191 36 / 0.56);
+    --t-light-a25: rgb(252 207 91 / 0.25);
+    --t-light-a50: rgb(252 207 91 / 0.5);
+    --t-glass: rgb(65 49 18 / 0.856);
+  }
+
+  [data-tone="danger"] {
+    --t-light: #f58a8a;
+    --t-a12: rgb(242 99 99 / 0.12);
+    --t-a15: rgb(242 99 99 / 0.15);
+    --t-a19: rgb(242 99 99 / 0.19);
+    --t-a20: rgb(242 99 99 / 0.2);
+    --t-a25: rgb(242 99 99 / 0.25);
+    --t-a31: rgb(242 99 99 / 0.31);
+    --t-a50: rgb(242 99 99 / 0.5);
+    --t-a56: rgb(242 99 99 / 0.56);
+    --t-light-a25: rgb(245 138 138 / 0.25);
+    --t-light-a50: rgb(245 138 138 / 0.5);
+    --t-glass: rgb(63 28 32 / 0.856);
+  }
+}

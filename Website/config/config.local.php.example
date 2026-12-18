@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Copy to config/config.local.php on the server and fill in. Never commit or upload the filled file from a PC.
+ * Only keys that differ from config/config.php are needed.
+ */
+return [
+    'app' => [
+        'env' => 'prod',
+        'url' => 'https://nyronclient.com',
+    ],
+    'setup' => [
+        // Set to false once the setup check shows every line as OK.
+        'enabled' => true,
+    ],
+    // Local development: show texts that are not approved yet.
+    // 'content' => ['show_drafts' => true],
+];

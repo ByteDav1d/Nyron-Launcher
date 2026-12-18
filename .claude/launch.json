@@ -5,7 +5,15 @@
       "name": "launcher-web",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@nyron/launcher", "dev:web"],
+      "cwd": "Client",
       "port": 1420
+    },
+    {
+      "name": "nyron-website",
+      "runtimeExecutable": ".tools/php85/php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:8080", "-t", "public", "public/index.php"],
+      "cwd": "Website",
+      "port": 8080
     }
   ]
 }

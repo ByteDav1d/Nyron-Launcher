@@ -1,0 +1,413 @@
+/* Home page (PROMPT 12). */
+.h-line {
+  display: block;
+}
+
+.h-accent {
+  color: var(--nyr-primary);
+}
+
+.h-section {
+  padding-block: var(--nyr-space-10) 0;
+}
+
+.h-heading {
+  margin-bottom: var(--nyr-space-8);
+}
+
+/* ---- Hero (12.1) ---- */
+.h-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(max(640px, calc(100svh - var(--nyr-header-height) - 80px)), 820px);
+  padding-block: var(--nyr-space-8);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.h-hero__grid {
+  z-index: -1;
+}
+
+.h-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--nyr-space-7);
+}
+
+.h-hero__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--nyr-space-6);
+}
+
+.h-hero__title {
+  text-shadow: var(--nyr-text-shadow);
+}
+
+.h-hero__lead {
+  max-width: 56ch;
+  font-size: var(--nyr-fs-body-lg);
+  line-height: 1.7;
+  color: var(--nyr-text-2);
+}
+
+.h-hero__cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--nyr-space-3);
+  margin-top: var(--nyr-space-2);
+}
+
+.h-hero__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nyr-space-1);
+  font-size: var(--nyr-fs-small);
+  color: var(--nyr-text-2);
+  transition: color var(--nyr-dur-hover) var(--nyr-ease);
+}
+
+.h-hero__more:hover {
+  color: var(--nyr-text-1);
+}
+
+.h-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nyr-space-2) var(--nyr-space-5);
+  font-size: var(--nyr-fs-small);
+  color: var(--nyr-text-2);
+}
+
+.h-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nyr-space-2);
+}
+
+.h-facts .nyr-icon {
+  color: var(--nyr-primary);
+}
+
+.h-hero__art {
+  margin: 0;
+}
+
+.h-hero__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--nyr-border);
+  box-shadow: var(--nyr-frame-shadow);
+  background-color: var(--nyr-bg-1);
+  image-rendering: pixelated;
+  filter: brightness(0.8);
+}
+
+/* With script and motion the figure on its island takes a square stage; the picture stays as fallback
+   (no WebGL, a file missing) and for reduced motion. The square is reserved from the start (no shift). */
+.h-hero__art .nyr-stage__canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .h-hero__art {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: min(100%, 520px);
+    aspect-ratio: 1;
+  }
+
+  .js .h-hero__art .nyr-stage__canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .js .h-hero__art:is([data-anim-state="loading"], [data-anim-state="live"]) img {
+    visibility: hidden;
+  }
+
+  .js .h-hero__art:not([data-anim-state="live"]) .nyr-stage__canvas {
+    visibility: hidden;
+  }
+}
+
+/* ---- Feature icons: small models that move while the pointer is over the feature ---- */
+.h-feature__icon {
+  display: none;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--nyr-space-2);
+  image-rendering: pixelated;
+}
+
+.js .h-feature__icon {
+  display: block;
+  visibility: hidden;
+}
+
+.js .h-feature__icon[data-anim-state="live"] {
+  visibility: visible;
+}
+
+.js .h-feature__icon[data-anim-state="failed"] {
+  display: none;
+}
+
+/* ---- Features (12.3) ---- */
+.h-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--nyr-hairline);
+}
+
+.h-feature {
+  display: grid;
+  align-content: start;
+  gap: var(--nyr-space-4);
+  padding: var(--nyr-space-7) var(--nyr-space-7) var(--nyr-space-7) 0;
+  border-bottom: 1px solid var(--nyr-hairline);
+}
+
+.h-feature:not(:nth-child(3n + 1)) {
+  padding-left: var(--nyr-space-7);
+  border-left: 1px solid var(--nyr-hairline);
+}
+
+.h-feature__title {
+  font-size: var(--nyr-fs-h3);
+}
+
+.h-feature__text {
+  color: var(--nyr-text-2);
+}
+
+.h-tabs__panel {
+  display: grid;
+  justify-items: center;
+  gap: var(--nyr-space-5);
+  padding-top: var(--nyr-space-5);
+}
+
+.h-tabs__text {
+  max-width: 60ch;
+  text-align: center;
+  color: var(--nyr-text-2);
+}
+
+.h-shot {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  border: 1px solid var(--nyr-border);
+  box-shadow: var(--nyr-frame-shadow);
+}
+
+/* ---- Safety (12.5): two-column list, no cards ---- */
+.h-safety__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--nyr-space-7);
+  align-items: start;
+}
+
+.h-safety__head {
+  display: grid;
+  gap: var(--nyr-space-4);
+  justify-items: start;
+}
+
+.h-safety__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nyr-space-6) var(--nyr-space-7);
+}
+
+.h-safety__list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--nyr-space-3);
+  align-items: start;
+  color: var(--nyr-text-2);
+}
+
+.h-safety__list .nyr-icon {
+  margin-top: 2px;
+  color: var(--nyr-primary);
+}
+
+/* ---- Latest version (12.7) ---- */
+.h-latest {
+  display: grid;
+  grid-template-columns: minmax(180px, 3fr) minmax(0, 7fr);
+  gap: var(--nyr-space-7);
+  margin-top: var(--nyr-space-6);
+  padding: var(--nyr-space-7);
+}
+
+.h-latest__version {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--nyr-space-2);
+}
+
+.h-latest__items {
+  display: grid;
+  gap: var(--nyr-space-3);
+  padding-left: 1.25em;
+  list-style: square;
+  color: var(--nyr-text-2);
+}
+
+.h-latest__items li::marker {
+  color: var(--nyr-primary);
+}
+
+.h-latest__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nyr-space-3) var(--nyr-space-6);
+  margin-top: var(--nyr-space-5);
+}
+
+/* ---- FAQ selection (12.8) ---- */
+.h-faq {
+  display: grid;
+  gap: var(--nyr-space-7);
+}
+
+.h-faq__head {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--nyr-space-3);
+}
+
+/* ---- Help and community (12.9): wide rows, not cards ---- */
+.h-ways {
+  display: grid;
+}
+
+.h-way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nyr-space-6);
+  padding-block: var(--nyr-space-7);
+  border-top: 1px solid var(--nyr-hairline);
+}
+
+.h-way:last-child {
+  border-bottom: 1px solid var(--nyr-hairline);
+}
+
+.h-way > div:first-child {
+  display: grid;
+  gap: var(--nyr-space-3);
+  max-width: 60ch;
+}
+
+.h-way__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nyr-space-3);
+}
+
+/* ---- Closing download (12.10) ---- */
+.h-final {
+  position: relative;
+  margin-top: var(--nyr-space-10);
+  padding-block: var(--nyr-space-10);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.h-final__grid {
+  z-index: -1;
+}
+
+.h-final__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--nyr-space-5);
+  text-align: center;
+}
+
+.h-final__inner .h-heading {
+  margin-bottom: 0;
+  text-shadow: var(--nyr-text-shadow);
+}
+
+/* ---- Breakpoints ---- */
+@media (min-width: 1100px) {
+  .h-faq {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+@media (max-width: 1099px) {
+  .h-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .h-feature:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .h-feature:nth-child(2n) {
+    padding-left: var(--nyr-space-6);
+    border-left: 1px solid var(--nyr-hairline);
+  }
+
+  .h-safety__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .h-hero {
+    min-height: 0;
+  }
+
+  .h-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h-latest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .h-section {
+    padding-top: var(--nyr-space-9);
+  }
+
+  .h-hero__cta {
+    justify-items: stretch;
+    width: 100%;
+  }
+
+  .h-features,
+  .h-safety__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h-feature,
+  .h-feature:nth-child(2n) {
+    padding: var(--nyr-space-6) 0;
+    border-left: 0;
+  }
+}

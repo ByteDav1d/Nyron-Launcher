@@ -1,0 +1,50 @@
+/* Error pages (PROMPT 17). */
+.nyr-error {
+  padding-top: var(--nyr-space-9);
+  padding-bottom: var(--nyr-space-8);
+}
+
+.nyr-error__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--nyr-space-4);
+}
+
+.nyr-error__title {
+  max-width: 20ch;
+}
+
+.nyr-error__ref {
+  width: min(100%, 520px);
+}
+
+.nyr-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nyr-space-3);
+  margin-top: var(--nyr-space-4);
+}
+
+/* Page not found and maintenance: the figure stands to the right of the text, below it on phones. */
+.nyr-error--figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--nyr-space-9);
+}
+
+.nyr-error__figure {
+  width: 300px;
+}
+
+@media (max-width: 899px) {
+  .nyr-error--figure {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--nyr-space-6);
+  }
+
+  .nyr-error__figure {
+    justify-self: center;
+    width: min(100%, 240px);
+  }
+}

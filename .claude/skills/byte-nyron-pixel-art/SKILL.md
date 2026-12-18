@@ -5,6 +5,9 @@ description: Erstellt neue Pixel-Art-Motive für den Nyron-Launcher (Banner, Kar
 
 # Nyron-Pixel-Art
 
+> Alle Pfade und Befehle in diesem Skill gelten im Launcher-Ordner `Client/` (dort `pnpm …` ausführen);
+> der Repository-Wurzelordner enthält daneben nur noch die Website (`Website/`).
+
 Nyrons Bilder werden **nicht gemalt und nicht von einer KI generiert**, sondern per Code gerendert:
 `tools/pixel-art` (Node 24+, TypeScript ohne Build, keine Fremd-Abhängigkeiten). Eine Szene ist eine
 TypeScript-Datei; das Ergebnis ist ein PNG in `apps/launcher/src/assets/art/`. Dieselbe Szene ergibt

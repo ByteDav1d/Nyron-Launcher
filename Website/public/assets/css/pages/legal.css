@@ -1,0 +1,163 @@
+/* Legal texts (PROMPT 18.0): reading column, table of contents, print view. */
+.lg-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--nyr-space-9);
+  align-items: start;
+  padding-bottom: var(--nyr-space-10);
+}
+
+.lg-layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lg-aside {
+  position: sticky;
+  top: calc(var(--nyr-header-height) + var(--nyr-space-6));
+  padding-top: var(--nyr-space-8);
+}
+
+.lg-doc {
+  max-width: var(--nyr-measure-legal);
+}
+
+.lg-head {
+  display: grid;
+  gap: var(--nyr-space-4);
+}
+
+.lg-translation {
+  padding: var(--nyr-space-3) var(--nyr-space-4);
+  border-left: 2px solid var(--nyr-primary);
+  background-color: var(--nyr-bg-1);
+  color: var(--nyr-text-2);
+  font-size: var(--nyr-fs-small);
+}
+
+.lg-draft {
+  color: var(--nyr-text-3);
+}
+
+.lg-body h2 {
+  font-size: var(--nyr-fs-h3);
+}
+
+.lg-table {
+  margin-top: var(--nyr-space-5);
+}
+
+.lg-imprint {
+  display: grid;
+  gap: var(--nyr-space-7);
+}
+
+.lg-imprint section {
+  display: grid;
+  gap: var(--nyr-space-3);
+}
+
+.lg-imprint .nyr-label {
+  color: var(--nyr-text-3);
+}
+
+.lg-address {
+  font-style: normal;
+  font-size: var(--nyr-fs-body-lg);
+  line-height: 1.8;
+}
+
+.lg-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nyr-space-2);
+}
+
+.lg-extra {
+  display: grid;
+  gap: var(--nyr-space-3);
+}
+
+.lg-extra dt {
+  color: var(--nyr-text-3);
+}
+
+.lg-extra dd {
+  margin: 0;
+}
+
+.lg-archive {
+  display: grid;
+  gap: var(--nyr-space-4);
+  margin-top: var(--nyr-space-9);
+  padding-top: var(--nyr-space-6);
+  border-top: 1px solid var(--nyr-hairline);
+}
+
+@media (max-width: 1099px) {
+  .lg-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .lg-aside {
+    position: static;
+    padding-top: var(--nyr-space-6);
+  }
+}
+
+@media print {
+  .nyr-header,
+  .nyr-header-sentinel,
+  .nyr-footer,
+  .nyr-drawer,
+  .nyr-toaster,
+  .nyr-totop,
+  .nyr-skip,
+  .nyr-bar,
+  .lg-aside,
+  .nyr-anchor,
+  [data-copy],
+  .js-only {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .nyr-main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .lg-layout {
+    display: block;
+    padding: 0;
+  }
+
+  .lg-doc {
+    max-width: none;
+  }
+
+  .lg-doc * {
+    color: #000 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .lg-doc a[href^="http"]::after,
+  .lg-doc a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .lg-doc a[href^="/"]::after {
+    content: " (nyronclient.com" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .lg-doc h2,
+  .lg-doc h3 {
+    break-after: avoid;
+  }
+}

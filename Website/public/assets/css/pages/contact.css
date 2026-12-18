@@ -1,0 +1,150 @@
+/* Contact (PROMPT 16.2): two columns, the form without a frame, the postal address below both. */
+.ct-page {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: var(--nyr-space-9);
+  row-gap: var(--nyr-space-9);
+  align-items: start;
+  padding-bottom: var(--nyr-space-10);
+}
+
+.ct-info {
+  display: grid;
+  gap: var(--nyr-space-7);
+}
+
+.ct-info .nyr-pagehead {
+  padding-bottom: 0;
+}
+
+.ct-block {
+  display: grid;
+  gap: var(--nyr-space-3);
+}
+
+.ct-block > .nyr-label {
+  color: var(--nyr-text-3);
+}
+
+.ct-mail {
+  display: flex;
+  align-items: center;
+  gap: var(--nyr-space-3);
+}
+
+.ct-mail__link {
+  font-size: var(--nyr-fs-body-lg);
+  overflow-wrap: anywhere;
+}
+
+.ct-address {
+  font-style: normal;
+  line-height: 1.8;
+  color: var(--nyr-text-2);
+}
+
+.ct-security {
+  gap: var(--nyr-space-4);
+  padding-top: var(--nyr-space-7);
+  border-top: 1px solid var(--nyr-hairline);
+  scroll-margin-top: var(--nyr-header-height);
+}
+
+.ct-security p {
+  line-height: 1.8;
+}
+
+.ct-form {
+  display: grid;
+  gap: var(--nyr-space-6);
+  padding-top: var(--nyr-space-8);
+}
+
+.ct-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--nyr-space-6);
+}
+
+/* A row whose fields are both hidden by the topic takes no space. */
+.ct-row:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.ct-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ct-note {
+  line-height: 1.8;
+}
+
+.ct-off__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nyr-space-3);
+  margin-top: var(--nyr-space-3);
+}
+
+.ct-off {
+  scroll-margin-top: calc(var(--nyr-header-height) + var(--nyr-space-4));
+}
+
+.ct-submit {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: var(--nyr-space-2);
+}
+
+/* Postal address and imprint: a quiet closing row below both columns. */
+.ct-company {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--nyr-space-6);
+  padding-top: var(--nyr-space-7);
+  border-top: 1px solid var(--nyr-hairline);
+}
+
+/* Below 1100 px the two columns get too narrow for the mail address: one column, form not wider than 760 px. */
+@media (max-width: 1099px) {
+  .ct-page {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--nyr-space-8);
+  }
+
+  .ct-info {
+    max-width: 760px;
+  }
+
+  .ct-form {
+    max-width: 760px;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .ct-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ct-submit .nyr-btn {
+    width: 100%;
+  }
+
+  .ct-company {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ct-mail__link {
+    font-size: var(--nyr-fs-body);
+  }
+}

@@ -1,0 +1,134 @@
+NYRON CLIENT – LIZENZBEDINGUNGEN / LICENSE TERMS
+Copyright (c) 2026 Clear-Media UG (haftungsbeschränkt), Europaring 90, 53757 Sankt Augustin,
+Deutschland. Alle Rechte vorbehalten. All rights reserved.
+
+Nyron Client ist kostenlose, aber keine freie oder quelloffene Software. Die deutsche Fassung ist
+verbindlich; die englische Fassung dient nur dem Verständnis.
+
+Nyron Client is free of charge, but it is neither free nor open-source software. The German
+version is binding; the English version is provided for convenience only.
+
+==================================================================================================
+DEUTSCH
+==================================================================================================
+
+1. Geltungsbereich
+   Diese Bedingungen gelten für das Programm „Nyron Client“ mit Installer, Programmdateien,
+   Quelltext, Grafiken, Pixel-Art, Animationen, Texten und Dokumentation (zusammen „Software“).
+   Rechteinhaber ist die Clear-Media UG (haftungsbeschränkt) („Rechteinhaber“).
+
+2. Was erlaubt ist
+   Jede Person darf die Software kostenlos
+   a) von den offiziellen Quellen des Rechteinhabers (nyronclient.com und dort genannte Kanäle)
+      herunterladen, auf beliebig vielen eigenen Geräten installieren und zum Spielen nutzen;
+   b) unverändert und vollständig (mit Installer, diesen Bedingungen und allen Hinweisen) an andere
+      weitergeben, solange dafür kein Entgelt und keine sonstige Gegenleistung verlangt wird;
+   c) in Screenshots, Videos und Streams zeigen.
+
+3. Was nicht erlaubt ist
+   Ohne vorherige schriftliche Erlaubnis des Rechteinhabers ist es untersagt,
+   a) die Software oder Teile davon zu verändern, zu bearbeiten, zu übersetzen oder abgeleitete
+      Werke daraus zu erstellen;
+   b) die Software zu dekompilieren, zu disassemblieren oder auf andere Weise zurückzuentwickeln,
+      soweit das Gesetz dies nicht zwingend erlaubt (insbesondere § 69e UrhG);
+   c) die Software zu verkaufen, zu vermieten, zu verleihen, zu unterlizenzieren, gegen Entgelt
+      anzubieten oder in kostenpflichtige Pakete, Abonnements oder Dienste aufzunehmen;
+   d) die Software ganz oder teilweise unter einem anderen Namen, einer anderen Marke oder als
+      eigenes Produkt zu veröffentlichen;
+   e) Urheber-, Marken- und Lizenzhinweise zu entfernen oder zu ändern;
+   f) Quelltext, Grafiken, Pixel-Art, Animationen, Logos oder Texte der Software in andere Produkte
+      zu übernehmen.
+
+4. Marke
+   „Nyron“, „Nyron Client“ und das Nyron-Logo sind Kennzeichen des Rechteinhabers. Diese
+   Bedingungen gewähren daran keine Rechte.
+
+5. Bestandteile Dritter
+   Die Software enthält Bestandteile Dritter (zum Beispiel Schriften, Icons und Programmbibliotheken)
+   unter deren eigenen Lizenzen. Sie sind in NOTICE.md und im Ordner „licenses“ der Installation
+   aufgeführt. Für diese Bestandteile gelten ausschließlich deren Lizenzen; diese Bedingungen
+   schränken die Rechte daraus nicht ein.
+
+6. Minecraft
+   Nyron Client ist kein offizielles Minecraft-Produkt und weder von Mojang noch von Microsoft
+   genehmigt oder mit ihnen verbunden. Zum Spielen ist ein eigenes Microsoft-Konto mit
+   Minecraft: Java Edition nötig. Für das Spiel gelten die Bedingungen von Mojang und Microsoft.
+   „Minecraft“ ist eine Marke von Mojang Synergies AB.
+
+7. Gewährleistung und Haftung
+   Die Software wird unentgeltlich überlassen. Der Rechteinhaber haftet nur für Vorsatz und grobe
+   Fahrlässigkeit sowie für Mängel, die er arglistig verschwiegen hat. Die Haftung für Schäden aus
+   der Verletzung des Lebens, des Körpers oder der Gesundheit und nach dem Produkthaftungsgesetz
+   bleibt unberührt.
+
+8. Ende der Nutzungsrechte
+   Wer gegen diese Bedingungen verstößt, verliert die hier eingeräumten Rechte automatisch. Die
+   Software ist dann zu löschen; Ansprüche des Rechteinhabers bleiben vorbehalten.
+
+9. Schlussbestimmungen
+   Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Für
+   Verbraucher gilt das nur, soweit ihnen dadurch nicht der Schutz zwingender Vorschriften ihres
+   Aufenthaltsstaats entzogen wird. Ist eine Bestimmung unwirksam, bleiben die übrigen wirksam.
+
+   Kontakt: contact@nyronclient.com
+
+==================================================================================================
+ENGLISH (convenience translation)
+==================================================================================================
+
+1. Scope
+   These terms apply to the program "Nyron Client" including its installer, program files, source
+   code, graphics, pixel art, animations, texts and documentation (together the "Software"). The
+   rights holder is Clear-Media UG (haftungsbeschränkt) (the "Rights Holder").
+
+2. What you may do
+   Anyone may, free of charge,
+   a) download the Software from the Rights Holder's official sources (nyronclient.com and the
+      channels named there), install it on any number of their own devices and use it to play;
+   b) pass the Software on to others unchanged and complete (with the installer, these terms and
+      all notices), as long as no fee or other consideration is asked for it;
+   c) show the Software in screenshots, videos and streams.
+
+3. What you may not do
+   Without the Rights Holder's prior written permission you may not
+   a) modify, adapt or translate the Software or any part of it, or create derivative works;
+   b) decompile, disassemble or otherwise reverse engineer the Software, except where mandatory
+      law allows it (in particular section 69e of the German Copyright Act);
+   c) sell, rent, lend or sublicense the Software, offer it for a fee or include it in paid
+      bundles, subscriptions or services;
+   d) publish the Software or any part of it under another name or brand or as your own product;
+   e) remove or change copyright, trademark or licence notices;
+   f) take source code, graphics, pixel art, animations, logos or texts of the Software into
+      other products.
+
+4. Trademarks
+   "Nyron", "Nyron Client" and the Nyron logo are marks of the Rights Holder. These terms grant no
+   rights to them.
+
+5. Third-party components
+   The Software contains third-party components (for example fonts, icons and libraries) under
+   their own licences, listed in NOTICE.md and in the "licenses" folder of the installation. Only
+   those licences apply to these components; these terms do not restrict the rights they grant.
+
+6. Minecraft
+   Nyron Client is not an official Minecraft product and is not approved by or associated with
+   Mojang or Microsoft. Playing requires your own Microsoft account that owns Minecraft: Java
+   Edition. The game is subject to the terms of Mojang and Microsoft. "Minecraft" is a trademark of
+   Mojang Synergies AB.
+
+7. Warranty and liability
+   The Software is provided free of charge. The Rights Holder is liable only for intent and gross
+   negligence and for defects it fraudulently concealed. Liability for injury to life, body or
+   health and under the German Product Liability Act remains unaffected.
+
+8. Termination
+   Anyone who breaches these terms automatically loses the rights granted here and must delete the
+   Software; the Rights Holder's claims remain reserved.
+
+9. Final provisions
+   German law applies, excluding the UN Convention on Contracts for the International Sale of
+   Goods. For consumers this applies only insofar as it does not deprive them of the protection of
+   mandatory provisions of the country where they live. If a provision is invalid, the remaining
+   provisions stay valid.
+
+   Contact: contact@nyronclient.com

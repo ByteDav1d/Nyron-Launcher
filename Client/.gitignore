@@ -1,0 +1,32 @@
+# Rust
+/target/
+**/target/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Tauri
+apps/launcher/src-tauri/gen/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

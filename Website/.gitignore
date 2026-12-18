@@ -1,0 +1,29 @@
+# Secrets and server data never go into git
+/config/config.local.php
+/storage/*
+!/storage/.htaccess
+!/storage/README.md
+!/storage/releases/
+/storage/releases/*
+!/storage/releases/README.md
+
+# Installer files are uploaded by FTP, never committed
+/public/downloads/*
+!/public/downloads/.htaccess
+.env
+.env.*
+
+# Local tools and builds
+node_modules/
+/dist/
+/deploy/
+*.zip
+*.log
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local PHP runtime for the development server (Website/.tools/php85)
+/.tools/

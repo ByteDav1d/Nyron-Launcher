@@ -9,6 +9,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# The launcher lives in Client/. The website (Website/) has no CI job yet.
+defaults:
+  run:
+    working-directory: Client
+
 env:
   CARGO_TERM_COLOR: always
 
@@ -27,6 +32,8 @@ jobs:
           components: rustfmt, clippy
 
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Client
 
       - name: Install cargo-deny
         uses: taiki-e/install-action@v2
@@ -34,11 +41,14 @@ jobs:
           tool: cargo-deny
 
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: Client/package.json
 
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: pnpm
+          cache-dependency-path: Client/pnpm-lock.yaml
 
       - name: Install JS dependencies
         run: pnpm install --frozen-lockfile
@@ -83,5 +93,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nyron-client-debug-installer
-          path: target/debug/bundle/nsis/*.exe
+          path: Client/target/debug/bundle/nsis/*.exe
           if-no-files-found: error

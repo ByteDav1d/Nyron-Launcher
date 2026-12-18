@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "_comment": "TEST DATA ONLY. Invented versions for local checks and tests; never upload this file.",
+  "releases": [
+    {
+      "version": "9.8.0-beta.1",
+      "channel": "prerelease",
+      "published_at": "2026-12-10T18:00:00+01:00",
+      "min_windows": null,
+      "signed": false,
+      "signer": null,
+      "notes": {
+        "de": "## Neu\n\n- Testeintrag einer Vorabversion\n",
+        "en": "## New\n\n- Test entry of a pre-release\n"
+      },
+      "files": [
+        {
+          "platform": "windows-x86_64",
+          "kind": "nsis-installer",
+          "file_name": "nyron-client-9.8.0-beta.1-setup.exe",
+          "url": "https://nyronclient.com/downloads/nyron-client-9.8.0-beta.1-setup.exe",
+          "size_bytes": 12000000,
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "updater_signature": null
+        }
+      ]
+    },
+    {
+      "version": "9.7.1",
+      "channel": "stable",
+      "published_at": "2026-12-01T12:00:00+01:00",
+      "min_windows": "10.0.19045",
+      "signed": false,
+      "signer": null,
+      "notes": {
+        "de": "## Neu\n\n- Testeintrag mit **fett** und `code`\n- Zweiter Testeintrag\n\n## Behoben\n\n- Testfehler behoben\n\n## Sicherheit\n\n- Testeintrag Sicherheit <script>alert(1)</script>\n",
+        "en": "## New\n\n- Test entry with **bold** and `code`\n- Second test entry\n\n## Fixed\n\n- Test bug fixed\n\n## Security\n\n- Test security entry <script>alert(1)</script>\n"
+      },
+      "files": [
+        {
+          "platform": "windows-x86_64",
+          "kind": "nsis-installer",
+          "file_name": "nyron-client-9.7.1-setup.exe",
+          "url": "https://nyronclient.com/downloads/nyron-client-9.7.1-setup.exe",
+          "size_bytes": 11834368,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "updater_signature": null
+        }
+      ]
+    },
+    {
+      "version": "9.7.0",
+      "channel": "stable",
+      "published_at": "2026-11-20T12:00:00+01:00",
+      "min_windows": null,
+      "signed": true,
+      "signer": "Testsigner",
+      "notes": {
+        "de": "## Geändert\n\n- Älterer Testeintrag\n\n### Details\n\nEin Absatz mit [Link](https://example.org) und [schlechtem Link](javascript:alert(1)).\n",
+        "en": "## Changed\n\n- Older test entry\n\n### Details\n\nA paragraph with a [link](https://example.org) and a [bad link](javascript:alert(1)).\n"
+      },
+      "files": [
+        {
+          "platform": "windows-x86_64",
+          "kind": "nsis-installer",
+          "file_name": "nyron-client-9.7.0-setup.exe",
+          "url": "https://nyronclient.com/downloads/nyron-client-9.7.0-setup.exe",
+          "size_bytes": 11000000,
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "updater_signature": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,32 +1,10 @@
-# Rust
-/target/
-**/target/
+# Each project has its own .gitignore (Client/.gitignore, Website/.gitignore).
+# This file only covers files that can appear anywhere.
 
-# Node
-node_modules/
-dist/
-*.tsbuildinfo
-coverage/
-
-# Tauri
-apps/launcher/src-tauri/gen/
-
-# Secrets / local config
-.env
-.env.*
-!.env.example
-
-# Logs & OS files
-*.log
+# OS files
 Thumbs.db
 .DS_Store
 desktop.ini
-
-# Editors
-.idea/
-.vscode/*
-!.vscode/extensions.json
-*.swp
 
 # Claude Code local settings
 .claude/settings.local.json

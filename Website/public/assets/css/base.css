@@ -1,0 +1,955 @@
+/*
+ * Base: fonts, reset, type scale, page frame (header, drawer, footer), utilities.
+ * Values and their origin: docs/DESIGN.md.
+ */
+
+/* ---- Fonts (SIL OFL 1.1, files and licences in ../fonts) ---- */
+@font-face {
+  font-family: "Nyron SmallCaps";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 79.4%;
+  src: url("../fonts/silkscreen-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nyron SmallCaps";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 79.4%;
+  src: url("../fonts/silkscreen-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Nyron SmallCaps";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 79.4%;
+  src: url("../fonts/silkscreen-latin-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nyron SmallCaps";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 79.4%;
+  src: url("../fonts/silkscreen-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Nyron Minecraft";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112.2%;
+  src: url("../fonts/monocraft-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nyron Minecraft";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 112.2%;
+  src: url("../fonts/monocraft-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/*
+ * ---- Type scale ----
+ * Silkscreen draws on a grid of 0.1 em after size-adjust (cap height 5 font pixels = 0.5 em), so one
+ * font pixel is a whole CSS pixel only at multiples of --nyr-px-display. Monocraft uses 0.125 em per
+ * font pixel, whole at multiples of 8 px. Results of the screenshot check: docs/DESIGN.md.
+ */
+:root {
+  --nyr-px-display: 10.0756px;
+  --nyr-fs-display: clamp(2.5rem, 4.4vw, 4.25rem);
+  --nyr-fs-h1: clamp(2rem, 3.2vw, 3rem);
+  --nyr-fs-h2: clamp(1.5rem, 2.4vw, 2.25rem);
+  --nyr-fs-h3: 1.25rem;
+  --nyr-fs-label: 0.75rem;
+  --nyr-fs-nav: 0.875rem;
+  --nyr-fs-body: 1rem;
+  --nyr-fs-body-lg: 1.125rem;
+  --nyr-fs-small: 0.875rem;
+  --nyr-fs-mono: 0.875rem;
+}
+
+@supports (width: round(nearest, 10px, 3px)) {
+  :root {
+    --nyr-fs-display: round(nearest, clamp(2.5rem, 4.4vw, 4.25rem), var(--nyr-px-display));
+    --nyr-fs-h1: round(nearest, clamp(2rem, 3.2vw, 3rem), var(--nyr-px-display));
+    --nyr-fs-h2: round(nearest, clamp(1.5rem, 2.4vw, 2.25rem), var(--nyr-px-display));
+    --nyr-fs-h3: calc(var(--nyr-px-display) * 2);
+  }
+}
+
+/* Phones: three font pixels per cap row keep the display font crisp and "MINECRAFT:" on one line. */
+@media (max-width: 479px) {
+  :root {
+    --nyr-fs-display: calc(var(--nyr-px-display) * 3);
+    --nyr-fs-h1: calc(var(--nyr-px-display) * 3);
+  }
+}
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--nyr-bg-0);
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--nyr-header-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--nyr-bg-0);
+  color: var(--nyr-text-1);
+  font-family: var(--nyr-font-body);
+  font-size: var(--nyr-fs-body);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeSpeed;
+}
+
+/* The window surface of the launcher, fixed behind the page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--nyr-surface);
+  pointer-events: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background-color: var(--nyr-primary-a40);
+  color: var(--nyr-text-1);
+}
+
+/* ---- Focus: 2 px ring in the light step of the current tone ---- */
+:focus-visible {
+  outline: 2px solid var(--t-light);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---- Scrollbar (launcher: 12 px, square, accent thumb) ---- */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(0 0 0 / 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nyr-primary-a40);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nyr-primary-a60);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--nyr-primary-a80);
+}
+
+/* Firefox only: in Chromium scrollbar-color would switch off the 12 px styling above. */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--nyr-primary-a40) rgb(0 0 0 / 0.3);
+  }
+}
+
+/* ---- Type ---- */
+.nyr-display,
+.nyr-h1,
+.nyr-h2,
+.nyr-h3,
+/* Long German compounds ("Datenschutzerklärung") are hyphenated or, failing that, broken so they never widen
+   the page on small screens. */
+h1,
+h2,
+h3 {
+  font-family: var(--nyr-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--nyr-text-1);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.nyr-display {
+  font-size: var(--nyr-fs-display);
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+}
+
+h1,
+.nyr-h1 {
+  font-size: var(--nyr-fs-h1);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+
+h2,
+.nyr-h2 {
+  font-size: var(--nyr-fs-h2);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+
+h3,
+.nyr-h3 {
+  font-size: var(--nyr-fs-h3);
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+}
+
+.nyr-accent-line {
+  display: block;
+  color: var(--nyr-primary);
+}
+
+.nyr-label {
+  font-family: var(--nyr-font-display);
+  font-size: var(--nyr-fs-label);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nyr-lead {
+  font-size: var(--nyr-fs-body-lg);
+  line-height: 1.7;
+  color: var(--nyr-text-2);
+  max-width: var(--nyr-measure);
+}
+
+.nyr-small {
+  font-size: var(--nyr-fs-small);
+  line-height: 1.6;
+}
+
+.nyr-mono,
+code,
+kbd,
+samp {
+  font-family: var(--nyr-font-mono);
+  font-size: var(--nyr-fs-mono);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.nyr-muted {
+  color: var(--nyr-text-2);
+}
+
+.nyr-meta {
+  color: var(--nyr-text-3);
+}
+
+.nyr-prose {
+  max-width: var(--nyr-measure);
+}
+
+.nyr-prose > * + * {
+  margin-top: var(--nyr-space-5);
+}
+
+/* Links in running text: accent, 1 px underline 3 px below, lighter on hover, visited unchanged. */
+.nyr-link,
+.nyr-prose a {
+  color: var(--nyr-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--nyr-dur-hover) var(--nyr-ease);
+}
+
+.nyr-link:hover,
+.nyr-prose a:hover {
+  color: var(--nyr-primary-light);
+}
+
+/* ---- Utilities ---- */
+.nyr-nowrap {
+  white-space: nowrap;
+}
+
+.nyr-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.no-js .js-only,
+.js .no-js-only {
+  display: none !important;
+}
+
+.nyr-container {
+  width: 100%;
+  max-width: calc(var(--nyr-container) + 2 * var(--nyr-gutter));
+  margin-inline: auto;
+  padding-inline: var(--nyr-gutter);
+}
+
+.nyr-main {
+  flex: 1 0 auto;
+}
+
+.nyr-main:focus {
+  outline: none;
+}
+
+/* ---- Skip link ---- */
+.nyr-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: var(--nyr-z-skip);
+  padding: 10px 16px;
+  background: var(--nyr-bg-3);
+  border: 2px solid var(--nyr-primary);
+  color: var(--nyr-text-1);
+  font-family: var(--nyr-font-display);
+  font-size: var(--nyr-fs-nav);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.nyr-skip:focus,
+.nyr-skip:focus-visible {
+  transform: none;
+}
+
+/* ---- Announcement and language bars ---- */
+.nyr-bar {
+  position: relative;
+  z-index: calc(var(--nyr-z-header) + 1);
+  background-color: var(--nyr-bg-2);
+  border-bottom: 1px solid var(--nyr-border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nyr-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--nyr-space-3);
+  min-height: 36px;
+  padding-block: 4px;
+}
+
+.nyr-bar__text {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.nyr-bar .nyr-link {
+  white-space: nowrap;
+}
+
+/* ---- Header ---- */
+.nyr-header-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.nyr-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--nyr-z-header);
+  height: var(--nyr-header-height);
+  background-color: transparent;
+  border-bottom: 2px solid transparent;
+  transition:
+    background-color var(--nyr-dur-fade) var(--nyr-ease),
+    border-color var(--nyr-dur-fade) var(--nyr-ease),
+    backdrop-filter var(--nyr-dur-fade) var(--nyr-ease);
+}
+
+.nyr-header.is-scrolled {
+  background-color: var(--nyr-glass-bg);
+  border-bottom-color: var(--nyr-primary-a25);
+  -webkit-backdrop-filter: blur(var(--nyr-blur));
+  backdrop-filter: blur(var(--nyr-blur));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nyr-header.is-scrolled {
+    background-color: var(--nyr-glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nyr-header.is-scrolled {
+    background-color: var(--nyr-glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.nyr-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--nyr-space-5);
+  height: 100%;
+}
+
+.nyr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nyr-space-3);
+  flex-shrink: 0;
+  color: var(--nyr-text-1);
+  text-decoration: none;
+}
+
+.nyr-brand__logo {
+  width: 36px;
+  height: 36px;
+}
+
+.nyr-brand__word {
+  font-family: var(--nyr-font-display);
+  font-weight: 700;
+  font-size: calc(var(--nyr-px-display) * 2);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: var(--nyr-text-shadow);
+  white-space: nowrap;
+}
+
+.nyr-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--nyr-space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.nyr-header__spacer {
+  flex: 1 1 auto;
+}
+
+.nyr-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--nyr-space-3);
+}
+
+.nyr-header__mobile {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .nyr-header__nav,
+  .nyr-header__actions {
+    display: none;
+  }
+
+  .nyr-header__mobile {
+    display: flex;
+    align-items: center;
+    gap: var(--nyr-space-2);
+    margin-left: auto;
+  }
+}
+
+/* 900 to 1099 px: the full header row would overflow, so it tightens and shows only "NYRON". */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .nyr-header__inner {
+    gap: var(--nyr-space-3);
+  }
+
+  .nyr-header .nyr-navtile {
+    padding: 0 10px;
+  }
+
+  .nyr-brand__client {
+    display: none;
+  }
+}
+
+@media (max-width: 379px) {
+  .nyr-brand__client {
+    display: none;
+  }
+}
+
+/* ---- Navigation tile (launcher nav buttons, PROMPT 7.4) ---- */
+.nyr-navtile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-bottom-width: 4px;
+  color: var(--nyr-white-a56);
+  font-family: var(--nyr-font-display);
+  font-size: var(--nyr-fs-nav);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--nyr-dur-hover) var(--nyr-ease),
+    transform var(--nyr-dur-hover) var(--nyr-ease),
+    filter var(--nyr-dur-hover) var(--nyr-ease),
+    background-color var(--nyr-dur-hover) var(--nyr-ease),
+    border-color var(--nyr-dur-hover) var(--nyr-ease);
+}
+
+.nyr-navtile:hover,
+.nyr-navtile.is-hover {
+  color: var(--nyr-text-1);
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.nyr-navtile[aria-current="page"],
+.nyr-navtile.is-current {
+  color: var(--nyr-text-1);
+  background-color: var(--nyr-primary-a25);
+  border-color: var(--t-a56);
+  border-top-color: var(--nyr-primary-light);
+  border-bottom-color: var(--nyr-primary-dark);
+  box-shadow: var(--nyr-shadow-tile), var(--nyr-glow);
+}
+
+.nyr-navtile[aria-current="page"]::before,
+.nyr-navtile.is-current::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nyr-sheen);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.nyr-navtile:active {
+  transform: translateY(1px);
+  box-shadow: var(--nyr-shadow-tile-press);
+}
+
+/* ---- Mobile menu (drawer) ---- */
+.nyr-drawer-backdrop {
+  position: fixed;
+  inset: var(--nyr-header-height) 0 0 0;
+  z-index: var(--nyr-z-drawer);
+  background: var(--nyr-overlay);
+  opacity: 0;
+  transition: opacity var(--nyr-dur-panel) var(--nyr-ease);
+}
+
+.nyr-drawer {
+  position: fixed;
+  top: var(--nyr-header-height);
+  right: 0;
+  bottom: 0;
+  z-index: var(--nyr-z-drawer);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nyr-space-5);
+  width: min(380px, 100vw);
+  padding: var(--nyr-space-5) var(--nyr-gutter) var(--nyr-space-6);
+  overflow-y: auto;
+  background-color: var(--nyr-glass-bg);
+  border-left: 1px solid var(--nyr-primary-a50);
+  -webkit-backdrop-filter: blur(var(--nyr-blur));
+  backdrop-filter: blur(var(--nyr-blur));
+  transform: translateX(100%);
+  transition: transform var(--nyr-dur-panel) var(--nyr-ease);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nyr-drawer {
+    background-color: var(--nyr-glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nyr-drawer {
+    background-color: var(--nyr-glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.nyr-drawer.is-open {
+  transform: none;
+}
+
+.nyr-drawer-backdrop.is-open {
+  opacity: 1;
+}
+
+.nyr-drawer__list {
+  display: grid;
+  gap: var(--nyr-space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.nyr-drawer .nyr-navtile {
+  width: 100%;
+  height: 56px;
+  justify-content: flex-start;
+  font-size: 1rem;
+}
+
+.nyr-drawer__disclaimer {
+  margin-top: auto;
+  color: var(--nyr-text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+/* ---- Footer ---- */
+.nyr-footer {
+  margin-top: var(--nyr-space-9);
+  padding-top: var(--nyr-space-8);
+  background-color: var(--nyr-bg-0);
+  border-top: 2px solid var(--nyr-primary-a20);
+}
+
+.nyr-footer__top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--nyr-space-6) var(--nyr-space-5);
+}
+
+.nyr-footer__brand {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nyr-space-4);
+}
+
+.nyr-footer__brand .nyr-brand__logo {
+  width: 48px;
+  height: 48px;
+}
+
+.nyr-footer__about {
+  max-width: 36ch;
+  color: var(--nyr-text-2);
+  font-size: var(--nyr-fs-small);
+  line-height: 1.6;
+}
+
+.nyr-footer__nav {
+  grid-column: span 8;
+  display: grid;
+  grid-template-columns: repeat(var(--nyr-footer-cols, 4), minmax(0, 1fr));
+  gap: var(--nyr-space-5);
+}
+
+/* Below 1100 px the brand column takes its own row so the link columns keep room for long entries. */
+@media (max-width: 1099px) {
+  .nyr-footer__brand,
+  .nyr-footer__nav {
+    grid-column: 1 / -1;
+  }
+}
+
+.nyr-footer__nav[data-cols="3"] {
+  --nyr-footer-cols: 3;
+}
+
+.nyr-footer__nav[data-cols="5"] {
+  --nyr-footer-cols: 5;
+}
+
+.nyr-footer__title {
+  margin-bottom: var(--nyr-space-3);
+  color: var(--nyr-text-3);
+  font-size: var(--nyr-fs-label);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+}
+
+.nyr-footer__links {
+  display: grid;
+  gap: var(--nyr-space-1);
+  list-style: none;
+  padding: 0;
+}
+
+.nyr-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--nyr-text-2);
+  font-size: var(--nyr-fs-small);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color var(--nyr-dur-hover) var(--nyr-ease);
+}
+
+.nyr-footer__link:hover {
+  color: var(--nyr-text-1);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.nyr-footer__wordmark {
+  margin-top: var(--nyr-space-8);
+  padding-top: var(--nyr-space-3);
+  border-top: 1px solid var(--nyr-primary-a40);
+  color: var(--nyr-primary-a15);
+  font-family: var(--nyr-font-display);
+  font-weight: 700;
+  font-size: min(18vw, 220px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  user-select: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nyr-footer__base {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--nyr-space-5);
+  margin-top: var(--nyr-space-5);
+  padding-block: var(--nyr-space-5);
+  border-top: 1px solid var(--nyr-hairline);
+  font-size: var(--nyr-fs-small);
+  line-height: 1.6;
+}
+
+.nyr-footer__copy {
+  color: var(--nyr-text-2);
+}
+
+.nyr-footer__disclaimer {
+  color: var(--nyr-text-3);
+  font-size: var(--nyr-fs-small);
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  .nyr-footer__brand,
+  .nyr-footer__nav {
+    grid-column: 1 / -1;
+  }
+
+  .nyr-footer__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--nyr-space-6) var(--nyr-space-4);
+  }
+
+  .nyr-footer__base {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .nyr-footer__disclaimer {
+    text-align: left;
+  }
+}
+
+/* ---- Back to top (floating, JS only) ---- */
+.nyr-totop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: calc(var(--nyr-z-header) - 1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity var(--nyr-dur-fade) var(--nyr-ease),
+    transform var(--nyr-dur-fade) var(--nyr-ease),
+    visibility 0s linear var(--nyr-dur-fade);
+}
+
+.nyr-totop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--nyr-dur-fade) var(--nyr-ease),
+    transform var(--nyr-dur-fade) var(--nyr-ease),
+    visibility 0s;
+}
+
+/* ---- Page head (sub pages) ---- */
+.nyr-pagehead {
+  padding-top: var(--nyr-space-8);
+  padding-bottom: var(--nyr-space-8);
+}
+
+.nyr-pagehead .nyr-lead {
+  margin-top: var(--nyr-space-5);
+}
+
+/* ---- Reduced motion: no movement, fades only ---- */
+@media (prefers-reduced-motion: reduce) {
+  .nyr-navtile:hover,
+  .nyr-navtile.is-hover,
+  .nyr-navtile:active {
+    transform: none;
+  }
+
+  .nyr-drawer {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--nyr-dur-fade) linear;
+  }
+
+  .nyr-drawer.is-open {
+    opacity: 1;
+  }
+
+  .nyr-totop,
+  .nyr-totop.is-visible {
+    transform: none;
+  }
+}
+
