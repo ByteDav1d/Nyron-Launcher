@@ -12,7 +12,7 @@ import { RetroGrid } from "@/components/background/RetroGrid";
 import { WindowControls } from "@/components/layout/WindowControls";
 import { Icon } from "@/components/ui/Icon";
 import { Tooltip } from "@/components/ui/Tooltip";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { useAccounts } from "@/features/accounts/queries";
 import { useUiStore } from "@/features/ui/ui-store";
 import { featurePhase, featureVisibility, isFeatureEnabled } from "@/lib/features";
@@ -58,7 +58,7 @@ export function WelcomeScreen() {
 
 function WelcomeOverlay() {
   const { t } = useTranslation(["common"]);
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const motion = useUiStore((state) => state.motion);
   const dismiss = useWelcomeStore((state) => state.dismiss);
   const setLoginOpen = useUiStore((state) => state.setLoginOpen);

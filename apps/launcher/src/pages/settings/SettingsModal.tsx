@@ -16,7 +16,7 @@ import { SearchWithFilters } from "@/components/ui/SearchWithFilters";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useSettings } from "@/features/settings/queries";
 import { useSettingsModal } from "@/features/settings/settings-modal-store";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { errorMessage } from "@/lib/errors";
 import { featurePhase, featureVisibility } from "@/lib/features";
 import { cn } from "@/lib/cn";
@@ -72,7 +72,7 @@ export function SettingsModal() {
 
 function SettingsBody({ initialTab }: { initialTab: SettingsTabId }) {
   const { t } = useTranslation(["settings", "common"]);
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const settings = useSettings();
   const search = useSettingsSearchState();
   const query = search.query;

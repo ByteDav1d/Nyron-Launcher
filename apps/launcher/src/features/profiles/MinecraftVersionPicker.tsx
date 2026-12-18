@@ -12,7 +12,7 @@ import { Icon } from "@/components/ui/Icon";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { SearchWithFilters } from "@/components/ui/SearchWithFilters";
 import { useMinecraftVersions } from "@/features/game/queries";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import type { MinecraftVersionKind } from "@/lib/ipc/bindings";
 import { cn } from "@/lib/cn";
 
@@ -47,7 +47,7 @@ export function MinecraftVersionPicker({
   onChange: (id: string) => void;
 }) {
   const { t } = useTranslation("profiles");
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const versions = useMinecraftVersions();
   const [filter, setFilter] = useState<Filter>("release");
   const [query, setQuery] = useState("");

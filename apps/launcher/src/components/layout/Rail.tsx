@@ -8,7 +8,7 @@ import { useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import { PanelModeContext } from "@/components/ui/panel-context";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 
 import { RailContext, useRailSlot } from "./rail-context";
 import { RailWidgetSlot } from "./RailWidgets";
@@ -26,7 +26,7 @@ export function RailLayout({
   children: ReactNode;
   hidden?: boolean;
 }) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const [target, setTarget] = useState<HTMLElement | null>(null);
   const [headerTarget, setHeaderTarget] = useState<HTMLElement | null>(null);
 

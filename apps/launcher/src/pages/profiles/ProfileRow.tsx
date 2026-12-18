@@ -15,7 +15,7 @@ import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 import { ProfileMenu } from "@/features/profiles/ProfileMenu";
 import { LOADER_NAME } from "@/features/profiles/loaders";
 import { useProfileUi } from "@/features/profiles/profile-store";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import type { ProfileEntry } from "@/lib/ipc/bindings";
 import { featureVisibility } from "@/lib/features";
 import { formatRelativeTime } from "@/lib/format";
@@ -31,7 +31,7 @@ function ProfileIconFrame({
   profile: ProfileEntry;
   size: keyof typeof ICON_FRAME;
 }) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <div
       className={`${ICON_FRAME[size]} flex items-center justify-center overflow-hidden rounded-lg border-2`}

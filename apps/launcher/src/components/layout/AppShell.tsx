@@ -20,8 +20,8 @@ import { WelcomeScreen } from "@/features/welcome/WelcomeScreen";
 import { SettingsModal } from "@/pages/settings/SettingsModal";
 import { useProfileEvents } from "@/features/profiles/queries";
 import { useSettingsEffects } from "@/features/settings/useSettingsEffects";
-import { useThemeStore } from "@/features/theme/theme-store";
-import { launcherBaseColor } from "@/lib/color";
+import { useTheme } from "@/features/theme/theme";
+import { tintedBase } from "@/features/theme/palette";
 import { EASE_POWER3_OUT, playEntrance } from "@/lib/motion";
 
 import { RailLayout } from "./Rail";
@@ -57,7 +57,7 @@ export function AppShell() {
   const history = useNavHistory();
   const handle = useRouteHandle();
   const onPlayPage = handle.backdrop === "grid";
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const backdrop = useBackdrop(onPlayPage);
   const launcherRef = useRef<HTMLDivElement>(null);
   useSettingsEffects();
@@ -77,7 +77,7 @@ export function AppShell() {
     );
   }, []);
 
-  const base = launcherBaseColor(accent);
+  const base = tintedBase(accent);
   const imageVisible = backdrop !== null && backdrop.imageUrl !== null;
 
   return (
@@ -89,7 +89,7 @@ export function AppShell() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundImage: imageVisible
-          ? `linear-gradient(to bottom right, ${launcherBaseColor(accent, 0.3)}, rgba(0,0,0,0.5))`
+          ? `linear-gradient(to bottom right, ${tintedBase(accent, 0.3)}, rgba(0,0,0,0.5))`
           : `linear-gradient(to bottom right, ${base}, rgba(0,0,0,0.9))`,
         borderColor: `${accent}30`,
         boxShadow: `0 0 15px ${accent}30, inset 0 0 10px ${accent}20`,

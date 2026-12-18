@@ -6,7 +6,7 @@
  */
 import { Switch as RadixSwitch } from "radix-ui";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 export interface SwitchProps {
@@ -33,7 +33,7 @@ export function Switch({
   size = "md",
   className,
 }: SwitchProps) {
-  const accent = useThemeStore((state) => state.accentColor);
+  const accent = useTheme((theme) => theme.accent);
   const config = SIZE[size];
   return (
     <RadixSwitch.Root
@@ -47,10 +47,10 @@ export function Switch({
         className,
       )}
       style={{
-        backgroundColor: checked ? `${accent.value}80` : `${accent.value}30`,
-        borderColor: checked ? `${accent.value}CC` : `${accent.value}50`,
-        borderBottomColor: checked ? accent.dark : `${accent.value}70`,
-        boxShadow: `inset 0 1px 0 ${accent.value}20`,
+        backgroundColor: checked ? `${accent.base}80` : `${accent.base}30`,
+        borderColor: checked ? `${accent.base}CC` : `${accent.base}50`,
+        borderBottomColor: checked ? accent.dark : `${accent.base}70`,
+        boxShadow: `inset 0 1px 0 ${accent.base}20`,
       }}
     >
       <RadixSwitch.Thumb
@@ -62,7 +62,7 @@ export function Switch({
           translate: `${String(checked ? config.shift : 0)}px -50%`,
           backgroundColor: checked ? "#ffffff" : "#f0f0f0",
           boxShadow: checked
-            ? `0 1px 3px rgba(0,0,0,0.3), 0 0 0 2px ${accent.value}40`
+            ? `0 1px 3px rgba(0,0,0,0.3), 0 0 0 2px ${accent.base}40`
             : "0 1px 3px rgba(0,0,0,0.3)",
         }}
       />

@@ -4,7 +4,7 @@
  */
 import type { CSSProperties, ComponentPropsWithRef, ReactNode } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 interface NavButtonProps extends ComponentPropsWithRef<"button"> {
@@ -14,9 +14,9 @@ interface NavButtonProps extends ComponentPropsWithRef<"button"> {
 }
 
 export function NavButton({ className, icon, isActive = false, label, ...rest }: NavButtonProps) {
-  const accent = useThemeStore((state) => state.accentColor);
-  const main = accent.value;
-  const light = accent.hoverValue;
+  const accent = useTheme((theme) => theme.accent);
+  const main = accent.base;
+  const light = accent.hover;
 
   const activeStyle: CSSProperties = {
     backgroundColor: `${main}40`,

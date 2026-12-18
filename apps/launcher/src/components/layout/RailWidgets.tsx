@@ -13,7 +13,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 import { useProfiles } from "@/features/profiles/queries";
 import { recentlyPlayed } from "@/features/profiles/sorting";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 
 function WidgetMessage({ icon, text }: { icon: string; text?: string }) {
   return (
@@ -90,7 +90,7 @@ function ContinueList() {
 
 export function RailWidgetSlot({ width, height }: { width: number; height: number }) {
   const { t } = useTranslation();
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <div className="flex shrink-0 flex-col border-t border-white/10 pt-2" style={{ width, height }}>
       <div className="flex h-7 shrink-0 items-center gap-2">

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { usePanelMode } from "./panel-context";
@@ -36,7 +36,7 @@ export function Panel({
   bare = false,
 }: PanelProps) {
   const mode = usePanelMode();
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const hasHeader = title !== undefined || actions !== undefined;
   if (mode === "section") {
     return (

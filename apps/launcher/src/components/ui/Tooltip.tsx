@@ -6,7 +6,7 @@
 import { Tooltip as RadixTooltip } from "radix-ui";
 import type { ReactNode } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 
 /** Delay before tooltips appear (PROJECT_BRIEF 8.6). */
 export const TOOLTIP_DELAY_MS = 400;
@@ -20,7 +20,7 @@ export interface TooltipProps {
 }
 
 export function Tooltip({ content, children, side = "bottom" }: TooltipProps) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <RadixTooltip.Root>
       <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>

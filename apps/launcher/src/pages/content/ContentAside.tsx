@@ -13,7 +13,7 @@ import {
   useContentFilters,
 } from "@/features/content/content-store";
 import { useContentCategories } from "@/features/content/queries";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { releasesOf, useMinecraftVersions } from "@/features/game/queries";
 import { cn } from "@/lib/cn";
 import { useProfiles } from "@/features/profiles/queries";
@@ -31,7 +31,7 @@ function Chip({
   onClick: () => void;
   children: ReactNode;
 }) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <button
       type="button"

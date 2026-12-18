@@ -14,7 +14,7 @@ import {
   stepMeteor,
   stepStar,
 } from "@/features/background/effects";
-import { lighten } from "@/lib/color";
+import { towardsWhite } from "@/features/theme/palette";
 import type { EffectQuality } from "@/lib/ipc/bindings";
 
 export interface StarFieldProps {
@@ -45,7 +45,7 @@ export function StarField({ color, quality, running }: StarFieldProps) {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    const tint = lighten(color, 0.55);
+    const tint = towardsWhite(color, 0.55);
     const stars = starsRef.current;
     let meteor: Meteor | null = null;
     let untilMeteor = nextMeteorDelay(Math.random);

@@ -6,10 +6,10 @@
 import { DropdownMenu as Menu } from "radix-ui";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
-import { MENU_PANEL_CLASSES } from "./design-system";
+import { MENU_FRAME } from "./control-sizes";
 
 export const DropdownMenu = Menu.Root;
 export const DropdownMenuTrigger = Menu.Trigger;
@@ -24,7 +24,7 @@ export function DropdownMenuContent({
       <Menu.Content
         sideOffset={8}
         className={cn(
-          MENU_PANEL_CLASSES,
+          MENU_FRAME,
           "z-(--nyr-z-dropdown) min-w-56 py-2 animate-fade-in-200",
           className,
         )}
@@ -52,7 +52,7 @@ export function DropdownMenuItem({
   children,
   ...rest
 }: DropdownMenuItemProps) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <Menu.Item
       className={cn(

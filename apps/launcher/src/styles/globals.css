@@ -5,6 +5,8 @@
 @import "./components.css" layer(components);
 /* Launcher look ported from the reference (typography, scrollbars, radius, motion). */
 @import "./reference.css";
+/* Skin of buttons, icon buttons and cards (unlayered, see the file). */
+@import "./controls.css";
 
 /* Expose tokens to Tailwind utilities (bg-bg-2, text-text-1, border-border, font-display, …).
    Opacity modifiers (`bg-primary/30`) mix with the runtime accent, so they follow it too. */

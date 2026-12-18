@@ -12,7 +12,7 @@ import { toast } from "@/components/ui/toast-store";
 import { useContentFilters } from "@/features/content/content-store";
 import { useContentInstalled, useInstallContent } from "@/features/content/queries";
 import { useProfiles } from "@/features/profiles/queries";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { errorMessage } from "@/lib/errors";
 import type { ContentHit } from "@/lib/ipc/bindings";
 import { commands, toAppError } from "@/lib/ipc/commands";
@@ -27,7 +27,7 @@ export function categoryLabel(slug: string): string {
 const MAX_CHIPS = 3;
 
 function TagBadge({ children }: { children: string }) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <span
       className="inline-flex min-h-[12px] items-center rounded-sm border px-1.5 py-0.5 font-minecraft text-[0.75em] text-white"
@@ -130,7 +130,7 @@ function InstallButton({ hit }: { hit: ContentHit }) {
 
 export function ContentCard({ hit }: { hit: ContentHit }) {
   const { t, i18n } = useTranslation("content");
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   return (
     <li className="relative flex items-center gap-4 rounded-lg border border-white/10 bg-black/20 p-3 transition-all duration-200 hover:border-white/20">
       <div className="absolute top-3 right-3 flex items-center gap-0.5 font-minecraft text-xs text-white/50">

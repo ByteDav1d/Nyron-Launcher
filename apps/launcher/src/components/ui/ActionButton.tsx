@@ -5,7 +5,7 @@
  */
 import { type MouseEvent, useState } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { Icon } from "./Icon";
@@ -49,7 +49,7 @@ export function ActionButton({
   className,
   onClick,
 }: ActionButtonProps) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const [hovered, setHovered] = useState(false);
   const effective =
     (label === undefined || label === "") && variant !== "highlight" ? "icon-only" : variant;

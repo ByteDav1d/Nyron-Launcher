@@ -6,7 +6,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 
 import { Icon } from "@/components/ui/Icon";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { fuzzyMatch, useSettingsSearch } from "./settings-search";
@@ -86,7 +86,7 @@ export function SettingsSection({
   bodyClassName,
   children,
 }: SettingsSectionProps) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const query = useSettingsSearch();
 
   let body: ReactNode = children;

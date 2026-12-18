@@ -1,0 +1,216 @@
+/*
+ * Skin of buttons, icon buttons and cards.
+ *
+ * Every skinned element carries `data-tone` (colour family) and `data-variant` (shape). The tone
+ * provides the palette below; the variant decides which parts of it are painted. Hover, pressed
+ * and disabled looks are pure CSS. Colours with alpha are exact `#RRGGBBAA` steps; the accent
+ * steps are written by the theme (features/theme/theme.ts) so they follow the user's colour.
+ *
+ * This file is not in a cascade layer on purpose: the skin must win over utility classes a
+ * caller adds (only inline styles override it), so callers cannot recolour a control by accident.
+ */
+
+/* ---- Palettes ---- */
+[data-tone="accent"] {
+  --tint: var(--accent);
+  --tint-20: var(--accent-a20);
+  --tint-30: var(--accent-a30);
+  --tint-50: var(--accent-a50);
+  --tint-80: var(--accent-a80);
+  --edge: var(--accent-hover);
+  --edge-40: var(--accent-hover-a40);
+  --edge-80: var(--accent-hover-a80);
+  --deep: var(--accent);
+  --ink: #ffffff;
+}
+[data-tone="neutral"] {
+  --tint: #6b7280;
+  --tint-20: #6b728020;
+  --tint-30: #6b728030;
+  --tint-50: #6b728050;
+  --tint-80: #6b728080;
+  --edge: #9ca3af;
+  --edge-40: #9ca3af40;
+  --edge-80: #9ca3af80;
+  --deep: #4b5563;
+  --ink: #f3f4f6;
+}
+[data-tone="warning"] {
+  --tint: #f59e0b;
+  --tint-20: #f59e0b20;
+  --tint-30: #f59e0b30;
+  --tint-50: #f59e0b50;
+  --tint-80: #f59e0b80;
+  --edge: #fbbf24;
+  --edge-40: #fbbf2440;
+  --edge-80: #fbbf2480;
+  --deep: #d97706;
+  --ink: #fef3c7;
+}
+[data-tone="danger"] {
+  --tint: #ef4444;
+  --tint-20: #ef444420;
+  --tint-30: #ef444430;
+  --tint-50: #ef444450;
+  --tint-80: #ef444480;
+  --edge: #f87171;
+  --edge-40: #f8717140;
+  --edge-80: #f8717180;
+  --deep: #dc2626;
+  --ink: #fee2e2;
+}
+[data-tone="success"] {
+  --tint: #10b981;
+  --tint-20: #10b98120;
+  --tint-30: #10b98130;
+  --tint-50: #10b98150;
+  --tint-80: #10b98180;
+  --edge: #34d399;
+  --edge-40: #34d39940;
+  --edge-80: #34d39980;
+  --deep: #059669;
+  --ink: #d1fae5;
+}
+
+/* ---- Shared control frame (buttons and icon buttons) ---- */
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-smallcaps);
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  background-color: var(--tint-30);
+  border-style: solid;
+  border-width: 1px 1px 2px;
+  border-color: var(--tint-80) var(--tint-80) var(--deep);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.control:focus {
+  outline: none;
+}
+.control:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.3);
+}
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.control[data-variant="3d"] {
+  border-width: 2px 2px 4px;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.3),
+    0 6px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 var(--edge-40),
+    inset 0 0 0 1px var(--tint-20);
+}
+.control[data-variant="ghost"] {
+  color: #ffffff;
+  background-color: transparent;
+  border-width: 0;
+  border-color: transparent;
+}
+
+/* Lit: hover on an enabled control, or an icon button marked active. */
+.control:enabled:hover,
+.control[data-lit] {
+  filter: brightness(1.1);
+}
+.control:is(:enabled:hover, [data-lit]):not([data-variant="ghost"]) {
+  border-bottom-color: var(--edge);
+}
+.control:is(:enabled:hover, [data-lit]):is([data-variant="default"], [data-variant="3d"]) {
+  background-color: var(--tint-50);
+  border-top-color: var(--edge);
+  border-left-color: var(--edge);
+  border-right-color: var(--edge);
+}
+.control[data-variant="ghost"]:is(:enabled:hover, [data-lit]) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Button ---- */
+.control-button {
+  gap: 0.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateY(0);
+}
+.control-button:enabled:active {
+  transform: translateY(1px);
+}
+:root[data-motion="full"] .control-button[data-variant="3d"]:enabled:hover {
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.25),
+    0 8px 12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 var(--edge-40),
+    inset 0 0 0 1px var(--tint-20);
+}
+
+/* ---- Icon button ---- */
+.control-icon {
+  overflow: visible;
+  text-shadow:
+    0 1px 0 rgb(0 0 0 / 0.075),
+    0 1px 1px rgb(0 0 0 / 0.075),
+    0 2px 2px rgb(0 0 0 / 0.075);
+  filter: brightness(1);
+}
+
+/* Parts that grow a little while the control is lit. */
+.control-grow {
+  transform: scale(1);
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.control:enabled:hover .control-grow,
+.control[data-lit] .control-grow {
+  transform: scale(1.05);
+}
+
+/* Highlight along the top edge of raised icon buttons. */
+.control-crest {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-color: var(--edge-80);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.control:is(:enabled:hover, [data-lit]) .control-crest {
+  background-color: var(--edge);
+}
+
+/* ---- Card ---- */
+.surface-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--tint-30);
+  border-style: solid;
+  border-width: 1px 1px 2px;
+  border-color: var(--tint-80) var(--tint-80) var(--tint);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.surface-card[data-variant="3d"] {
+  border-width: 2px 2px 4px;
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.3),
+    0 10px 15px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 var(--edge-40),
+    inset 0 0 0 1px var(--tint-20);
+}
+.surface-card[data-interactive] {
+  cursor: pointer;
+}
+.surface-card[data-interactive]:hover {
+  border-bottom-color: var(--edge);
+  filter: brightness(1.1);
+}
+.surface-card-crest {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-color: rgba(156, 163, 175, 0.8);
+}

@@ -7,7 +7,7 @@
 import type { CSSProperties } from "react";
 
 import { useAmbientMotion } from "@/features/background/useAmbientMotion";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 
 const KEYFRAMES = `
 @keyframes moveGrid { 0% { background-position-y: 0; } 100% { background-position-y: -200px; } }
@@ -15,7 +15,7 @@ const KEYFRAMES = `
 `;
 
 export function RetroGrid() {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const animate = useAmbientMotion();
   const line = `${accent}80`;
 

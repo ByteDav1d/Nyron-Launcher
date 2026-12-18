@@ -6,7 +6,7 @@
 import { Slider as RadixSlider } from "radix-ui";
 import { useState } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 export interface SliderProps {
@@ -36,7 +36,7 @@ export function Slider({
   disabled,
   className,
 }: SliderProps) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const [hovered, setHovered] = useState(false);
   const [dragging, setDragging] = useState(false);
   const lit = hovered || dragging;

@@ -8,7 +8,7 @@ import { Toast } from "radix-ui";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 
 import { Icon } from "./Icon";
 import { type ToastKind, useToastStore } from "./toast-store";
@@ -48,7 +48,7 @@ function toneStyle(kind: ToastKind, accent: string): CSSProperties {
 /** Mount once inside the providers. */
 export function Toaster() {
   const { t } = useTranslation();
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const toasts = useToastStore((state) => state.toasts);
   const dismiss = useToastStore((state) => state.dismiss);
 

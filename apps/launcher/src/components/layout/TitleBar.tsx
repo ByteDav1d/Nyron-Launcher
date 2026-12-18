@@ -17,9 +17,9 @@ import { Popover } from "@/components/ui/Popover";
 import { InstancesPopover } from "@/features/launch/InstancesPopover";
 import { AccountMenu } from "@/features/accounts/AccountMenu";
 import { useAppVersion } from "@/features/app/queries";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
-import { hexToRgb } from "@/lib/color";
+import { rgbOrGrey } from "@/features/theme/palette";
 import { EASE_POWER3_OUT, playEntrance } from "@/lib/motion";
 
 import { WindowControls } from "./WindowControls";
@@ -66,9 +66,9 @@ export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBa
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: version } = useAppVersion();
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const barRef = useRef<HTMLDivElement>(null);
-  const { r, g, b } = hexToRgb(accent);
+  const [r, g, b] = rgbOrGrey(accent);
 
   useEffect(() => {
     playEntrance(

@@ -13,8 +13,8 @@ import { MAIN_NAV, ROUTES, type MainNavKey } from "@/app/routes";
 import logo from "@/assets/brand/nyron-logo.png";
 import { Icon } from "@/components/ui/Icon";
 import { useSettingsModal } from "@/features/settings/settings-modal-store";
-import { useThemeStore } from "@/features/theme/theme-store";
-import { withAlpha } from "@/lib/color";
+import { useTheme } from "@/features/theme/theme";
+import { rgba } from "@/features/theme/palette";
 import { EASE_POWER2_OUT, playEntrance } from "@/lib/motion";
 
 import { NavButton } from "./NavButton";
@@ -46,8 +46,8 @@ export function Sidebar() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const accent = useThemeStore((state) => state.accentColor);
-  const showNavLabels = useThemeStore((state) => state.showNavLabels);
+  const accent = useTheme((theme) => theme.accent);
+  const showNavLabels = useTheme((theme) => theme.navLabels);
   const settingsOpen = useSettingsModal((state) => state.open);
   const openSettings = useSettingsModal((state) => state.openSettings);
   const navRef = useRef<HTMLDivElement>(null);
@@ -130,10 +130,10 @@ export function Sidebar() {
         aria-label={t("nav.label")}
         className="z-10 flex h-full w-24 shrink-0 flex-col items-center py-6 backdrop-blur-lg"
         style={{
-          backgroundColor: withAlpha(accent.value, 0.4),
-          borderRight: `2px solid ${accent.value}60`,
-          borderLeft: `2px solid ${accent.value}60`,
-          boxShadow: `0 0 10px ${accent.value}30 inset`,
+          backgroundColor: rgba(accent.base, 0.4),
+          borderRight: `2px solid ${accent.base}60`,
+          borderLeft: `2px solid ${accent.base}60`,
+          boxShadow: `0 0 10px ${accent.base}30 inset`,
         }}
       >
         <div className="mb-12">

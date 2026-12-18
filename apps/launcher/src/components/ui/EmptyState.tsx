@@ -5,7 +5,7 @@
  */
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 import { EASE_POWER2_OUT, playEntrance } from "@/lib/motion";
 
@@ -42,7 +42,7 @@ export function EmptyState({
   fullHeight = true,
   className,
 }: EmptyStateProps) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const containerRef = useRef<HTMLDivElement>(null);
   const iconRef = useRef<HTMLDivElement>(null);
   const [contentVisible, setContentVisible] = useState(false);

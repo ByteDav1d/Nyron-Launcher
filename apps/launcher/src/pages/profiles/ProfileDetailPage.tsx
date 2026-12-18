@@ -23,7 +23,7 @@ import { LOADER_COLOR, loaderLabel } from "@/features/profiles/loaders";
 import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 import { ProfileMenu } from "@/features/profiles/ProfileMenu";
 import { useProfile, useProfileContent, useProfileGroups } from "@/features/profiles/queries";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 import { errorMessage } from "@/lib/errors";
 import { formatDuration, formatRelativeTime } from "@/lib/format";
@@ -218,7 +218,7 @@ function ProfileHero({
 }) {
   const { t, i18n } = useTranslation(["profiles", "common"]);
   const navigate = useNavigate();
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const groups = useProfileGroups();
   const group = groups.data?.find((entry) => entry.id === profile.group_id);
   const [versionOpen, setVersionOpen] = useState(false);

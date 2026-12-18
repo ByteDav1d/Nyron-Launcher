@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { useId } from "react";
 
 import type { LoaderKind } from "@/lib/ipc/bindings";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { LOADER_COLOR, LOADER_NAME } from "./loaders";
@@ -51,7 +51,7 @@ export interface LoaderTileProps {
 
 export function LoaderTile({ kind, selected, disabled, note, popular, onSelect }: LoaderTileProps) {
   const color = LOADER_COLOR[kind];
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const patternId = `loader-motif-${useId().replace(/:/g, "")}`;
   return (
     <button

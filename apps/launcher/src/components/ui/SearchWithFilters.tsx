@@ -6,7 +6,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import {
@@ -47,7 +47,7 @@ function SortDropdown<T extends string>({
   value: T;
   onChange: (value: T) => void;
 }) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const selected = options.find((option) => option.value === value) ?? options[0];

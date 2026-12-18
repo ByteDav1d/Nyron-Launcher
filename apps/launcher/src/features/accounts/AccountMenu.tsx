@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { Icon } from "@/components/ui/Icon";
 import { toast } from "@/components/ui/toast-store";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { useUiStore } from "@/features/ui/ui-store";
 import { errorMessage } from "@/lib/errors";
 import type { Account } from "@/lib/ipc/bindings";
@@ -33,7 +33,7 @@ interface AccountButtonProps extends ComponentPropsWithRef<"button"> {
 /** The raised accent button itself; also used as the dropdown trigger. */
 function AccountButton({ account, ...rest }: AccountButtonProps) {
   const { t } = useTranslation();
-  const accent = useThemeStore((state) => state.accentColor);
+  const accent = useTheme((theme) => theme.accent);
   const [hovered, setHovered] = useState(false);
   const reauth = account?.status === "reauth_required";
   return (
@@ -47,16 +47,16 @@ function AccountButton({ account, ...rest }: AccountButtonProps) {
       }}
       className="relative flex h-10 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-b-2 px-4 py-1 font-smallcaps tracking-wider text-white backdrop-blur-md transition-all duration-200 text-shadow-sm hover:brightness-110 active:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
       style={{
-        backgroundColor: `${accent.value}30`,
-        borderColor: `${accent.value}80`,
-        borderBottomColor: hovered ? accent.hoverValue : accent.value,
+        backgroundColor: `${accent.base}30`,
+        borderColor: `${accent.base}80`,
+        borderBottomColor: hovered ? accent.hover : accent.base,
         filter: hovered ? "brightness(1.1)" : "brightness(1)",
       }}
       {...rest}
     >
       <span
         className="relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-sm border-2"
-        style={{ borderColor: `${accent.value}60`, backgroundColor: `${accent.value}20` }}
+        style={{ borderColor: `${accent.base}60`, backgroundColor: `${accent.base}20` }}
       >
         {account === null ? (
           <span className="font-smallcaps text-xs text-white">+</span>

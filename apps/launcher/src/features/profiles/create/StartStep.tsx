@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { Gated } from "@/components/ui/Gated";
 import { Icon } from "@/components/ui/Icon";
-import { useThemeStore } from "@/features/theme/theme-store";
+import { useTheme } from "@/features/theme/theme";
 import { featureVisibility } from "@/lib/features";
 
 const IMPORT_SOURCES = [
@@ -28,7 +28,7 @@ function SourceRow({
   text: string;
   disabled?: boolean;
 }) {
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const [hovered, setHovered] = useState(false);
   return (
     <button
@@ -60,7 +60,7 @@ function SourceRow({
 
 export function StartStep({ onCustom }: { onCustom: () => void }) {
   const { t } = useTranslation("profiles");
-  const accent = useThemeStore((state) => state.accentColor.value);
+  const accent = useTheme((theme) => theme.accent.base);
   const [hovered, setHovered] = useState(false);
   const importsVisible = featureVisibility("profile_import") !== "hidden";
 

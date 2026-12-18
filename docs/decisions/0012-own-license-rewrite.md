@@ -52,9 +52,17 @@ mit Prozessoren, Forge 14.23.5.2859 für 1.12.2, altes Forge 10.13.4.1614 für 1
 Universal-JAR), Reparatur überspringt fertige Prozessoren, Startbefehl für 1.7.10 vollständig (Trockenlauf).
 
 Stufe 2 – UI-Kit (`apps/launcher/src/components/ui/`, dazu `lib/color.ts`, `features/theme/theme-store.ts`):
-`ActionButton`, `Button`, `Card`, `Collapsible`, `DropdownMenu`, `EmptyState`, `IconButton`, `Modal`,
-`SearchWithFilters`, `SegmentedControl`, `Slider`, `Switch`, `Tabs`, `Toaster`, `Tooltip`, `design-system.ts`,
-`color.ts`, `theme-store.ts` – offen.
+- neu (18.12.2026): Farbrechnung `features/theme/palette.ts` und Theme `features/theme/theme.ts` (ersetzen
+  `color.ts` und `theme-store.ts`), Optik von Schaltflächen und Karten als eigenes Stylesheet
+  `styles/controls.css` (ersetzt `design-system.ts`), `Button`, `IconButton`, `Card`, `control-sizes.ts`.
+- offen: `ActionButton`, `Collapsible`, `DropdownMenu`, `EmptyState`, `Modal`, `SearchWithFilters`,
+  `SegmentedControl`, `Slider`, `Switch`, `Tabs`, `Toaster`, `Tooltip`.
+
+Prüfung des Aussehens: Vor dem Neuschreiben wird der alte Stand in einem eigenen Arbeitsordner gestartet und
+für jede Ansicht (Willkommen, Spielen, Profile, Mods, Skins, Capes, Screenshots, acht Einstellungs-Reiter,
+UI-Kit-Galerie, 1280 × 800) jedes sichtbare Element mit Lage, Größe, Farben, Rahmen, Schatten und Schrift
+erfasst. Der neue Stand muss in allen Ansichten gleich sein; Hover-Zustände werden zusätzlich mit echter Maus
+geprüft.
 
 Stufe 3 – Rahmen und Navigation (`components/layout/`, `components/background/RetroGrid.tsx`):
 `AppShell`, `NavButton`, `NavTooltip`, `Rail`, `RailWidgets`, `Sidebar`, `TitleBar`, `WindowControls`,
