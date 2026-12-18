@@ -1,12 +1,10 @@
 import { Dialog } from "radix-ui";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { Icon } from "./Icon";
-
 import { IconButton } from "./IconButton";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "full";
@@ -31,7 +29,7 @@ export interface ModalProps {
   className?: string;
 }
 
-const WIDTH: Record<ModalSize, string> = {
+const MAX_WIDTH: Record<ModalSize, string> = {
   sm: "max-w-lg",
   md: "max-w-2xl",
   lg: "max-w-3xl",
@@ -39,12 +37,27 @@ const WIDTH: Record<ModalSize, string> = {
   full: "max-w-[95vw]",
 };
 
-/**
- * Glass dialog (DESIGN-SPEC 10): dimmed and blurred backdrop, accent glass panel with a
- * 2 px bottom edge, header band with pixel title and close button. Esc, the close button and
- * a click on the backdrop close it; focus is trapped while open.
- */
-/* Visuals adapted from the NoRisk Client launcher (src/components/ui/Modal.tsx, GPL-3.0). */
+const PANEL =
+  "glass-panel animate-pop-in fixed top-1/2 left-1/2 z-(--nyr-z-modal) flex max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg outline-none";
+
+/** Accent glass; the raised panel also stands on a hard drop shadow. */
+function panelColours(raised: boolean): CSSProperties {
+  return {
+    backgroundColor: "var(--accent-a20)",
+    borderColor: "var(--accent-a80)",
+    borderBottomColor: "var(--accent)",
+    boxShadow: raised
+      ? "0 10px 0 rgba(0,0,0,0.3), 0 15px 25px rgba(0,0,0,0.5), inset 0 1px 0 var(--accent-a40), inset 0 0 0 1px var(--accent-a20)"
+      : "none",
+  };
+}
+
+const HEADER_BAND = {
+  borderColor: "var(--accent-a60)",
+  backgroundColor: "var(--accent-a30)",
+} as const;
+
+/** Centred dialog with an accent header band, scrolling body and optional footer row. */
 export function Modal({
   open,
   onOpenChange,
@@ -60,36 +73,28 @@ export function Modal({
   className,
 }: ModalProps) {
   const { t } = useTranslation();
-  const accent = useTheme((theme) => theme.accent.base);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="glass-scrim animate-fade-in-200 fixed inset-0 z-(--nyr-z-modal) bg-black/70 backdrop-blur-md" />
         <Dialog.Content
+          style={panelColours(raised)}
           className={cn(
-            "glass-panel animate-pop-in fixed top-1/2 left-1/2 z-(--nyr-z-modal) flex max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg outline-none",
-            raised ? "border-2 border-b-4 shadow-2xl" : "border border-b-2",
-            WIDTH[size],
+            PANEL,
+            raised ? "border-2 border-b-4" : "border border-b-2",
+            MAX_WIDTH[size],
             className,
           )}
-          style={{
-            backgroundColor: `${accent}20`,
-            borderColor: `${accent}80`,
-            borderBottomColor: accent,
-            boxShadow: raised
-              ? `0 10px 0 rgba(0,0,0,0.3), 0 15px 25px rgba(0,0,0,0.5), inset 0 1px 0 ${accent}40, inset 0 0 0 1px ${accent}20`
-              : "none",
-          }}
         >
           {raised && (
             <span
               className="absolute inset-x-0 top-0 h-[2px]"
-              style={{ backgroundColor: `${accent}80` }}
+              style={{ backgroundColor: "var(--accent-a80)" }}
             />
           )}
           <div
+            style={HEADER_BAND}
             className="flex shrink-0 items-center gap-3 border-b-2 px-6 py-4"
-            style={{ borderColor: `${accent}60`, backgroundColor: `${accent}30` }}
           >
             {header !== undefined && (
               <span className="flex shrink-0 items-center text-white">{header}</span>
@@ -98,13 +103,15 @@ export function Modal({
               <Dialog.Title className="truncate font-smallcaps text-lg text-white">
                 {title}
               </Dialog.Title>
-              {description !== undefined ? (
-                <Dialog.Description className="mt-0.5 font-minecraft text-sm text-white/70">
-                  {description}
-                </Dialog.Description>
-              ) : (
-                <Dialog.Description className="sr-only">{title}</Dialog.Description>
-              )}
+              <Dialog.Description
+                className={
+                  description === undefined
+                    ? "sr-only"
+                    : "mt-0.5 font-minecraft text-sm text-white/70"
+                }
+              >
+                {description ?? title}
+              </Dialog.Description>
             </div>
             {headerActions}
             <Dialog.Close asChild>

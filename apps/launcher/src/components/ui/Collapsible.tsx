@@ -1,9 +1,3 @@
-/*
- * Filter accordion of the rail.
- * Visuals adapted from the NoRisk Client launcher (src/components/modrinth/v2/
- * ModrinthFilterSidebarV2.tsx, AccordionItem, GPL-3.0,
- * https://github.com/NoRiskClient/noriskclient-launcher).
- */
 import { Collapsible as RadixCollapsible } from "radix-ui";
 import type { ReactNode } from "react";
 
@@ -19,6 +13,11 @@ export interface CollapsibleProps {
   className?: string;
 }
 
+/** Header row that toggles; a divider appears under it while open. */
+const HEADER =
+  "group relative z-10 flex w-full items-center justify-between px-3 py-2.5 text-left font-smallcaps text-base text-white transition-colors hover:bg-white/5 focus:outline-none disabled:cursor-not-allowed disabled:text-white/40 data-[state=open]:border-b data-[state=open]:border-white/10";
+
+/** Framed section that opens and closes; the arrow turns while open. */
 export function Collapsible({
   title,
   children,
@@ -35,7 +34,7 @@ export function Collapsible({
         className,
       )}
     >
-      <RadixCollapsible.Trigger className="group relative z-10 flex w-full items-center justify-between px-3 py-2.5 text-left font-smallcaps text-base text-white transition-colors hover:bg-white/5 focus:outline-none disabled:cursor-not-allowed disabled:text-white/40 data-[state=open]:border-b data-[state=open]:border-white/10">
+      <RadixCollapsible.Trigger className={HEADER}>
         <span className="mr-2 truncate">{title}</span>
         <Icon
           icon="solar:alt-arrow-down-bold"

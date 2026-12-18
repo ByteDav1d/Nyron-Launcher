@@ -1,11 +1,5 @@
-/*
- * Small toolbar/card action button.
- * Adapted from the NoRisk Client launcher (src/components/ui/ActionButton.tsx and
- * ActionButtons.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
- */
-import { type MouseEvent, useState } from "react";
+import type { MouseEvent } from "react";
 
-import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import { Icon } from "./Icon";
@@ -15,30 +9,48 @@ export type ActionButtonVariant =
 
 export interface ActionButtonProps {
   label?: string;
+  /** Iconify name. */
   icon: string;
   variant?: ActionButtonVariant;
   size?: "sm" | "md" | "lg";
+  /** Native tooltip; also the accessible name when there is no label. */
   tooltip?: string;
   disabled?: boolean;
   className?: string;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-const SIZE = {
-  sm: { text: "px-2 py-0.5 text-sm", icon: "py-1.5 px-1.5 text-sm" },
-  md: { text: "px-3 py-1 text-base", icon: "py-[0.57rem] px-[0.57rem] text-base" },
-  lg: { text: "px-4 py-1.5 text-lg", icon: "py-[0.57rem] px-[0.57rem] text-lg" },
-} as const;
+type Shape = "labelled" | "square";
 
-const ICON = {
-  sm: { text: "w-3 h-3", icon: "w-4 h-4" },
-  md: { text: "w-4 h-4", icon: "w-5 h-5" },
-  lg: { text: "w-5 h-5", icon: "w-6 h-6" },
-} as const;
+/** Padding and text size, then the icon box, per size and shape. */
+const METRICS: Record<NonNullable<ActionButtonProps["size"]>, Record<Shape, [string, string]>> = {
+  sm: { labelled: ["px-2 py-0.5 text-sm", "h-3 w-3"], square: ["p-1.5 text-sm", "h-4 w-4"] },
+  md: {
+    labelled: ["px-3 py-1 text-base", "h-4 w-4"],
+    square: ["p-[0.57rem] text-base", "h-5 w-5"],
+  },
+  lg: { labelled: ["px-4 py-1.5 text-lg", "h-5 w-5"], square: ["p-[0.57rem] text-lg", "h-6 w-6"] },
+};
 
-const NEUTRAL =
-  "bg-black/30 hover:bg-black/40 text-white/70 hover:text-white border-white/10 hover:border-white/20";
+/** Calm dark chip used by secondary and icon-only actions and by toolbar buttons. */
+const QUIET =
+  "border-white/10 bg-black/30 text-white/70 hover:border-white/20 hover:bg-black/40 hover:text-white";
 
+const LOOK: Record<ActionButtonVariant, string> = {
+  primary:
+    "text-white bg-(--accent-a20) border-(--accent-a60) enabled:hover:bg-(--accent-a30) enabled:hover:border-(--accent-a80)",
+  secondary: QUIET,
+  "icon-only": cn(QUIET, "justify-center"),
+  destructive:
+    "border-red-500/30 bg-red-600/20 text-white hover:border-red-500/50 hover:bg-red-600/30",
+  highlight:
+    "bg-transparent text-(--accent) enabled:hover:bg-(--accent-a20) enabled:hover:[text-shadow:0_0_8px_var(--accent-a40)]",
+};
+
+/** Label nudged up a little so small caps sit centred next to the icon. */
+const LABEL_LIFT = { transform: "translateY(-0.075em)" } as const;
+
+/** Small action in lists and cards; clicks do not reach the surrounding row. */
 export function ActionButton({
   label,
   icon,
@@ -49,97 +61,65 @@ export function ActionButton({
   className,
   onClick,
 }: ActionButtonProps) {
-  const accent = useTheme((theme) => theme.accent.base);
-  const [hovered, setHovered] = useState(false);
-  const effective =
-    (label === undefined || label === "") && variant !== "highlight" ? "icon-only" : variant;
-  const kind = effective === "icon-only" ? "icon" : "text";
+  const hasLabel = label !== undefined && label !== "";
+  const look: ActionButtonVariant = !hasLabel && variant !== "highlight" ? "icon-only" : variant;
+  const [padding, glyph] = METRICS[size][look === "icon-only" ? "square" : "labelled"];
 
   return (
     <button
       type="button"
       title={tooltip}
-      aria-label={effective === "icon-only" ? tooltip : undefined}
+      aria-label={look === "icon-only" ? tooltip : undefined}
       disabled={disabled}
       onClick={(event) => {
         event.stopPropagation();
         onClick?.(event);
       }}
-      onMouseEnter={() => {
-        setHovered(true);
-      }}
-      onMouseLeave={() => {
-        setHovered(false);
-      }}
       className={cn(
         "flex items-center gap-2 rounded-lg font-smallcaps transition-all duration-200",
-        effective !== "highlight" && "border hover:scale-105",
-        SIZE[size][kind],
-        effective === "primary" && "text-white",
-        (effective === "secondary" || effective === "icon-only") && NEUTRAL,
-        effective === "icon-only" && "justify-center",
-        effective === "destructive" &&
-          "border-red-500/30 bg-red-600/20 text-white hover:border-red-500/50 hover:bg-red-600/30",
+        look !== "highlight" && "border hover:scale-105",
+        padding,
+        LOOK[look],
         disabled && "cursor-not-allowed opacity-50 hover:scale-100",
         className,
       )}
-      style={
-        effective === "primary"
-          ? {
-              backgroundColor: `${accent}${hovered && !disabled ? "30" : "20"}`,
-              borderColor: `${accent}${hovered && !disabled ? "80" : "60"}`,
-              color: "white",
-            }
-          : effective === "highlight"
-            ? {
-                backgroundColor: hovered && !disabled ? `${accent}20` : "transparent",
-                color: accent,
-                textShadow: hovered && !disabled ? `0 0 8px ${accent}40` : undefined,
-              }
-            : undefined
-      }
     >
-      <span className={cn("flex items-center justify-center", ICON[size][kind])}>
-        <Icon icon={icon} className={ICON[size][kind]} />
+      <span className={cn("flex items-center justify-center", glyph)}>
+        <Icon icon={icon} className={glyph} />
       </span>
-      {effective !== "icon-only" && (
-        <span style={{ transform: "translateY(-0.075em)" }}>{label}</span>
-      )}
+      {look !== "icon-only" && <span style={LABEL_LIFT}>{label}</span>}
     </button>
   );
 }
 
-/** Toolbar button of the page headers (CREATE, IMPORT, ADD SKIN …). */
-export function ToolbarButton({
-  label,
-  icon,
-  tooltip,
-  disabled,
-  onClick,
-}: {
+export interface ToolbarButtonProps {
   label?: string;
   icon: string;
   tooltip?: string;
   disabled?: boolean;
   onClick?: () => void;
-}) {
-  const iconOnly = label === undefined || label === "";
+}
+
+/** Quiet button for toolbars above lists; square when it has no label. */
+export function ToolbarButton({ label, icon, tooltip, disabled, onClick }: ToolbarButtonProps) {
+  const hasLabel = label !== undefined && label !== "";
   return (
     <button
       type="button"
       title={tooltip}
-      aria-label={iconOnly ? tooltip : undefined}
+      aria-label={hasLabel ? undefined : tooltip}
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex items-center rounded-lg border border-white/10 bg-black/30 font-smallcaps text-base text-white/70 transition-all duration-200 hover:border-white/20 hover:bg-black/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-50",
-        iconOnly ? "h-8 w-8 justify-center p-[1em]" : "gap-2 px-4 py-2",
+        "flex items-center rounded-lg border font-smallcaps text-base transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+        QUIET,
+        hasLabel ? "gap-2 px-4 py-2" : "h-8 w-8 justify-center p-[1em]",
       )}
     >
       <span className="flex h-4 w-4 items-center justify-center">
         <Icon icon={icon} className="h-4 w-4" />
       </span>
-      {!iconOnly && <span style={{ transform: "translateY(-0.075em)" }}>{label}</span>}
+      {hasLabel && <span style={LABEL_LIFT}>{label}</span>}
     </button>
   );
 }

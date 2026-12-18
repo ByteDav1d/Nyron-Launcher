@@ -1,11 +1,5 @@
-/*
- * Honest "nothing here (yet)" state.
- * Adapted from the NoRisk Client launcher (src/components/ui/EmptyState.tsx, GPL-3.0,
- * https://github.com/NoRiskClient/noriskclient-launcher); GSAP replaced by the Web Animations API.
- */
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 import { EASE_POWER2_OUT, playEntrance } from "@/lib/motion";
 
@@ -24,15 +18,24 @@ export interface EmptyStateProps {
   className?: string;
 }
 
-/** Elastic overshoot like GSAP `elastic.out(1.2, 0.5)`, sampled as keyframes. */
-const ELASTIC_SCALE: Keyframe[] = [
+/** The block rises in while the icon pops with a small spring. */
+const RISE: Keyframe[] = [
+  { opacity: 0, transform: "translateY(20px) scale(0.95)" },
+  { opacity: 1, transform: "none" },
+];
+const POP: Keyframe[] = [
   { transform: "scale(0.8)", opacity: 0, offset: 0 },
   { transform: "scale(1.08)", opacity: 1, offset: 0.35 },
   { transform: "scale(0.97)", offset: 0.6 },
   { transform: "scale(1.01)", offset: 0.8 },
   { transform: "scale(1)", offset: 1 },
 ];
+/** Text and action fade in after this delay. */
+const TEXT_DELAY_MS = 150;
 
+const FADE = "opacity 0.5s ease-in-out";
+
+/** Honest "nothing here yet" message with an accent icon and an optional action. */
 export function EmptyState({
   icon = "solar:info-circle-bold",
   title,
@@ -42,32 +45,25 @@ export function EmptyState({
   fullHeight = true,
   className,
 }: EmptyStateProps) {
-  const accent = useTheme((theme) => theme.accent.base);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const iconRef = useRef<HTMLDivElement>(null);
-  const [contentVisible, setContentVisible] = useState(false);
+  const block = useRef<HTMLDivElement>(null);
+  const badge = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
+    playEntrance(block.current, RISE, { duration: 500, easing: EASE_POWER2_OUT });
+    playEntrance(badge.current, POP, { duration: 600, delay: 200, easing: "ease-out" });
     const timer = window.setTimeout(() => {
-      setContentVisible(true);
-    }, 150);
-    playEntrance(
-      containerRef.current,
-      [
-        { opacity: 0, transform: "translateY(20px) scale(0.95)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 500, easing: EASE_POWER2_OUT },
-    );
-    playEntrance(iconRef.current, ELASTIC_SCALE, { duration: 600, delay: 200, easing: "ease-out" });
+      setShown(true);
+    }, TEXT_DELAY_MS);
     return () => {
       window.clearTimeout(timer);
     };
   }, []);
 
+  const glyphSize = compact ? "h-12 w-12" : "h-20 w-20";
   return (
     <div
-      ref={containerRef}
+      ref={block}
       className={cn(
         "flex flex-col items-center justify-center",
         compact ? "p-4" : "p-8",
@@ -76,24 +72,22 @@ export function EmptyState({
       )}
     >
       <div
+        style={{ opacity: shown ? 1 : 0, transition: FADE }}
         className="flex w-full flex-col items-center justify-center"
-        style={{ opacity: contentVisible ? 1 : 0, transition: "opacity 0.5s ease-in-out" }}
       >
         <div
-          ref={iconRef}
+          ref={badge}
           aria-hidden="true"
+          style={{ color: "var(--accent)" }}
           className={cn(
             "mb-4 flex items-center justify-center",
             compact ? "h-12 w-20" : "h-20 w-28",
           )}
-          style={{ color: accent }}
         >
           {typeof icon === "string" ? (
-            <Icon icon={icon} className={compact ? "h-12 w-12" : "h-20 w-20"} />
+            <Icon icon={icon} className={glyphSize} />
           ) : (
-            <span className={cn("flex [&>svg]:size-full", compact ? "h-12 w-12" : "h-20 w-20")}>
-              {icon}
-            </span>
+            <span className={cn("flex [&>svg]:size-full", glyphSize)}>{icon}</span>
           )}
         </div>
         <p
@@ -111,8 +105,8 @@ export function EmptyState({
             {description}
           </p>
         )}
-        {action !== undefined && contentVisible && (
-          <div className="mt-2" style={{ transition: "opacity 0.5s ease-in-out 0.1s" }}>
+        {action !== undefined && shown && (
+          <div className="mt-2" style={{ transition: `${FADE} 0.1s` }}>
             {action}
           </div>
         )}

@@ -6,8 +6,9 @@
  * accent without re-rendering:
  * - `--accent`, `--accent-hover`, `--accent-light`, `--accent-dark`, `--accent-shadow`,
  *   `--accent-rgb` (`r, g, b`), `--border-radius`,
- * - exact alpha steps of the accent for the control skin (`--accent-a20` … `--accent-a80`,
- *   `--accent-hover-a40`, `--accent-hover-a80`), written as `#RRGGBBAA`.
+ * - exact alpha steps of the accent (`--accent-a0a` … `--accent-acc`, two hex digits like a colour
+ *   suffix) and of its hover shade (`--accent-hover-a40`, `--accent-hover-a80`), written as
+ *   `#RRGGBBAA`, so a style can say `var(--accent-a30)` where it means "accent at 0x30".
  */
 import { create } from "zustand";
 
@@ -19,8 +20,30 @@ export const DEFAULT_ACCENT = "#C45FF0";
 export const DEFAULT_RADIUS = 0;
 const MAX_RADIUS = 32;
 
-/** Alpha steps (hex) the control skin needs, per shade. */
-const ACCENT_STEPS = ["20", "30", "40", "50", "80"] as const;
+/** Alpha steps (two hex digits) of the accent that stylesheets and components use. */
+const ACCENT_STEPS = [
+  "0a",
+  "10",
+  "12",
+  "15",
+  "1a",
+  "1f",
+  "20",
+  "26",
+  "30",
+  "33",
+  "40",
+  "50",
+  "59",
+  "5c",
+  "60",
+  "66",
+  "70",
+  "80",
+  "90",
+  "b3",
+  "cc",
+] as const;
 const HOVER_STEPS = ["40", "80"] as const;
 
 interface Theme {

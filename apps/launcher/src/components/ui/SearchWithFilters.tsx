@@ -1,12 +1,6 @@
-/*
- * Search field with the sort/filter controls built into the same bar.
- * Adapted from the NoRisk Client launcher (src/components/ui/SearchWithFilters.tsx and
- * CustomDropdown.tsx, GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher).
- */
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useTheme } from "@/features/theme/theme";
 import { cn } from "@/lib/cn";
 
 import {
@@ -38,71 +32,80 @@ export interface SearchWithFiltersProps<T extends string> {
   className?: string;
 }
 
-function SortDropdown<T extends string>({
-  options,
-  value,
-  onChange,
-}: {
+/** Ctrl+F (without Alt) focuses and selects the field while `active`. */
+function useFindShortcut(field: RefObject<HTMLInputElement | null>, active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    const listener = (event: KeyboardEvent) => {
+      const isFind = event.ctrlKey && !event.altKey && event.key.toLowerCase() === "f";
+      if (!isFind) return;
+      event.preventDefault();
+      field.current?.focus();
+      field.current?.select();
+    };
+    window.addEventListener("keydown", listener);
+    return () => {
+      window.removeEventListener("keydown", listener);
+    };
+  }, [field, active]);
+}
+
+function Divider() {
+  return <div className="mx-2 h-4 w-px bg-white/20" />;
+}
+
+interface SortPickerProps<T extends string> {
   options: readonly SortOption<T>[];
   value: T;
   onChange: (value: T) => void;
-}) {
-  const accent = useTheme((theme) => theme.accent.base);
-  const [open, setOpen] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const selected = options.find((option) => option.value === value) ?? options[0];
+}
 
+/** Icon-only trigger showing the current order; the menu ticks the active entry. */
+function SortPicker<T extends string>({ options, value, onChange }: SortPickerProps<T>) {
+  const current = options.find((option) => option.value === value) ?? options[0];
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          title={selected?.label}
-          aria-label={selected?.label}
-          onMouseEnter={() => {
-            setHovered(true);
-          }}
-          onMouseLeave={() => {
-            setHovered(false);
-          }}
-          className="flex items-center gap-2 rounded-md bg-transparent px-2 py-1 font-minecraft text-sm text-white transition-all duration-200 outline-none"
-          style={{
-            boxShadow: open ? `0 0 0 1px ${accent}40` : "none",
-            backgroundColor: hovered ? `${accent}15` : "transparent",
-          }}
+          title={current?.label}
+          aria-label={current?.label}
+          className="flex items-center gap-2 rounded-md bg-transparent px-2 py-1 font-minecraft text-sm text-white transition-all duration-200 outline-none hover:bg-(--accent-a15) data-[state=open]:[box-shadow:0_0_0_1px_var(--accent-a40)]"
         >
-          {selected !== undefined && (
-            <Icon icon={selected.icon} className="h-4 w-4 text-white/70" />
-          )}
+          {current !== undefined && <Icon icon={current.icon} className="h-4 w-4 text-white/70" />}
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56">
-        {options.map((option) => (
-          <DropdownMenuItem
-            key={option.value}
-            selected={option.value === value}
-            icon={<Icon icon={option.icon} />}
-            onSelect={() => {
-              onChange(option.value);
-            }}
-          >
-            <span className="flex-1">{option.label}</span>
-            <span className="flex h-4 w-4 items-center justify-center">
-              {option.value === value && (
-                <Icon
-                  icon="solar:check-circle-bold"
-                  className="h-4 w-4"
-                  style={{ color: accent }}
-                />
-              )}
-            </span>
-          </DropdownMenuItem>
-        ))}
+        {options.map((option) => {
+          const active = option.value === value;
+          return (
+            <DropdownMenuItem
+              key={option.value}
+              selected={active}
+              icon={<Icon icon={option.icon} />}
+              onSelect={() => {
+                onChange(option.value);
+              }}
+            >
+              <span className="flex-1">{option.label}</span>
+              <span className="flex h-4 w-4 items-center justify-center">
+                {active && (
+                  <Icon
+                    icon="solar:check-circle-bold"
+                    className="h-4 w-4"
+                    style={{ color: "var(--accent)" }}
+                  />
+                )}
+              </span>
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
   );
 }
 
+/** Search field with optional sort menu and filter control; Escape clears the text. */
 export function SearchWithFilters<T extends string>({
   placeholder,
   value,
@@ -116,25 +119,10 @@ export function SearchWithFilters<T extends string>({
   className,
 }: SearchWithFiltersProps<T>) {
   const { t } = useTranslation();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  useFindShortcut(field, claimShortcut);
 
-  useEffect(() => {
-    if (!claimShortcut) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.ctrlKey && !event.altKey && event.key.toLowerCase() === "f") {
-        event.preventDefault();
-        inputRef.current?.focus();
-        inputRef.current?.select();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [claimShortcut]);
-
-  const showSort = sortOptions !== undefined && sortOptions.length > 0 && sortValue !== undefined;
-
+  const sorting = sortOptions !== undefined && sortOptions.length > 0 && sortValue !== undefined;
   return (
     <div className={cn("flex items-center gap-4", className)}>
       <div
@@ -146,7 +134,7 @@ export function SearchWithFilters<T extends string>({
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <Icon icon="solar:magnifer-bold" className="h-4 w-4 shrink-0 text-white/50" />
           <input
-            ref={inputRef}
+            ref={field}
             type="text"
             value={value}
             placeholder={placeholder}
@@ -155,10 +143,9 @@ export function SearchWithFilters<T extends string>({
               onChange(event.target.value);
             }}
             onKeyDown={(event) => {
-              if (event.key === "Escape" && value !== "") {
-                event.stopPropagation();
-                onChange("");
-              }
+              if (event.key !== "Escape" || value === "") return;
+              event.stopPropagation();
+              onChange("");
             }}
             className="min-w-0 flex-1 bg-transparent font-minecraft text-sm text-white placeholder-white/50 outline-none"
           />
@@ -168,7 +155,7 @@ export function SearchWithFilters<T extends string>({
               aria-label={t("actions.clearSearch")}
               onClick={() => {
                 onChange("");
-                inputRef.current?.focus();
+                field.current?.focus();
               }}
               className="shrink-0 text-white/60 transition-colors duration-200 hover:text-white"
             >
@@ -176,10 +163,10 @@ export function SearchWithFilters<T extends string>({
             </button>
           )}
         </div>
-        {showSort && (
+        {sorting && (
           <>
-            <div className="mx-2 h-4 w-px bg-white/20" />
-            <SortDropdown
+            <Divider />
+            <SortPicker
               options={sortOptions}
               value={sortValue}
               onChange={(next) => {
@@ -190,7 +177,7 @@ export function SearchWithFilters<T extends string>({
         )}
         {filterSlot !== undefined && (
           <>
-            <div className="mx-2 h-4 w-px bg-white/20" />
+            <Divider />
             <div className="relative">{filterSlot}</div>
           </>
         )}
