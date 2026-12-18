@@ -1,0 +1,11 @@
+{
+  "headYaw": 35,
+  "headPitchMin": -15,
+  "headPitchMax": 20,
+  "bodyYaw": 8,
+  "bodyDelaySeconds": 0.12,
+  "dampingRatio": 1,
+  "settle95Seconds": 0.25,
+  "returnAfterSeconds": 2,
+  "idleOnly": true
+}

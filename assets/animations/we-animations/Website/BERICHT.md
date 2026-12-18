@@ -1,6 +1,33 @@
-# Nyron · Website-Animationen · Paket 5
+# Nyron · Website-Animationen · Paket 6
 
 ## Gebaut
+
+### Abschluss und Offline-Vorschau
+
+[Vorschau öffnen](Vorschau.html) · [Einbindung und erneuter Build](werkzeuge/Finale.md)
+
+Die Vorschau enthält 14 Figurenclips, neun Objekte und vier Partikeleffekte. Die Daten für die Darstellung sind eingebettet. Für die Standbilder, Modelle und einzeln nutzbaren Skripte gilt der [Katalog](Website-Animationen.json). Die sieben vorhandenen Launcher-Clips bleiben darin über ihre Originalpfade verknüpft.
+
+- [Objekte/Lade-Würfel.glb](Objekte/Lade-Würfel.glb)
+- [Objekte/Lade-Würfel.bbmodel](Objekte/Lade-Würfel.bbmodel)
+- [Standbilder/Lade-Würfel.png](Standbilder/Lade-Würfel.png)
+- [Objekte/Lade-Würfel.png](Objekte/Lade-Würfel.png)
+- [Vorschau/Lade-Würfel.mp4](Vorschau/Lade-Würfel.mp4)
+- [Vorschau/Lade-Würfel - Kontaktbogen.png](Vorschau/Lade-Würfel%20-%20Kontaktbogen.png)
+- [Partikel/Partikel.json](Partikel/Partikel.json)
+- [Referenz/Blickverfolgung.json](Referenz/Blickverfolgung.json)
+- [Referenz/Blickverfolgung.js](Referenz/Blickverfolgung.js)
+- [Vorschau.html](Vorschau.html)
+- [Partikel/Schneeflocke.png](Partikel/Schneeflocke.png)
+- [Partikel/Glühwürmchen.png](Partikel/Glühwürmchen.png)
+- [Partikel/Funke.png](Partikel/Funke.png)
+- [Partikel/Blatt.png](Partikel/Blatt.png)
+- [werkzeuge/package6.py](werkzeuge/package6.py)
+- [werkzeuge/loader.py](werkzeuge/loader.py)
+- [werkzeuge/effects.py](werkzeuge/effects.py)
+- [werkzeuge/gallery.py](werkzeuge/gallery.py)
+- [werkzeuge/viewer.template](werkzeuge/viewer.template)
+- [werkzeuge/Finale.md](werkzeuge/Finale.md)
 
 ### Schwebende Insel und Wintervariante
 
@@ -122,9 +149,17 @@ Beim Klick ins Suchfeld auf der Hilfeseite hebt die Figur eine Lupe mit Holzgrif
 - [Vorschau/Suchen mit Lupe - Kontaktbogen.png](Vorschau/Suchen%20mit%20Lupe%20-%20Kontaktbogen.png)
 - [Standbilder/Suchen mit Lupe.png](Standbilder/Suchen%20mit%20Lupe.png)
 
-Der [Website-Katalog](Website-Animationen.json) enthält 14 Einträge. Sieben verweisen auf den Bestand, sieben auf die Website-Clips. Die Objektliste enthält beide Inselmodelle und sechs Funktionssymbole. Lade-Würfel und Partikel folgen. Die Skripte und ihre [Anleitung](werkzeuge/Anleitung.md) liegen in `werkzeuge/`.
+Der [Website-Katalog](Website-Animationen.json) enthält 14 Einträge. Sieben verweisen auf den Bestand, sieben auf die Website-Clips. Die Objektliste enthält die beiden Inseln, sechs Funktionssymbole und den Lade-Würfel. Die Skripte und ihre [Anleitung](werkzeuge/Anleitung.md) liegen in `werkzeuge/`.
 
 ## Geprüft
+
+### Lade-Würfel und Effekte
+
+Der GLB-Lesetest prüft den Container, die vier Spuren mit jeweils 21 Schlüsseln, 16 × 16 × 16 Modellpixel, die eingebettete PNG mit 128 × 128 Pixeln, NEAREST für beide Filter, Metallanteil 0 und Rauheit 1. Das Modell belegt 4976 Byte. Das freie Blockbench-Projekt in Version 5.0 hat 89 eindeutige UUIDs. Die linearen Schlüssel stimmen nach der Umrechnung bis auf 0,000002 mit den Sollwerten überein. Anfangs- und Endbild sind visuell deckungsgleich.
+
+Blender 5.3.1 importierte Modell, Textur und Animation. Der Three.js-Test mit simuliertem Bilddecoder prüfte 193 Zeitpunkte bei 240 Hz. Die lineare Interpolation der Rollbahn zwischen zwei Abtastungen unterschreitet die Bodenhöhe um höchstens 0,054 Modellpixel. Die Vorschau zeigt fünf Durchläufe in 96 Bildern bei 24 Bildern/s, H.264, 480 × 480 Pixel. Der transparente Sprite-Streifen misst 768 × 64 Pixel und enthält zwölf Bilder. Der Kontaktbogen zeigt acht Phasen.
+
+Die vier Partikelstreifen haben je 32 × 8 Pixel und vier sichtbare Einzelbilder. Zusammen erreichen die Obergrenzen 40 auf dem Desktop und 12 auf dem Handy. Der Test des Blickmoduls bei 24, 60 und 144 Hz prüfte Grenzwerte, verzögerte Rumpfdrehung, Rückkehr zur Mitte und Deaktivierung außerhalb von Idle. Für die Offline-Vorschau wurden die Szenen in Chrome aus einer lokalen Datei ohne externe Bibliotheken gerendert.
 
 ### Inselmodelle
 
@@ -216,6 +251,9 @@ Die Projekte wurden nicht in Blockbench geöffnet. Die Winterumschaltung und die
 
 ## Annahmen
 
+- Ein Rollzyklus dauert 0,8 s. Nach dem Raster bis 19/24 s folgt ein kurzer Abschluss bis 0,8 s. Die Würfelgruppe rollt um −90° und lokal 16 Pixel nach rechts. Die übergeordnete Gruppe gleicht den Weg weich aus, damit der Würfel im Ladefeld bleibt. Das Muster ist vierteldrehsymmetrisch.
+- Die Vorschau zeigt die neutrale Figur mit breiten Armen. Partikel werden zur Inspektion vergrößert, auch außerhalb ihrer Saison. Die Website entscheidet über die tatsächliche Auslösung.
+
 - Die Wintervariante gilt vom 1. Dezember bis einschließlich 6. Januar. Ihre Schneedecke endet auf Y = 0. Beide Varianten haben denselben Standpunkt. Für die spätere Integration sollte die Figur der Bewegung der Inselwurzel folgen. Die Laterne verwendet helle Texturfarben ohne dynamische Lichtquelle.
 
 - Das Zahnrad bleibt auf der Werkbank gelagert. Die linke Hand dreht es an. Die Klappen drehen sich um ihre eigenen Scharniere. Handgebunden sind bei den neuen Clips der Hammer, die beiden Blatthälften und der Flieger bis zum Loslassen. Die Wischbewegung und das Abschirmen der Augen führen die Hand bewusst dicht an die Stirn.
@@ -225,8 +263,8 @@ Die Projekte wurden nicht in Blockbench geöffnet. Die Winterumschaltung und die
 - Der Knopf steht rechts im Bild. Aus der Frontansicht zeigt die Figur mit ihrem anatomisch linken Arm (`leftArm`) dorthin. Die Formulierung „rechter Arm“ wurde als Bildrichtung gelesen. Beim Jubel hebt sich der anatomisch rechte Arm.
 - Die zwei Faustbewegungen laufen bis Bild 26 bei 1,083 s kurz in das erste Nicken hinein. So bleibt der zweite Akzent nach der Landung sichtbar.
 - Die sieben vorhandenen Clips sind nur im Katalog erfasst. Ihre Originale liegen relativ zum Katalog unter `../../Alle Animationen/`. Beim Verschieben des Website-Ordners muss dieser Bezug erhalten bleiben oder angepasst werden. Der vorhandene Liegestütz-Clip hat zwei zusätzliche Unterarme. Für sieben Gruppen verweist `fallback` auf die bestehende Variante mit starren Armen.
-- Die Dateinamen im Katalog sind relativ zum Katalog selbst. Für bestehende Clips ohne eigene Website-Vorschauen sind die Medienfelder leer. Die Auslöser sind Metadaten. Es wurde kein Website-Code geschrieben.
+- Die Dateinamen im Katalog sind relativ zum Katalog selbst. Für bestehende Clips ohne eigene Website-Vorschauen sind die Medienfelder leer. Die Auslöser sind Metadaten. Die Vorschau und das Blickmodul sind separat nutzbar. Es wurde keine produktive Website geändert.
 
 ## Offene Fragen
 
-Keine für Paket 5. Paket 6 beginnt erst nach „weiter“.
+Keine für die Auslieferung der sechs Pakete.

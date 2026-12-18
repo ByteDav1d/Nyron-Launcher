@@ -552,3 +552,9 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Sechs [Funktionssymbole](../assets/animations/we-animations/Website/BERICHT.md) mit 18 Animationen als Blockbench-Projekte und GLB. Das größte Modell belegt 77.820 Byte. Die [gemeinsame Vorschau](../assets/animations/we-animations/Website/Vorschau/Funktionssymbole.mp4) zeigt alle sechs Abläufe.
 - Lesetests, Übergänge, Zahneingriff, Blender-Import, Three.js mit simuliertem Bilddecoder, `pnpm check` und `cargo deny check` bestanden. Die Sichtprüfung in Blockbench und die Einbindung in die Website bleiben offen.
 - Nach Freigabe folgt Paket 6 mit Lade-Würfel, Partikeln, Blickverfolgung und Offline-Vorschau.
+
+### 18.12.2026 – Website-Animationen, Paket 6
+
+- Alle sechs Pakete sind erstellt. Die [Offline-Vorschau](../assets/animations/we-animations/Website/Vorschau.html) enthält 14 Figurenclips, neun Objekte und vier Partikelarten. Lade-Würfel, Blicksteuerung und Sprite-Streifen ergänzen den [Katalog](../assets/animations/we-animations/Website/Website-Animationen.json).
+- Geprüft wurden der lokale Aufruf in Chrome, alle Szenen an mehreren Zeitpunkten, die Blicksteuerung bei 24, 60 und 144 Hz, der Würfel in Blender und Three.js, Paketaufbau, `pnpm check` und `cargo deny check`.
+- Die sieben vorhandenen Clips bleiben im Katalog über den Launcher-Bestand referenziert. Die produktive Einbindung und die Sichtprüfung in Blockbench stehen noch aus.

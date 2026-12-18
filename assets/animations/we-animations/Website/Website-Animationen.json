@@ -506,7 +506,36 @@
         "hover_loop": 3.0,
         "hover_out": 0.4166666666666667
       }
+    },
+    {
+      "id": "loader",
+      "title": "Lade-Würfel",
+      "file": "Objekte/Lade-Würfel.glb",
+      "model": "Objekte/Lade-Würfel.bbmodel",
+      "animations": [
+        "roll"
+      ],
+      "poster": "Standbilder/Lade-Würfel.png",
+      "previews": {
+        "roll": "Vorschau/Lade-Würfel.mp4"
+      },
+      "contactSheets": {
+        "roll": "Vorschau/Lade-Würfel - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "roll": 0.8
+      },
+      "sprite": "Objekte/Lade-Würfel.png",
+      "spriteFrames": 12,
+      "spriteSize": 64,
+      "spriteFps": 15
     }
   ],
-  "particles": null
+  "particles": "Partikel/Partikel.json",
+  "gaze": {
+    "config": "Referenz/Blickverfolgung.json",
+    "module": "Referenz/Blickverfolgung.js"
+  },
+  "preview": "Vorschau.html"
 }

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "frames": 4,
+  "frameSize": 8,
+  "smoothing": false,
+  "units": "CSS px/s",
+  "positiveY": "down",
+  "items": [
+    {
+      "id": "snow",
+      "name": "Schneeflocke",
+      "sprite": "Schneeflocke.png",
+      "count": {
+        "desktop": 18,
+        "mobile": 5
+      },
+      "velocityY": 22,
+      "driftX": 10,
+      "scale": 2,
+      "lifetimeSeconds": 12,
+      "opacity": 0.78,
+      "fps": 5,
+      "period": {
+        "start": "12-01",
+        "end": "01-06"
+      }
+    },
+    {
+      "id": "firefly",
+      "name": "Glühwürmchen",
+      "sprite": "Glühwürmchen.png",
+      "count": {
+        "desktop": 9,
+        "mobile": 3
+      },
+      "velocityY": -6,
+      "driftX": 8,
+      "scale": 2,
+      "lifetimeSeconds": 9,
+      "opacity": 0.85,
+      "fps": 6,
+      "period": null
+    },
+    {
+      "id": "spark",
+      "name": "Funke",
+      "sprite": "Funke.png",
+      "count": {
+        "desktop": 6,
+        "mobile": 2
+      },
+      "velocityY": -45,
+      "driftX": 18,
+      "scale": 3,
+      "lifetimeSeconds": 0.85,
+      "opacity": 1,
+      "fps": 12,
+      "period": null
+    },
+    {
+      "id": "leaf",
+      "name": "Blatt",
+      "sprite": "Blatt.png",
+      "count": {
+        "desktop": 7,
+        "mobile": 2
+      },
+      "velocityY": 17,
+      "driftX": 14,
+      "scale": 3,
+      "lifetimeSeconds": 8,
+      "opacity": 0.87,
+      "fps": 7,
+      "period": null
+    }
+  ]
+}
