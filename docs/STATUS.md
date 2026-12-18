@@ -534,3 +534,9 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - Nicht geprüft: Tauri-Fenster (WebView2), Dauerlast über Minuten, GPU-Last auf schwacher Hardware,
   Lesbarkeit von Text über hellen Sternen bei hohem Kontrast-Modus.
 - Nicht committet (wartet auf die Freigabe der Optik).
+
+### 18.12.2026 – Website-Animationen, Paket 3
+
+- Werkbank-Hämmern (4 s, Schleife), Paket auspacken (10 s) und Papierflieger (6 s) ergänzen die vier bisherigen Website-Clips. Die [Dateien und Prüfergebnisse](../assets/animations/we-animations/Website/BERICHT.md) liegen neben dem Katalog. Sieben bestehende Launcher-Clips sind relativ verknüpft.
+- Für beide Armbreiten stimmen die Exportwerte und Übergänge exakt. Bei 240 Hz ergaben 201.740 Paarprüfungen der sieben Website-Clips keine Durchdringung der geprüften Körperteile. Die drei neuen Szenen wurden zusätzlich im Player unter Node mit ersetztem Texturlader geprüft.
+- Offen bleiben die Sichtprüfung in Blockbench und die spätere Website-Einbindung. Die schwebende Insel mit Wintervariante folgt nach Freigabe.

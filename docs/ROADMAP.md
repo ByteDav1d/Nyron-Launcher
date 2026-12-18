@@ -70,6 +70,12 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 - [x] Zeitplan über ~8 Minuten, Requisiten und Unterarme, drehbar, pausiert bei verborgenem Fenster
 - [ ] Freigabe durch den Nutzer · Ansicht im Tauri-Fenster
 
+## Website-Animationen
+
+- [x] Pakete 1–3 mit sieben Figurenclips für beide Armbreiten, Requisiten, Vorschauen und [Katalog](../assets/animations/we-animations/Website/Website-Animationen.json)
+- [ ] Paket 4 mit schwebender Insel und Wintervariante
+- [ ] Pakete 5 und 6 mit Funktionssymbolen, Lade-Würfel, Partikeln, Blickverfolgung und Offline-Vorschau
+
 ## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: Anmeldung funktioniert (Mojang-Freigabe erteilt, 17.12.2026), Abnahme offen
 - [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)
 - [x] Browser-Anmeldung (Auth-Code + PKCE, Loopback auf `localhost`), Gerätecode als Ausweichweg –

@@ -1,0 +1,950 @@
+{
+  "atlas": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAADzElEQVR42u3dS2sTURgG4DOJRMWFlSJqqxt1K7hUkC5EBN2KO8GN/gl/gH9CN4LgQtxa8IYUQcGN4LbqQlsVrVawVINJXIQpMyGXSdNOJsnzQCjN7ZBpv/ec+U6aRmHCNX69aiS/j/aeivIc/+G1udT4F28v5Dr++vzl1Pi7L9zPdfzG6q308Z+6nuv4546dTY3/5N2zXMe/OfcoNf6NhfO5jl8KwMQSACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIB+RZN+AF5cXU39f/Yzd6ZyPSbLDxqp8WcuRbmO31j8mxo/Or4z1/FPHj2dGv/N+5f5vv5qLf36K+V8x19P//zztkMGwvD8/PJnoMfvO7hroOcSAFAQcTH3U8id7pv1uQQAFKDoBw2CWL1WCyGEsLK0Fkrlsh4AFNn3xd+pHkCWotUDgDHRWvDxDL5dYdC6uhAAULBAGLSx10/PQABAAXsCK0truZwSCAAIxdsW3K7Cb11dCAAYwe3Bze4UtN7fLgAM0Y8P65t6J2DcLJye3eONQDCO4iJvdzrQrfD72UmwAoAhrwCydv27BULQBIQw1n8PMGjht1sZCAAI4/FW4l5BkgyQ+HECAIbo+b3XDgIAAAAAAAAAAAAAAAAAAAAQfCZgwtu734b6/9lPXNnvcxkZmon/RKCPn5faXn/k0GzX20EAjKlyJYTllfaFH5WaE3ajnn3hIEwQAGMiS+GXK82vtarjhQAYGfHsXv/XLPSoFIWo1N9s367wW2d+KwIEQMEki7JZ+P0v9bMu/RU+AiAUtxnYqejjgm69f6frFToCYMx3DDrN8lEpCocPzAgDBMConhJ8+rrcc1XQqbAb9YaiRwCM8my/ld38eKUQh8ogvQUQAGFrO//tCjJZ+HEYdAqEXp19qwGKqBTs63ecjePdgKgUhVo1bFyyzPTdAicOHbACCMV6B2Bylk8GQ68VQNYZvtNzggAYsm6ze3xbudK89NMXSPYSkrN/raoPgFOAkegTxIVbq4YwMz27EQTtir31tuSpQ3zKoQmIFUABPH4677cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgL79Bx/hNggld+O+AAAAAElFTkSuQmCC",
+  "uv": {
+    "cream": [64, 0, 68, 4],
+    "bronze": [96, 0, 100, 4],
+    "gold": [128, 0, 132, 4],
+    "sun": [160, 0, 164, 4],
+    "deep": [192, 0, 196, 4],
+    "violet": [224, 0, 228, 4],
+    "lilac": [64, 32, 68, 36],
+    "light": [96, 32, 100, 36],
+    "pink": [128, 32, 132, 36],
+    "ink": [160, 32, 164, 36],
+    "snow": [192, 32, 196, 36],
+    "vellum": [224, 32, 256, 48],
+    "crease": [64, 64, 96, 80]
+  },
+  "groups": {
+    "sheetWest": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "paper",
+          "center": [2.93, 0, 0],
+          "size": [5.86, 7.28, 0.095],
+          "material": "vellum",
+          "faces": {
+            "south": "light",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "fold",
+          "center": [5.78, 0, 0.056],
+          "size": [0.16, 7.26, 0.024],
+          "material": "crease"
+        },
+        {
+          "name": "stripe",
+          "center": [2.94, -2.87, 0.059],
+          "size": [5.84, 0.25, 0.034],
+          "material": "lilac"
+        },
+        {
+          "name": "rule",
+          "center": [2.94, -2.52, 0.059],
+          "size": [5.84, 0.083, 0.036],
+          "material": "violet"
+        }
+      ]
+    },
+    "sheetEast": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "paper",
+          "center": [-2.93, 0, 0],
+          "size": [5.86, 7.28, 0.095],
+          "material": "vellum",
+          "faces": {
+            "south": "light",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "fold",
+          "center": [-5.78, 0, 0.056],
+          "size": [0.16, 7.26, 0.024],
+          "material": "crease"
+        },
+        {
+          "name": "stripe",
+          "center": [-2.94, -2.87, 0.059],
+          "size": [5.84, 0.25, 0.034],
+          "material": "lilac"
+        },
+        {
+          "name": "rule",
+          "center": [-2.94, -2.52, 0.059],
+          "size": [5.84, 0.083, 0.036],
+          "material": "violet"
+        }
+      ]
+    },
+    "plane": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "keel",
+          "center": [-3.6, -0.124, 0],
+          "size": [0.545, 1.708, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-3.6, 1.21366, -1.842],
+          "size": [0.546, 0.197, 3.736],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-3.6, 1.6215320000000002, -3.607],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-3.6, 1.21366, 1.842],
+          "size": [0.546, 0.197, 3.736],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-3.6, 1.6215320000000002, 3.607],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [-3.06, -0.07999999999999996, 0],
+          "size": [0.545, 1.6199999999999999, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-3.06, 1.1892800000000001, -1.736],
+          "size": [0.546, 0.197, 3.524],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-3.06, 1.574256, -3.395],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-3.06, 1.1892800000000001, 1.736],
+          "size": [0.546, 0.197, 3.524],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-3.06, 1.574256, 3.395],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [-2.52, -0.03600000000000003, 0],
+          "size": [0.545, 1.532, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-2.52, 1.1649, -1.63],
+          "size": [0.546, 0.197, 3.312],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-2.52, 1.52698, -3.183],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-2.52, 1.1649, 1.63],
+          "size": [0.546, 0.197, 3.312],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-2.52, 1.52698, 3.183],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [-1.98, 0.008000000000000007, 0],
+          "size": [0.545, 1.444, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-1.98, 1.14052, -1.524],
+          "size": [0.546, 0.197, 3.1],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-1.98, 1.479704, -2.971],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-1.98, 1.14052, 1.524],
+          "size": [0.546, 0.197, 3.1],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-1.98, 1.479704, 2.971],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [-1.44, 0.051999999999999935, 0],
+          "size": [0.545, 1.356, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-1.44, 1.1161400000000001, -1.418],
+          "size": [0.546, 0.197, 2.888],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-1.44, 1.432428, -2.759],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-1.44, 1.1161400000000001, 1.418],
+          "size": [0.546, 0.197, 2.888],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-1.44, 1.432428, 2.759],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [-0.8999999999999999, 0.09599999999999997, 0],
+          "size": [0.545, 1.268, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-0.8999999999999999, 1.09176, -1.312],
+          "size": [0.546, 0.197, 2.676],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-0.8999999999999999, 1.3851520000000002, -2.547],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-0.8999999999999999, 1.09176, 1.312],
+          "size": [0.546, 0.197, 2.676],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-0.8999999999999999, 1.3851520000000002, 2.547],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [-0.3599999999999999, 0.14, 0],
+          "size": [0.545, 1.18, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-0.3599999999999999, 1.06738, -1.206],
+          "size": [0.546, 0.197, 2.464],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-0.3599999999999999, 1.337876, -2.335],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [-0.3599999999999999, 1.06738, 1.206],
+          "size": [0.546, 0.197, 2.464],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [-0.3599999999999999, 1.337876, 2.335],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [0.18000000000000016, 0.18400000000000005, 0],
+          "size": [0.545, 1.0919999999999999, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [0.18000000000000016, 1.0430000000000001, -1.1],
+          "size": [0.546, 0.197, 2.2520000000000002],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [0.18000000000000016, 1.2906, -2.123],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [0.18000000000000016, 1.0430000000000001, 1.1],
+          "size": [0.546, 0.197, 2.2520000000000002],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [0.18000000000000016, 1.2906, 2.123],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [0.7200000000000002, 0.22799999999999998, 0],
+          "size": [0.545, 1.004, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [0.7200000000000002, 1.01862, -0.994],
+          "size": [0.546, 0.197, 2.04],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [0.7200000000000002, 1.243324, -1.911],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [0.7200000000000002, 1.01862, 0.994],
+          "size": [0.546, 0.197, 2.04],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [0.7200000000000002, 1.243324, 1.911],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [1.2600000000000002, 0.272, 0],
+          "size": [0.545, 0.9159999999999999, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [1.2600000000000002, 0.99424, -0.888],
+          "size": [0.546, 0.197, 1.828],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [1.2600000000000002, 1.196048, -1.699],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [1.2600000000000002, 0.99424, 0.888],
+          "size": [0.546, 0.197, 1.828],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [1.2600000000000002, 1.196048, 1.699],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [1.8000000000000003, 0.31599999999999995, 0],
+          "size": [0.545, 0.8280000000000001, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [1.8000000000000003, 0.96986, -0.782],
+          "size": [0.546, 0.197, 1.616],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [1.8000000000000003, 1.1487720000000001, -1.487],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [1.8000000000000003, 0.96986, 0.782],
+          "size": [0.546, 0.197, 1.616],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [1.8000000000000003, 1.1487720000000001, 1.487],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [2.3400000000000003, 0.36, 0],
+          "size": [0.545, 0.74, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [2.3400000000000003, 0.9454800000000001, -0.676],
+          "size": [0.546, 0.197, 1.4040000000000001],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [2.3400000000000003, 1.101496, -1.2750000000000001],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [2.3400000000000003, 0.9454800000000001, 0.676],
+          "size": [0.546, 0.197, 1.4040000000000001],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [2.3400000000000003, 1.101496, 1.2750000000000001],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [2.8800000000000003, 0.404, 0],
+          "size": [0.545, 0.6519999999999999, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [2.8800000000000003, 0.9211, -0.5700000000000001],
+          "size": [0.546, 0.197, 1.1920000000000002],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [2.8800000000000003, 1.0542200000000002, -1.0630000000000002],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [2.8800000000000003, 0.9211, 0.5700000000000001],
+          "size": [0.546, 0.197, 1.1920000000000002],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [2.8800000000000003, 1.0542200000000002, 1.0630000000000002],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [3.4200000000000004, 0.44799999999999995, 0],
+          "size": [0.545, 0.5640000000000001, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [3.4200000000000004, 0.8967200000000001, -0.46399999999999997],
+          "size": [0.546, 0.197, 0.98],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [3.4200000000000004, 1.006944, -0.851],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [3.4200000000000004, 0.8967200000000001, 0.46399999999999997],
+          "size": [0.546, 0.197, 0.98],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [3.4200000000000004, 1.006944, 0.851],
+          "size": [0.55, 0.237, 0.24],
+          "material": "lilac",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [3.9600000000000004, 0.492, 0],
+          "size": [0.545, 0.476, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [3.9600000000000004, 0.87234, -0.358],
+          "size": [0.546, 0.197, 0.768],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [3.9600000000000004, 0.9596680000000001, -0.639],
+          "size": [0.55, 0.237, 0.24],
+          "material": "light",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [3.9600000000000004, 0.87234, 0.358],
+          "size": [0.546, 0.197, 0.768],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [3.9600000000000004, 0.9596680000000001, 0.639],
+          "size": [0.55, 0.237, 0.24],
+          "material": "light",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [4.500000000000002, 0.536, 0],
+          "size": [0.545, 0.388, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [4.500000000000002, 0.84796, -0.252],
+          "size": [0.546, 0.197, 0.556],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [4.500000000000002, 0.9123920000000001, -0.427],
+          "size": [0.55, 0.237, 0.24],
+          "material": "light",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [4.500000000000002, 0.84796, 0.252],
+          "size": [0.546, 0.197, 0.556],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [4.500000000000002, 0.9123920000000001, 0.427],
+          "size": [0.55, 0.237, 0.24],
+          "material": "light",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "keel",
+          "center": [5.040000000000001, 0.58, 0],
+          "size": [0.545, 0.3, 0.34],
+          "material": "crease",
+          "faces": {
+            "down": "violet",
+            "north": "light"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [5.040000000000001, 0.82358, -0.146],
+          "size": [0.546, 0.197, 0.344],
+          "material": "cream",
+          "faces": {
+            "up": "vellum",
+            "down": "crease"
+          },
+          "rotation": [13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [5.040000000000001, 0.865116, -0.21499999999999997],
+          "size": [0.55, 0.237, 0.24],
+          "material": "light",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "wing",
+          "center": [5.040000000000001, 0.82358, 0.146],
+          "size": [0.546, 0.197, 0.344],
+          "material": "vellum",
+          "faces": {
+            "up": "snow",
+            "down": "crease"
+          },
+          "rotation": [-13, 0, 0]
+        },
+        {
+          "name": "edge",
+          "center": [5.040000000000001, 0.865116, 0.21499999999999997],
+          "size": [0.55, 0.237, 0.24],
+          "material": "light",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "trailing fold",
+          "center": [-3.65, 1.1, 0],
+          "size": [0.38, 0.26, 7.25],
+          "material": "violet"
+        }
+      ]
+    }
+  }
+}

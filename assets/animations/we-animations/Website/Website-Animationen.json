@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "idle": "../../Alle Animationen/Ruhig stehen und atmen.nyron.json",
+  "clips": [
+    {
+      "id": "idle",
+      "name": "nyron.idle",
+      "title": "Ruhig stehen und atmen",
+      "page": "home",
+      "trigger": "Durchgehend zwischen den Aktionen",
+      "duration": 4,
+      "fps": 24,
+      "loop": true,
+      "animation": "../../Alle Animationen/Ruhig stehen und atmen.nyron.json",
+      "rig": null,
+      "poster": null,
+      "preview": null,
+      "existing": true
+    },
+    {
+      "id": "welcome",
+      "name": "nyron.emote.anime_jump",
+      "title": "Begrüßung mit Sprung und Winken",
+      "page": "home",
+      "trigger": "Beim ersten Besuch sowie nach der Anmeldung mit dem aktiven Skin",
+      "duration": 1.5,
+      "fps": 24,
+      "loop": false,
+      "animation": "../../Alle Animationen/Begrüßung mit Sprung und Winken.nyron.json",
+      "rig": null,
+      "poster": null,
+      "preview": null,
+      "existing": true
+    },
+    {
+      "id": "glance",
+      "name": "nyron.afk.glance",
+      "title": "Umschauen",
+      "page": "home",
+      "trigger": "Zufällig nach einer Ruhezeit",
+      "duration": 12,
+      "fps": 24,
+      "loop": false,
+      "animation": "../../Alle Animationen/Umschauen.nyron.json",
+      "rig": null,
+      "poster": null,
+      "preview": null,
+      "existing": true
+    },
+    {
+      "id": "reading",
+      "name": "nyron.afk.reading",
+      "title": "Buch lesen im Lehnstuhl",
+      "page": "home",
+      "trigger": "Zufällig nach einer Ruhezeit",
+      "duration": 24,
+      "fps": 24,
+      "loop": false,
+      "animation": "../../Alle Animationen/Buch lesen im Lehnstuhl.nyron.json",
+      "rig": "../../Alle Animationen/Buch lesen im Lehnstuhl.rig.json",
+      "poster": null,
+      "preview": null,
+      "existing": true
+    },
+    {
+      "id": "sunbreak",
+      "name": "nyron.afk.sunbreak",
+      "title": "Entspannen auf der Sonnenliege",
+      "page": "home",
+      "trigger": "Zufällig nach einer Ruhezeit",
+      "duration": 30,
+      "fps": 24,
+      "loop": false,
+      "animation": "../../Alle Animationen/Entspannen auf der Sonnenliege.nyron.json",
+      "rig": "../../Alle Animationen/Entspannen auf der Sonnenliege.rig.json",
+      "poster": null,
+      "preview": null,
+      "existing": true
+    },
+    {
+      "id": "phone",
+      "name": "nyron.afk.phone",
+      "title": "Handyspiel",
+      "page": "home",
+      "trigger": "Zufällig nach einer Ruhezeit",
+      "duration": 16,
+      "fps": 24,
+      "loop": false,
+      "animation": "../../Alle Animationen/Handyspiel.nyron.json",
+      "rig": "../../Alle Animationen/Handyspiel.rig.json",
+      "poster": null,
+      "preview": null,
+      "existing": true
+    },
+    {
+      "id": "pushups",
+      "name": "nyron.afk.pushups",
+      "title": "Liegestütze",
+      "page": "home",
+      "trigger": "Zufällig nach einer Ruhezeit",
+      "duration": 21,
+      "fps": 24,
+      "loop": false,
+      "animation": "../../Alle Animationen/Liegestütze.nyron.json",
+      "rig": "../../Alle Animationen/Liegestütze.rig.json",
+      "poster": null,
+      "preview": null,
+      "existing": true,
+      "fallback": "../../Alle Animationen/Liegestütze - Starre Arme.nyron.json"
+    },
+    {
+      "id": "cheer",
+      "name": "nyron.web.cheer",
+      "title": "Freuen nach dem Download",
+      "page": "download",
+      "pages": [
+        "download",
+        "home"
+      ],
+      "trigger": "Klick auf den Download-Knopf",
+      "duration": 2,
+      "fps": 24,
+      "loop": false,
+      "animation": "Figur/Freuen nach dem Download.nyron.json",
+      "rig": null,
+      "poster": "Standbilder/Freuen nach dem Download.png",
+      "preview": "Vorschau/Freuen nach dem Download.mp4",
+      "preview20": "Vorschau/Freuen nach dem Download - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Freuen nach dem Download - Kontaktbogen.png",
+      "bedrock": "Figur/Freuen nach dem Download.animation.json",
+      "models": [
+        "Figur/Freuen nach dem Download - Breite Arme.bbmodel",
+        "Figur/Freuen nach dem Download - Schmale Arme.bbmodel"
+      ],
+      "existing": false
+    },
+    {
+      "id": "point",
+      "name": "nyron.web.point",
+      "title": "Auf den Knopf zeigen",
+      "page": "home",
+      "pages": [
+        "home"
+      ],
+      "trigger": "Maus länger als 1,5 s über dem Download-Knopf",
+      "duration": 3,
+      "fps": 24,
+      "loop": false,
+      "animation": "Figur/Auf den Knopf zeigen.nyron.json",
+      "rig": null,
+      "poster": "Standbilder/Auf den Knopf zeigen.png",
+      "preview": "Vorschau/Auf den Knopf zeigen.mp4",
+      "preview20": "Vorschau/Auf den Knopf zeigen - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Auf den Knopf zeigen - Kontaktbogen.png",
+      "bedrock": "Figur/Auf den Knopf zeigen.animation.json",
+      "models": [
+        "Figur/Auf den Knopf zeigen - Breite Arme.bbmodel",
+        "Figur/Auf den Knopf zeigen - Schmale Arme.bbmodel"
+      ],
+      "existing": false
+    },
+    {
+      "id": "lost",
+      "name": "nyron.web.lost",
+      "title": "Verlaufen mit Karte",
+      "page": "404",
+      "pages": [
+        "404"
+      ],
+      "trigger": "Beim Aufruf der Fehlerseite, nach 6 Sekunden Idle wiederholen",
+      "duration": 9,
+      "fps": 24,
+      "loop": false,
+      "animation": "Figur/Verlaufen mit Karte.nyron.json",
+      "rig": "Figur/Verlaufen mit Karte.rig.json",
+      "poster": "Standbilder/Verlaufen mit Karte.png",
+      "preview": "Vorschau/Verlaufen mit Karte.mp4",
+      "preview20": "Vorschau/Verlaufen mit Karte - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Verlaufen mit Karte - Kontaktbogen.png",
+      "bedrock": "Figur/Verlaufen mit Karte.animation.json",
+      "models": [
+        "Figur/Verlaufen mit Karte - Breite Arme.bbmodel",
+        "Figur/Verlaufen mit Karte - Schmale Arme.bbmodel"
+      ],
+      "existing": false,
+      "repeatAfterIdleSeconds": 6
+    },
+    {
+      "id": "search",
+      "name": "nyron.web.search",
+      "title": "Suchen mit Lupe",
+      "page": "help",
+      "pages": [
+        "help"
+      ],
+      "trigger": "Klick in das Suchfeld auf der Hilfeseite",
+      "duration": 8,
+      "fps": 24,
+      "loop": false,
+      "animation": "Figur/Suchen mit Lupe.nyron.json",
+      "rig": "Figur/Suchen mit Lupe.rig.json",
+      "poster": "Standbilder/Suchen mit Lupe.png",
+      "preview": "Vorschau/Suchen mit Lupe.mp4",
+      "preview20": "Vorschau/Suchen mit Lupe - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Suchen mit Lupe - Kontaktbogen.png",
+      "bedrock": "Figur/Suchen mit Lupe.animation.json",
+      "models": [
+        "Figur/Suchen mit Lupe - Breite Arme.bbmodel",
+        "Figur/Suchen mit Lupe - Schmale Arme.bbmodel"
+      ],
+      "existing": false
+    },
+    {
+      "id": "repair",
+      "name": "nyron.web.repair",
+      "title": "Werkbank-Hämmern",
+      "page": "maintenance",
+      "pages": [
+        "maintenance"
+      ],
+      "trigger": "Fortlaufend während der Wartung",
+      "duration": 4,
+      "fps": 24,
+      "loop": true,
+      "animation": "Figur/Werkbank-Hämmern.nyron.json",
+      "rig": "Figur/Werkbank-Hämmern.rig.json",
+      "poster": "Standbilder/Werkbank-Hämmern.png",
+      "preview": "Vorschau/Werkbank-Hämmern.mp4",
+      "preview20": "Vorschau/Werkbank-Hämmern - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Werkbank-Hämmern - Kontaktbogen.png",
+      "bedrock": "Figur/Werkbank-Hämmern.animation.json",
+      "models": [
+        "Figur/Werkbank-Hämmern - Breite Arme.bbmodel",
+        "Figur/Werkbank-Hämmern - Schmale Arme.bbmodel"
+      ],
+      "existing": false
+    },
+    {
+      "id": "unbox",
+      "name": "nyron.web.unbox",
+      "title": "Paket auspacken",
+      "page": "changelog",
+      "pages": [
+        "changelog"
+      ],
+      "trigger": "Wenn eine neue Version erschienen ist",
+      "duration": 10,
+      "fps": 24,
+      "loop": false,
+      "animation": "Figur/Paket auspacken.nyron.json",
+      "rig": "Figur/Paket auspacken.rig.json",
+      "poster": "Standbilder/Paket auspacken.png",
+      "preview": "Vorschau/Paket auspacken.mp4",
+      "preview20": "Vorschau/Paket auspacken - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Paket auspacken - Kontaktbogen.png",
+      "bedrock": "Figur/Paket auspacken.animation.json",
+      "models": [
+        "Figur/Paket auspacken - Breite Arme.bbmodel",
+        "Figur/Paket auspacken - Schmale Arme.bbmodel"
+      ],
+      "existing": false
+    },
+    {
+      "id": "paperplane",
+      "name": "nyron.web.paperplane",
+      "title": "Papierflieger",
+      "page": "contact",
+      "pages": [
+        "contact"
+      ],
+      "trigger": "Erst nach erfolgreichem Versand der Nachricht",
+      "duration": 6,
+      "fps": 24,
+      "loop": false,
+      "animation": "Figur/Papierflieger.nyron.json",
+      "rig": "Figur/Papierflieger.rig.json",
+      "poster": "Standbilder/Papierflieger.png",
+      "preview": "Vorschau/Papierflieger.mp4",
+      "preview20": "Vorschau/Papierflieger - 20 Grad.mp4",
+      "contactSheet": "Vorschau/Papierflieger - Kontaktbogen.png",
+      "bedrock": "Figur/Papierflieger.animation.json",
+      "models": [
+        "Figur/Papierflieger - Breite Arme.bbmodel",
+        "Figur/Papierflieger - Schmale Arme.bbmodel"
+      ],
+      "existing": false
+    }
+  ],
+  "objects": [],
+  "particles": null
+}

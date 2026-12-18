@@ -1,0 +1,651 @@
+{
+  "atlas": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAJuUlEQVR42u3d32+V9RkA8KdAmYQCLZ0dtjixNLoMs6Fm2UysJkQkLtm4mMuMN+NCdrP7JduFl1uyf8FdsIttMeKFmo0ghk3rgskiPxZZpuOHEQqsKC2lHc6C3UV9D+97+r7n9LTnF+vncwPnnPc9X3rK83y/z/P+OB2xzM1efWc2/bhjw3c6mjn+n557LDP+d3/zVlPHv37gh5nx1zz1UlPHn514Ifv5d+9t6vhPbN2RGf+N04ebOv4vH3s9M/4v3nqyqeOvCGDZkgBAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAatWx3D+At388kfl+9kd/293Uz+TCy7OZ8ft/0NHU8WdP/TczfsfQl5o6/vbBRzLjHz9zpLk//2c3sz//6pVNHf/AT3fMtvL//yo5EFrn6vh03d7r7OXPMo/vvXO1BADtLB20V2c6C7d7fFvX3Arpg/FsAsnsk93/+IXs4mJD58y85CABQJvY0DkTV2c6S4GaDu43T06VkkBExPb7eubtf/yD8Sqzfva1DT1r9QCglX6188HZ7ff1lEqBDT1rF1QalC/3y+UliLz3tAKAFkuW9VdnOiMuTOUu2YsUzfh5wV5eEjy+rUsCgHYqASIi3jizqnB+3vvtFZlgPn5hNlMalPcIsu8/P/FIANBmnhi8kdsUTDcCt/evzsz2t2b3ztje31E465evLCQAaDNFRwPePDlVCvKkV1BKDj2Ruwp4fFtPxRJBAoA2LQXyavzywM8mhsgcDtze35HpBeQ1DiUAaAPpQE8H6ryg/eJxevuiZuHZy9VXFxIARPucEDQXoJ1VVwfVDgNGpJuJabOlZuLxC7MSALTr8j99PD+vu3/vnatzE0Eyy3/r7uIx5lYHnRIAtHNZkNTwecF+9vJnmTMHq5UE5dtu6JyRAOB2uE5goSuGWreVAKCF8ut0AAAAAAAAAAAAAAAAAAAAYDlb9t8N+Ief7JodOTYWERHbBjrj5OhMDD/YF8lzA+tWxui1mzGwbmV0r18RJ0dnStu9N9ERb/3r6JI+w7EX98wePXI+pic/jeFdQ3H0yPl46JHNMXLwVGmb9PPJthERr52Yjn3vHlvS+MfePtHS76e/+Mf/tPT3/9Rzf2ltAG79eUtj0O1IKhh+sC/OnPqkKWNtvb+r4usPPbK5IeO+uv9ATdt//+mnato32b5o25MjHxTu+9Uvf630948+/mddft7kPa9NX4nx62Px8D3n6vK+6wbmbtN9bXTuNl4bvzFYeu3K38+UHqf/3g4kgBq8ePJGPNDduvF/9usT8cxwb0vG7u7ZuKjEUWuCKQ/UWgJ/z5N7IyJi3+svVE0kybYRz897n76dO7KrtEOHM4/Lgzsd+OXP5z0uf00CuI0MrFsZJ0dn6vqe05OfxunJiP4t1Wf6TXetitOT9f+5imbqqanp0p9dXWsXHdDVxulZ0xfj18eWNOOXB36l90q2fXhvZGbnSgGfvF4ewOmEcePfH7ZdkEsADSgNkh5BI1z48NK859I9ga33d8Xp96eaUgpsvnvu5vIT41dqXink7fP7ffsjIqKrK/sVV+ngr+dqoWdNX+H7z60Cnq8arNVeHzt0eF4JUFQidPZubqsEIQFUCOgzpz6J0Ws3m1L/Vwvo4V1D8dqJE3UfO5nh84KyUuAX7VctUTy75+nChJMEa60JIS/wi8qB9DivjLwSD9+zsNo+L7iTlcGqr2zJXTmklfYdPVO2cjgkAbSLZGnfyNm9lqRw6eKNUse/UfKCPh3gz+55ujRrp7cv2m8pPYHFrAKKZv904JevApI/0wmnUh/g+j/eLiWD9Ax+axZf3GxeKWFIAE00cmysdGgvbXCoN0bLksHgUG9L/62XLt6ITXc1/teWBPir+w9EV9faebV7te7+Uo8eLHRFsJBeQbJveTOwUsIpDM7RM9G3c0f07dzSNkEsATShHBgc6o04d7nxyejgqaqHBPu3bIqISxEnppv2uZQH7av7D0R3z8bcmj95Ll0OLKZ5uJS+QF7Af/TxP1Pd/+Hc8qBaLb+UoK9UTkgALTYx+fm8RBCpzn9ExAPdsw2b1SvV/iMHT8XwrqGmHwKs1tDLey7Z5/y5c4suE2IBh/rSy/zkucNHR+YF/K3Xhwt7AnmH9YqOACwl4JOgXzewOtYNrG6LJCABpAI8rywod2VsPDb29TT039O/ZVPmSMDa9Xc09fNIN/iixgZiOikkry8lEZTP4nkBXHT4b6Gvp4M7XfuPHTq8pG79mq8/mrtiSPoIG3tDAmgneQHfkp7EAsqAVjQGa9luMUGfrvl3D++Ofa+/kKnx82b/ekkCfzHL+76dO3L3K3ovJwLd5q6MjTdlnLxm3/Tkpw1NEOWzf62BXK1sWGjNX+tMX+shxFvbn8sEa145UL4qqEdPIF0eSADRfo3AZKk/MPlJ04L+6JHzmcen35+K/i35fYHybZda50+MX6m5s5/bS/ki6Iu6/tWOBiSBuXt4d02zfVHQF50IlH5cqQfQqE6/JmDcHocHB9atjMGh3oaeG5Cc3lvpNN+Rg6ca0guo1qnP6+hXer5a1z85epB3fUE6MOu1xE8HetEqoWhJntcArLYaqEU7XBQkART9cvp6IkbHYvTazRhMXSrcCOVnAZYv78svD66nd/76bks/548vX2zaWGdj/pWHfx6pcKLVSM5nM/JyHWeYdyWAdpz104cA80qD5J4A703cqMuYa9ffUfGMv3ot9/Mc+NtLy/qeEM/8bnn/f18h5CO616+omhTSs39Rgog6ng+QrAryLgxq5P0BkABiuV4DsJDzAIpOHGq04V1DpbsGgQTQYvW8SrD8cF+9L/UFCaBG70105K4KmuW1L87znzvvHySAhhoc6p1XCkxMfj7vNOFGnAZcdC1ApZN9GtkYRAJY1irdCLTV9wpImoKagEgATaz1m3GdQNGhQMGOBPB/rNYbfFj+IwHcZp3+qPGQX7X7BIAEEPU9A7DSxUGtkC4JzPpIAE2c+X+0bVXLbgY6cvBUfO+baxfUHwAJIOp/Z6BGXfgDEkC4Y1DkXBBUy3cFggQQ7XeeQNSxCQgSwDJw+v2pUo2fXAeQvh4gfS8A1wkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsT/8DieEb4HiPUHYAAAAASUVORK5CYII=",
+  "uv": {
+    "cream": [64, 0, 68, 4],
+    "bronze": [96, 0, 100, 4],
+    "gold": [128, 0, 132, 4],
+    "sun": [160, 0, 164, 4],
+    "deep": [192, 0, 196, 4],
+    "violet": [224, 0, 228, 4],
+    "lilac": [64, 32, 68, 36],
+    "light": [96, 32, 100, 36],
+    "pink": [128, 32, 132, 36],
+    "ink": [160, 32, 164, 36],
+    "snow": [192, 32, 196, 36],
+    "oak": [224, 32, 256, 48],
+    "walnut": [64, 64, 80, 96],
+    "handle": [96, 64, 112, 96],
+    "steel": [128, 64, 160, 80],
+    "plum": [160, 64, 192, 80],
+    "brass": [192, 64, 224, 80]
+  },
+  "groups": {
+    "bench": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "oak post",
+          "center": [-10.45, 4.4, 6.8],
+          "size": [2.5, 8.8, 2.25],
+          "material": "walnut"
+        },
+        {
+          "name": "foot",
+          "center": [-10.45, 0.73, 6.8],
+          "size": [2.78, 1.46, 2.47],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "socket",
+          "center": [-10.45, 7.44, 6.8],
+          "size": [2.73, 2.15, 2.5],
+          "material": "plum"
+        },
+        {
+          "name": "pin",
+          "center": [-10.45, 7.27, 8.09],
+          "size": [0.6, 0.6, 0.16],
+          "material": "brass"
+        },
+        {
+          "name": "oak post",
+          "center": [-10.45, 4.4, 12.85],
+          "size": [2.5, 8.8, 2.25],
+          "material": "walnut"
+        },
+        {
+          "name": "foot",
+          "center": [-10.45, 0.73, 12.85],
+          "size": [2.78, 1.46, 2.47],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "socket",
+          "center": [-10.45, 7.44, 12.85],
+          "size": [2.73, 2.15, 2.5],
+          "material": "plum"
+        },
+        {
+          "name": "pin",
+          "center": [-10.45, 7.27, 14.14],
+          "size": [0.6, 0.6, 0.16],
+          "material": "brass"
+        },
+        {
+          "name": "oak post",
+          "center": [10.45, 4.4, 6.8],
+          "size": [2.5, 8.8, 2.25],
+          "material": "walnut"
+        },
+        {
+          "name": "foot",
+          "center": [10.45, 0.73, 6.8],
+          "size": [2.78, 1.46, 2.47],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "socket",
+          "center": [10.45, 7.44, 6.8],
+          "size": [2.73, 2.15, 2.5],
+          "material": "plum"
+        },
+        {
+          "name": "pin",
+          "center": [10.45, 7.27, 8.09],
+          "size": [0.6, 0.6, 0.16],
+          "material": "brass"
+        },
+        {
+          "name": "oak post",
+          "center": [10.45, 4.4, 12.85],
+          "size": [2.5, 8.8, 2.25],
+          "material": "walnut"
+        },
+        {
+          "name": "foot",
+          "center": [10.45, 0.73, 12.85],
+          "size": [2.78, 1.46, 2.47],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "socket",
+          "center": [10.45, 7.44, 12.85],
+          "size": [2.73, 2.15, 2.5],
+          "material": "plum"
+        },
+        {
+          "name": "pin",
+          "center": [10.45, 7.27, 14.14],
+          "size": [0.6, 0.6, 0.16],
+          "material": "brass"
+        },
+        {
+          "name": "rail",
+          "center": [0, 3.55, 7],
+          "size": [20.1, 1.46, 1.58],
+          "material": "oak"
+        },
+        {
+          "name": "apron",
+          "center": [0, 7.48, 12.52],
+          "size": [19, 1.96, 1.92],
+          "material": "oak"
+        },
+        {
+          "name": "planed timber",
+          "center": [0, 9.24, 6.6],
+          "size": [26, 1.52, 3.2],
+          "material": "oak",
+          "faces": {
+            "up": "oak",
+            "down": "deep"
+          }
+        },
+        {
+          "name": "planed timber",
+          "center": [0, 9.24, 9.83],
+          "size": [26, 1.52, 3.2],
+          "material": "oak",
+          "faces": {
+            "up": "oak",
+            "down": "deep"
+          }
+        },
+        {
+          "name": "planed timber",
+          "center": [0, 9.24, 13.059999999999999],
+          "size": [26, 1.52, 3.2],
+          "material": "oak",
+          "faces": {
+            "up": "oak",
+            "down": "deep"
+          }
+        },
+        {
+          "name": "strap",
+          "center": [-11.54, 9.27, 14.53],
+          "size": [2.9, 1.66, 0.35],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "corner",
+          "center": [-12.98, 9.27, 9.91],
+          "size": [0.24, 1.68, 9.56],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "rivet",
+          "center": [-10.78, 9.27, 14.75],
+          "size": [0.44, 0.44, 0.17],
+          "material": "light"
+        },
+        {
+          "name": "rivet",
+          "center": [-12.23, 9.27, 14.75],
+          "size": [0.44, 0.44, 0.17],
+          "material": "light"
+        },
+        {
+          "name": "strap",
+          "center": [11.54, 9.27, 14.53],
+          "size": [2.9, 1.66, 0.35],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "corner",
+          "center": [12.98, 9.27, 9.91],
+          "size": [0.24, 1.68, 9.56],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "rivet",
+          "center": [10.78, 9.27, 14.75],
+          "size": [0.44, 0.44, 0.17],
+          "material": "light"
+        },
+        {
+          "name": "rivet",
+          "center": [12.23, 9.27, 14.75],
+          "size": [0.44, 0.44, 0.17],
+          "material": "light"
+        },
+        {
+          "name": "pad",
+          "center": [0, 10.18, 10.87],
+          "size": [9.4, 0.36, 3.85],
+          "material": "plum",
+          "faces": {
+            "up": "steel"
+          }
+        },
+        {
+          "name": "pin",
+          "center": [0, 13.36, 10.68],
+          "size": [1.94, 1.94, 2.1],
+          "material": "plum",
+          "faces": {
+            "north": "gold"
+          }
+        },
+        {
+          "name": "pin core",
+          "center": [0, 13.36, 11.8],
+          "size": [0.96, 0.96, 0.2],
+          "material": "deep"
+        },
+        {
+          "name": "axle mount",
+          "center": [0, 11.9, 9.25],
+          "size": [3, 3.72, 1.2],
+          "material": "plum"
+        },
+        {
+          "name": "vise base",
+          "center": [10.6, 10.4, 8.6],
+          "size": [5, 0.8, 4.6],
+          "material": "plum"
+        },
+        {
+          "name": "slide",
+          "center": [10.7, 11.39, 8.55],
+          "size": [4.4, 1.23, 2.1],
+          "material": "steel"
+        },
+        {
+          "name": "jaw",
+          "center": [9.07, 12.11, 8.6],
+          "size": [1.19, 2.92, 3.29],
+          "material": "plum",
+          "faces": {
+            "north": "violet"
+          }
+        },
+        {
+          "name": "jaw face",
+          "center": [9.07, 13.52, 8.6],
+          "size": [1.45, 0.64, 3.58],
+          "material": "steel"
+        },
+        {
+          "name": "jaw",
+          "center": [12.33, 12.11, 8.6],
+          "size": [1.19, 2.92, 3.29],
+          "material": "plum",
+          "faces": {
+            "north": "violet"
+          }
+        },
+        {
+          "name": "jaw face",
+          "center": [12.33, 13.52, 8.6],
+          "size": [1.45, 0.64, 3.58],
+          "material": "steel"
+        },
+        {
+          "name": "screw",
+          "center": [13.73, 11.55, 8.65],
+          "size": [1.84, 0.85, 0.85],
+          "material": "steel"
+        },
+        {
+          "name": "vise lever",
+          "center": [14.63, 11.58, 8.65],
+          "size": [0.42, 3.47, 0.43],
+          "material": "steel",
+          "rotation": [0, 0, -13]
+        },
+        {
+          "name": "knob",
+          "center": [14.25, 9.93, 8.65],
+          "size": [0.68, 0.64, 0.65],
+          "material": "gold"
+        },
+        {
+          "name": "knob",
+          "center": [15.010000000000002, 13.23, 8.65],
+          "size": [0.68, 0.64, 0.65],
+          "material": "gold"
+        }
+      ]
+    },
+    "gear": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "rim",
+          "center": [0.0, 1.72, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, 0]
+        },
+        {
+          "name": "tooth",
+          "center": [0.0, 2.55, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, 0]
+        },
+        {
+          "name": "rim",
+          "center": [1.216224, 1.216224, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -45]
+        },
+        {
+          "name": "tooth",
+          "center": [1.803122, 1.803122, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -45]
+        },
+        {
+          "name": "rim",
+          "center": [1.72, 0.0, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -90]
+        },
+        {
+          "name": "tooth",
+          "center": [2.55, 0.0, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -90]
+        },
+        {
+          "name": "rim",
+          "center": [1.216224, -1.216224, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -135]
+        },
+        {
+          "name": "tooth",
+          "center": [1.803122, -1.803122, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -135]
+        },
+        {
+          "name": "rim",
+          "center": [0.0, -1.72, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -180]
+        },
+        {
+          "name": "tooth",
+          "center": [0.0, -2.55, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -180]
+        },
+        {
+          "name": "rim",
+          "center": [-1.216224, -1.216224, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -225]
+        },
+        {
+          "name": "tooth",
+          "center": [-1.803122, -1.803122, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -225]
+        },
+        {
+          "name": "rim",
+          "center": [-1.72, -0.0, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -270]
+        },
+        {
+          "name": "tooth",
+          "center": [-2.55, -0.0, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -270]
+        },
+        {
+          "name": "rim",
+          "center": [-1.216224, 1.216224, 0],
+          "size": [1.54, 0.9, 1.46],
+          "material": "brass",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -315]
+        },
+        {
+          "name": "tooth",
+          "center": [-1.803122, 1.803122, 0],
+          "size": [1.13, 0.9, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "sun",
+            "down": "bronze"
+          },
+          "rotation": [0, 0, -315]
+        }
+      ]
+    },
+    "hammer": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "grip",
+          "center": [0, 2.29, 0],
+          "size": [1.04, 8.32, 1.02],
+          "material": "handle"
+        },
+        {
+          "name": "pommel",
+          "center": [0, -1.69, 0],
+          "size": [1.25, 0.48, 1.21],
+          "material": "bronze"
+        },
+        {
+          "name": "binding",
+          "center": [0, 3.96, 0],
+          "size": [1.22, 1.14, 1.18],
+          "material": "plum",
+          "faces": {
+            "north": "violet"
+          }
+        },
+        {
+          "name": "wire",
+          "center": [0, 3.44, 0],
+          "size": [1.26, 0.19, 1.2],
+          "material": "gold"
+        },
+        {
+          "name": "wire",
+          "center": [0, 4.4, 0],
+          "size": [1.26, 0.19, 1.2],
+          "material": "gold"
+        },
+        {
+          "name": "head",
+          "center": [0, 5.83, 0],
+          "size": [3.58, 2.42, 2.22],
+          "material": "plum",
+          "faces": {
+            "up": "violet"
+          }
+        },
+        {
+          "name": "socket",
+          "center": [0, 5.83, 1.13],
+          "size": [1.45, 1.66, 0.16],
+          "material": "brass"
+        },
+        {
+          "name": "socket pin",
+          "center": [0, 5.83, 1.24],
+          "size": [0.73, 0.75, 0.19],
+          "material": "deep"
+        },
+        {
+          "name": "steel cheek",
+          "center": [-2.08, 5.83, 0],
+          "size": [0.74, 2.74, 2.56],
+          "material": "steel"
+        },
+        {
+          "name": "band",
+          "center": [-1.53, 5.83, 0],
+          "size": [0.31, 2.52, 2.36],
+          "material": "lilac"
+        },
+        {
+          "name": "steel cheek",
+          "center": [2.08, 5.83, 0],
+          "size": [0.74, 2.74, 2.56],
+          "material": "steel"
+        },
+        {
+          "name": "band",
+          "center": [1.53, 5.83, 0],
+          "size": [0.31, 2.52, 2.36],
+          "material": "lilac"
+        }
+      ]
+    },
+    "spark0": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "spark",
+          "center": [0, 0, 0],
+          "size": [0.72, 0.72, 0.72],
+          "material": "lilac",
+          "faces": {
+            "up": "snow",
+            "west": "light"
+          }
+        }
+      ]
+    },
+    "spark1": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "spark",
+          "center": [0, 0, 0],
+          "size": [0.72, 0.72, 0.72],
+          "material": "sun",
+          "faces": {
+            "up": "snow",
+            "west": "light"
+          }
+        }
+      ]
+    },
+    "spark2": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "spark",
+          "center": [0, 0, 0],
+          "size": [0.72, 0.72, 0.72],
+          "material": "cream",
+          "faces": {
+            "up": "snow",
+            "west": "light"
+          }
+        }
+      ]
+    }
+  }
+}

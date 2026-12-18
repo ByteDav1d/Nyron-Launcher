@@ -1,0 +1,580 @@
+{
+  "atlas": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAEWElEQVR42u3cQWhbdRwH8N+bzdAIzrpVrc4JAy32MAc6QZAp86TzMPGgFxXZxYtHlR09Db3qVUS9uIO4g9OTww5hh6HMKZUVp+uMa8WxNim2YlPjoSa8F9K0SdM0bT8feND3D2ng//r9/X/v/0qSYFXefv6zynp+/psnnk1cBdrVZwq669W3jkRfPjtWnv3/YuQj3nv9pElCAei2ow8+UrlvZzkeHu6PgT398et3hfhnIeL7q+X4uZSLEz+cTVYT+tqENwl/RMQLrxyuvfbJB6dcGNbUNlOwtCvXy9F/4+pX/KXCf210PqYvz9fGr43OZ15PFwPQAaz1ZCSL9fDiuUJcuV7uWPCXCn9ExK7hXMPw1xcB3QA6gC7ac1tfR8OfH6y0HH7dAArAOrp9R19M/d1e+KcvZ9v7dPgHhnIxMJSLZCEiWYjauSKAArCOypV/IyJi6MDutn9HNfjpFb6qGvZG/ry4fBdQmpxzkVAAoksbgK1Kr9C7hnORH6zUjoiIm3ZXasdKw1+anKsdERFPP3XIxUEB6LU9gPrwR0TMTiQxV1g8IqL2c/V8qfDXh76eIkB4CtCb6tv+ZtLhb6W9ny+XTTQ6gLVw/qdix8KfLDQP/3IrvfCjAKyT7Te01v7Xh7/+0V667b80UmprQy8dfrcBKAA92vZXH/U1cmmk1NZnpMOf63PnhgKwJvY/sGNV72/2Tz2dDH9hvOhiETYBe8gvpxcDvvfQLRELnQ//H7//ZZLRAfR8+EP4UQA2nL07t3ck/NXzdsNfGC8KP24BNlTxWGX40/f0d9x9s/CjAGz28DfayBN+usn3yUVnvhNwpc/lm+3etxL+C6PfRoTvBEQH0PNW8sjOyo8CsMVCL/woAJvEF1+ejn3DD7X8vlbCX5yaiYiI8YkxE054DNhjqvflnQx/cWqmdgg/OoBNoln4q2EHHcAm7AIahb9+pW/E6o8CsMGLQDr8Yz9OLht64cctwAYuAumNwfrwr4TgowPY4IWgODUj/OgAtqrxibFamO8dvF/oUQC2cjEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoLuSrT4Bv338TCV9fs+LnyeVqx9lxpK7Xkoqs+eyY/kDyfEjBzNjx06eSY4+ejgz9v7ZU8lXbzyRGXvyna+T5/btz4x9euF88s3L05mxxz68NTl28N3M2PEzryWTI5XM2J2PJ4k/ZdqxzRSAAgAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQNp/nL2vdTcirFYAAAAASUVORK5CYII=",
+  "uv": {
+    "gold": [64, 220, 68, 224],
+    "light": [69, 220, 73, 224],
+    "shine": [74, 220, 78, 224],
+    "dark": [79, 220, 83, 224],
+    "shadow": [84, 220, 88, 224],
+    "bevel": [89, 220, 93, 224],
+    "grip": [94, 220, 98, 224],
+    "inlay": [99, 220, 103, 224],
+    "violet": [104, 220, 108, 224],
+    "gleam": [109, 220, 113, 224],
+    "walnut": [66, 2, 74, 20],
+    "lens": [80, 9, 112, 23],
+    "glass0": [89, 0, 103, 3],
+    "glass1": [83, 3, 109, 9],
+    "glass3": [83, 23, 109, 29],
+    "glass4": [89, 29, 103, 32]
+  },
+  "groups": {
+    "magnifier": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "walnut grip",
+          "center": [0, 0.83, 0],
+          "size": [1.18, 5.25, 1.14],
+          "material": "walnut"
+        },
+        {
+          "name": "end cap",
+          "center": [0, -1.7, 0],
+          "size": [1.32, 0.42, 1.27],
+          "material": "gold",
+          "faces": {
+            "up": "light",
+            "down": "dark"
+          }
+        },
+        {
+          "name": "violet enamel",
+          "center": [0, 1.56, 0],
+          "size": [1.24, 0.54, 1.18],
+          "material": "violet",
+          "faces": {
+            "north": "inlay"
+          }
+        },
+        {
+          "name": "brass wire",
+          "center": [0, 1.21, 0],
+          "size": [1.28, 0.14, 1.21],
+          "material": "light"
+        },
+        {
+          "name": "brass wire",
+          "center": [0, 1.91, 0],
+          "size": [1.28, 0.14, 1.21],
+          "material": "light"
+        },
+        {
+          "name": "ferrule",
+          "center": [0, 3.22, 0],
+          "size": [1.6, 0.9, 1.32],
+          "material": "gold",
+          "faces": {
+            "north": "light",
+            "down": "bevel"
+          }
+        },
+        {
+          "name": "ferrule inset",
+          "center": [0, 3.22, 0.69],
+          "size": [0.45, 0.46, 0.09],
+          "material": "violet",
+          "faces": {
+            "north": "inlay"
+          },
+          "rotation": [0, 0, 45]
+        },
+        {
+          "name": "faceted lens",
+          "center": [0, 10.191, 0],
+          "size": [2.7720000000000002, 0.5940000000000001, 0.25],
+          "material": "glass0",
+          "faces": {
+            "north": "glass0",
+            "south": "glass0"
+          }
+        },
+        {
+          "name": "faceted lens",
+          "center": [0, 9.3, 0],
+          "size": [5.148000000000001, 1.1880000000000002, 0.25],
+          "material": "glass1",
+          "faces": {
+            "north": "glass1",
+            "south": "glass1"
+          }
+        },
+        {
+          "name": "faceted lens",
+          "center": [0, 7.32, 0],
+          "size": [6.336, 2.7720000000000002, 0.25],
+          "material": "lens",
+          "faces": {
+            "north": "lens",
+            "south": "lens"
+          }
+        },
+        {
+          "name": "faceted lens",
+          "center": [0, 5.34, 0],
+          "size": [5.148000000000001, 1.1880000000000002, 0.25],
+          "material": "glass3",
+          "faces": {
+            "north": "glass3",
+            "south": "glass3"
+          }
+        },
+        {
+          "name": "faceted lens",
+          "center": [0, 4.449, 0],
+          "size": [2.7720000000000002, 0.5940000000000001, 0.25],
+          "material": "glass4",
+          "faces": {
+            "north": "glass4",
+            "south": "glass4"
+          }
+        },
+        {
+          "name": "bezel",
+          "center": [0.0, 10.71, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, 0]
+        },
+        {
+          "name": "bezel",
+          "center": [0.0, 10.74, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "light",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, 0]
+        },
+        {
+          "name": "bezel",
+          "center": [0.0, 10.42, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, 0]
+        },
+        {
+          "name": "bezel",
+          "center": [1.695, 10.255826, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -30]
+        },
+        {
+          "name": "bezel",
+          "center": [1.71, 10.281807, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "gold",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -30]
+        },
+        {
+          "name": "bezel",
+          "center": [1.55, 10.004679, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -30]
+        },
+        {
+          "name": "bezel",
+          "center": [2.935826, 9.015, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -60]
+        },
+        {
+          "name": "bezel",
+          "center": [2.961807, 9.03, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -60]
+        },
+        {
+          "name": "bezel",
+          "center": [2.684679, 8.87, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -60]
+        },
+        {
+          "name": "bezel",
+          "center": [3.39, 7.32, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -90]
+        },
+        {
+          "name": "bezel",
+          "center": [3.42, 7.32, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -90]
+        },
+        {
+          "name": "bezel",
+          "center": [3.1, 7.32, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -90]
+        },
+        {
+          "name": "bezel",
+          "center": [2.935826, 5.625, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -120]
+        },
+        {
+          "name": "bezel",
+          "center": [2.961807, 5.61, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "gold",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -120]
+        },
+        {
+          "name": "bezel",
+          "center": [2.684679, 5.77, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -120]
+        },
+        {
+          "name": "bezel",
+          "center": [1.695, 4.384174, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -150]
+        },
+        {
+          "name": "bezel",
+          "center": [1.71, 4.358193, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "light",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -150]
+        },
+        {
+          "name": "bezel",
+          "center": [1.55, 4.635321, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -150]
+        },
+        {
+          "name": "bezel",
+          "center": [0.0, 3.93, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -180]
+        },
+        {
+          "name": "bezel",
+          "center": [0.0, 3.9, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "gold",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -180]
+        },
+        {
+          "name": "bezel",
+          "center": [0.0, 4.22, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -180]
+        },
+        {
+          "name": "bezel",
+          "center": [-1.695, 4.384174, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -210]
+        },
+        {
+          "name": "bezel",
+          "center": [-1.71, 4.358193, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -210]
+        },
+        {
+          "name": "bezel",
+          "center": [-1.55, 4.635321, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -210]
+        },
+        {
+          "name": "bezel",
+          "center": [-2.935826, 5.625, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -240]
+        },
+        {
+          "name": "bezel",
+          "center": [-2.961807, 5.61, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "gold",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -240]
+        },
+        {
+          "name": "bezel",
+          "center": [-2.684679, 5.77, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -240]
+        },
+        {
+          "name": "bezel",
+          "center": [-3.39, 7.32, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -270]
+        },
+        {
+          "name": "bezel",
+          "center": [-3.42, 7.32, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "light",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -270]
+        },
+        {
+          "name": "bezel",
+          "center": [-3.1, 7.32, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -270]
+        },
+        {
+          "name": "bezel",
+          "center": [-2.935826, 9.015, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -300]
+        },
+        {
+          "name": "bezel",
+          "center": [-2.961807, 9.03, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "shine",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -300]
+        },
+        {
+          "name": "bezel",
+          "center": [-2.684679, 8.87, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -300]
+        },
+        {
+          "name": "bezel",
+          "center": [-1.695, 10.255826, 0],
+          "size": [1.90704, 0.71, 0.94],
+          "material": "bevel",
+          "faces": {
+            "north": "bevel",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -330]
+        },
+        {
+          "name": "bezel",
+          "center": [-1.71, 10.281807, 0.52],
+          "size": [1.92312, 0.53, 0.19],
+          "material": "gold",
+          "faces": {
+            "north": "light",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -330]
+        },
+        {
+          "name": "bezel",
+          "center": [-1.55, 10.004679, 0.39],
+          "size": [1.7516, 0.19, 0.16],
+          "material": "dark",
+          "faces": {
+            "north": "dark",
+            "up": "light",
+            "down": "dark"
+          },
+          "rotation": [0, 0, -330]
+        },
+        {
+          "name": "brass stud",
+          "center": [-3.4, 7.32, 0.65],
+          "size": [0.34, 0.34, 0.12],
+          "material": "light"
+        },
+        {
+          "name": "brass stud",
+          "center": [3.4, 7.32, 0.65],
+          "size": [0.34, 0.34, 0.12],
+          "material": "light"
+        }
+      ]
+    }
+  }
+}

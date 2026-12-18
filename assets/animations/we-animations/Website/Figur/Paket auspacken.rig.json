@@ -1,0 +1,491 @@
+{
+  "atlas": "data:image/png;base64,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",
+  "uv": {
+    "cream": [64, 0, 68, 4],
+    "bronze": [96, 0, 100, 4],
+    "gold": [128, 0, 132, 4],
+    "sun": [160, 0, 164, 4],
+    "deep": [192, 0, 196, 4],
+    "violet": [224, 0, 228, 4],
+    "lilac": [64, 32, 68, 36],
+    "light": [96, 32, 100, 36],
+    "pink": [128, 32, 132, 36],
+    "ink": [160, 32, 164, 36],
+    "snow": [192, 32, 196, 36],
+    "carton": [224, 32, 256, 48],
+    "lid": [64, 64, 96, 80],
+    "silk": [96, 64, 128, 80],
+    "star": [128, 64, 160, 80]
+  },
+  "groups": {
+    "parcel": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "base",
+          "center": [0, 0.36, 0],
+          "size": [12, 0.72, 8.8],
+          "material": "deep"
+        },
+        {
+          "name": "long panel",
+          "center": [0, 5, -4.18],
+          "size": [12, 10, 0.44],
+          "material": "carton",
+          "faces": {
+            "up": "light"
+          }
+        },
+        {
+          "name": "short panel",
+          "center": [-5.78, 5, 0],
+          "size": [0.44, 10, 7.96],
+          "material": "carton",
+          "faces": {
+            "up": "light"
+          }
+        },
+        {
+          "name": "silk cross",
+          "center": [0, 4.91, -4.44],
+          "size": [1.92, 9.82, 0.12],
+          "material": "silk"
+        },
+        {
+          "name": "gold piping",
+          "center": [0, 8.73, -4.44],
+          "size": [12, 0.16, 0.12],
+          "material": "gold"
+        },
+        {
+          "name": "foot trim",
+          "center": [0, 0.56, -4.45],
+          "size": [12, 0.42, 0.12],
+          "material": "lid"
+        },
+        {
+          "name": "side silk",
+          "center": [-6.05, 4.95, 0],
+          "size": [0.1, 9.9, 1.6],
+          "material": "silk"
+        },
+        {
+          "name": "corner",
+          "center": [-5.61, 0.82, -4.52],
+          "size": [0.75, 1.61, 0.22],
+          "material": "bronze",
+          "faces": {
+            "north": "gold",
+            "up": "cream"
+          }
+        },
+        {
+          "name": "stitch",
+          "center": [-5.55, 8.23, -4.51],
+          "size": [0.38, 0.38, 0.2],
+          "material": "cream"
+        },
+        {
+          "name": "corner",
+          "center": [-5.61, 0.82, 4.52],
+          "size": [0.75, 1.61, 0.22],
+          "material": "bronze",
+          "faces": {
+            "north": "gold",
+            "up": "cream"
+          }
+        },
+        {
+          "name": "stitch",
+          "center": [-5.55, 8.23, 4.51],
+          "size": [0.38, 0.38, 0.2],
+          "material": "cream"
+        },
+        {
+          "name": "long panel",
+          "center": [0, 5, 4.18],
+          "size": [12, 10, 0.44],
+          "material": "carton",
+          "faces": {
+            "up": "light"
+          }
+        },
+        {
+          "name": "short panel",
+          "center": [5.78, 5, 0],
+          "size": [0.44, 10, 7.96],
+          "material": "carton",
+          "faces": {
+            "up": "light"
+          }
+        },
+        {
+          "name": "silk cross",
+          "center": [0, 4.91, 4.44],
+          "size": [1.92, 9.82, 0.12],
+          "material": "silk"
+        },
+        {
+          "name": "gold piping",
+          "center": [0, 8.73, 4.44],
+          "size": [12, 0.16, 0.12],
+          "material": "gold"
+        },
+        {
+          "name": "foot trim",
+          "center": [0, 0.56, 4.45],
+          "size": [12, 0.42, 0.12],
+          "material": "lid"
+        },
+        {
+          "name": "side silk",
+          "center": [6.05, 4.95, 0],
+          "size": [0.1, 9.9, 1.6],
+          "material": "silk"
+        },
+        {
+          "name": "corner",
+          "center": [5.61, 0.82, -4.52],
+          "size": [0.75, 1.61, 0.22],
+          "material": "bronze",
+          "faces": {
+            "north": "gold",
+            "up": "cream"
+          }
+        },
+        {
+          "name": "stitch",
+          "center": [5.55, 8.23, -4.51],
+          "size": [0.38, 0.38, 0.2],
+          "material": "cream"
+        },
+        {
+          "name": "corner",
+          "center": [5.61, 0.82, 4.52],
+          "size": [0.75, 1.61, 0.22],
+          "material": "bronze",
+          "faces": {
+            "north": "gold",
+            "up": "cream"
+          }
+        },
+        {
+          "name": "stitch",
+          "center": [5.55, 8.23, 4.51],
+          "size": [0.38, 0.38, 0.2],
+          "material": "cream"
+        },
+        {
+          "name": "seal",
+          "center": [0, 6.53, 4.61],
+          "size": [3.2, 2.08, 0.16],
+          "material": "bronze"
+        },
+        {
+          "name": "seal",
+          "center": [0, 6.53, 4.73],
+          "size": [2.94, 1.9, 0.16],
+          "material": "gold"
+        },
+        {
+          "name": "seal",
+          "center": [0, 6.53, 4.8500000000000005],
+          "size": [2.2, 1.46, 0.16],
+          "material": "deep"
+        },
+        {
+          "name": "seal",
+          "center": [0, 6.53, 4.970000000000001],
+          "size": [1.3, 1.12, 0.16],
+          "material": "lilac"
+        },
+        {
+          "name": "seal",
+          "center": [0, 6.53, 5.09],
+          "size": [0.66, 0.62, 0.16],
+          "material": "pink"
+        }
+      ]
+    },
+    "flapWest": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "lid",
+          "center": [3, 0, 0],
+          "size": [5.98, 0.49, 9.08],
+          "material": "lid",
+          "faces": {
+            "up": "lid",
+            "down": "carton"
+          }
+        },
+        {
+          "name": "lid silk",
+          "center": [3, 0.02, 0],
+          "size": [5.99, 0.57, 1.6],
+          "material": "silk"
+        },
+        {
+          "name": "seam",
+          "center": [5.5, 0.04, 0],
+          "size": [0.93, 0.62, 9.09],
+          "material": "cream"
+        }
+      ]
+    },
+    "flapEast": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "lid",
+          "center": [-3, 0, 0],
+          "size": [5.98, 0.49, 9.08],
+          "material": "lid",
+          "faces": {
+            "up": "lid",
+            "down": "carton"
+          }
+        },
+        {
+          "name": "lid silk",
+          "center": [-3, 0.02, 0],
+          "size": [5.99, 0.57, 1.6],
+          "material": "silk"
+        },
+        {
+          "name": "seam",
+          "center": [-5.5, 0.04, 0],
+          "size": [0.93, 0.62, 9.09],
+          "material": "cream"
+        }
+      ]
+    },
+    "star": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "amethyst",
+          "center": [0, -3.3000000000000003, 0],
+          "size": [0.66, 0.667, 0.8],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "amethyst",
+          "center": [0, -2.64, 0],
+          "size": [0.66, 0.667, 1.04],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "amethyst",
+          "center": [0, -1.98, 0],
+          "size": [1.98, 0.667, 1.52],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "amethyst",
+          "center": [0, -1.32, 0],
+          "size": [3.3000000000000003, 0.667, 1.92],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "bright heart",
+          "center": [0, -1.32, -0.99],
+          "size": [0.64, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "bright heart",
+          "center": [0, -1.32, 0.99],
+          "size": [0.64, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "amethyst",
+          "center": [0, -0.66, 0],
+          "size": [4.62, 0.667, 2.4],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "bright heart",
+          "center": [0, -0.66, -1.23],
+          "size": [2.05, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "bright heart",
+          "center": [0, -0.66, 1.23],
+          "size": [2.05, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "amethyst",
+          "center": [0, 0.0, 0],
+          "size": [7.260000000000001, 0.667, 2.6],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "bright heart",
+          "center": [0, 0.0, -1.33],
+          "size": [4.5, 0.667, 0.12],
+          "material": "snow"
+        },
+        {
+          "name": "bright heart",
+          "center": [0, 0.0, 1.33],
+          "size": [4.5, 0.667, 0.12],
+          "material": "snow"
+        },
+        {
+          "name": "amethyst",
+          "center": [0, 0.66, 0],
+          "size": [4.62, 0.667, 2.4],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "bright heart",
+          "center": [0, 0.66, -1.23],
+          "size": [2.05, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "bright heart",
+          "center": [0, 0.66, 1.23],
+          "size": [2.05, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "amethyst",
+          "center": [0, 1.32, 0],
+          "size": [3.3000000000000003, 0.667, 1.92],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "bright heart",
+          "center": [0, 1.32, -0.99],
+          "size": [0.64, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "bright heart",
+          "center": [0, 1.32, 0.99],
+          "size": [0.64, 0.667, 0.12],
+          "material": "pink"
+        },
+        {
+          "name": "amethyst",
+          "center": [0, 1.98, 0],
+          "size": [1.98, 0.667, 1.52],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "amethyst",
+          "center": [0, 2.64, 0],
+          "size": [0.66, 0.667, 1.04],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        },
+        {
+          "name": "amethyst",
+          "center": [0, 3.3000000000000003, 0],
+          "size": [0.66, 0.667, 0.8],
+          "material": "star",
+          "faces": {
+            "up": "light",
+            "west": "violet",
+            "down": "violet"
+          }
+        }
+      ]
+    },
+    "glint0": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "dust",
+          "center": [0, 0, 0],
+          "size": [0.57, 0.57, 0.57],
+          "material": "cream"
+        }
+      ]
+    },
+    "glint1": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "dust",
+          "center": [0, 0, 0],
+          "size": [0.57, 0.57, 0.57],
+          "material": "lilac"
+        }
+      ]
+    },
+    "glint2": {
+      "parent": null,
+      "origin": [0, 0, 0],
+      "cubes": [
+        {
+          "name": "dust",
+          "center": [0, 0, 0],
+          "size": [0.57, 0.57, 0.57],
+          "material": "pink"
+        }
+      ]
+    }
+  }
+}
