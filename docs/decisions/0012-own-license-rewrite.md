@@ -1,0 +1,74 @@
+# ADR 0012 – Eigene Lizenz: übernommene GPL-Teile neu schreiben
+
+**Status:** in Umsetzung (seit 18.12.2026). Die Lizenz wird erst umgestellt, wenn die Liste unten leer ist.
+
+## Kontext
+Der Nutzer möchte, dass Nyron Client für alle frei herunterladbar ist, aber niemand es verändern, verkaufen
+oder unter anderem Namen neu herausbringen darf. Das widerspricht der GPL-3.0: Sie erlaubt genau das, und
+Nyron steht unter GPL-3.0-only, weil Teile aus einem GPL-3.0-Launcher übernommen wurden (ADR 0005: Forge- und
+NeoForge-Lader, ADR 0009: Oberfläche 1:1 nach der Referenz). Eine eigene Lizenz ist erst möglich, wenn kein
+übernommener Code mehr in Nyron steckt. Eine Version wurde noch nicht veröffentlicht, also wurde der Code
+bisher an niemanden unter der GPL weitergegeben.
+
+## Entscheidung (Nutzer, 18.12.2026)
+- **Weg B:** Alle übernommenen Teile werden neu geschrieben, danach bekommt Nyron eine eigene Lizenz
+  (kostenlos nutzbar und weitergebbar nur unverändert, kein Verändern, kein Verkauf, kein Umbenennen).
+- **Das Aussehen bleibt** wie heute (ausdrücklicher Wunsch des Nutzers). Hinweis an den Nutzer gegeben: Auch die
+  Gestaltung einer Oberfläche kann urheberrechtlich geschützt sein; ein Nachbau mit neuem Code senkt das Risiko,
+  beseitigt es aber nicht. Vor dem ersten öffentlichen Release prüft ein Anwalt.
+
+## Vorgehen
+1. **Funktion beschreiben, nicht Code lesen:** Für jeden Teil wird zuerst festgehalten, was er tun muss
+   (Verhalten, Eingaben, Zustände, sichtbare Maße und Zeiten). Grundlage für Formate sind die öffentlichen
+   Formate selbst (z. B. das Installer-Format von Forge/NeoForge), für die Oberfläche das heutige Verhalten von
+   Nyron (Bildschirm, Tests), nicht der übernommene Quelltext.
+2. **Neu schreiben:** neue Struktur, eigene Namen, eigene Kommentare; nichts wird aus der alten Datei oder der
+   Referenz kopiert. Maße, Farben und Zeiten bleiben gleich, damit das Aussehen bleibt.
+3. **Gleiches Verhalten belegen:** bestehende Tests laufen weiter, neue Tests für jeden neuen Teil, Bildschirm
+   vorher und nachher vergleichen.
+4. **Herkunftshinweis entfernen,** sobald eine Datei neu ist, und hier abhaken.
+5. **Am Ende:** Referenz-Quelltext (`docs/design-kit/reference-source/`) löschen, Lizenz umstellen (`LICENSE`,
+   `NOTICE.md`, Lizenzfelder in `Cargo.toml`, `deny.toml`, Installer, `AGENTS.md` Regel 8,
+   `PROJECT_BRIEF` 1.8 und 3.3), ADR 0005 und 0009 als abgelöst markieren, Lizenzseite der Website anpassen.
+
+Ehrliche Grenze: Neu geschrieben wird von derselben KI, die den alten Code kennt. Ein echter Reinraum (ein
+Team beschreibt, ein anderes schreibt ohne Kenntnis des Originals) ist das nicht. Die neue Struktur und das
+Arbeiten nach Funktionsbeschreibung sind der bestmögliche Ersatz; die Bewertung bleibt beim Anwalt.
+
+Die Git-Historie enthält den übernommenen Code weiter. Solange das Repository privat bleibt, wird damit nichts
+weitergegeben; vor einer Veröffentlichung des Quelltexts müsste die Historie bereinigt werden.
+
+## Was neu geschrieben wird
+
+Stufe 1 – Forge/NeoForge-Lader (`crates/nyron-loaders/src/forge/`):
+
+| Datei | Aufgabe | Stand |
+|---|---|---|
+| `forge/mod.rs` | Installer finden, Installer lesen, Versions-JSON speichern | neu (18.12.2026): aufgeteilt in `mod.rs`, `coordinate.rs`, `installer.rs`, `version_json.rs` |
+| `forge/processors.rs` | Prozessor-Schritte des Installers ausführen | neu (18.12.2026): `processors.rs`, `template.rs` |
+
+Geprüft: 23 neue Tests; echte Installationen in einem Testordner (NeoForge 21.11.48 und Forge 61.2.5 für 1.21.11
+mit Prozessoren, Forge 14.23.5.2859 für 1.12.2, altes Forge 10.13.4.1614 für 1.7.10 mit `versionInfo` und
+Universal-JAR), Reparatur überspringt fertige Prozessoren, Startbefehl für 1.7.10 vollständig (Trockenlauf).
+
+Stufe 2 – UI-Kit (`apps/launcher/src/components/ui/`, dazu `lib/color.ts`, `features/theme/theme-store.ts`):
+`ActionButton`, `Button`, `Card`, `Collapsible`, `DropdownMenu`, `EmptyState`, `IconButton`, `Modal`,
+`SearchWithFilters`, `SegmentedControl`, `Slider`, `Switch`, `Tabs`, `Toaster`, `Tooltip`, `design-system.ts`,
+`color.ts`, `theme-store.ts` – offen.
+
+Stufe 3 – Rahmen und Navigation (`components/layout/`, `components/background/RetroGrid.tsx`):
+`AppShell`, `NavButton`, `NavTooltip`, `Rail`, `RailWidgets`, `Sidebar`, `TitleBar`, `WindowControls`,
+`RetroGrid` – offen.
+
+Stufe 4 – Seiten und Dialoge:
+`features/accounts/SignedOutState`, `features/launch/PlayButton`, `features/profiles/LoaderTile`,
+`features/profiles/MinecraftVersionPicker`, `features/profiles/create/StartStep`,
+`features/welcome/WelcomeScreen`, `pages/content/ContentCard`, `pages/content/ContentPage`,
+`pages/play/PlayPage`, `pages/profiles/ProfileDetailPage`, `pages/profiles/ProfileRow`,
+`pages/profiles/ProfilesPage`, `pages/settings/AppearanceTab`, `pages/settings/GeneralTab`,
+`pages/settings/SettingRow`, `pages/settings/SettingsModal`, `pages/settings/settings-search.ts` – offen.
+Mitzuprüfen (kein Herkunftshinweis, aber im Zuge der Übernahme entstanden): `pages/settings/tabs.ts`,
+`AboutTab`, `AdvancedTab`, `StorageTab`, `features/settings/settings-modal-store.ts`.
+
+Stufe 5 – Stylesheets und Texte: `styles/reference.css`, der übernommene Teil von `styles/globals.css`,
+Oberflächentexte in `i18n/*/*.json`, soweit sie aus der Referenz stammen – offen.
