@@ -69,7 +69,16 @@ Sortierknopf, Ordner-Knopf im Einstellungsdialog). Ergebnis Stufe 2: alles gleic
 
 Stufe 3 – Rahmen und Navigation (`components/layout/`, `components/background/RetroGrid.tsx`):
 `AppShell`, `NavButton`, `NavTooltip`, `Rail`, `RailWidgets`, `Sidebar`, `TitleBar`, `WindowControls`,
-`RetroGrid` – offen.
+`RetroGrid` – neu (18.12.2026), Stufe 3 ist fertig.
+
+Für Teile, die Daten brauchen (Profilliste, Profilseite, Mod-Karten, Profil-Assistent), läuft die
+Prüfung zusätzlich mit einer nur lokal genutzten Testseite, die die Anfragen der App mit festen Testdaten
+beantwortet (drei Profile, drei Mods, vier Versionen; nicht eingecheckt). Rundgang: Spielen mit
+Profilauswahl, Anmeldedialog, Instanzen, Benachrichtigungen, Konto, Profile als Liste und Gitter mit Menü,
+Profil-Assistent (Start, eigenes Profil, Fabric, Snapshots, nächster Schritt), Profilseite mit Menü und allen
+sieben Bereichen, Mods, Suche in den Einstellungen; dazu Hover auf Navigation, Verlauf, Titelleiste,
+Fensterknöpfe, Profilzeile, Spielknopf, Mod-Karte, Bereichsliste und Loader-Kachel. Ergebnis Stufe 3: alles
+gleich.
 
 Stufe 4 – Seiten und Dialoge:
 `features/accounts/SignedOutState`, `features/launch/PlayButton`, `features/profiles/LoaderTile`,

@@ -1,67 +1,64 @@
 /*
- * Perspective grid of the play page.
- * Adapted from the NoRisk Client launcher (src/components/effects/RetroGridEffect.tsx,
- * GPL-3.0, https://github.com/NoRiskClient/noriskclient-launcher). Runs only while the window
- * is focused, visible and animations are on.
+ * Moving perspective grid behind the play page: one plane tilted over the top, one over the
+ * bottom, both fading towards the middle. The grid only moves while the window is focused and
+ * visible and animations are on.
  */
 import type { CSSProperties } from "react";
 
 import { useAmbientMotion } from "@/features/background/useAmbientMotion";
-import { useTheme } from "@/features/theme/theme";
 
-const KEYFRAMES = `
-@keyframes moveGrid { 0% { background-position-y: 0; } 100% { background-position-y: -200px; } }
-@keyframes moveGridReverse { 0% { background-position-y: -200px; } 100% { background-position-y: 0; } }
-`;
+/** One grid cell is 40 × 20 px; the drift moves the lines by ten rows per cycle. */
+const DRIFT =
+  "@keyframes nyron-grid-drift { from { background-position-y: 0; } to { background-position-y: -200px; } }";
+
+const LINE = "var(--accent-a80) 1px, transparent 1px";
+
+const PLANE: CSSProperties = {
+  position: "absolute",
+  left: "-25%",
+  width: "150%",
+  height: "60%",
+  pointerEvents: "none",
+  backgroundImage: `linear-gradient(to right, ${LINE}), linear-gradient(to bottom, ${LINE})`,
+  backgroundSize: "40px 20px",
+};
+
+/** The upper plane runs the drift backwards, so both planes flow towards the viewer. */
+const PLANES = [
+  { tilt: -140, edge: { top: "-10%" }, fade: "to bottom", direction: "reverse" },
+  { tilt: 140, edge: { bottom: "-10%" }, fade: "to top", direction: "normal" },
+] as const;
+
+const STAGE: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  overflow: "hidden",
+  pointerEvents: "none",
+  perspective: "150px",
+  zIndex: 0,
+};
 
 export function RetroGrid() {
-  const accent = useTheme((theme) => theme.accent.base);
-  const animate = useAmbientMotion();
-  const line = `${accent}80`;
-
-  const base: CSSProperties = {
-    width: "150%",
-    height: "60%",
-    backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
-    backgroundSize: "40px 20px",
-    position: "absolute",
-    left: "-25%",
-    pointerEvents: "none",
-  };
-
+  const moving = useAmbientMotion();
   return (
-    <div
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        inset: 0,
-        overflow: "hidden",
-        pointerEvents: "none",
-        perspective: "150px",
-        zIndex: 0,
-      }}
-    >
-      <style>{KEYFRAMES}</style>
-      <div
-        style={{
-          ...base,
-          transform: "rotateX(-140deg)",
-          top: "-10%",
-          animation: animate ? "moveGridReverse 10s linear infinite" : "none",
-          WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 60%)",
-          maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 60%)",
-        }}
-      />
-      <div
-        style={{
-          ...base,
-          transform: "rotateX(140deg)",
-          bottom: "-10%",
-          animation: animate ? "moveGrid 10s linear infinite" : "none",
-          WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 60%)",
-          maskImage: "linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 60%)",
-        }}
-      />
+    <div aria-hidden="true" style={STAGE}>
+      <style>{DRIFT}</style>
+      {PLANES.map(({ tilt, edge, fade, direction }) => {
+        const mask = `linear-gradient(${fade}, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 60%)`;
+        return (
+          <div
+            key={tilt}
+            style={{
+              ...PLANE,
+              ...edge,
+              transform: `rotateX(${String(tilt)}deg)`,
+              animation: moving ? `nyron-grid-drift 10s linear infinite ${direction}` : "none",
+              WebkitMaskImage: mask,
+              maskImage: mask,
+            }}
+          />
+        );
+      })}
     </div>
   );
 }

@@ -1,10 +1,6 @@
 /*
- * Header bar: history arrows, wordmark + version, header buttons and window controls.
- * Adapted from the NoRisk Client launcher (src/components/layout/AppLayout.tsx `HeaderBar`,
- * src/components/header/UserProfileBar.tsx, src/components/ui/NavigationHistory.tsx,
- * src/components/account/CurrentAccountDisplay.tsx, GPL-3.0,
- * https://github.com/NoRiskClient/noriskclient-launcher). Only features Nyron really has are
- * shown; friends, socials and the server statistic are left out.
+ * Title bar: back/forward, name and version on the left; screenshots, notifications, running
+ * instances, the account and the window controls on the right. The whole bar drags the window.
  */
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,46 +10,12 @@ import { ROUTES } from "@/app/routes";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Icon } from "@/components/ui/Icon";
 import { Popover } from "@/components/ui/Popover";
-import { InstancesPopover } from "@/features/launch/InstancesPopover";
 import { AccountMenu } from "@/features/accounts/AccountMenu";
 import { useAppVersion } from "@/features/app/queries";
-import { useTheme } from "@/features/theme/theme";
-import { cn } from "@/lib/cn";
-import { rgbOrGrey } from "@/features/theme/palette";
+import { InstancesPopover } from "@/features/launch/InstancesPopover";
 import { EASE_POWER3_OUT, playEntrance } from "@/lib/motion";
 
 import { WindowControls } from "./WindowControls";
-
-function HistoryButton({
-  icon,
-  label,
-  disabled,
-  onClick,
-}: {
-  icon: string;
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      className={cn(
-        "flex h-8 w-8 items-center justify-center rounded duration-150 focus:ring-0 focus:outline-none",
-        disabled
-          ? "cursor-not-allowed opacity-30"
-          : "text-white hover:bg-white/5 hover:text-white active:bg-transparent",
-      )}
-    >
-      <Icon icon={icon} className="h-4 w-4 text-current" />
-    </button>
-  );
-}
-
-const HEADER_ICON = "relative p-2 text-white/70 hover:text-white transition-colors cursor-pointer";
 
 export interface TitleBarProps {
   canGoBack: boolean;
@@ -62,97 +24,128 @@ export interface TitleBarProps {
   onForward: () => void;
 }
 
-export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBarProps) {
+const BAR = {
+  borderColor: "var(--accent-a40)",
+  backgroundColor: "rgba(var(--accent-rgb), 0.01)",
+} as const;
+
+/** Quiet icon button on the right side of the bar. */
+const TOOL = "relative p-2 text-white/70 hover:text-white transition-colors cursor-pointer";
+
+/** The tool group drops in from above when the window opens. */
+const DROP_IN: Keyframe[] = [
+  { opacity: 0, transform: "translateY(-10px)" },
+  { opacity: 1, transform: "translateY(0)" },
+];
+
+interface StepProps {
+  icon: string;
+  label: string;
+  enabled: boolean;
+  onClick: () => void;
+}
+
+/** History arrow; greyed out when there is nowhere to go. */
+function Step({ icon, label, enabled, onClick }: StepProps) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={!enabled}
+      onClick={onClick}
+      className={
+        enabled
+          ? "flex h-8 w-8 items-center justify-center rounded text-white duration-150 hover:bg-white/5 hover:text-white focus:ring-0 focus:outline-none active:bg-transparent"
+          : "flex h-8 w-8 cursor-not-allowed items-center justify-center rounded opacity-30 duration-150 focus:ring-0 focus:outline-none"
+      }
+    >
+      <Icon icon={icon} className="h-4 w-4 text-current" />
+    </button>
+  );
+}
+
+function Wordmark() {
+  const { t } = useTranslation();
+  const { data: version } = useAppVersion();
+  return (
+    <div data-tauri-drag-region className="flex flex-col items-start">
+      <h1
+        data-tauri-drag-region
+        className="font-smallcaps text-2xl font-bold tracking-wider text-shadow"
+      >
+        {t("app.name")}
+      </h1>
+      <div className="relative inline-flex h-3 min-w-[3.5rem] items-center">
+        <span className="flex items-center font-minecraft text-[8px] leading-none font-normal whitespace-nowrap text-white/70">
+          {version === undefined ? "v?.?.?" : t("app.versionShort", { version })}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function Tools() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { data: version } = useAppVersion();
-  const accent = useTheme((theme) => theme.accent.base);
-  const barRef = useRef<HTMLDivElement>(null);
-  const [r, g, b] = rgbOrGrey(accent);
-
+  const group = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    playEntrance(
-      barRef.current,
-      [
-        { opacity: 0, transform: "translateY(-10px)" },
-        { opacity: 1, transform: "translateY(0)" },
-      ],
-      { duration: 500, easing: EASE_POWER3_OUT },
-    );
+    playEntrance(group.current, DROP_IN, { duration: 500, easing: EASE_POWER3_OUT });
   }, []);
 
   return (
+    <div ref={group} className="relative flex items-center gap-2">
+      <button
+        type="button"
+        title={t("titlebar.screenshots")}
+        aria-label={t("titlebar.screenshots")}
+        onClick={() => void navigate(ROUTES.screenshots)}
+        className={TOOL}
+      >
+        <Icon icon="solar:camera-bold" className="h-5 w-5" />
+      </button>
+      <Popover
+        title={t("notifications.title")}
+        trigger={
+          <button type="button" aria-label={t("titlebar.notifications")} className={TOOL}>
+            <Icon icon="solar:bell-bold" className="h-5 w-5" />
+          </button>
+        }
+      >
+        <EmptyState compact title={t("notifications.empty")} />
+      </Popover>
+      <InstancesPopover />
+      <AccountMenu />
+    </div>
+  );
+}
+
+export function TitleBar({ canGoBack, canGoForward, onBack, onForward }: TitleBarProps) {
+  const { t } = useTranslation();
+  return (
     <header
       data-tauri-drag-region
+      style={BAR}
       className="z-10 flex h-20 shrink-0 items-center justify-between border-b-2 px-8 backdrop-blur-lg"
-      style={{
-        borderColor: `${accent}40`,
-        backgroundColor: `rgba(${String(r)}, ${String(g)}, ${String(b)}, 0.01)`,
-      }}
     >
-      <div className="flex items-center gap-4" data-tauri-drag-region>
+      <div data-tauri-drag-region className="flex items-center gap-4">
         <div className="flex items-center gap-1">
-          <HistoryButton
+          <Step
             icon="solar:arrow-left-bold"
             label={t("actions.back")}
-            disabled={!canGoBack}
+            enabled={canGoBack}
             onClick={onBack}
           />
-          <HistoryButton
+          <Step
             icon="solar:arrow-right-bold"
             label={t("actions.forward")}
-            disabled={!canGoForward}
+            enabled={canGoForward}
             onClick={onForward}
           />
         </div>
-
-        <div className="flex flex-col items-start" data-tauri-drag-region>
-          <h1
-            className="font-smallcaps text-2xl font-bold tracking-wider text-shadow"
-            data-tauri-drag-region
-          >
-            {t("app.name")}
-          </h1>
-          <div className="relative inline-flex h-3 min-w-[3.5rem] items-center">
-            <span className="flex items-center font-minecraft text-[8px] leading-none font-normal whitespace-nowrap text-white/70">
-              {version !== undefined ? t("app.versionShort", { version }) : "v?.?.?"}
-            </span>
-          </div>
-        </div>
+        <Wordmark />
       </div>
-
       <div className="flex items-center gap-4">
-        <div ref={barRef} className="relative flex items-center gap-2">
-          <button
-            type="button"
-            className={HEADER_ICON}
-            aria-label={t("titlebar.screenshots")}
-            title={t("titlebar.screenshots")}
-            onClick={() => void navigate(ROUTES.screenshots)}
-          >
-            <Icon icon="solar:camera-bold" className="h-5 w-5" />
-          </button>
-
-          <Popover
-            title={t("notifications.title")}
-            trigger={
-              <button
-                type="button"
-                className={HEADER_ICON}
-                aria-label={t("titlebar.notifications")}
-              >
-                <Icon icon="solar:bell-bold" className="h-5 w-5" />
-              </button>
-            }
-          >
-            <EmptyState compact title={t("notifications.empty")} />
-          </Popover>
-
-          <InstancesPopover />
-
-          <AccountMenu />
-        </div>
-
+        <Tools />
         <WindowControls className="ml-4" />
       </div>
     </header>
