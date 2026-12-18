@@ -74,7 +74,8 @@ erfüllt, alle Gates grün und die Phase vom Nutzer freigegeben ist.
 
 - [x] Pakete 1–3 mit sieben Figurenclips für beide Armbreiten, Requisiten, Vorschauen und [Katalog](../assets/animations/we-animations/Website/Website-Animationen.json)
 - [x] Paket 4 mit schwebender Insel und Wintervariante
-- [ ] Pakete 5 und 6 mit Funktionssymbolen, Lade-Würfel, Partikeln, Blickverfolgung und Offline-Vorschau
+- [x] Paket 5 mit sechs animierten Funktionssymbolen
+- [ ] Paket 6 mit Lade-Würfel, Partikeln, Blickverfolgung und Offline-Vorschau
 
 ## Phase 1 – Konten  ·  Branch `phase/1-accounts`  ·  Status: Anmeldung funktioniert (Mojang-Freigabe erteilt, 17.12.2026), Abnahme offen
 - [x] Gerätecode-Anmeldung, Kette Microsoft → Xbox → XSTS → Minecraft → Besitz → Profil (`nyron-auth`)

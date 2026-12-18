@@ -1,4 +1,4 @@
-# Nyron · Website-Animationen · Paket 4
+# Nyron · Website-Animationen · Paket 5
 
 ## Gebaut
 
@@ -122,7 +122,7 @@ Beim Klick ins Suchfeld auf der Hilfeseite hebt die Figur eine Lupe mit Holzgrif
 - [Vorschau/Suchen mit Lupe - Kontaktbogen.png](Vorschau/Suchen%20mit%20Lupe%20-%20Kontaktbogen.png)
 - [Standbilder/Suchen mit Lupe.png](Standbilder/Suchen%20mit%20Lupe.png)
 
-Der [Website-Katalog](Website-Animationen.json) enthält 14 Einträge. Sieben verweisen auf den Bestand, sieben auf die Website-Clips. Die Objektliste enthält beide Inselmodelle. Weitere Objekte und Partikel folgen. Die Skripte und ihre [Anleitung](werkzeuge/Anleitung.md) liegen in `werkzeuge/`.
+Der [Website-Katalog](Website-Animationen.json) enthält 14 Einträge. Sieben verweisen auf den Bestand, sieben auf die Website-Clips. Die Objektliste enthält beide Inselmodelle und sechs Funktionssymbole. Lade-Würfel und Partikel folgen. Die Skripte und ihre [Anleitung](werkzeuge/Anleitung.md) liegen in `werkzeuge/`.
 
 ## Geprüft
 
@@ -229,4 +229,4 @@ Die Projekte wurden nicht in Blockbench geöffnet. Die Winterumschaltung und die
 
 ## Offene Fragen
 
-Keine für Paket 4. Paket 5 beginnt erst nach „weiter“.
+Keine für Paket 5. Paket 6 beginnt erst nach „weiter“.

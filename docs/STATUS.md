@@ -546,3 +546,9 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 - [Schwebende Insel](../assets/animations/we-animations/Website/BERICHT.md) mit Wintervariante, jeweils als Blockbench-Projekt und GLB mit 6 s Schweben und 40 s Drehung. Die Spielerfigur bleibt separat.
 - GLB-Lesetest, Blender-Import, Three.js-Wiedergabe mit simuliertem Bilddecoder, Vorschauen, `pnpm check` und `cargo deny check` bestanden. Beide Dateien bleiben unter 250 KB.
 - Offen bleiben die Sichtprüfung in Blockbench und die saisonale Umschaltung auf der Website. Paket 5 mit Funktionssymbolen folgt nach Freigabe.
+
+### 18.12.2026 – Website-Animationen, Paket 5
+
+- Sechs [Funktionssymbole](../assets/animations/we-animations/Website/BERICHT.md) mit 18 Animationen als Blockbench-Projekte und GLB. Das größte Modell belegt 77.820 Byte. Die [gemeinsame Vorschau](../assets/animations/we-animations/Website/Vorschau/Funktionssymbole.mp4) zeigt alle sechs Abläufe.
+- Lesetests, Übergänge, Zahneingriff, Blender-Import, Three.js mit simuliertem Bilddecoder, `pnpm check` und `cargo deny check` bestanden. Die Sichtprüfung in Blockbench und die Einbindung in die Website bleiben offen.
+- Nach Freigabe folgt Paket 6 mit Lade-Würfel, Partikeln, Blickverfolgung und Offline-Vorschau.

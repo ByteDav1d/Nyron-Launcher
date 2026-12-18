@@ -332,6 +332,180 @@
         "start": "12-01",
         "end": "01-06"
       }
+    },
+    {
+      "id": "key",
+      "title": "Schlüssel",
+      "page": "home",
+      "file": "Objekte/Schlüssel.glb",
+      "model": "Objekte/Schlüssel.bbmodel",
+      "animations": [
+        "hover_in",
+        "hover_loop",
+        "hover_out"
+      ],
+      "poster": "Standbilder/Schlüssel.png",
+      "previews": {
+        "hover_in": "Vorschau/Schlüssel - hover_in.mp4",
+        "hover_loop": "Vorschau/Schlüssel - hover_loop.mp4",
+        "hover_out": "Vorschau/Schlüssel - hover_out.mp4"
+      },
+      "contactSheets": {
+        "hover_in": "Vorschau/Schlüssel - hover_in - Kontaktbogen.png",
+        "hover_loop": "Vorschau/Schlüssel - hover_loop - Kontaktbogen.png",
+        "hover_out": "Vorschau/Schlüssel - hover_out - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "hover_in": 0.5,
+        "hover_loop": 2.0,
+        "hover_out": 0.4166666666666667
+      }
+    },
+    {
+      "id": "book",
+      "title": "Buch",
+      "page": "home",
+      "file": "Objekte/Buch.glb",
+      "model": "Objekte/Buch.bbmodel",
+      "animations": [
+        "hover_in",
+        "hover_loop",
+        "hover_out"
+      ],
+      "poster": "Standbilder/Buch.png",
+      "previews": {
+        "hover_in": "Vorschau/Buch - hover_in.mp4",
+        "hover_loop": "Vorschau/Buch - hover_loop.mp4",
+        "hover_out": "Vorschau/Buch - hover_out.mp4"
+      },
+      "contactSheets": {
+        "hover_in": "Vorschau/Buch - hover_in - Kontaktbogen.png",
+        "hover_loop": "Vorschau/Buch - hover_loop - Kontaktbogen.png",
+        "hover_out": "Vorschau/Buch - hover_out - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "hover_in": 0.75,
+        "hover_loop": 3.0,
+        "hover_out": 0.4166666666666667
+      }
+    },
+    {
+      "id": "chest",
+      "title": "Truhe",
+      "page": "home",
+      "file": "Objekte/Truhe.glb",
+      "model": "Objekte/Truhe.bbmodel",
+      "animations": [
+        "hover_in",
+        "hover_loop",
+        "hover_out"
+      ],
+      "poster": "Standbilder/Truhe.png",
+      "previews": {
+        "hover_in": "Vorschau/Truhe - hover_in.mp4",
+        "hover_loop": "Vorschau/Truhe - hover_loop.mp4",
+        "hover_out": "Vorschau/Truhe - hover_out.mp4"
+      },
+      "contactSheets": {
+        "hover_in": "Vorschau/Truhe - hover_in - Kontaktbogen.png",
+        "hover_loop": "Vorschau/Truhe - hover_loop - Kontaktbogen.png",
+        "hover_out": "Vorschau/Truhe - hover_out - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "hover_in": 0.5833333333333334,
+        "hover_loop": 2.0,
+        "hover_out": 0.4166666666666667
+      }
+    },
+    {
+      "id": "gears",
+      "title": "Zahnräder",
+      "page": "home",
+      "file": "Objekte/Zahnräder.glb",
+      "model": "Objekte/Zahnräder.bbmodel",
+      "animations": [
+        "hover_in",
+        "hover_loop",
+        "hover_out"
+      ],
+      "poster": "Standbilder/Zahnräder.png",
+      "previews": {
+        "hover_in": "Vorschau/Zahnräder - hover_in.mp4",
+        "hover_loop": "Vorschau/Zahnräder - hover_loop.mp4",
+        "hover_out": "Vorschau/Zahnräder - hover_out.mp4"
+      },
+      "contactSheets": {
+        "hover_in": "Vorschau/Zahnräder - hover_in - Kontaktbogen.png",
+        "hover_loop": "Vorschau/Zahnräder - hover_loop - Kontaktbogen.png",
+        "hover_out": "Vorschau/Zahnräder - hover_out - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "hover_in": 0.5,
+        "hover_loop": 4.0,
+        "hover_out": 0.4166666666666667
+      }
+    },
+    {
+      "id": "figure",
+      "title": "Figur auf Sockel",
+      "page": "home",
+      "file": "Objekte/Figur auf Sockel.glb",
+      "model": "Objekte/Figur auf Sockel.bbmodel",
+      "animations": [
+        "hover_in",
+        "hover_loop",
+        "hover_out"
+      ],
+      "poster": "Standbilder/Figur auf Sockel.png",
+      "previews": {
+        "hover_in": "Vorschau/Figur auf Sockel - hover_in.mp4",
+        "hover_loop": "Vorschau/Figur auf Sockel - hover_loop.mp4",
+        "hover_out": "Vorschau/Figur auf Sockel - hover_out.mp4"
+      },
+      "contactSheets": {
+        "hover_in": "Vorschau/Figur auf Sockel - hover_in - Kontaktbogen.png",
+        "hover_loop": "Vorschau/Figur auf Sockel - hover_loop - Kontaktbogen.png",
+        "hover_out": "Vorschau/Figur auf Sockel - hover_out - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "hover_in": 0.5,
+        "hover_loop": 2.0,
+        "hover_out": 0.4166666666666667
+      }
+    },
+    {
+      "id": "palette",
+      "title": "Farbpalette mit Pinsel",
+      "page": "home",
+      "file": "Objekte/Farbpalette mit Pinsel.glb",
+      "model": "Objekte/Farbpalette mit Pinsel.bbmodel",
+      "animations": [
+        "hover_in",
+        "hover_loop",
+        "hover_out"
+      ],
+      "poster": "Standbilder/Farbpalette mit Pinsel.png",
+      "previews": {
+        "hover_in": "Vorschau/Farbpalette mit Pinsel - hover_in.mp4",
+        "hover_loop": "Vorschau/Farbpalette mit Pinsel - hover_loop.mp4",
+        "hover_out": "Vorschau/Farbpalette mit Pinsel - hover_out.mp4"
+      },
+      "contactSheets": {
+        "hover_in": "Vorschau/Farbpalette mit Pinsel - hover_in - Kontaktbogen.png",
+        "hover_loop": "Vorschau/Farbpalette mit Pinsel - hover_loop - Kontaktbogen.png",
+        "hover_out": "Vorschau/Farbpalette mit Pinsel - hover_out - Kontaktbogen.png"
+      },
+      "fps": 24,
+      "durations": {
+        "hover_in": 0.6666666666666666,
+        "hover_loop": 3.0,
+        "hover_out": 0.4166666666666667
+      }
     }
   ],
   "particles": null
