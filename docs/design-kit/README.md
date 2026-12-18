@@ -6,7 +6,7 @@ Dieses Kit ist die „Übergabe“ des Designs an eine KI-Session in deinem Proj
 |---|---|
 | `NYRON-DESIGN-PROMPT.md` | **Der Prompt.** Alles ab der Linie in eine neue Session kopieren. Enthält Auftrag, Regeln, 11 Umsetzungsschritte, Backend-Naht, Abnahme. |
 | `DESIGN-SPEC.md` | Die Beschreibung: Maße, Farben-Logik, Animationen, Seiten, Zustände (ein-/ausgeloggt), Komponenten, Datenvertrag. Aus dem echten Quellcode abgeleitet. |
-| `reference-source/` | 60 Original-Dateien (Layout, Navigation, Buttons, Modal, Effekte, Welcome, Play, Profile, Skins, Stores, `globals.css`, Tailwind-Config). **Nur lesen**, nicht lauffähig. Ohne Logos, Fonts, Skins, Übersetzungen. |
+| ~~`reference-source/`~~ | Gelöscht am 18.12.2026 (ADR 0012): Nyron übernimmt keinen Code der Referenz mehr. Das Kit ist damit nur noch Beschreibung; maßgeblich für neue Arbeit ist `docs/DESIGN_SYSTEM.md`. |
 
 ## So benutzt du es
 1. Ordner `design-kit` nach `C:\Users\david\Desktop\Projects\NyronClient\docs\design-kit` kopieren
@@ -20,5 +20,5 @@ Dutzend Dateien; die Spec sagt, welche Werte zählen, der Quellcode liefert die 
 starkes Modell das Design nachbauen, ohne zu raten.
 
 ## Rechtliches (kurz)
-Der Quellcode ist GPL-3.0. Nyron ist GPL-3.0-only, Übernahmen sind erlaubt, brauchen aber Herkunftshinweis +
-`NOTICE.md` (dein ADR 0005). Marke, Logos, Schriften, Skins und Texte des Referenz-Launchers nicht übernehmen.
+Der Quellcode der Referenz ist GPL-3.0; der Ordner `reference-source/` ist seit dem Lizenzwechsel gelöscht
+(ADR 0012). Nyron ist proprietäre Freeware: kein Code der Referenz, weder kopiert noch portiert. Marke, Logos, Schriften, Skins und Texte des Referenz-Launchers nicht übernehmen.

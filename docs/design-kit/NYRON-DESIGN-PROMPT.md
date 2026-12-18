@@ -15,12 +15,12 @@ mit anderer Farbe wirkt: gleiche Struktur und Qualität, eigene Marke.
 
 ## 2. Pflichtlektüre (in dieser Reihenfolge, vor der ersten Zeile Code)
 1. `AGENTS.md`, `docs/STATUS.md`, `docs/ROADMAP.md`, `docs/PROJECT_BRIEF.md` (Abschnitte 3 und 8),
-   `docs/DESIGN_SYSTEM.md`, `docs/CONVENTIONS.md`, `docs/decisions/0005-gpl-and-adopted-loader-code.md`.
+   `docs/DESIGN_SYSTEM.md`, `docs/CONVENTIONS.md`, `docs/decisions/0012-own-license-rewrite.md`.
 2. **`design-kit/DESIGN-SPEC.md`** – verbindliche Beschreibung: Fenster, Geometrie, Navigation, Kopfleiste, Rail,
    Hintergrund-Effekte, Play-Seite, Willkommen/Ausgeloggt, alle Seiten, Komponenten mit exakten Werten,
    Typografie, Bewegung, Datenvertrag, Nicht-übernehmen-Liste.
-3. **`design-kit/reference-source/`** – echter Quellcode des Referenz-Launchers, **nur zum Lesen**. Er ist nicht
-   lauffähig (Stores/Services fehlen). Nimm daraus exakte Werte, Zustände und Animationsabläufe.
+3. ~~`design-kit/reference-source/`~~ – am 18.12.2026 gelöscht (ADR 0012). Werte nur aus `DESIGN-SPEC.md` und
+   `docs/DESIGN_SYSTEM.md`, kein Code der Referenz.
 4. Die Screenshots in `docs/reference/screenshots/` (Play, Profiles, Mods, Skins) – so sieht das Ziel aus.
    Starte die App nach jedem Schritt und vergleiche mit diesen Bildern (Screenshot erstellen, nebeneinanderlegen).
 
@@ -34,9 +34,8 @@ Fasse mir nach der Lektüre in 5–8 Zeilen zusammen, was du verstanden hast und
 - **Keine Fremdmarke:** nichts aus der „Nicht übernehmen“-Liste (DESIGN-SPEC Abschnitt 14): keine Namen, Logos,
   Texte, Server, Banner, Schriften, Steve/Alex, keine Werbe-Rail, keine fremden Dienste/Registries.
   Vor jedem Commit die Volltextsuche aus `AGENTS.md` laufen lassen.
-- **Lizenz:** Code, den du aus `reference-source/` sinngemäß oder wörtlich übernimmst, kommt aus einem
-  GPL-3.0-Projekt. Nyron ist GPL-3.0-only (ADR 0005) → pro übernommenem Modul ein Herkunftskommentar im Dateikopf
-  und ein Eintrag in `NOTICE.md`. Bevorzuge **Neuschreiben nach Spezifikation** gegenüber Kopieren.
+- **Lizenz:** Nyron ist proprietäre Freeware (ADR 0012). Kein Code der Referenz (GPL-3.0), weder wörtlich
+  noch sinngemäß; `reference-source/` ist gelöscht. Nur **Neuschreiben nach Spezifikation**.
 - **Technik von Nyron bleibt** (Tailwind 4 über `@theme inline`, Radix-Primitive, TanStack Query, i18n DE/EN,
   Pixelify Sans/Inter/JetBrains Mono, Tokens). Übersetze die Muster des Referenzprojekts (dort Tailwind 3 + GSAP +
   Inline-Hex-Alphas) in dein System, statt dein System zu ersetzen. GSAP ist optional; CSS-Keyframes/Transitions

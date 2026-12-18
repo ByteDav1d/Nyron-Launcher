@@ -21,7 +21,7 @@ const OFFERS = [
   { key: "mods", icon: "solar:widget-add-bold" },
   { key: "versions", icon: "solar:layers-bold" },
   { key: "profiles", icon: "solar:user-id-bold" },
-  { key: "openSource", icon: "solar:code-square-bold" },
+  { key: "free", icon: "solar:heart-bold" },
 ] as const;
 
 /** Window background behind both halves. */

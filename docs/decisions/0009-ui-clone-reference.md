@@ -1,6 +1,7 @@
 # ADR 0009 – Oberfläche 1:1 nach der Referenz
 
-**Status:** angenommen (15.12.2026, Branch `phase/ui-clone`)
+**Status:** angenommen (15.12.2026, Branch `phase/ui-clone`); Übernahme von Code abgelöst durch ADR 0012
+(18.12.2026): alle portierten Dateien sind neu geschrieben, das Aussehen ist geblieben.
 
 ## Kontext
 Der Nutzer lehnt den bisherigen Look ab („wirkt KI-gemacht“) und wünscht ausdrücklich eine 1:1-Kopie

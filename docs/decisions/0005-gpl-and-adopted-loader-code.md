@@ -1,6 +1,7 @@
 # ADR 0005 – Nyron wird GPL-3.0-only; Übernahme von Forge/NeoForge-Code aus einem GPL-Launcher
 
-**Status:** angenommen (15.12.2026, ausdrückliche Entscheidung des Nutzers)
+**Status:** abgelöst durch ADR 0012 (18.12.2026). Der übernommene Forge-/NeoForge-Code ist neu geschrieben,
+Nyron ist proprietäre Freeware. Der Text unten beschreibt den damaligen Stand.
 
 ## Kontext
 Der Nutzer hat den Quellcode eines bestehenden Launchers (Tauri + Rust + React, Version 0.6.32)

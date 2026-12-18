@@ -2,8 +2,8 @@
 
 **English** · [Deutsch](#deutsch)
 
-Nyron Client is an open-source launcher for Minecraft: Java Edition on Windows 10/11, built with
-Tauri 2, Rust and React and licensed under [GPL-3.0-only](LICENSE).
+Nyron Client is a free launcher for Minecraft: Java Edition on Windows 10/11, built with Tauri 2,
+Rust and React. It is free of charge but proprietary: see [LICENSE](LICENSE).
 
 > NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
@@ -27,7 +27,8 @@ Build instructions and project documents are in German, see below.
 
 ## Deutsch
 
-Launcher für Minecraft: Java Edition unter Windows 10/11 – Tauri 2, Rust und React.
+Launcher für Minecraft: Java Edition unter Windows 10/11 – Tauri 2, Rust und React. Kostenlos, aber
+nicht quelloffen: siehe [LICENSE](LICENSE).
 
 > KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT VON MOJANG ODER MICROSOFT GENEHMIGT ODER MIT MOJANG ODER
 > MICROSOFT VERBUNDEN.

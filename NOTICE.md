@@ -1,19 +1,8 @@
 # Notice
 
-Nyron Client is licensed under the GNU General Public License, version 3 only (see `LICENSE`).
-
-## Third-party source code
-
-The launcher user interface (`apps/launcher/src`: shell, UI kit, play, profiles, mods, skins and
-capes pages, theme store, styles) is adapted from the NoRisk Client launcher (being rewritten, see `docs/decisions/0012-own-license-rewrite.md`):
-
-- Project: <https://github.com/NoRiskClient/noriskclient-launcher>
-- License: GPL-3.0
-- Changes: ported to Nyron's data layer, feature flags and i18n; GSAP animations replaced by the
-  Web Animations API; fonts replaced; services of that project (news, friends, servers, cosmetics,
-  advertising) removed. Every adapted file names its origin in its header.
-
-No names, logos, artwork or other brand assets of that project are used in Nyron Client.
+Nyron Client is free of charge but proprietary: see `LICENSE` (German terms binding, English
+translation included). The third-party components below remain under their own licences; the
+installer ships their licence texts in the `licenses` folder.
 
 ## Fonts and icons
 
@@ -29,3 +18,9 @@ runtime.
 
 The browser page after the Microsoft sign-in embeds the latin subsets of Silkscreen and Monocraft
 (`apps/launcher/src-tauri/assets/fonts/`, license texts next to the files).
+
+## Libraries
+
+The launcher is built on open-source libraries under permissive licences (MIT, Apache-2.0, BSD,
+ISC, Zlib, MPL-2.0, Unicode and others; checked with `cargo deny`). Their own licences apply to
+them.

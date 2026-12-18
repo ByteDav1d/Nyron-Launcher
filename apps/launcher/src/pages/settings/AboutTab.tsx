@@ -17,7 +17,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Settings → About: version, legal notice and open-source components. */
+/** Settings → About: version and legal notice. */
 export function AboutTab() {
   const { t, i18n } = useTranslation(["settings", "common"]);
   const { data: info, error, refetch } = useAppInfo();

@@ -1,6 +1,7 @@
 # ADR 0012 – Eigene Lizenz: übernommene GPL-Teile neu schreiben
 
-**Status:** in Umsetzung (seit 18.12.2026). Die Lizenz wird erst umgestellt, wenn die Liste unten leer ist.
+**Status:** umgesetzt (18.12.2026). Alle übernommenen Teile sind neu geschrieben, die Lizenz ist umgestellt
+(Abschnitt „Lizenzwechsel“ am Ende). Offen: Prüfung durch einen Anwalt vor dem ersten öffentlichen Release.
 
 ## Kontext
 Der Nutzer möchte, dass Nyron Client für alle frei herunterladbar ist, aber niemand es verändern, verkaufen
@@ -117,3 +118,28 @@ nennen (`lib/motion.ts`, `components/ui/Panel.tsx`, `panel-context.ts`, `SearchI
   (GPL-3.0)“ ändert sich mit dem Lizenzwechsel.
 
 Prüfung Stufe 5: 16 Ansichten, Bedienzustände des UI-Kits und Rundgang mit der Testseite gleich.
+
+## Lizenzwechsel (18.12.2026)
+- `LICENSE`: eigene Lizenzbedingungen (deutsch verbindlich, englische Übersetzung). Rechteinhaber: Clear-Media UG
+  (haftungsbeschränkt), wie im Impressum der Website. Erlaubt: kostenlos herunterladen, installieren, spielen,
+  unverändert und kostenlos weitergeben, in Screenshots und Videos zeigen. Verboten ohne schriftliche Erlaubnis:
+  verändern, zurückentwickeln (außer § 69e UrhG), verkaufen oder gegen Entgelt anbieten, unter anderem Namen
+  veröffentlichen, Hinweise entfernen, Teile in andere Produkte übernehmen. Haftung nur für Vorsatz und grobe
+  Fahrlässigkeit, deutsches Recht.
+- `NOTICE.md`: nur noch Schriften, Icons und Bibliotheken Dritter; der Abschnitt über den übernommenen Code entfällt.
+- `Cargo.toml`: `license = "LicenseRef-Nyron-Freeware"` (eigene Crates sind nicht veröffentlicht, `cargo deny`
+  ignoriert sie weiter über `[licenses.private]`). Kommentare in `deny.toml` angepasst.
+- Installer: Copyright „Clear-Media UG (haftungsbeschränkt)“; die Seite zum Zustimmen (`installer/disclaimer.txt`)
+  fasst die Lizenz zusammen und verweist auf den vollen Text (`licenses/LICENSE.txt`, nyronclient.com/lizenzen).
+- Willkommensseite: Hinweis „Open Source (GPL-3.0)“ ersetzt durch „Kostenlos nutzbar“.
+- `docs/design-kit/reference-source/` gelöscht; Design-Kit, `AGENTS.md` Regel 8 (auch die Begriffs-Suche, jetzt
+  mit `-I` ohne Binärdateien), `PROJECT_BRIEF` 1.8, `README.md` und `USER_ACTIONS` (Begründungstext für den
+  Mojang-Antrag) angepasst; ADR 0005 und 0009 als abgelöst markiert.
+
+Offen:
+- **Anwalt:** Lizenztext, Rechteinhaber und das Risiko des beibehaltenen Aussehens prüfen lassen.
+- **Lizenztexte der Bibliotheken:** MIT, Apache-2.0 und Co. verlangen, dass ihr Copyright- und Lizenztext mit
+  dem Programm ausgeliefert wird. Der Installer liefert bisher nur `LICENSE`, `NOTICE.md` und die Schrift-Lizenzen
+  mit. Vor dem ersten Release muss eine vollständige Liste (Rust- und npm-Abhängigkeiten) erzeugt und in
+  `licenses/` mitgeliefert werden.
+- **Git-Historie:** enthält den alten Code weiter; vor einer Veröffentlichung des Quelltexts bereinigen.

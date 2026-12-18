@@ -1,7 +1,8 @@
 # Design-Spezifikation – abgeleitet aus dem NoRisk-Launcher-Quellcode (v0.6.32)
 
-Alle Werte stammen aus dem echten Quellcode (`reference-source/`), nicht aus Schätzungen. Dateiangaben
-beziehen sich auf `reference-source/`. Abschnitt 14 listet, was **nicht** übernommen werden darf.
+Alle Werte stammen aus dem echten Quellcode (`reference-source/`, am 18.12.2026 gelöscht, ADR 0012), nicht aus
+Schätzungen. Dateiangaben beziehen sich auf diesen Ordner. Abschnitt 14 listet, was **nicht** übernommen werden
+darf. Code der Referenz wird nicht übernommen; Nyron ist proprietäre Freeware.
 
 ---
 
@@ -208,4 +209,4 @@ Kein Befehl darf Tokens an die UI geben (bei dir: DPAPI/Rust-only, siehe AGENTS.
 - **Skin-Renderer** `@noriskclient/nrc-skin-renderer`: Lizenz nicht geprüft – für Nyron eigene three.js-Szene
   oder ein permissiv lizenziertes Paket (z. B. skinview3d, MIT) nutzen.
 - Blau als Markenfarbe: Nyron bleibt bei `#C45FF0`. Die Akzent-Mechanik (Alpha-Suffixe) bleibt gleich.
-- Code stammt aus einem GPL-3.0-Projekt: Übernahmen brauchen Herkunftshinweis in `NOTICE.md` (ADR 0005).
+- Code der Referenz ist GPL-3.0 und wird nicht übernommen (Nyron ist proprietäre Freeware, ADR 0012).

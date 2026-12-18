@@ -13,3 +13,13 @@ English:
 Nyron Client is a launcher for Minecraft: Java Edition. Playing requires a Microsoft account that owns Minecraft: Java Edition. Game files are downloaded exclusively from Mojang's official servers. Nyron Client does not send usage data without your explicit consent (no telemetry).
 
 "Minecraft" is a trademark of Mojang Synergies AB.
+
+---
+
+Lizenz (Deutsch):
+Nyron Client ist kostenlos, aber nicht quelloffen. Mit „Ich stimme zu“ akzeptierst du die Lizenzbedingungen (nach der Installation im Ordner „licenses“, Datei LICENSE.txt, und unter https://nyronclient.com/lizenzen). Kurz: Du darfst Nyron Client kostenlos nutzen und unverändert sowie kostenlos weitergeben. Du darfst es nicht verändern, nicht zurückentwickeln, nicht verkaufen und nicht unter anderem Namen veröffentlichen. Verbindlich ist der vollständige Text.
+
+License (English):
+Nyron Client is free of charge, but not open source. By clicking "I Agree" you accept the license terms (after installation in the "licenses" folder, file LICENSE.txt, and at https://nyronclient.com/en/licenses). In short: you may use Nyron Client free of charge and pass it on unchanged and free of charge. You may not modify, reverse engineer, sell or publish it under another name. The full text is binding.
+
+© 2026 Clear-Media UG (haftungsbeschränkt)

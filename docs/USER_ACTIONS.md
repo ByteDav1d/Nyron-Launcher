@@ -103,14 +103,14 @@ Formular: https://aka.ms/mce-reviewappid (Microsoft Forms, auf Englisch). Lies v
 | 4 | Application Name | `Nyron Client` |
 | 5 | Application ID | Anwendungs-ID (Client) aus 4.2 |
 | 6 | Tenant ID | Verzeichnis-ID (Mandant) aus 4.2 |
-| 7 | Website or domain | Öffentliche Seite zum Projekt, am einfachsten ein GitHub-Repository (siehe Punkt 1 „Git-Remote“) |
+| 7 | Website or domain | Öffentliche Seite zum Projekt: https://nyronclient.com |
 | 8 | Justification | Text unten kopieren |
 | 9 | Other information | leer lassen |
 
 Text für Feld 8:
 
 ```text
-Nyron Client is an open-source (GPL-3.0) launcher for Minecraft: Java Edition on Windows.
+Nyron Client is a free launcher for Minecraft: Java Edition on Windows.
 Players sign in with their own Microsoft account using the OAuth 2.0 device code flow. The
 launcher then requests Xbox Live and XSTS tokens, signs in to Minecraft services, verifies game
 ownership (entitlements) and loads the player profile before starting the game. There is no
