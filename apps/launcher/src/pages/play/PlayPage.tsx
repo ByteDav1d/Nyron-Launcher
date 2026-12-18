@@ -8,7 +8,6 @@
  */
 import { useTranslation } from "react-i18next";
 
-import { PlayStageGlow } from "@/components/background/Backdrop";
 import { RailPanel } from "@/components/layout/Rail";
 import { SkinViewer3D } from "@/components/minecraft/SkinViewer3D";
 import { activeSkin, useActiveAccount, useTextureUrl } from "@/features/accounts/queries";
@@ -61,12 +60,6 @@ function PlayerStage() {
 function PlayPageContent() {
   return (
     <div className="relative h-full">
-      {/* Under the model: a pool of light at its feet, in the model's footprint. */}
-      <div className="pointer-events-none absolute inset-0 z-[14] flex items-center justify-center p-8">
-        <div className="relative" style={{ width: RIG_WIDTH, height: RIG_HEIGHT }}>
-          <PlayStageGlow />
-        </div>
-      </div>
       <PlayerStage />
       {/* Above the canvas but transparent to the mouse, so the model can be turned anywhere. */}
       <div className="pointer-events-none absolute inset-0 z-[16] flex flex-col items-center justify-center p-8">

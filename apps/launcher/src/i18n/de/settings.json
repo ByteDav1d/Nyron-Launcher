@@ -94,7 +94,7 @@
     },
     "effect": {
       "label": "Hintergrund-Effekt",
-      "description": "Gitter: Nachthimmel mit Sternen und sanftem Polarlicht, auf „Spielen“ dazu das Retro-Gitter und ein Lichtkreis unter der Figur. Partikel: Nachthimmel mit aufsteigenden Pixeln. Schlicht: flache Fläche ohne Verlauf.",
+      "description": "Gitter: Nachthimmel mit Sternen und sanftem Polarlicht, auf „Spielen“ dazu das Retro-Gitter. Partikel: Nachthimmel mit aufsteigenden Pixeln. Schlicht: flache Fläche ohne Verlauf.",
       "grid": "Gitter",
       "particles": "Partikel",
       "plain": "Schlicht",

@@ -509,7 +509,7 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
 ### 17.12.2026 – Session 14 (Nachthimmel als Hintergrund)
 - Anlass: Der Hintergrund hinter dem Modell wirkte leer (fast nur dunkle Fläche). Der Nutzer wollte
   dezente, schöne Hintergrundanimationen, ohne den Launcher zu überfüllen.
-- Neu, in drei Schichten (Gitter und Partikel zeigen sie, Schlicht und Aus nicht; ein eigenes Bild mit
+- Neu, in zwei Schichten (Gitter und Partikel zeigen sie, Schlicht und Aus nicht; ein eigenes Bild mit
   „Effekt ausblenden“ blendet sie wie bisher aus):
   1. **Polarlicht** (`AuroraGlow`, rein CSS): drei sehr große, weiche Akzent-Lichtflächen, die in
      58–83 s langsam wandern und atmen. Nur `transform`/`opacity`, je eine eigene Compositor-Ebene,
@@ -519,8 +519,6 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
      (1,5–5 px/s), ab und zu (alle 22–52 s) eine Sternschnuppe mit Schweif. Anzahl nach Fensterfläche und
      Qualität (45/85/130 je Megapixel, 12–220), 10/15/20 Bilder pro Sekunde. Logik rein in
      `features/background/effects.ts` (getestet).
-  3. **Lichtkreis unter dem Modell** (`StageGlow`, nur Spielen-Seite, rein CSS): weiches Leuchten am
-     Fußpunkt plus zwei Ringe, die sich ausbreiten und verblassen; damit steht die Figur irgendwo.
 - Pausieren/Bewegung: alles hängt an `useAmbientMotion` (Fenster ohne Fokus oder versteckt → Animation
   steht, Stern-Canvas zeichnet nur noch ein Standbild); bei Bewegung „Reduziert“ stehen die CSS-Lichter
   still (`.motion-ambient`), bei „Aus“ ohnehin.
@@ -533,7 +531,9 @@ Offen: Freigabe Phase 0 und Tag `phase-0-done` → Phase 1 (Konten).
   fehlendem Fokus greift, auf der Profile-Seite liegt der Himmel hinter dem Inhalt.
 - Nicht geprüft: Tauri-Fenster (WebView2), Dauerlast über Minuten, GPU-Last auf schwacher Hardware,
   Lesbarkeit von Text über hellen Sternen bei hohem Kontrast-Modus.
-- Nicht committet (wartet auf die Freigabe der Optik).
+- Nachtrag (Rückmeldung des Nutzers): Der ovale Lichtkreis samt Ringen unter dem Modell (`StageGlow`,
+  Spielen-Seite) wirkte seltsam und ist wieder entfernt – Komponente, `.nyr-stage-*`-Regeln und
+  Hinweise in den Einstellungstexten sind weg. Polarlicht und Sternenfeld bleiben.
 
 ### 18.12.2026 – Website-Animationen, Paket 3
 

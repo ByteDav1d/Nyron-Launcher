@@ -94,7 +94,7 @@
     },
     "effect": {
       "label": "Background effect",
-      "description": "Grid: night sky with stars and a soft polar glow; on “Play” also the retro grid and a pool of light under the figure. Particles: night sky with rising pixels. Plain: flat surface without gradient.",
+      "description": "Grid: night sky with stars and a soft polar glow; on “Play” also the retro grid. Particles: night sky with rising pixels. Plain: flat surface without gradient.",
       "grid": "Grid",
       "particles": "Particles",
       "plain": "Plain",

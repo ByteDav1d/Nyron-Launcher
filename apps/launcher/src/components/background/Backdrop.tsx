@@ -5,7 +5,6 @@ import { useBackdrop } from "@/features/background/useBackdrop";
 import { AuroraGlow } from "./AuroraGlow";
 import { PixelParticles } from "./PixelParticles";
 import { RetroGrid } from "./RetroGrid";
-import { StageGlow } from "./StageGlow";
 import { StarField } from "./StarField";
 
 /**
@@ -48,18 +47,6 @@ export function Backdrop({ onPlayPage }: { onPlayPage: boolean }) {
       )}
     </div>
   );
-}
-
-/**
- * Light under the player model; the parent must be the model's footprint. Shown with the same
- * effects as the night sky.
- */
-export function PlayStageGlow() {
-  const state = useBackdrop(true);
-  const running = useAmbientMotion();
-  if (state === null || !state.showEffect) return null;
-  if (state.effect !== "grid" && state.effect !== "particles") return null;
-  return <StageGlow running={running} />;
 }
 
 /** The retro grid of the play page, under the page content and the rail. */
