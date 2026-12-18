@@ -21,7 +21,7 @@ import { ProfileIcon } from "@/features/profiles/ProfileIcon";
 
 import { categoryLabel } from "./ContentCard";
 
-/** Filter row (reference FilterOption): full width, accent tint and check when selected. */
+/** Filter row: full width, accent tint and check when selected. */
 function Chip({
   active,
   onClick,

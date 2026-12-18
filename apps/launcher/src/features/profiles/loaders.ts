@@ -1,6 +1,6 @@
 import type { LoaderKind, ProfileEntry } from "@/lib/ipc/bindings";
 
-/** Wizard order (like the reference: vanilla first, then the popular loaders). */
+/** Wizard order: vanilla first, then the loaders most players use. */
 export const LOADER_KINDS: readonly LoaderKind[] = [
   "vanilla",
   "fabric",

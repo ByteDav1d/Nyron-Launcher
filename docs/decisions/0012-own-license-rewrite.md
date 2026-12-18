@@ -102,4 +102,18 @@ Oberflächentexte in `i18n/*/*.json`, soweit sie aus der Referenz stammen; Komme
 nennen (`lib/motion.ts`, `components/ui/Panel.tsx`, `panel-context.ts`, `SearchInput.tsx`,
 `features/appearance/accent.ts`, `features/profiles/loaders.ts`, `ProfileSwitcher.tsx`,
 `create/VersionStep.tsx`, `pages/content/ContentAside.tsx`, `pages/profiles/ProfilesAside.tsx`,
-`pages/library/SkinsPage.tsx`, `CapesPage.tsx`) – offen.
+`pages/library/SkinsPage.tsx`, `CapesPage.tsx`) – neu (18.12.2026), Stufe 5 ist fertig:
+- `styles/reference.css` ist gelöscht. Ersatz `styles/foundation.css` enthält nur, was die App wirklich
+  benutzt, eigen gegliedert und kommentiert. Entfallen sind ungenutzte Regeln (Animationen ohne Verwender,
+  Kopf-Bild-Klasse, Abzeichen- und Hover-Scrollleisten-Klasse), die `::-webkit-scrollbar`-Regeln (WebView2
+  ignoriert sie, weil `scrollbar-color` gesetzt ist; gemessen: Leiste 10 px vorher wie nachher) und der
+  Glas-Ersatz, den `globals.css` ohnehin überschreibt. Die Toast-Animation nutzt Nyrons
+  `nyr-toast-in/-out`, der kurze Fade `nyr-fade-in`.
+- `globals.css`: der übernommene Teil war nur der Import von `reference.css`; Kommentare umformuliert.
+- Kommentare in den genannten Dateien nennen die Referenz nicht mehr.
+- Oberflächentexte geprüft (alles, was die Klon-Commits `29c3d8d` und `2ddb6d3` hinzugefügt haben): kurze
+  Bedienbegriffe („Mods durchsuchen…“, „Zur Gitteransicht wechseln“) oder Nyrons eigene Formulierungen
+  (Willkommen, Anmeldung mit Microsoft). Nichts Eigentümliches übrig, keine Änderung nötig; „Open Source
+  (GPL-3.0)“ ändert sich mit dem Lizenzwechsel.
+
+Prüfung Stufe 5: 16 Ansichten, Bedienzustände des UI-Kits und Rundgang mit der Testseite gleich.

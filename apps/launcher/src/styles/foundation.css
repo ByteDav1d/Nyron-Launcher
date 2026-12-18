@@ -1,0 +1,149 @@
+/*
+ * Groundwork of the launcher look outside the token system: font roles, theme defaults, page
+ * typography, the pixel-font and text-shadow utilities, scrollbars, corners that follow the radius
+ * setting, the joined launch button and a short fade. Rules outside a layer are meant to beat
+ * Tailwind's layered utilities (noted where it matters). Fonts: Silkscreen and Monocraft (OFL-1.1,
+ * see fonts.css).
+ */
+
+/* Fallbacks until features/theme/theme.ts writes the chosen accent and radius on <html>. */
+:root {
+  --font-smallcaps: "Nyron SmallCaps", monospace;
+  --font-minecraft: "Nyron Minecraft", monospace;
+  --accent: #c45ff0;
+  --accent-rgb: 196, 95, 240;
+  --accent-hover: #b055d8;
+  --accent-light: #cf7ff3;
+  --accent-dark: #9c4cc0;
+  --border-radius: 0px;
+}
+
+/* ---- Type ---- */
+
+@layer base {
+  body {
+    color: #fff;
+    font-family: var(--font-smallcaps);
+    letter-spacing: 0.03em;
+  }
+
+  /* Headings: the display face, regular weight, never selectable. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-smallcaps);
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+
+  p {
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  [data-tauri-drag-region] {
+    cursor: move;
+    user-select: none;
+  }
+}
+
+/* Display face (Silkscreen) and pixel body face (Monocraft), each with its own tracking. */
+@utility font-smallcaps {
+  font-family: var(--font-smallcaps);
+  letter-spacing: 0.05em;
+}
+@utility font-minecraft {
+  font-family: var(--font-minecraft);
+  letter-spacing: 0.03em;
+}
+
+/* Dark halo that keeps text readable on artwork: a soft drop plus a tight outline. */
+@utility text-shadow {
+  text-shadow:
+    0 2px 6px rgb(0 0 0 / 0.9),
+    0 0 3px rgb(0 0 0);
+}
+@utility text-shadow-sm {
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 0.9),
+    0 0 2px rgb(0 0 0);
+}
+
+/* Radial counterpart to `bg-linear-*`, fed by the usual `from-/via-/to-` stops. */
+@utility bg-gradient-radial {
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
+/* ---- Scrollbars ---- */
+
+/* Thin bar with an accent thumb on every scrolling area. Outside a layer, so the scrollbar
+   utilities cannot change it; only `.no-scrollbar` (more specific) hides it. */
+* {
+  scrollbar-color: rgba(var(--accent-rgb), 0.4) transparent;
+  scrollbar-width: thin;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ---- Corners ---- */
+
+/* Every rounding follows the radius slider (written to --border-radius), buttons and selects too.
+   `.square-corners` opts an element out. */
+.rounded-sm,
+.rounded,
+.rounded-md,
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-full,
+[class*="rounded-["] {
+  border-radius: var(--border-radius) !important;
+}
+.rounded-none {
+  border-radius: 0 !important;
+}
+button:not(.square-corners),
+select:not(.square-corners) {
+  border-radius: var(--border-radius) !important;
+}
+.square-corners {
+  border-radius: 0 !important;
+}
+/* Radius 0 (theme.ts sets `.radius-flat`): square everywhere except round markers. */
+.radius-flat [class*="rounded"]:not(.rounded-full):not(.square-corners),
+.radius-flat button:not(.rounded-full) {
+  border-radius: 0 !important;
+}
+
+/* Play button and profile arrow form one control: no corners where they meet, a hairline
+   between them. */
+.launch-split > :first-child,
+.launch-split > :first-child > button {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.launch-split > :nth-child(2) {
+  margin-left: -1px;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left-width: 1px !important;
+  border-left-color: rgb(255 255 255 / 0.12) !important;
+}
+
+/* ---- Motion ---- */
+
+/* Quick fade for menus, overlays and rail content (keyframes in globals.css). */
+@utility animate-fade-in-200 {
+  animation: nyr-fade-in 0.2s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-200 {
+    animation: none;
+  }
+}

@@ -32,7 +32,7 @@ export type AccentPresetKey =
 
 /**
  * Selectable accents. Deliberately without blue tones: the launcher's identity is purple and
- * a blue preset would recreate the look of the reference launcher (PROJECT_BRIEF 3.3).
+ * a blue preset would move it towards other launchers' colour worlds (PROJECT_BRIEF 3.3).
  * Any colour stays reachable through "custom".
  */
 export const ACCENT_PRESETS: readonly { key: AccentPresetKey; color: string }[] = [

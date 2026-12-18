@@ -1,6 +1,6 @@
 /*
  * Capes tab. Capes belong to the Minecraft account, so signed out the page explains that and
- * offers the sign-in (reference CapesTab, signed-out branch).
+ * offers the sign-in.
  * Signed in, the page waits for phase 5 (skin and cape management).
  */
 import { useTranslation } from "react-i18next";

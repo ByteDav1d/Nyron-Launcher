@@ -22,8 +22,8 @@ import { arrangeProfiles } from "./sorting";
 import { useSelectedProfile } from "./useSelectedProfile";
 
 /**
- * Profile choice for the play action, opened from the arrow segment next to it (reference:
- * launch button with a dropdown). Also offers "new profile" and "all profiles".
+ * Profile choice for the play action, opened from the arrow segment next to it. Also offers
+ * "new profile" and "all profiles".
  */
 export function ProfileSwitcher({ trigger }: { trigger: ReactNode }) {
   const { t } = useTranslation("profiles");

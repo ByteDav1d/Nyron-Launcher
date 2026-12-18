@@ -40,7 +40,7 @@ const KINDS: Record<ToastKind, { icon: string; colours: CSSProperties; ms: numbe
 };
 
 const CARD =
-  "glass-panel flex min-w-[300px] items-start gap-3 rounded-lg border border-b-2 px-5 py-3 font-smallcaps tracking-wider backdrop-blur-[8px] text-shadow-sm transition-all duration-200 data-[state=closed]:animate-[toast-slide-out_0.25s_ease-in_forwards] data-[state=open]:animate-[toast-slide-in_0.4s_cubic-bezier(0.22,1.2,0.36,1)_forwards]";
+  "glass-panel flex min-w-[300px] items-start gap-3 rounded-lg border border-b-2 px-5 py-3 font-smallcaps tracking-wider backdrop-blur-[8px] text-shadow-sm transition-all duration-200 data-[state=closed]:animate-[nyr-toast-out_0.25s_ease-in_forwards] data-[state=open]:animate-[nyr-toast-in_0.4s_cubic-bezier(0.22,1.2,0.36,1)_forwards]";
 
 function Notice({ item, onGone }: { item: ToastItem; onGone: () => void }) {
   const { t } = useTranslation();

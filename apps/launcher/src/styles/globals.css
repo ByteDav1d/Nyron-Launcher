@@ -3,8 +3,8 @@
 @import "./tokens.css";
 /* Component skins in the components layer, so utilities on an element still win. */
 @import "./components.css" layer(components);
-/* Launcher look ported from the reference (typography, scrollbars, radius, motion). */
-@import "./reference.css";
+/* Font roles, type, scrollbars, corners and the launch-button join (see the file). */
+@import "./foundation.css";
 /* Skin of buttons, icon buttons and cards (unlayered, see the file). */
 @import "./controls.css";
 
@@ -50,7 +50,7 @@
   --font-body: var(--nyr-font-body);
   --font-mono: var(--nyr-font-mono);
 
-  /* Every rounding follows the radius slider (reference.css), `rounded-full` included. */
+  /* Every rounding follows the radius slider (foundation.css), `rounded-full` included. */
   --radius-xs: var(--nyr-radius-sm);
   --radius-sm: var(--nyr-radius-sm);
   --radius-md: var(--nyr-radius-md);
@@ -123,7 +123,7 @@
   font-size: 24px;
   line-height: 30px;
 }
-/* Display face with the small-caps feel of the reference: pixel font, spaced, upper case. */
+/* Display face in capitals: pixel font, spaced, upper case. */
 @utility font-caps {
   font-family: var(--nyr-font-display);
   letter-spacing: 0.05em;
@@ -290,7 +290,7 @@ html[data-motion="reduced"] .motion-ambient {
   }
 }
 
-/* Window entrance (reference: GSAP from opacity 0, scale .95, 0.8 s power3.out). */
+/* Window entrance: fades in while growing from 95 % to full size. */
 @keyframes nyr-window-in {
   from {
     opacity: 0;

@@ -21,9 +21,9 @@ export interface PanelProps {
 }
 
 /**
- * Section surface in the reference look: dark glass card with a hairline frame and a small-caps
+ * Section surface: dark glass card with a hairline frame and a small-caps
  * title. Inside the rail (`PanelModeContext` "section") it renders as a plain section with the
- * rail header (accent icon + muted small-caps title), like the reference side column.
+ * rail header (accent icon + muted small-caps title).
  */
 export function Panel({
   title,

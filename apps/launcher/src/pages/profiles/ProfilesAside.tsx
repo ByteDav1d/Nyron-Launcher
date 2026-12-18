@@ -106,7 +106,7 @@ function GroupRow({
   );
 }
 
-/** Groups (reference: ALL + own groups with counts). */
+/** Groups: "all" plus the user's own groups, each with its count. */
 export function ProfilesAside() {
   const { t } = useTranslation(["profiles", "common", "errors"]);
   const groups = useProfileGroups();

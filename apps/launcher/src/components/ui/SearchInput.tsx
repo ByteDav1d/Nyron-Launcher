@@ -20,7 +20,7 @@ export interface SearchInputProps {
 const PADDING = { xs: "px-3 py-1.5", sm: "px-3 py-2", md: "px-4 py-3" } as const;
 
 /**
- * Search field in the reference input look (dark glass, hairline frame, pixel text): magnifier,
+ * Search field (dark glass, hairline frame, pixel text): magnifier,
  * clear button, debounce and Ctrl+F focus.
  */
 export function SearchInput({

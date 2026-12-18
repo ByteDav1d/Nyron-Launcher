@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 
 /**
  * `section`: the panel sits inside an already framed column (right panel) and renders as a
- * plain section with a small label header, like the reference's side column.
+ * plain section with a small label header.
  */
 export type PanelMode = "card" | "section";
 

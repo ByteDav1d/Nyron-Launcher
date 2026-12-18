@@ -10,7 +10,7 @@ import { MinecraftVersionPicker } from "../MinecraftVersionPicker";
 import { useLoaderVersions } from "../queries";
 import type { ProfileDraft } from "./draft";
 
-/** Loaders the reference marks as popular. */
+/** Loaders marked with a star as the common choices. */
 const POPULAR: ReadonlySet<LoaderKind> = new Set(["fabric", "forge", "neoforge"]);
 
 function useAvailability(minecraftVersion: string | null) {

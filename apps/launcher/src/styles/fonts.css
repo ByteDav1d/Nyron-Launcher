@@ -2,8 +2,7 @@
  * Fonts are bundled locally from @fontsource packages (no CDN at runtime), all under the
  * SIL Open Font License 1.1 (see Settings → About). JetBrains Mono only for logs.
  *
- * The two launcher faces are scaled with `size-adjust` so they take the same space as the
- * faces of the reference layout:
+ * The two launcher faces are scaled with `size-adjust` to the metrics the layout is built on:
  * - "Nyron SmallCaps" (Silkscreen): caps-only 5 × 5 pixel face for labels, buttons and titles,
  *   cap height 0.5 em, advance 0.6 em.
  * - "Nyron Minecraft" (Monocraft): mixed-case pixel face for names, inputs and descriptions,
